@@ -47,7 +47,7 @@
   <section id="change-index">
     <h2>修改记录总清单（索引）</h2>
     <div class="summary-row">
-      <div class="summary-badge"><strong>记录总数</strong>：<span id="index-visible-count">5</span> 项</div>
+      <div class="summary-badge"><strong>记录总数</strong>：<span id="index-visible-count">7</span> 项</div>
     </div>
     <div class="index-toolbar">
       <div class="index-chips" id="index-scope-chips">
@@ -111,6 +111,13 @@
           <td><span class="scope-tag">PC端</span></td>
           <td>课程管理 → 课程开发 → 新建课程（<code>pages/课程开发/index.html</code> / <code>pages/技能中心课程/views/development.js</code>）</td>
           <td><a href="../../pages/技能中心课程/views/development.js">development.js</a> + <a href="../../pages/技能中心课程/views/development.css">development.css</a> + <a href="../../shared/js/course-dev-renderer.js">course-dev-renderer.js</a> + <a href="../../shared/styles/course-dev.css">course-dev.css</a> · 图文对比（4 张）</td>
+        </tr>
+        <tr data-scope="PC端">
+          <td>06</td>
+          <td><a href="#sec-06"><strong>临床教学活动 · 列表字段重构（类型标签化 + 主讲人 3D 头像列 + 签到人数比）</strong></a></td>
+          <td><span class="scope-tag">PC端</span></td>
+          <td>管理端 → 课程管理 → 临床教学活动（<code>manager.html</code> → <code>pages/教学活动实施/page.js</code>）</td>
+          <td><a href="../../pages/教学活动实施/page.js">pages/教学活动实施/page.js</a> + <a href="../../pages/教学活动实施/page.css">pages/教学活动实施/page.css</a> · 图文对比（2 张）</td>
         </tr>
       </tbody>
     </table>
@@ -418,6 +425,30 @@
           <li>配合扁平分割线画布，将各区块右上角 <code>.cd-section-actions</code> 收敛为默认隐藏，仅在鼠标悬浮（<code>:hover</code>）、聚焦（<code>:focus-within</code>）或触屏设备下显现，大幅提升阅读与编辑专注度。</li>
         </ul>
         <a href="2026-11-28-对比截图/建课流程-Step3-修改后.png" target="_blank"><img alt="建课流程Step3修改后" src="2026-11-28-对比截图/建课流程-Step3-修改后.png"></a>
+      </div>
+    </div>
+  </section>
+  <section id="sec-06">
+    <h2>06 · 临床教学活动 · 列表字段重构（类型标签化 + 主讲人 3D 头像列 + 签到人数比）</h2>
+    <p>定位：管理端 → 课程管理 → 临床教学活动（<code>manager.html</code> 等全角色视图共用）。实现文件：<a href="../../pages/教学活动实施/page.js">pages/教学活动实施/page.js</a>、<a href="../../pages/教学活动实施/page.css">pages/教学活动实施/page.css</a>。</p>
+    <div class="pair">
+      <div>
+        <h3>修改前</h3>
+        <ul>
+          <li><strong>列数冗余</strong>：「类型」独立占一列，且「必须参与」列（如 <code>8 人</code>）与「签到率」列信息分散。</li>
+          <li><strong>主讲人列偏后且纯文本</strong>：位于第 4 列，无头像，<code>姓名 · 职称</code> 混排易折行。</li>
+          <li><strong>签到仅展示百分比</strong>：如 <code>100%</code>、<code>88%</code>，无法直观获知实际到课人数。</li>
+        </ul>
+        <a href="2026-11-28-对比截图/临床教学活动列表-修改前.jpg" target="_blank"><img alt="临床教学活动列表修改前" src="2026-11-28-对比截图/临床教学活动列表-修改前.jpg"></a>
+      </div>
+      <div>
+        <h3>修改后</h3>
+        <ul>
+          <li><strong>类型标签下沉</strong>：移除独立「类型」列，转为语义化彩色标签置于「活动名称」第二行。</li>
+          <li><strong>主讲人列前置 + 3D 卡通头像</strong>：移至第 2 列，左侧接入 3D 卡通医生头像（<code>shared/assets/avatars/avatar_01~10.png</code>），右侧采用姓名与职称上下两行排布。</li>
+          <li><strong>精简列与人数比</strong>：移除「必须参与」列；「签到率」改为「签到」，直接展示 <code>8/8</code>、<code>7/8</code> 等实到/应到人数比。</li>
+        </ul>
+        <a href="2026-11-28-对比截图/临床教学活动列表-修改后.png" target="_blank"><img alt="临床教学活动列表修改后" src="2026-11-28-对比截图/临床教学活动列表-修改后.png"></a>
       </div>
     </div>
   </section>
