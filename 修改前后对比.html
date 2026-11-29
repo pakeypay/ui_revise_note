@@ -160,19 +160,19 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
     <div class="metrics">
       <div class="m-card">
         <div class="m-label">归档总天数</div>
-        <div class="m-val">10<span class="m-unit">个工作日</span></div>
+        <div class="m-val">11<span class="m-unit">个工作日</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">全量修改与对比项</div>
-        <div class="m-val">96<span class="m-unit">项</span></div>
+        <div class="m-val">98<span class="m-unit">项</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">对比留痕截图总数</div>
-        <div class="m-val">346<span class="m-unit">张</span></div>
+        <div class="m-val">349<span class="m-unit">张</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">最新更新日期</div>
-        <div class="m-val" style="font-size:19px">2026-11-28</div>
+        <div class="m-val" style="font-size:19px">2026-11-29</div>
       </div>
     </div>
   </div>
@@ -182,8 +182,9 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
   <div class="toolbar-inner">
     <div class="filter-group" id="dateFilters">
       <span class="filter-label">日期：</span>
-      <button class="chip active" data-date="all">全部日期 (96)</button>
-      <button class="chip" data-date="2026-11-28">2026-11-28 (最新 · 5项)</button>
+      <button class="chip active" data-date="all">全部日期 (98)</button>
+      <button class="chip" data-date="2026-11-29">2026-11-29 (最新 · 3项)</button>
+      <button class="chip" data-date="2026-11-28">2026-11-28 (4项)</button>
       <button class="chip" data-date="2026-11-27">2026-11-27 (13项)</button>
       <button class="chip" data-date="2026-11-26">2026-11-26 (1项)</button>
       <button class="chip" data-date="2026-11-23">2026-11-23 (7项)</button>
@@ -209,12 +210,98 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
         <button class="view-btn active" id="btnSideBySide" title="左右并排对比">并排对比</button>
         <button class="view-btn" id="btnStacked" title="上下堆叠展示">单栏聚焦</button>
       </div>
-      <div class="stat-pill" id="counterPill">显示 96 / 96 项</div>
+      <div class="stat-pill" id="counterPill">显示 98 / 98 项</div>
     </div>
   </div>
 </div>
 
 <main id="mainContainer">
+
+<article class="item-card" id="2026-11-29-sec-01" data-date="2026-11-29" data-scope="移动端" data-search="移动端 科室管理员 首页 快捷入口 出科评价 出科考核 tdesign-app.js">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="badge-row">
+        <span class="badge-num">#01</span>
+        <span class="badge-date">2026-11-29</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2 class="item-title">01. 科室管理员首页 · 快捷入口「出科评价」统一更名为「出科考核」</h2>
+      <div class="item-meta"><strong>定位路径</strong>：<code>移动端/department-manager-tdesign.html</code> → 首页顶部快捷操作 / 常用服务 / 全部服务<br>
+      <strong>核心文件</strong>：<code>移动端/shared/tdesign-app.js</code></div>
+    </div>
+  </div>
+  <div class="item-body">
+    <div class="pair-grid">
+      <div>
+        <div class="pane-head pane-before">修改前</div>
+        <p>首页顶部快捷入口、全部服务「教学与评估」分组及路由均显示旧名称「出科评价」。</p>
+        <div class="img-wrap"><img src="2026-11-29-对比截图/01-出科考核入口-修改前.png" alt="出科考核入口修改前" style="max-width:340px"></div>
+      </div>
+      <div>
+        <div class="pane-head pane-after">修改后</div>
+        <p>统一更名为「出科考核」，并保留旧名称路由兼容回退。</p>
+        <div class="img-wrap"><img src="2026-11-29-对比截图/01-出科考核入口-修改后.png" alt="出科考核入口修改后" style="max-width:340px"></div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-11-29-sec-02" data-date="2026-11-29" data-scope="移动端" data-search="移动端 科室管理员 技能中心课程 二级页面 课程开发 课程审核 课程池 课程实施 tdesign-app.js">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="badge-row">
+        <span class="badge-num">#02</span>
+        <span class="badge-date">2026-11-29</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2 class="item-title">02. 科室管理员 · 「技能中心课程」二级页面对齐 PC 端 4 大工作台</h2>
+      <div class="item-meta"><strong>定位路径</strong>：<code>移动端/department-manager-tdesign.html</code> → 点击「技能中心课程」弹出二级工作台<br>
+      <strong>核心文件</strong>：<code>移动端/shared/tdesign-app.js</code></div>
+    </div>
+  </div>
+  <div class="item-body">
+    <div class="pair-grid">
+      <div>
+        <div class="pane-head pane-before">修改前</div>
+        <p>点击「技能中心课程」直接跳转底部「工作台」Tab 并展示教师个人授课列表，未以二级页呈现。</p>
+      </div>
+      <div>
+        <div class="pane-head pane-after">修改后</div>
+        <p>以二级 Overlay 弹出，完整对齐 PC 端「课程开发 / 课程审核 / 课程池 / 课程实施」4 大工作台及返回二级页闭环。</p>
+        <div class="img-wrap"><img src="2026-11-29-对比截图/02-技能中心课程-修改后.png" alt="技能中心课程二级页修改后" style="max-width:340px"></div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-11-29-sec-03" data-date="2026-11-29" data-scope="移动端" data-search="移动端 科室管理员 工作台 待我审核 科室近况 课程审核 评估表单审核 题库审核 科室轮转学员 科室活动 科室资源库 科室课程 tdesign-app.js">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="badge-row">
+        <span class="badge-num">#03</span>
+        <span class="badge-date">2026-11-29</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2 class="item-title">03. 科室管理员「工作台」Tab 重构为「待我审核 + 科室近况」双模块卡片</h2>
+      <div class="item-meta"><strong>定位路径</strong>：<code>移动端/department-manager-tdesign.html</code> → 底部导航「工作台」Tab<br>
+      <strong>核心文件</strong>：<code>移动端/shared/tdesign-app.js</code></div>
+    </div>
+  </div>
+  <div class="item-body">
+    <div class="pair-grid">
+      <div>
+        <div class="pane-head pane-before">修改前</div>
+        <p>误用教师端「我的授课」列表，与科室管理员的审核把关和科室运行监控职责脱节。</p>
+        <div class="img-wrap"><img src="2026-11-29-对比截图/03-科室工作台-修改前.png" alt="科室工作台修改前" style="max-width:340px"></div>
+      </div>
+      <div>
+        <div class="pane-head pane-after">修改后</div>
+        <p>重构为「待我审核」（课程审核 / 评估表单审核 / 题库审核 3 卡）与「科室近况」（科室轮转学员 / 科室活动 / 科室资源库 / 科室课程 4 卡），点击直达对应二级工作台。</p>
+        <div class="img-wrap"><img src="2026-11-29-对比截图/03-科室工作台-修改后.png" alt="科室工作台修改后" style="max-width:340px"></div>
+      </div>
+    </div>
+  </div>
+</article>
 
 <article class="item-card" id="2026-11-28-sec-01" data-date="2026-11-28" data-scope="PC端" data-search="PC端 左侧导航 sidebar nav 三级菜单 字号 行高 统一 取消逐层缩减 shared/styles/sidebar.css nav.css">
   <div class="item-header">
@@ -376,46 +463,6 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
         <div class="img-wrap">
           <img loading="lazy" src="2026-11-28-对比截图/轮转进度-修改后.png" alt="轮转进度-修改后" data-cap="2026-11-28 #04 修改后 · 技能中心课程同款胶囊筛选栏与 3D 卡通头像">
           <div class="img-caption">改后 · 胶囊搜索筛选栏 + 3D 卡通头像</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</article>
-
-<article class="item-card" id="2026-11-28-sec-05" data-date="2026-11-28" data-scope="PC端" data-search="PC端 轮转安排 学员排班 科室排班 学员层级 科室层级 页签 文案 pages/轮转安排/page.js">
-  <div class="item-header">
-    <div class="item-title-wrap">
-      <div class="badge-row">
-        <span class="badge-num">#05</span>
-        <span class="badge-date">2026-11-28</span>
-        <span class="badge-scope">PC端</span>
-      </div>
-      <h2 class="item-title">05. 轮转安排 · 顶部视图页签「学员层级 / 科室层级」改为「学员排班 / 科室排班」</h2>
-      <div class="item-meta"><strong>定位路径</strong>：管理端 → 轮转管理 → 轮转安排（<code>manager.html?page=轮转安排</code>）<br>
-      <strong>核心文件</strong>：<code>pages/轮转安排/page.js</code>、<code>scripts/verify-swap-dispatch.cjs</code></div>
-    </div>
-  </div>
-  <div class="item-body">
-    <div class="pair-grid">
-      <div class="pair-col">
-        <div class="col-header"><span class="tag-badge before">修改前 · 存在问题</span></div>
-        <ul class="desc-list">
-          <li>轮转安排顶部主视图页签文案为「学员层级」「科室层级」，业务语义不够直观。</li>
-        </ul>
-        <div class="img-wrap">
-          <img loading="lazy" src="2026-11-28-对比截图/轮转安排-层级改排班-修改前.png" alt="轮转安排-层级改排班-修改前" data-cap="2026-11-28 #05 修改前 · 顶部页签为「学员层级 / 科室层级」">
-          <div class="img-caption">改前 · 顶部页签为「学员层级 / 科室层级」</div>
-        </div>
-      </div>
-      <div class="pair-col">
-        <div class="col-header"><span class="tag-badge after">修改后 · 落地效果</span></div>
-        <ul class="desc-list">
-          <li>将 <code>viewTabs</code> 中两个页签文案分别调整为「学员排班」与「科室排班」，更贴合排班业务场景。</li>
-          <li>同步更新自动化校验脚本 <code>scripts/verify-swap-dispatch.cjs</code> 中的页签匹配文本为「科室排班」。</li>
-        </ul>
-        <div class="img-wrap">
-          <img loading="lazy" src="2026-11-28-对比截图/轮转安排-层级改排班-修改后.png" alt="轮转安排-层级改排班-修改后" data-cap="2026-11-28 #05 修改后 · 顶部页签已改为「学员排班 / 科室排班」">
-          <div class="img-caption">改后 · 顶部页签已改为「学员排班 / 科室排班」</div>
         </div>
       </div>
     </div>
