@@ -40,13 +40,13 @@
 <header>
   <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:4px">← 返回留痕总览（所有日期清单）</a></div>
   <h1>2026-11-29 · 修改前后对比</h1>
-  <div class="sub">共 <span id="index-total-count">10</span> 项修改记录 · 移动端学员端首页工作台与学习 Tab 全量巡检、通用双账号底座打通及手持终端 APP 极简重构</div>
+  <div class="sub">共 <span id="index-total-count">11</span> 项修改记录 · 移动端学员端首页/学习/评估 Tab 全量巡检、通用双账号底座打通及手持终端 APP 极简重构</div>
 </header>
 <main>
   <section id="change-index">
     <h2>修改记录总清单（索引）</h2>
     <div class="summary-row">
-      <div class="summary-badge"><strong>记录总数</strong>：<span id="index-visible-count">10</span> 项</div>
+      <div class="summary-badge"><strong>记录总数</strong>：<span id="index-visible-count">11</span> 项</div>
     </div>
     <div class="index-toolbar">
       <div class="index-chips" id="index-scope-chips">
@@ -137,6 +137,13 @@
           <td><span class="scope-tag">双端</span></td>
           <td>学员端 → 学习 → 临床教学活动</td>
           <td>tdesign-app.js, pages/教学活动实施/page.js · 图文对比（3 张）</td>
+        </tr>
+        <tr data-scope="双端">
+          <td>11</td>
+          <td><a href="#sec-11"><strong>评估 Tab · 补齐科室/实施级别筛选、PC 文案对齐与双账号底座接入</strong></a></td>
+          <td><span class="scope-tag">双端</span></td>
+          <td>学员端 → 评估（评估任务）</td>
+          <td>tdesign-app.js · 图文对比（3 张）</td>
         </tr>
       </tbody>
     </table>
@@ -421,6 +428,34 @@
           <li>详情字段对齐「主办科室」「可见范围」，<code>TEACHING_STUDENT_RECORD_KEY</code> 与 PC <code>actMyName()</code> 支持双账号隔离。</li>
         </ul>
         <a href="2026-11-29-对比截图/after_zhang_临床教学活动.png" target="_blank"><img alt="临床教学活动-张明轩修改后" src="2026-11-29-对比截图/after_zhang_临床教学活动.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-11">
+    <h2>11 · 评估 Tab · 补齐科室/实施级别筛选、PC 文案对齐与双账号底座接入</h2>
+    <p>定位：学员端 → 评估（评估任务）。对照 PC：<a href="../../shared/js/eval-renderer.js">shared/js/eval-renderer.js</a>。</p>
+    <div class="triple">
+      <div>
+        <h3>修改前</h3>
+        <ul>
+          <li>仅支持「全部 / 待完成 / 已完成」状态筛选，缺少 PC 同源的「全部科室（在轮）」「全部级别」筛选；<code>stuEvalMe()</code> 兜底写死 <code>T2548</code>。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/before_m_评估任务.png" target="_blank"><img alt="评估任务-修改前" src="2026-11-29-对比截图/before_m_评估任务.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 王同学</h3>
+        <ul>
+          <li>补齐「全部科室（神经外科（在轮）等）」「全部级别（科室级/课程）」筛选，按钮兜底对齐「去完成」，接入 <code>FdekMobileStudentContext</code>。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_wang_评估任务.png" target="_blank"><img alt="评估任务-王同学修改后" src="2026-11-29-对比截图/after_wang_评估任务.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 张明轩</h3>
+        <ul>
+          <li>动态切换至「呼吸科（在轮）· 王老师」及对应 <code>待他人评估 (10)</code> 数据，双账号零报错。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_zhang_评估任务.png" target="_blank"><img alt="评估任务-张明轩修改后" src="2026-11-29-对比截图/after_zhang_评估任务.png"></a>
       </div>
     </div>
   </section>
