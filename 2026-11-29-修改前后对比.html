@@ -40,13 +40,13 @@
 <header>
   <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:4px">← 返回留痕总览（所有日期清单）</a></div>
   <h1>2026-11-29 · 修改前后对比</h1>
-  <div class="sub">共 <span id="index-total-count">16</span> 项修改记录 · 移动端学员端/教师端/科室管理员端/手持终端改造与 PC 角色工作台留痕</div>
+  <div class="sub">共 <span id="index-total-count">17</span> 项修改记录 · 移动端学员端/教师端/科室管理员端/手持终端改造与 PC 角色工作台留痕</div>
 </header>
 <main>
   <section id="change-index">
     <h2>修改记录总清单（索引）</h2>
     <div class="summary-row">
-      <div class="summary-badge"><strong>记录总数</strong>：<span id="index-visible-count">16</span> 项</div>
+      <div class="summary-badge"><strong>记录总数</strong>：<span id="index-visible-count">17</span> 项</div>
     </div>
     <div class="index-toolbar">
       <div class="index-chips" id="index-scope-chips">
@@ -179,6 +179,13 @@
           <td><span class="scope-tag">PC端</span></td>
           <td>PC 端 → 角色工作台（manager.html）</td>
           <td>pages/角色工作台/page.js, page.css · 图文对比（2 张）</td>
+        </tr>
+        <tr data-scope="移动端">
+          <td>17</td>
+          <td><a href="#sec-17"><strong>教师端工作台第 1 站收口 · 发起签到分流、待办评价路由与动态教师姓名</strong></a></td>
+          <td><span class="scope-tag">移动端</span></td>
+          <td>教师端 → 工作台（发起签到 / 本月待办 / 资源库）</td>
+          <td>tdesign-app.js · 实测截图（2 张）</td>
         </tr>
       </tbody>
     </table>
@@ -628,6 +635,31 @@
           <li>新增 <code>.wb-kpi-strip</code> 业务概览四联卡（待办与审批 / 本月在轮学员 / 本周教学日程 / 待审题库/课程），支持点击直达对应业务模块，下方「常用服务」同步收紧为 4 列紧凑网格。</li>
         </ul>
         <a href="2026-11-29-对比截图/角色工作台-KPI四联卡-修改后.png" target="_blank"><img style="max-width:100%" alt="角色工作台-KPI四联卡-修改后" src="2026-11-29-对比截图/角色工作台-KPI四联卡-修改后.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-17">
+    <h2>17 · 教师端工作台第 1 站收口 · 发起签到分流、待办评价路由与动态教师姓名</h2>
+    <p>定位：教师端 → 工作台（快捷入口「发起签到」/ 本月待办「Mini-CEX 评估」「DOPS 评估」/ 教学资源库）。实现文件：<a href="../../移动端/shared/tdesign-app.js">tdesign-app.js</a>。</p>
+    <div class="pair">
+      <div>
+        <h3>修改前 · 存在问题</h3>
+        <ul>
+          <li>快捷入口「发起签到」误打开「发起教学活动」表单，未进入教师现场签到面板。</li>
+          <li>本月待办「Mini-CEX 评估」跳入学员视角的已完成记录（评估老师写死「刘国强」）。</li>
+          <li>「教学资源库」默认科室写死 <code>PICU</code>，且「发起教学活动」弹窗残余原型说明文案。</li>
+        </ul>
+      </div>
+      <div>
+        <h3>修改后 · 实测验证</h3>
+        <ul>
+          <li>「发起签到」独立调用 <code>openTeacherSignIn()</code>，进入「现场教学签到」面板。</li>
+          <li>待办评价路由至教师待打分详情（<code>Mini-CEX 评估:王同学</code> / <code>DOPS 评估:李娜</code>），评估老师动态绑定为当前登录教师（王老师 / 小翠老师）。</li>
+          <li>「教学资源库」默认科室动态取自 <code>FdekMobileTeacherContext.dept</code>，清理原型说明文案。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/teacher-signin-after.png" target="_blank"><img alt="教师端发起签到修改后" src="2026-11-29-对比截图/teacher-signin-after.png"></a>
+        <a href="2026-11-29-对比截图/teacher-minicex-after.png" target="_blank"><img alt="教师端Mini-CEX待办修改后" src="2026-11-29-对比截图/teacher-minicex-after.png"></a>
       </div>
     </div>
   </section>
