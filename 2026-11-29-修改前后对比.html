@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-11-29 · 修改前后对比</title>
+<style>
+  body{margin:0;background:#f5f6f8;color:#1d2129;font:14px/1.7 -apple-system,'PingFang SC',sans-serif}
+  header{background:#1d5b97;color:#fff;padding:24px 36px}
+  header h1{font-size:22px;margin:0}
+  header .sub{margin-top:4px;opacity:.9;font-size:13px}
+  main{max-width:1400px;margin:24px auto 64px;padding:0 24px}
+  section{background:#fff;border:1px solid #e5e9f0;border-radius:12px;padding:24px;margin-top:24px}
+  section[id]{scroll-margin-top:20px}
+  #change-index{margin-top:0}
+  h2{font-size:18px;margin-top:0}
+  img{width:100%;max-width:360px;border:1px solid #e5e9f0;border-radius:8px;display:block;margin-top:10px}
+  a{color:#1d5b97;text-decoration:none}
+  a:hover{text-decoration:underline}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .triple{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .index-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:12px 0 14px}
+  .index-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .index-chip{border:1px solid #d9dfe7;border-radius:999px;background:#fff;padding:4px 12px;font-size:12px;color:#4e5969;cursor:pointer}
+  .index-chip.active{background:#1d5b97;border-color:#1d5b97;color:#fff}
+  .index-search{border:1px solid #d9dfe7;border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;min-width:240px}
+  .summary-row{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 16px}
+  .summary-badge{background:#f2f6fb;border:1px solid #d6e4f5;border-radius:8px;padding:6px 12px;font-size:13px;color:#1d5b97}
+  .audit-table{width:100%;border-collapse:collapse;font-size:13px}
+  .audit-table th,.audit-table td{border:1px solid #e5e9f0;padding:9px 12px;text-align:left;vertical-align:top}
+  .audit-table th{background:#f7f8fa;font-weight:600}
+  .audit-table tbody tr:hover{background:#f9fbff}
+  .scope-tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;background:#eef4fb;color:#1d5b97;white-space:nowrap}
+  .back-to-index{position:fixed;right:24px;bottom:24px;z-index:50;background:#1d5b97;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;box-shadow:0 6px 18px rgba(29,91,151,.28)}
+  .back-to-index:hover{text-decoration:none;background:#164a7c}
+  @media(max-width:980px){.pair,.triple{grid-template-columns:1fr}.index-search{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:4px">← 返回留痕总览（所有日期清单）</a></div>
+  <h1>2026-11-29 · 修改前后对比</h1>
+  <div class="sub">共 <span id="index-total-count">5</span> 项修改记录 · 移动端学员端首页工作台全量巡检、双账号底座（张明轩 &amp; 王同学）打通与 PC 逐字段对齐</div>
+</header>
+<main>
+  <section id="change-index">
+    <h2>修改记录总清单（索引）</h2>
+    <div class="summary-row">
+      <div class="summary-badge"><strong>记录总数</strong>：<span id="index-visible-count">5</span> 项</div>
+    </div>
+    <div class="index-toolbar">
+      <div class="index-chips" id="index-scope-chips">
+        <button type="button" class="index-chip active" data-scope="all">全部</button>
+        <button type="button" class="index-chip" data-scope="PC端">PC端</button>
+        <button type="button" class="index-chip" data-scope="移动端">移动端</button>
+        <button type="button" class="index-chip" data-scope="双端">双端</button>
+      </div>
+      <input type="search" id="index-search" class="index-search" placeholder="筛选模块、文件或关键词…">
+    </div>
+    <table class="audit-table">
+      <thead>
+        <tr>
+          <th style="width:56px">序号</th>
+          <th style="width:32%">模块与改动主题（点击跳转）</th>
+          <th style="width:88px">端别</th>
+          <th style="width:26%">定位 / 触发路径</th>
+          <th>涉及文件与留痕形式</th>
+        </tr>
+      </thead>
+      <tbody id="change-index-body">
+        <tr data-scope="移动端">
+          <td>01</td>
+          <td><a href="#sec-01"><strong>全部服务二级页化、17 项服务归位与我的档案路由修复</strong></a></td>
+          <td><span class="scope-tag">移动端</span></td>
+          <td>学员端 → 首页 → 全部服务 ›</td>
+          <td>tdesign-app.js · 结构重构与交互修复</td>
+        </tr>
+        <tr data-scope="双端">
+          <td>02</td>
+          <td><a href="#sec-02"><strong>年度课程计划动态化改造与双账号（张明轩/王同学）对齐</strong></a></td>
+          <td><span class="scope-tag">双端</span></td>
+          <td>学员端 → 全部服务 → 年度课程计划</td>
+          <td>tdesign-app.js · 图文对比（3 张）</td>
+        </tr>
+        <tr data-scope="双端">
+          <td>03</td>
+          <td><a href="#sec-03"><strong>反馈与学习计划接入 EvalSummative + R2C2 五步共识流程</strong></a></td>
+          <td><span class="scope-tag">双端</span></td>
+          <td>学员端 → 全部服务 → 反馈与学习计划</td>
+          <td>tdesign-app.js · 图文对比（3 张）</td>
+        </tr>
+        <tr data-scope="双端">
+          <td>04</td>
+          <td><a href="#sec-04"><strong>我的训练接入 fdek_student_training_records 与 PC 逐字段对齐</strong></a></td>
+          <td><span class="scope-tag">双端</span></td>
+          <td>学员端 → 全部服务 → 我的训练</td>
+          <td>tdesign-app.js · 图文对比（3 张）</td>
+        </tr>
+        <tr data-scope="双端">
+          <td>05</td>
+          <td><a href="#sec-05"><strong>我的画像双账号主键对齐与 PC 端补齐「师资申请」入口</strong></a></td>
+          <td><span class="scope-tag">双端</span></td>
+          <td>学员端 → 我的画像 / PC 左侧菜单「我的成果」</td>
+          <td>portrait-mobile.js, nav-data.js, mobile-role-registry.js · 图文对比（3 张）</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="sec-01">
+    <h2>01 · 全部服务二级页化、17 项服务归位与我的档案路由修复</h2>
+    <p>定位：学员端 → 首页工作台 → 全部服务 ›。实现文件：<a href="../../移动端/shared/tdesign-app.js">tdesign-app.js</a>。</p>
+    <div class="pair">
+      <div>
+        <h3>修改前 · 存在问题</h3>
+        <ul>
+          <li>点击「全部服务 ›」弹出的是 <code>75dvh</code> 底部抽屉（<code>showAppsPopup</code>），而非全屏二级页面。</li>
+          <li><code>configs.student.apps</code> 仅 15 项，缺失「我的画像」「我的档案」，且「临床思维训练」「我的责任导师」命名与分组不匹配，掉入多余的「其他服务」分组。</li>
+          <li>从全部服务点击「我的档案」落入通用占位页，未进入 <code>DossierProvider</code> 七大分区；「临床思维课程」「师资申请」底部残余原型说明文案。</li>
+        </ul>
+      </div>
+      <div>
+        <h3>修改后 · 改动说明</h3>
+        <ul>
+          <li><code>openFeature('全部应用')</code> 与 <code>openAppsHallForAdd()</code> 统一打开全屏二级页（<code>.overlay-page</code>），保留右上角「添加常用 / 完成」与常用服务管理栏。</li>
+          <li>补齐 17 项服务清单并与「学习与训练（7）」「考核与成长（6）」「导师与档案（4）」三大分组 100% 匹配，消除「其他服务」。</li>
+          <li><code>openFeature('我的档案')</code> 路由至 <code>openPersonalPage('archive')</code>；清理两处非产品原型注释文案。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-02">
+    <h2>02 · 年度课程计划动态化改造与双账号（张明轩/王同学）对齐</h2>
+    <p>定位：学员端 → 全部服务 → 年度课程计划。对照 PC：<a href="../../pages/年度学习计划/page.js">pages/年度学习计划/page.js</a>。</p>
+    <div class="triple">
+      <div>
+        <h3>修改前（静态写死）</h3>
+        <ul>
+          <li>写死「住培三年年度课程规划 · 儿科基地」与「王同学 (2024级)」，与王同学实际基地（儿外科）不符，切换张明轩也无法变更。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/before_m_年度课程计划.png" target="_blank"><img alt="年度课程计划-修改前" src="2026-11-29-对比截图/before_m_年度课程计划.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 王同学（儿外科）</h3>
+        <ul>
+          <li>动态绑定「儿外科基地 · 王同学（2024级）· 第 2 学年（65%）」，对齐 PC 五大课程类型与学年阶段。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_wang_年度课程计划.png" target="_blank"><img alt="年度课程计划-王同学修改后" src="2026-11-29-对比截图/after_wang_年度课程计划.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 张明轩（儿科）</h3>
+        <ul>
+          <li>动态绑定「儿科基地 · 张明轩（2025级）· 第 1 学年（23%）」，双账号数据完全独立准确。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_zhang_年度课程计划.png" target="_blank"><img alt="年度课程计划-张明轩修改后" src="2026-11-29-对比截图/after_zhang_年度课程计划.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-03">
+    <h2>03 · 反馈与学习计划接入 EvalSummative + R2C2 五步共识流程</h2>
+    <p>定位：学员端 → 全部服务 → 反馈与学习计划。对照 PC：<a href="../../pages/反馈与学习计划/page.js">pages/反馈与学习计划/page.js</a>。</p>
+    <div class="triple">
+      <div>
+        <h3>修改前（静态写死）</h3>
+        <ul>
+          <li>静态写死「王同学」「导师 王老师（消化科）」与 3 条固定计划，未接入 <code>EvalSummative</code> 与 R2C2 五步流程。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/before_m_反馈与学习计划.png" target="_blank"><img alt="反馈与学习计划-修改前" src="2026-11-29-对比截图/before_m_反馈与学习计划.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 王同学（儿外科）</h3>
+        <ul>
+          <li>接入 <code>EvalSummative</code> 与 R2C2 五步标签（<code>1.导师准备</code> ～ <code>5.双方确认</code>），展示「儿外科基地 · 责任导师：王老师」与共识学习计划。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_wang_反馈与学习计划.png" target="_blank"><img alt="反馈与学习计划-王同学修改后" src="2026-11-29-对比截图/after_wang_反馈与学习计划.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 张明轩（儿科）</h3>
+        <ul>
+          <li>动态匹配张明轩（<code>T2503</code>），展示「儿科基地 · 2025级 · 责任导师：刘国强」与对应反馈意见。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_zhang_反馈与学习计划.png" target="_blank"><img alt="反馈与学习计划-张明轩修改后" src="2026-11-29-对比截图/after_zhang_反馈与学习计划.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-04">
+    <h2>04 · 我的训练接入 fdek_student_training_records 与 PC 逐字段对齐</h2>
+    <p>定位：学员端 → 全部服务 → 我的训练。对照 PC：<a href="../../pages/我的训练/page.js">pages/我的训练/page.js</a>。</p>
+    <div class="triple">
+      <div>
+        <h3>修改前（静态写死）</h3>
+        <ul>
+          <li>硬编码「8.0h / 14项 / 100% / 6段」与虚构字段（得分、指导老师、回放视频），与 PC 口径不一致。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/before_m_我的训练.png" target="_blank"><img alt="我的训练-修改前" src="2026-11-29-对比截图/before_m_我的训练.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 王同学</h3>
+        <ul>
+          <li>对齐 PC 4 项指标（本月已预约次数/本月实训总时长/待审核确认/覆盖技能项目）、5 态筛选与全部字段（场地/日期/时段/时长/同伴/状态/取消预约）。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_wang_我的训练.png" target="_blank"><img alt="我的训练-王同学修改后" src="2026-11-29-对比截图/after_wang_我的训练.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 张明轩</h3>
+        <ul>
+          <li>本地缓存 <code>fdek_student_training_records</code> 按账号 ID 隔离，双账号操作互不串扰。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_zhang_我的训练.png" target="_blank"><img alt="我的训练-张明轩修改后" src="2026-11-29-对比截图/after_zhang_我的训练.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-05">
+    <h2>05 · 我的画像双账号主键对齐与 PC 端补齐「师资申请」入口</h2>
+    <p>定位：学员端 → 我的画像 &amp; PC 学员工作区 → 我的成果 → 师资申请。文件：<a href="../../移动端/shared/js/portrait-mobile.js">portrait-mobile.js</a>、<a href="../../shared/js/nav-data.js">nav-data.js</a>。</p>
+    <div class="triple">
+      <div>
+        <h3>修改前（账号错位）</h3>
+        <ul>
+          <li>王同学入口点开「我的画像」错误展示「王建军 · 儿科基地 · 2025 级」；PC 端学员菜单缺少「师资申请」。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/before_m_我的画像.png" target="_blank"><img alt="我的画像-修改前" src="2026-11-29-对比截图/before_m_我的画像.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 王同学（ST202401）</h3>
+        <ul>
+          <li>精确绑定 <code>ST202401</code>，显示「王同学 · 儿外科基地 · 2024 级 · 住培 3 年级 · 当前轮转：儿外科」；PC 端同步补齐「师资申请」。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_wang_我的画像.png" target="_blank"><img alt="我的画像-王同学修改后" src="2026-11-29-对比截图/after_wang_我的画像.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 张明轩（T2503）</h3>
+        <ul>
+          <li>精确绑定 <code>T2503</code>，显示「张明轩 · 儿科基地 · 2025 级 · 住培 2 年级 · 当前轮转：呼吸科」。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_zhang_我的画像.png" target="_blank"><img alt="我的画像-张明轩修改后" src="2026-11-29-对比截图/after_zhang_我的画像.png"></a>
+      </div>
+    </div>
+  </section>
+</main>
+<a class="back-to-index" href="#change-index">↑ 返回总清单</a>
+<script>
+(function(){
+  const body = document.getElementById('change-index-body');
+  const search = document.getElementById('index-search');
+  const chips = document.querySelectorAll('#index-scope-chips .index-chip');
+  const visibleEl = document.getElementById('index-visible-count');
+  let activeScope = 'all';
+  function applyFilter(){
+    const q = (search.value || '').trim().toLowerCase();
+    let shown = 0;
+    body.querySelectorAll('tr').forEach(tr => {
+      const scope = tr.dataset.scope || '';
+      const scopeOk = activeScope === 'all' || scope === activeScope;
+      const textOk = !q || tr.textContent.toLowerCase().includes(q);
+      const show = scopeOk && textOk;
+      tr.hidden = !show;
+      if (show) shown++;
+    });
+    if (visibleEl) visibleEl.textContent = String(shown);
+  }
+  chips.forEach(btn => btn.addEventListener('click', () => {
+    chips.forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    activeScope = btn.dataset.scope;
+    applyFilter();
+  }));
+  search.addEventListener('input', applyFilter);
+})();
+</script>
+</body>
+</html>
