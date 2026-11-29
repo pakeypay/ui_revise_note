@@ -40,13 +40,13 @@
 <header>
   <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:4px">← 返回留痕总览（所有日期清单）</a></div>
   <h1>2026-11-29 · 修改前后对比</h1>
-  <div class="sub">共 <span id="index-total-count">6</span> 项修改记录 · 移动端学员端首页工作台全量巡检、双账号底座打通及手持终端 APP 极简千问重构</div>
+  <div class="sub">共 <span id="index-total-count">10</span> 项修改记录 · 移动端学员端首页工作台与学习 Tab 全量巡检、通用双账号底座打通及手持终端 APP 极简重构</div>
 </header>
 <main>
   <section id="change-index">
     <h2>修改记录总清单（索引）</h2>
     <div class="summary-row">
-      <div class="summary-badge"><strong>记录总数</strong>：<span id="index-visible-count">6</span> 项</div>
+      <div class="summary-badge"><strong>记录总数</strong>：<span id="index-visible-count">10</span> 项</div>
     </div>
     <div class="index-toolbar">
       <div class="index-chips" id="index-scope-chips">
@@ -109,6 +109,34 @@
           <td><span class="scope-tag">移动端</span></td>
           <td>移动端 → 手持终端（index-qianwen.html 对比版）</td>
           <td>移动端/手持终端/index-qianwen.html · 图文对比（4 张）</td>
+        </tr>
+        <tr data-scope="双端">
+          <td>07</td>
+          <td><a href="#sec-07"><strong>学习 Tab · 技能中心课程接入 PC 同源 CoursesData 与清理写死人名</strong></a></td>
+          <td><span class="scope-tag">双端</span></td>
+          <td>学员端 → 学习 → 技能中心课程</td>
+          <td>tdesign-app.js, pages/我的课程/page.js · 图文对比（3 张）</td>
+        </tr>
+        <tr data-scope="双端">
+          <td>08</td>
+          <td><a href="#sec-08"><strong>学习 Tab · 线上课程双向对齐（22 门同源）与修复状态矛盾</strong></a></td>
+          <td><span class="scope-tag">双端</span></td>
+          <td>学员端 → 学习 → 线上课程</td>
+          <td>online-course-mobile-ssot.js, pages/我的课程/page.js · 图文对比（3 张）</td>
+        </tr>
+        <tr data-scope="双端">
+          <td>09</td>
+          <td><a href="#sec-09"><strong>学习 Tab · 临床思维课程渲染 PC 同源病例卡片与 SSO 跳转</strong></a></td>
+          <td><span class="scope-tag">双端</span></td>
+          <td>学员端 → 学习 → 临床思维课程</td>
+          <td>tdesign-app.js · 图文对比（3 张）</td>
+        </tr>
+        <tr data-scope="双端">
+          <td>10</td>
+          <td><a href="#sec-10"><strong>学习 Tab · 临床教学活动命名统一、增补三维筛选与双账号隔离</strong></a></td>
+          <td><span class="scope-tag">双端</span></td>
+          <td>学员端 → 学习 → 临床教学活动</td>
+          <td>tdesign-app.js, pages/教学活动实施/page.js · 图文对比（3 张）</td>
         </tr>
       </tbody>
     </table>
@@ -281,6 +309,118 @@
           <li>底部居中黑圆 <code>✕</code> 单手关闭，<code>···</code> 菜单与设置抽屉完整保留原版全部功能（冲突副本存档导出、单条异常说明、分类/性质筛选、RFID/网络明细、同步摘要页）。</li>
         </ul>
         <a href="2026-11-29-对比截图/手持终端-修改后-盘点任务.png" target="_blank"><img alt="手持终端-修改后-盘点任务" src="2026-11-29-对比截图/手持终端-修改后-盘点任务.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-07">
+    <h2>07 · 学习 Tab · 技能中心课程接入 PC 同源 CoursesData 与清理写死人名</h2>
+    <p>定位：学员端 → 学习 → 技能中心课程。对照 PC：<a href="../../pages/我的课程/page.js">pages/我的课程/page.js</a>。</p>
+    <div class="triple">
+      <div>
+        <h3>修改前</h3>
+        <ul>
+          <li>移动端仅用静态 <code>mobileMyCourses</code>，且「待开课」芯片漏掉 <code>待完成</code> 状态；PC 端 legacy 抽屉写死「王建军 / 王同学」。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/before_m_技能中心课程.png" target="_blank"><img alt="技能中心课程-修改前" src="2026-11-29-对比截图/before_m_技能中心课程.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 王同学</h3>
+        <ul>
+          <li>移动端引入 <code>course-impl-demo.js</code> 并从 <code>CoursesData.initialCourses</code> 派生同源课程，状态筛选归一化。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_wang_技能中心课程.png" target="_blank"><img alt="技能中心课程-王同学修改后" src="2026-11-29-对比截图/after_wang_技能中心课程.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 张明轩</h3>
+        <ul>
+          <li>双账号均可正常浏览与筛选技能中心课程，PC 端 <code>liveMe()</code> 动态绑定当前学员姓名。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_zhang_技能中心课程.png" target="_blank"><img alt="技能中心课程-张明轩修改后" src="2026-11-29-对比截图/after_zhang_技能中心课程.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-08">
+    <h2>08 · 学习 Tab · 线上课程双向对齐（22 门同源）与修复状态矛盾</h2>
+    <p>定位：学员端 → 学习 → 线上课程。实现：<a href="../../移动端/shared/js/online-course-mobile-ssot.js">online-course-mobile-ssot.js</a>。</p>
+    <div class="triple">
+      <div>
+        <h3>修改前</h3>
+        <ul>
+          <li>移动端 22 门与 PC 19 门不一致；字段写「总课时」；张明轩 0% 进度却显示「已完成」。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/before_m_线上课程.png" target="_blank"><img alt="线上课程-修改前" src="2026-11-29-对比截图/before_m_线上课程.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 王同学</h3>
+        <ul>
+          <li><code>T-ONL-1..3</code> 反向合入 PC <code>poolOnline</code>，双端同源 22 门；字段统一为「总学时 / 学时」。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_wang_线上课程.png" target="_blank"><img alt="线上课程-王同学修改后" src="2026-11-29-对比截图/after_wang_线上课程.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 张明轩</h3>
+        <ul>
+          <li>修复 <code>normalizeStatus</code>，张明轩 <code>0/9 学时 0%</code> 正确显示「待开始」，不再误显「已完成」。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_zhang_线上课程.png" target="_blank"><img alt="线上课程-张明轩修改后" src="2026-11-29-对比截图/after_zhang_线上课程.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-09">
+    <h2>09 · 学习 Tab · 临床思维课程渲染 PC 同源病例卡片与 SSO 跳转</h2>
+    <p>定位：学员端 → 学习 → 临床思维课程。对照 PC：<a href="../../pages/临床思维课程/page.js">pages/临床思维课程/page.js</a>。</p>
+    <div class="triple">
+      <div>
+        <h3>修改前</h3>
+        <ul>
+          <li>仅展示空状态引导框与原型注释「此处不再内嵌训练」，未渲染病例卡片。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/before_m_临床思维课程.png" target="_blank"><img alt="临床思维课程-修改前" src="2026-11-29-对比截图/before_m_临床思维课程.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 王同学</h3>
+        <ul>
+          <li>渲染 <code>TC-PED-000</code>（儿科肺炎）、<code>TC-PED-008</code>（儿科腹泻）2 张卡片，字段与 PC 完全一致。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_wang_临床思维课程.png" target="_blank"><img alt="临床思维课程-王同学修改后" src="2026-11-29-对比截图/after_wang_临床思维课程.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 张明轩</h3>
+        <ul>
+          <li>清理原型说明文案，支持单卡点击直接跳转外部训练平台。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_zhang_临床思维课程.png" target="_blank"><img alt="临床思维课程-张明轩修改后" src="2026-11-29-对比截图/after_zhang_临床思维课程.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-10">
+    <h2>10 · 学习 Tab · 临床教学活动命名统一、增补三维筛选与双账号隔离</h2>
+    <p>定位：学员端 → 学习 → 临床教学活动。对照 PC：<a href="../../pages/教学活动实施/page.js">pages/教学活动实施/page.js</a>。</p>
+    <div class="triple">
+      <div>
+        <h3>修改前</h3>
+        <ul>
+          <li>标签写「教学活动」；筛选芯片为「待开课」而卡片为「待开始」；缺科室/类型/对象筛选；写死「王建军」。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/before_m_临床教学活动.png" target="_blank"><img alt="临床教学活动-修改前" src="2026-11-29-对比截图/before_m_临床教学活动.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 王同学</h3>
+        <ul>
+          <li>标签统一为「临床教学活动」，状态枚举对齐「全部 / 待开始 / 进行中 / 已完成」，新增科室/类型/对象筛选。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_wang_临床教学活动.png" target="_blank"><img alt="临床教学活动-王同学修改后" src="2026-11-29-对比截图/after_wang_临床教学活动.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 张明轩</h3>
+        <ul>
+          <li>详情字段对齐「主办科室」「可见范围」，<code>TEACHING_STUDENT_RECORD_KEY</code> 与 PC <code>actMyName()</code> 支持双账号隔离。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_zhang_临床教学活动.png" target="_blank"><img alt="临床教学活动-张明轩修改后" src="2026-11-29-对比截图/after_zhang_临床教学活动.png"></a>
       </div>
     </div>
   </section>
