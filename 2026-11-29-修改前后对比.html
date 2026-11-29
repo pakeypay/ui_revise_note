@@ -40,13 +40,13 @@
 <header>
   <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:4px">← 返回留痕总览（所有日期清单）</a></div>
   <h1>2026-11-29 · 修改前后对比</h1>
-  <div class="sub">共 <span id="index-total-count">11</span> 项修改记录 · 移动端学员端首页/学习/评估 Tab 全量巡检、通用双账号底座打通及手持终端 APP 极简重构</div>
+  <div class="sub">共 <span id="index-total-count">12</span> 项修改记录 · 移动端学员端首页/学习/评估/轮转 Tab 全量巡检、通用双账号底座打通及手持终端 APP 极简重构</div>
 </header>
 <main>
   <section id="change-index">
     <h2>修改记录总清单（索引）</h2>
     <div class="summary-row">
-      <div class="summary-badge"><strong>记录总数</strong>：<span id="index-visible-count">11</span> 项</div>
+      <div class="summary-badge"><strong>记录总数</strong>：<span id="index-visible-count">12</span> 项</div>
     </div>
     <div class="index-toolbar">
       <div class="index-chips" id="index-scope-chips">
@@ -144,6 +144,13 @@
           <td><span class="scope-tag">双端</span></td>
           <td>学员端 → 评估（评估任务）</td>
           <td>tdesign-app.js · 图文对比（3 张）</td>
+        </tr>
+        <tr data-scope="双端">
+          <td>12</td>
+          <td><a href="#sec-12"><strong>轮转 Tab · 轮转手册与我的导师双账号 SSOT 走查及动态基地修复</strong></a></td>
+          <td><span class="scope-tag">双端</span></td>
+          <td>学员端 → 轮转（轮转手册 / 我的导师）</td>
+          <td>tdesign-app.js · 双账号对比（4 张）</td>
         </tr>
       </tbody>
     </table>
@@ -456,6 +463,41 @@
           <li>动态切换至「呼吸科（在轮）· 王老师」及对应 <code>待他人评估 (10)</code> 数据，双账号零报错。</li>
         </ul>
         <a href="2026-11-29-对比截图/after_zhang_评估任务.png" target="_blank"><img alt="评估任务-张明轩修改后" src="2026-11-29-对比截图/after_zhang_评估任务.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-12">
+    <h2>12 · 轮转 Tab · 轮转手册与我的导师双账号 SSOT 走查及动态基地修复</h2>
+    <p>定位：学员端 → 轮转（轮转手册 / 我的导师）。实现文件：<a href="../../移动端/shared/tdesign-app.js">tdesign-app.js</a>。</p>
+    <div class="pair">
+      <div>
+        <h3>王同学（儿外科）· 轮转手册</h3>
+        <ul>
+          <li>Header 动态绑定「儿外科基地」，展示「神经外科 · 轮转中 · 李昊 · 5/19 历史轮转 · 病种要求 1 项 · 手术要求 1 项」。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_wang_轮转手册.png" target="_blank"><img alt="轮转手册-王同学" src="2026-11-29-对比截图/after_wang_轮转手册.png"></a>
+      </div>
+      <div>
+        <h3>王同学（儿外科）· 我的导师</h3>
+        <ul>
+          <li>展示当前指导医师「李昊（神经外科 · 主任医师）」及责任导师状态。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_wang_我的导师.png" target="_blank"><img alt="我的导师-王同学" src="2026-11-29-对比截图/after_wang_我的导师.png"></a>
+      </div>
+      <div>
+        <h3>张明轩（儿科）· 轮转手册</h3>
+        <ul>
+          <li>Header 动态绑定「儿科基地」，展示「呼吸科 · 轮转中 · 王老师 · 7/24 历史轮转 · 病种要求 6 项 · 出科考核 已满足」。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_zhang_轮转手册.png" target="_blank"><img alt="轮转手册-张明轩" src="2026-11-29-对比截图/after_zhang_轮转手册.png"></a>
+      </div>
+      <div>
+        <h3>张明轩（儿科）· 我的导师</h3>
+        <ul>
+          <li>展示当前指导医师「王老师（呼吸科 · 主任医师）」及「历史指导医师（7）」。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_zhang_我的导师.png" target="_blank"><img alt="我的导师-张明轩" src="2026-11-29-对比截图/after_zhang_我的导师.png"></a>
       </div>
     </div>
   </section>
