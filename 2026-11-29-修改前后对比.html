@@ -40,13 +40,13 @@
 <header>
   <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:4px">← 返回留痕总览（所有日期清单）</a></div>
   <h1>2026-11-29 · 修改前后对比</h1>
-  <div class="sub">共 <span id="index-total-count">13</span> 项修改记录 · 移动端学员端首页/学习/评估/轮转/我的 5 大 Tab 全量巡检、通用双账号底座打通及手持终端 APP 极简重构</div>
+  <div class="sub">共 <span id="index-total-count">14</span> 项修改记录 · 移动端学员端 5 大 Tab 全量巡检 + 教师端通用多账号底座与工作台对齐</div>
 </header>
 <main>
   <section id="change-index">
     <h2>修改记录总清单（索引）</h2>
     <div class="summary-row">
-      <div class="summary-badge"><strong>记录总数</strong>：<span id="index-visible-count">13</span> 项</div>
+      <div class="summary-badge"><strong>记录总数</strong>：<span id="index-visible-count">14</span> 项</div>
     </div>
     <div class="index-toolbar">
       <div class="index-chips" id="index-scope-chips">
@@ -158,6 +158,13 @@
           <td><span class="scope-tag">双端</span></td>
           <td>学员端 → 我的（档案 / 画像 / 证书 / 成果）</td>
           <td>tdesign-app.js / mobile-personal-snapshot.js / portrait-mobile.js · 图文对比（4 张）</td>
+        </tr>
+        <tr data-scope="双端">
+          <td>14</td>
+          <td><a href="#sec-14"><strong>教师端 · 通用多账号底座（FdekMobileTeacherContext）与工作台对齐</strong></a></td>
+          <td><span class="scope-tag">双端</span></td>
+          <td>教师端 → 工作台（本月待办 / 常用服务 / 成果申报）</td>
+          <td>tdesign-app.js · 双账号对比（4 张）</td>
         </tr>
       </tbody>
     </table>
@@ -532,6 +539,32 @@
         </ul>
         <a href="2026-11-29-对比截图/mine-wang-after.png" target="_blank"><img alt="我的Tab-王同学修改后" src="2026-11-29-对比截图/mine-wang-after.png"></a>
         <a href="2026-11-29-对比截图/mine-zhang-after.png" target="_blank"><img alt="我的Tab-张明轩修改后" src="2026-11-29-对比截图/mine-zhang-after.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-14">
+    <h2>14 · 教师端 · 通用多账号底座（FdekMobileTeacherContext）与工作台对齐</h2>
+    <p>定位：教师端 → 工作台（本月待办 / 全部服务 / 成果申报）。实现文件：<a href="../../移动端/shared/tdesign-app.js">tdesign-app.js</a>。</p>
+    <div class="pair">
+      <div>
+        <h3>修改前 · 王老师 / 小翠老师</h3>
+        <ul>
+          <li><code>configs.teacher</code> 写死 <code>userName: "刘国强"</code>、<code>PICU</code>，<code>王老师</code>（消化科）与 <code>小翠老师</code>（神经外科）看到完全相同的 PICU 待办。</li>
+          <li>教师端「成果申报」沿用学员端种子数据。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/home-wang_teacher-before.png" target="_blank"><img alt="教师端工作台-王老师修改前" src="2026-11-29-对比截图/home-wang_teacher-before.png"></a>
+        <a href="2026-11-29-对比截图/home-xiaocui-before.png" target="_blank"><img alt="教师端工作台-小翠老师修改前" src="2026-11-29-对比截图/home-xiaocui-before.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 双账号独立底座与待办/成果隔离</h3>
+        <ul>
+          <li>新增 <code>window.FdekMobileTeacherContext</code>，动态绑定教师姓名、工号、科室与职称。</li>
+          <li><code>buildTeacherTasks()</code> 按账号隔离「本月待办」：王老师展示消化科带教与排课待办，小翠老师展示神经外科教学查房与组卷待办。</li>
+          <li><code>loadAccountAchievements()</code> 为教师端对齐 PC 教学成果并按 <code>fdekAccountScopeSuffix()</code> 隔离。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/home-wang_teacher-after.png" target="_blank"><img alt="教师端工作台-王老师修改后" src="2026-11-29-对比截图/home-wang_teacher-after.png"></a>
+        <a href="2026-11-29-对比截图/home-xiaocui-after.png" target="_blank"><img alt="教师端工作台-小翠老师修改后" src="2026-11-29-对比截图/home-xiaocui-after.png"></a>
       </div>
     </div>
   </section>
