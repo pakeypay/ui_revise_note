@@ -14,10 +14,11 @@
   section[id]{scroll-margin-top:20px}
   #change-index{margin-top:0}
   h2{font-size:18px;margin-top:0}
-  img{width:100%;max-width:380px;border:1px solid #e5e9f0;border-radius:8px;display:block}
+  img{width:100%;max-width:360px;border:1px solid #e5e9f0;border-radius:8px;display:block;margin-top:10px}
   a{color:#1d5b97;text-decoration:none}
   a:hover{text-decoration:underline}
   .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .triple{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   .index-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:12px 0 14px}
   .index-chips{display:flex;flex-wrap:wrap;gap:8px}
   .index-chip{border:1px solid #d9dfe7;border-radius:999px;background:#fff;padding:4px 12px;font-size:12px;color:#4e5969;cursor:pointer}
@@ -32,20 +33,20 @@
   .scope-tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;background:#eef4fb;color:#1d5b97;white-space:nowrap}
   .back-to-index{position:fixed;right:24px;bottom:24px;z-index:50;background:#1d5b97;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;box-shadow:0 6px 18px rgba(29,91,151,.28)}
   .back-to-index:hover{text-decoration:none;background:#164a7c}
-  @media(max-width:850px){.pair{grid-template-columns:1fr}.index-search{width:100%}}
+  @media(max-width:980px){.pair,.triple{grid-template-columns:1fr}.index-search{width:100%}}
 </style>
 </head>
 <body>
 <header>
   <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:4px">← 返回留痕总览（所有日期清单）</a></div>
   <h1>2026-11-29 · 修改前后对比</h1>
-  <div class="sub">共 <span id="index-total-count">3</span> 项修改记录 · 点击顶部总清单锚点快速跳转至对应详情</div>
+  <div class="sub">共 <span id="index-total-count">16</span> 项修改记录 · 移动端学员端/教师端/科室管理员端/手持终端改造与 PC 角色工作台留痕</div>
 </header>
 <main>
   <section id="change-index">
     <h2>修改记录总清单（索引）</h2>
     <div class="summary-row">
-      <div class="summary-badge"><strong>记录总数</strong>：<span id="index-visible-count">3</span> 项</div>
+      <div class="summary-badge"><strong>记录总数</strong>：<span id="index-visible-count">16</span> 项</div>
     </div>
     <div class="index-toolbar">
       <div class="index-chips" id="index-scope-chips">
@@ -69,107 +70,595 @@
       <tbody id="change-index-body">
         <tr data-scope="移动端">
           <td>01</td>
-          <td><a href="#sec-01"><strong>科室管理员首页 · 快捷入口「出科评价」统一更名为「出科考核」</strong></a></td>
+          <td><a href="#sec-01"><strong>全部服务二级页化、17 项服务归位与我的档案路由修复</strong></a></td>
           <td><span class="scope-tag">移动端</span></td>
-          <td>移动端科室管理员端（department-manager-tdesign.html）→ 首页顶部快捷操作 / 常用服务 / 全部服务</td>
-          <td><a href="../../../../移动端/shared/tdesign-app.js">tdesign-app.js</a> · 图文对比（2 张）</td>
+          <td>学员端 → 首页 → 全部服务 ›</td>
+          <td>tdesign-app.js · 结构重构与交互修复</td>
         </tr>
-        <tr data-scope="移动端">
+        <tr data-scope="双端">
           <td>02</td>
-          <td><a href="#sec-02"><strong>科室管理员 · 「技能中心课程」二级页面对齐 PC 端 4 大工作台</strong></a></td>
-          <td><span class="scope-tag">移动端</span></td>
-          <td>移动端科室管理员端 → 点击「技能中心课程」弹出二级工作台（课程开发 / 课程审核 / 课程池 / 课程实施）</td>
-          <td><a href="../../../../移动端/shared/tdesign-app.js">tdesign-app.js</a> · 改后留痕（1 张）</td>
+          <td><a href="#sec-02"><strong>年度课程计划动态化改造与双账号（张明轩/王同学）对齐</strong></a></td>
+          <td><span class="scope-tag">双端</span></td>
+          <td>学员端 → 全部服务 → 年度课程计划</td>
+          <td>tdesign-app.js · 图文对比（3 张）</td>
+        </tr>
+        <tr data-scope="双端">
+          <td>03</td>
+          <td><a href="#sec-03"><strong>反馈与学习计划接入 EvalSummative + R2C2 五步共识流程</strong></a></td>
+          <td><span class="scope-tag">双端</span></td>
+          <td>学员端 → 全部服务 → 反馈与学习计划</td>
+          <td>tdesign-app.js · 图文对比（3 张）</td>
+        </tr>
+        <tr data-scope="双端">
+          <td>04</td>
+          <td><a href="#sec-04"><strong>我的训练接入 fdek_student_training_records 与 PC 逐字段对齐</strong></a></td>
+          <td><span class="scope-tag">双端</span></td>
+          <td>学员端 → 全部服务 → 我的训练</td>
+          <td>tdesign-app.js · 图文对比（3 张）</td>
+        </tr>
+        <tr data-scope="双端">
+          <td>05</td>
+          <td><a href="#sec-05"><strong>我的画像双账号主键对齐与 PC 端补齐「师资申请」入口</strong></a></td>
+          <td><span class="scope-tag">双端</span></td>
+          <td>学员端 → 我的画像 / PC 左侧菜单「我的成果」</td>
+          <td>portrait-mobile.js, nav-data.js, mobile-role-registry.js · 图文对比（3 张）</td>
         </tr>
         <tr data-scope="移动端">
-          <td>03</td>
-          <td><a href="#sec-03"><strong>科室管理员「工作台」Tab 重构为「待我审核 + 科室近况」双模块卡片</strong></a></td>
+          <td>06</td>
+          <td><a href="#sec-06"><strong>手持终端 APP 极简 IA + 2×2 柔彩磁贴重构（功能 100% 保留）</strong></a></td>
           <td><span class="scope-tag">移动端</span></td>
-          <td>移动端科室管理员端 → 底部导航「工作台」Tab（待我审核 3 卡 + 科室近况 4 卡）</td>
-          <td><a href="../../../../移动端/shared/tdesign-app.js">tdesign-app.js</a> · 图文对比（2 张）</td>
+          <td>移动端 → 手持终端（index-qianwen.html 对比版）</td>
+          <td>移动端/手持终端/index-qianwen.html · 图文对比（4 张）</td>
+        </tr>
+        <tr data-scope="双端">
+          <td>07</td>
+          <td><a href="#sec-07"><strong>学习 Tab · 技能中心课程接入 PC 同源 CoursesData 与清理写死人名</strong></a></td>
+          <td><span class="scope-tag">双端</span></td>
+          <td>学员端 → 学习 → 技能中心课程</td>
+          <td>tdesign-app.js, pages/我的课程/page.js · 图文对比（3 张）</td>
+        </tr>
+        <tr data-scope="双端">
+          <td>08</td>
+          <td><a href="#sec-08"><strong>学习 Tab · 线上课程双向对齐（22 门同源）与修复状态矛盾</strong></a></td>
+          <td><span class="scope-tag">双端</span></td>
+          <td>学员端 → 学习 → 线上课程</td>
+          <td>online-course-mobile-ssot.js, pages/我的课程/page.js · 图文对比（3 张）</td>
+        </tr>
+        <tr data-scope="双端">
+          <td>09</td>
+          <td><a href="#sec-09"><strong>学习 Tab · 临床思维课程渲染 PC 同源病例卡片与 SSO 跳转</strong></a></td>
+          <td><span class="scope-tag">双端</span></td>
+          <td>学员端 → 学习 → 临床思维课程</td>
+          <td>tdesign-app.js · 图文对比（3 张）</td>
+        </tr>
+        <tr data-scope="双端">
+          <td>10</td>
+          <td><a href="#sec-10"><strong>学习 Tab · 临床教学活动命名统一、增补三维筛选与双账号隔离</strong></a></td>
+          <td><span class="scope-tag">双端</span></td>
+          <td>学员端 → 学习 → 临床教学活动</td>
+          <td>tdesign-app.js, pages/教学活动实施/page.js · 图文对比（3 张）</td>
+        </tr>
+        <tr data-scope="双端">
+          <td>11</td>
+          <td><a href="#sec-11"><strong>评估 Tab · 补齐科室/实施级别筛选、PC 文案对齐与双账号底座接入</strong></a></td>
+          <td><span class="scope-tag">双端</span></td>
+          <td>学员端 → 评估（评估任务）</td>
+          <td>tdesign-app.js · 图文对比（3 张）</td>
+        </tr>
+        <tr data-scope="双端">
+          <td>12</td>
+          <td><a href="#sec-12"><strong>轮转 Tab · 轮转手册与我的导师双账号 SSOT 走查及动态基地修复</strong></a></td>
+          <td><span class="scope-tag">双端</span></td>
+          <td>学员端 → 轮转（轮转手册 / 我的导师）</td>
+          <td>tdesign-app.js · 双账号对比（4 张）</td>
+        </tr>
+        <tr data-scope="双端">
+          <td>13</td>
+          <td><a href="#sec-13"><strong>我的 Tab · 画像/证书动态徽标、SSOT 分流与成果申报双账号隔离</strong></a></td>
+          <td><span class="scope-tag">双端</span></td>
+          <td>学员端 → 我的（档案 / 画像 / 证书 / 成果）</td>
+          <td>tdesign-app.js / mobile-personal-snapshot.js / portrait-mobile.js · 图文对比（4 张）</td>
+        </tr>
+        <tr data-scope="双端">
+          <td>14</td>
+          <td><a href="#sec-14"><strong>教师端 · 通用多账号底座（FdekMobileTeacherContext）与工作台对齐</strong></a></td>
+          <td><span class="scope-tag">双端</span></td>
+          <td>教师端 → 工作台（本月待办 / 常用服务 / 成果申报）</td>
+          <td>tdesign-app.js · 双账号对比（4 张）</td>
+        </tr>
+        <tr data-scope="双端">
+          <td>15</td>
+          <td><a href="#sec-15"><strong>科室管理员端 · 首页/常用服务改版与「临床教学活动」单次/批量发起对齐</strong></a></td>
+          <td><span class="scope-tag">双端</span></td>
+          <td>科室管理员端 → 首页 / 常用服务 / 临床教学活动</td>
+          <td>tdesign-app.js · 图文对比（5 张）</td>
+        </tr>
+        <tr data-scope="PC端">
+          <td>16</td>
+          <td><a href="#sec-16"><strong>PC 角色工作台新增顶部业务概览 KPI 四联卡与常用服务紧凑网格</strong></a></td>
+          <td><span class="scope-tag">PC端</span></td>
+          <td>PC 端 → 角色工作台（manager.html）</td>
+          <td>pages/角色工作台/page.js, page.css · 图文对比（2 张）</td>
         </tr>
       </tbody>
     </table>
   </section>
 
-  <section id="sec-01" data-scope="移动端">
-    <h2>01 · 科室管理员首页 · 快捷入口「出科评价」统一更名为「出科考核」</h2>
-    <p><strong>定位路径：</strong><code>移动端/department-manager-tdesign.html</code> → 首页顶部快捷操作（<code>quickActions</code>）/ 常用服务 / 全部服务；<strong>涉及文件：</strong><code>移动端/shared/tdesign-app.js</code></p>
+  <section id="sec-01">
+    <h2>01 · 全部服务二级页化、17 项服务归位与我的档案路由修复</h2>
+    <p>定位：学员端 → 首页工作台 → 全部服务 ›。实现文件：<a href="../../移动端/shared/tdesign-app.js">tdesign-app.js</a>。</p>
     <div class="pair">
       <div>
-        <h3>修改前</h3>
-        <p>首页顶部快捷入口、全部服务「教学与评估」分组及 <code>openFeature</code> 路由均显示旧名称「出科评价」，与业务口径「出科考核」不一致。</p>
-        <img src="2026-11-29-对比截图/01-出科考核入口-修改前.png" alt="出科考核入口修改前">
+        <h3>修改前 · 存在问题</h3>
+        <ul>
+          <li>点击「全部服务 ›」弹出的是 <code>75dvh</code> 底部抽屉（<code>showAppsPopup</code>），而非全屏二级页面。</li>
+          <li><code>configs.student.apps</code> 仅 15 项，缺失「我的画像」「我的档案」，且「临床思维训练」「我的责任导师」命名与分组不匹配，掉入多余的「其他服务」分组。</li>
+          <li>从全部服务点击「我的档案」落入通用占位页，未进入 <code>DossierProvider</code> 七大分区；「临床思维课程」「师资申请」底部残余原型说明文案。</li>
+        </ul>
       </div>
       <div>
-        <h3>修改后</h3>
-        <p>统一将 <code>quickActions</code>、<code>apps</code> 及「教学与评估」分组与跳转匹配更名为「出科考核」，并保留旧名称兼容回退。</p>
-        <img src="2026-11-29-对比截图/01-出科考核入口-修改后.png" alt="出科考核入口修改后">
+        <h3>修改后 · 改动说明</h3>
+        <ul>
+          <li><code>openFeature('全部应用')</code> 与 <code>openAppsHallForAdd()</code> 统一打开全屏二级页（<code>.overlay-page</code>），保留右上角「添加常用 / 完成」与常用服务管理栏。</li>
+          <li>补齐 17 项服务清单并与「学习与训练（7）」「考核与成长（6）」「导师与档案（4）」三大分组 100% 匹配，消除「其他服务」。</li>
+          <li><code>openFeature('我的档案')</code> 路由至 <code>openPersonalPage('archive')</code>；清理两处非产品原型注释文案。</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section id="sec-02" data-scope="移动端">
-    <h2>02 · 科室管理员 · 「技能中心课程」二级页面对齐 PC 端 4 大工作台</h2>
-    <p><strong>定位路径：</strong><code>移动端/department-manager-tdesign.html</code> → 点击「技能中心课程」弹出二级页；<strong>涉及文件：</strong><code>移动端/shared/tdesign-app.js</code></p>
-    <div class="pair">
+  <section id="sec-02">
+    <h2>02 · 年度课程计划动态化改造与双账号（张明轩/王同学）对齐</h2>
+    <p>定位：学员端 → 全部服务 → 年度课程计划。对照 PC：<a href="../../pages/年度学习计划/page.js">pages/年度学习计划/page.js</a>。</p>
+    <div class="triple">
       <div>
-        <h3>修改前</h3>
-        <p>点击「技能中心课程」直接跳转至底部「工作台」Tab 并展示教师视角的授课列表，未以二级页呈现，且缺少科室管理员的课程开发、初审、课程池与课程实施管理功能。</p>
+        <h3>修改前（静态写死）</h3>
+        <ul>
+          <li>写死「住培三年年度课程规划 · 儿科基地」与「王同学 (2024级)」，与王同学实际基地（儿外科）不符，切换张明轩也无法变更。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/before_m_年度课程计划.png" target="_blank"><img alt="年度课程计划-修改前" src="2026-11-29-对比截图/before_m_年度课程计划.png"></a>
       </div>
       <div>
-        <h3>修改后</h3>
-        <p>点击「技能中心课程」以带返回键的二级 Overlay 弹出，完整对齐 PC 端 4 大工作台：<strong>课程开发</strong>（新建草稿/提交初审/返修）、<strong>课程审核</strong>（科室初审/核对清单/45分制评分/下架）、<strong>课程池</strong>（全院与本科室筛选/发起开班排课/示范课标记）与<strong>课程实施</strong>（三阶段实施详情与返回二级页）。</p>
-        <img src="2026-11-29-对比截图/02-技能中心课程-修改后.png" alt="技能中心课程二级页修改后">
+        <h3>修改后 · 王同学（儿外科）</h3>
+        <ul>
+          <li>动态绑定「儿外科基地 · 王同学（2024级）· 第 2 学年（65%）」，对齐 PC 五大课程类型与学年阶段。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_wang_年度课程计划.png" target="_blank"><img alt="年度课程计划-王同学修改后" src="2026-11-29-对比截图/after_wang_年度课程计划.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 张明轩（儿科）</h3>
+        <ul>
+          <li>动态绑定「儿科基地 · 张明轩（2025级）· 第 1 学年（23%）」，双账号数据完全独立准确。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_zhang_年度课程计划.png" target="_blank"><img alt="年度课程计划-张明轩修改后" src="2026-11-29-对比截图/after_zhang_年度课程计划.png"></a>
       </div>
     </div>
   </section>
 
-  <section id="sec-03" data-scope="移动端">
-    <h2>03 · 科室管理员「工作台」Tab 重构为「待我审核 + 科室近况」双模块卡片</h2>
-    <p><strong>定位路径：</strong><code>移动端/department-manager-tdesign.html</code> → 底部导航「工作台」Tab；<strong>涉及文件：</strong><code>移动端/shared/tdesign-app.js</code></p>
-    <div class="pair">
+  <section id="sec-03">
+    <h2>03 · 反馈与学习计划接入 EvalSummative + R2C2 五步共识流程</h2>
+    <p>定位：学员端 → 全部服务 → 反馈与学习计划。对照 PC：<a href="../../pages/反馈与学习计划/page.js">pages/反馈与学习计划/page.js</a>。</p>
+    <div class="triple">
       <div>
-        <h3>修改前</h3>
-        <p>科室管理员点击底部「工作台」Tab 时，误用了教师端「我的授课」列表（技能中心课程 / 线上课程 / 临床教学活动 / 临床思维课程），与科室管理职责脱节。</p>
-        <img src="2026-11-29-对比截图/03-科室工作台-修改前.png" alt="科室工作台修改前">
+        <h3>修改前（静态写死）</h3>
+        <ul>
+          <li>静态写死「王同学」「导师 王老师（消化科）」与 3 条固定计划，未接入 <code>EvalSummative</code> 与 R2C2 五步流程。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/before_m_反馈与学习计划.png" target="_blank"><img alt="反馈与学习计划-修改前" src="2026-11-29-对比截图/before_m_反馈与学习计划.png"></a>
       </div>
       <div>
-        <h3>修改后</h3>
-        <p>重构为「<strong>待我审核</strong>」（课程审核 / 评估表单审核 / 题库审核 3 张独立待审卡片）与「<strong>科室近况</strong>」（科室轮转学员 / 科室活动 / 科室资源库 / 科室课程 4 张独立态势卡片），点击均直达对应二级工作台。</p>
-        <img src="2026-11-29-对比截图/03-科室工作台-修改后.png" alt="科室工作台修改后">
+        <h3>修改后 · 王同学（儿外科）</h3>
+        <ul>
+          <li>接入 <code>EvalSummative</code> 与 R2C2 五步标签（<code>1.导师准备</code> ～ <code>5.双方确认</code>），展示「儿外科基地 · 责任导师：王老师」与共识学习计划。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_wang_反馈与学习计划.png" target="_blank"><img alt="反馈与学习计划-王同学修改后" src="2026-11-29-对比截图/after_wang_反馈与学习计划.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 张明轩（儿科）</h3>
+        <ul>
+          <li>动态匹配张明轩（<code>T2503</code>），展示「儿科基地 · 2025级 · 责任导师：刘国强」与对应反馈意见。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_zhang_反馈与学习计划.png" target="_blank"><img alt="反馈与学习计划-张明轩修改后" src="2026-11-29-对比截图/after_zhang_反馈与学习计划.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-04">
+    <h2>04 · 我的训练接入 fdek_student_training_records 与 PC 逐字段对齐</h2>
+    <p>定位：学员端 → 全部服务 → 我的训练。对照 PC：<a href="../../pages/我的训练/page.js">pages/我的训练/page.js</a>。</p>
+    <div class="triple">
+      <div>
+        <h3>修改前（静态写死）</h3>
+        <ul>
+          <li>硬编码「8.0h / 14项 / 100% / 6段」与虚构字段（得分、指导老师、回放视频），与 PC 口径不一致。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/before_m_我的训练.png" target="_blank"><img alt="我的训练-修改前" src="2026-11-29-对比截图/before_m_我的训练.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 王同学</h3>
+        <ul>
+          <li>对齐 PC 4 项指标（本月已预约次数/本月实训总时长/待审核确认/覆盖技能项目）、5 态筛选与全部字段（场地/日期/时段/时长/同伴/状态/取消预约）。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_wang_我的训练.png" target="_blank"><img alt="我的训练-王同学修改后" src="2026-11-29-对比截图/after_wang_我的训练.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 张明轩</h3>
+        <ul>
+          <li>本地缓存 <code>fdek_student_training_records</code> 按账号 ID 隔离，双账号操作互不串扰。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_zhang_我的训练.png" target="_blank"><img alt="我的训练-张明轩修改后" src="2026-11-29-对比截图/after_zhang_我的训练.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-05">
+    <h2>05 · 我的画像双账号主键对齐与 PC 端补齐「师资申请」入口</h2>
+    <p>定位：学员端 → 我的画像 &amp; PC 学员工作区 → 我的成果 → 师资申请。文件：<a href="../../移动端/shared/js/portrait-mobile.js">portrait-mobile.js</a>、<a href="../../shared/js/nav-data.js">nav-data.js</a>。</p>
+    <div class="triple">
+      <div>
+        <h3>修改前（账号错位）</h3>
+        <ul>
+          <li>王同学入口点开「我的画像」错误展示「王建军 · 儿科基地 · 2025 级」；PC 端学员菜单缺少「师资申请」。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/before_m_我的画像.png" target="_blank"><img alt="我的画像-修改前" src="2026-11-29-对比截图/before_m_我的画像.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 王同学（ST202401）</h3>
+        <ul>
+          <li>精确绑定 <code>ST202401</code>，显示「王同学 · 儿外科基地 · 2024 级 · 住培 3 年级 · 当前轮转：儿外科」；PC 端同步补齐「师资申请」。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_wang_我的画像.png" target="_blank"><img alt="我的画像-王同学修改后" src="2026-11-29-对比截图/after_wang_我的画像.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 张明轩（T2503）</h3>
+        <ul>
+          <li>精确绑定 <code>T2503</code>，显示「张明轩 · 儿科基地 · 2025 级 · 住培 2 年级 · 当前轮转：呼吸科」。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_zhang_我的画像.png" target="_blank"><img alt="我的画像-张明轩修改后" src="2026-11-29-对比截图/after_zhang_我的画像.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-06">
+    <h2>06 · 手持终端 APP 极简 IA + 2×2 柔彩磁贴重构（独立对比页）</h2>
+    <p>定位：移动端 → <a href="../../移动端/手持终端/index-qianwen.html">手持终端极简精致版 (index-qianwen.html)</a>（原版 <a href="../../移动端/手持终端/index.html">index.html</a> 保持未动）。</p>
+    <div class="pair">
+      <div>
+        <h3>修改前 · 存在问题</h3>
+        <ul>
+          <li>采用 5 个独立页面（读取/盘点/定位/记录/设置）+ 底部三栏 Tab + 多处散落文字链接，入口分散、结构偏重。</li>
+          <li>灰底套白框的旧式卡片堆叠占空间，字号拆分为 8 个碎片档位（含 10px/11px/13px）。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/手持终端-修改前.png" target="_blank"><img alt="手持终端-修改前" src="2026-11-29-对比截图/手持终端-修改前.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 极简指挥台（首页）</h3>
+        <ul>
+          <li>移除底部三栏 Tab 与冗余头图，收敛为 <strong>2×2 柔彩大圆角磁贴</strong>（开始读取 / 盘点任务 / 标签定位 / 扫码同步）+ 一体式搜索/读取胶囊 + 右下角 <code>+</code> 新建按钮。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/手持终端-修改后-首页.png" target="_blank"><img alt="手持终端-修改后-首页" src="2026-11-29-对比截图/手持终端-修改后-首页.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 实时读取/盘点页</h3>
+        <ul>
+          <li>点击「开始读取」直达实时作业页：左上角标准 <code>&lt;</code> 返回、顶部可下拉切换任务（自由盘点/盘点清单/新建盘点）、<code>30px</code> 等宽实时计数（<code>4/8</code> 或 <code>N 个盘点</code>）、底部悬浮「暂停/继续」与「停止」胶囊。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/手持终端-修改后-实时盘点.png" target="_blank"><img alt="手持终端-修改后-实时盘点" src="2026-11-29-对比截图/手持终端-修改后-实时盘点.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 盘点任务与全量功能保留</h3>
+        <ul>
+          <li>未绑定任务时直接平铺「进行中 / 历史记录」任务列表，无任务时展示带图标徽章的精致空状态卡片；底部居中黑圆 <code>✕</code> 单手关闭，<code>···</code> 菜单与设置抽屉完整保留原版全部功能。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/手持终端-修改后-盘点任务.png" target="_blank"><img alt="手持终端-修改后-盘点任务" src="2026-11-29-对比截图/手持终端-修改后-盘点任务.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-07">
+    <h2>07 · 学习 Tab · 技能中心课程接入 PC 同源 CoursesData 与清理写死人名</h2>
+    <p>定位：学员端 → 学习 → 技能中心课程。对照 PC：<a href="../../pages/我的课程/page.js">pages/我的课程/page.js</a>。</p>
+    <div class="triple">
+      <div>
+        <h3>修改前</h3>
+        <ul>
+          <li>移动端仅用静态 <code>mobileMyCourses</code>，且「待开课」芯片漏掉 <code>待完成</code> 状态；PC 端 legacy 抽屉写死「王建军 / 王同学」。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/before_m_技能中心课程.png" target="_blank"><img alt="技能中心课程-修改前" src="2026-11-29-对比截图/before_m_技能中心课程.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 王同学</h3>
+        <ul>
+          <li>移动端引入 <code>course-impl-demo.js</code> 并从 <code>CoursesData.initialCourses</code> 派生同源课程，状态筛选归一化。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_wang_技能中心课程.png" target="_blank"><img alt="技能中心课程-王同学修改后" src="2026-11-29-对比截图/after_wang_技能中心课程.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 张明轩</h3>
+        <ul>
+          <li>双账号均可正常浏览与筛选技能中心课程，PC 端 <code>liveMe()</code> 动态绑定当前学员姓名。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_zhang_技能中心课程.png" target="_blank"><img alt="技能中心课程-张明轩修改后" src="2026-11-29-对比截图/after_zhang_技能中心课程.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-08">
+    <h2>08 · 学习 Tab · 线上课程双向对齐（22 门同源）与修复状态矛盾</h2>
+    <p>定位：学员端 → 学习 → 线上课程。实现：<a href="../../移动端/shared/js/online-course-mobile-ssot.js">online-course-mobile-ssot.js</a>。</p>
+    <div class="triple">
+      <div>
+        <h3>修改前</h3>
+        <ul>
+          <li>移动端 22 门与 PC 19 门不一致；字段写「总课时」；张明轩 0% 进度却显示「已完成」。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/before_m_线上课程.png" target="_blank"><img alt="线上课程-修改前" src="2026-11-29-对比截图/before_m_线上课程.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 王同学</h3>
+        <ul>
+          <li><code>T-ONL-1..3</code> 反向合入 PC <code>poolOnline</code>，双端同源 22 门；字段统一为「总学时 / 学时」。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_wang_线上课程.png" target="_blank"><img alt="线上课程-王同学修改后" src="2026-11-29-对比截图/after_wang_线上课程.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 张明轩</h3>
+        <ul>
+          <li>修复 <code>normalizeStatus</code>，张明轩 <code>0/9 学时 0%</code> 正确显示「待开始」，不再误显「已完成」。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_zhang_线上课程.png" target="_blank"><img alt="线上课程-张明轩修改后" src="2026-11-29-对比截图/after_zhang_线上课程.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-09">
+    <h2>09 · 学习 Tab · 临床思维课程渲染 PC 同源病例卡片与 SSO 跳转</h2>
+    <p>定位：学员端 → 学习 → 临床思维课程。对照 PC：<a href="../../pages/临床思维课程/page.js">pages/临床思维课程/page.js</a>。</p>
+    <div class="triple">
+      <div>
+        <h3>修改前</h3>
+        <ul>
+          <li>仅展示空状态引导框与原型注释「此处不再内嵌训练」，未渲染病例卡片。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/before_m_临床思维课程.png" target="_blank"><img alt="临床思维课程-修改前" src="2026-11-29-对比截图/before_m_临床思维课程.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 王同学</h3>
+        <ul>
+          <li>渲染 <code>TC-PED-000</code>（儿科肺炎）、<code>TC-PED-008</code>（儿科腹泻）2 张卡片，字段与 PC 完全一致。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_wang_临床思维课程.png" target="_blank"><img alt="临床思维课程-王同学修改后" src="2026-11-29-对比截图/after_wang_临床思维课程.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 张明轩</h3>
+        <ul>
+          <li>清理原型说明文案，支持单卡点击直接跳转外部训练平台。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_zhang_临床思维课程.png" target="_blank"><img alt="临床思维课程-张明轩修改后" src="2026-11-29-对比截图/after_zhang_临床思维课程.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-10">
+    <h2>10 · 学习 Tab · 临床教学活动命名统一、增补三维筛选与双账号隔离</h2>
+    <p>定位：学员端 → 学习 → 临床教学活动。对照 PC：<a href="../../pages/教学活动实施/page.js">pages/教学活动实施/page.js</a>。</p>
+    <div class="triple">
+      <div>
+        <h3>修改前</h3>
+        <ul>
+          <li>标签写「教学活动」；筛选芯片为「待开课」而卡片为「待开始」；缺科室/类型/对象筛选；写死「王建军」。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/before_m_临床教学活动.png" target="_blank"><img alt="临床教学活动-修改前" src="2026-11-29-对比截图/before_m_临床教学活动.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 王同学</h3>
+        <ul>
+          <li>标签统一为「临床教学活动」，状态枚举对齐「全部 / 待开始 / 进行中 / 已完成」，新增科室/类型/对象筛选。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_wang_临床教学活动.png" target="_blank"><img alt="临床教学活动-王同学修改后" src="2026-11-29-对比截图/after_wang_临床教学活动.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 张明轩</h3>
+        <ul>
+          <li>详情字段对齐「主办科室」「可见范围」，<code>TEACHING_STUDENT_RECORD_KEY</code> 与 PC <code>actMyName()</code> 支持双账号隔离。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_zhang_临床教学活动.png" target="_blank"><img alt="临床教学活动-张明轩修改后" src="2026-11-29-对比截图/after_zhang_临床教学活动.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-11">
+    <h2>11 · 评估 Tab · 补齐科室/实施级别筛选、PC 文案对齐与双账号底座接入</h2>
+    <p>定位：学员端 → 评估（评估任务）。对照 PC：<a href="../../shared/js/eval-renderer.js">shared/js/eval-renderer.js</a>。</p>
+    <div class="triple">
+      <div>
+        <h3>修改前</h3>
+        <ul>
+          <li>仅支持「全部 / 待完成 / 已完成」状态筛选，缺少 PC 同源的「全部科室（在轮）」「全部级别」筛选；<code>stuEvalMe()</code> 兜底写死 <code>T2548</code>。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/before_m_评估任务.png" target="_blank"><img alt="评估任务-修改前" src="2026-11-29-对比截图/before_m_评估任务.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 王同学</h3>
+        <ul>
+          <li>补齐「全部科室（神经外科（在轮）等）」「全部级别（科室级/课程）」筛选，按钮兜底对齐「去完成」，接入 <code>FdekMobileStudentContext</code>。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_wang_评估任务.png" target="_blank"><img alt="评估任务-王同学修改后" src="2026-11-29-对比截图/after_wang_评估任务.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 张明轩</h3>
+        <ul>
+          <li>动态切换至「呼吸科（在轮）· 王老师」及对应 <code>待他人评估 (10)</code> 数据，双账号零报错。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_zhang_评估任务.png" target="_blank"><img alt="评估任务-张明轩修改后" src="2026-11-29-对比截图/after_zhang_评估任务.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-12">
+    <h2>12 · 轮转 Tab · 轮转手册与我的导师双账号 SSOT 走查及动态基地修复</h2>
+    <p>定位：学员端 → 轮转（轮转手册 / 我的导师）。实现文件：<a href="../../移动端/shared/tdesign-app.js">tdesign-app.js</a>。</p>
+    <div class="pair">
+      <div>
+        <h3>王同学（儿外科）· 轮转手册</h3>
+        <ul>
+          <li>Header 动态绑定「儿外科基地」，展示「神经外科 · 轮转中 · 李昊 · 5/19 历史轮转 · 病种要求 1 项 · 手术要求 1 项」。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_wang_轮转手册.png" target="_blank"><img alt="轮转手册-王同学" src="2026-11-29-对比截图/after_wang_轮转手册.png"></a>
+      </div>
+      <div>
+        <h3>王同学（儿外科）· 我的导师</h3>
+        <ul>
+          <li>展示当前指导医师「李昊（神经外科 · 主任医师）」及责任导师状态。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_wang_我的导师.png" target="_blank"><img alt="我的导师-王同学" src="2026-11-29-对比截图/after_wang_我的导师.png"></a>
+      </div>
+      <div>
+        <h3>张明轩（儿科）· 轮转手册</h3>
+        <ul>
+          <li>Header 动态绑定「儿科基地」，展示「呼吸科 · 轮转中 · 王老师 · 7/24 历史轮转 · 病种要求 6 项 · 出科考核 已满足」。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_zhang_轮转手册.png" target="_blank"><img alt="轮转手册-张明轩" src="2026-11-29-对比截图/after_zhang_轮转手册.png"></a>
+      </div>
+      <div>
+        <h3>张明轩（儿科）· 我的导师</h3>
+        <ul>
+          <li>展示当前指导医师「王老师（呼吸科 · 主任医师）」及「历史指导医师（7）」。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/after_zhang_我的导师.png" target="_blank"><img alt="我的导师-张明轩" src="2026-11-29-对比截图/after_zhang_我的导师.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-13">
+    <h2>13 · 我的 Tab · 画像/证书动态徽标、SSOT 分流与成果申报双账号隔离</h2>
+    <p>定位：学员端 → 我的（我的档案 / 我的画像 / 我的证书 / 成果申报）。实现文件：<a href="../../移动端/shared/tdesign-app.js">tdesign-app.js</a>、<a href="../../移动端/shared/data/mobile-personal-snapshot.js">mobile-personal-snapshot.js</a>、<a href="../../移动端/shared/js/portrait-mobile.js">portrait-mobile.js</a>。</p>
+    <div class="pair">
+      <div>
+        <h3>修改前 · 王同学 / 张明轩</h3>
+        <ul>
+          <li>「我的画像」右侧徽标写死 <code>L3 · 16/21 达标</code>，与 2024 级目标 L4 不一致。</li>
+          <li>「我的证书」右侧徽标写死 <code>2 本有效</code>，且张明轩错误复用王同学 5 本证书。</li>
+          <li>「成果申报」共用单一静态数组，未按 <code>FdekMobileStudentContext</code> 隔离。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/mine-wang-before.png" target="_blank"><img alt="我的Tab-王同学修改前" src="2026-11-29-对比截图/mine-wang-before.png"></a>
+        <a href="2026-11-29-对比截图/mine-zhang-before.png" target="_blank"><img alt="我的Tab-张明轩修改前" src="2026-11-29-对比截图/mine-zhang-before.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 双账号 SSOT 动态派生</h3>
+        <ul>
+          <li>新增 <code>studentPortraitBadge</code> 与 <code>studentCertBadge</code>：王同学显示 <code>L4 · 16/21 达标</code> 与 <code>3 本有效</code>；张明轩显示 <code>L3 · 16/21 达标</code> 与 <code>1 本有效</code>（源于 <code>DossierProvider.studentCerts</code>）。</li>
+          <li><code>portrait-mobile.js</code> 为 <code>ST202401</code> 接入 <code>DossierProvider.getStudentCompetencyProfile</code>，内外页口径 100% 一致。</li>
+          <li>「成果申报」按账号隔离初始数据与 <code>localStorage</code>（王同学 3 项 / 张明轩 2 项）。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/mine-wang-after.png" target="_blank"><img alt="我的Tab-王同学修改后" src="2026-11-29-对比截图/mine-wang-after.png"></a>
+        <a href="2026-11-29-对比截图/mine-zhang-after.png" target="_blank"><img alt="我的Tab-张明轩修改后" src="2026-11-29-对比截图/mine-zhang-after.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-14">
+    <h2>14 · 教师端 · 通用多账号底座（FdekMobileTeacherContext）与工作台对齐</h2>
+    <p>定位：教师端 → 工作台（本月待办 / 全部服务 / 成果申报）。实现文件：<a href="../../移动端/shared/tdesign-app.js">tdesign-app.js</a>。</p>
+    <div class="pair">
+      <div>
+        <h3>修改前 · 王老师 / 小翠老师</h3>
+        <ul>
+          <li><code>configs.teacher</code> 写死 <code>userName: "刘国强"</code>、<code>PICU</code>，<code>王老师</code>（消化科）与 <code>小翠老师</code>（神经外科）看到完全相同的 PICU 待办。</li>
+          <li>教师端「成果申报」沿用学员端种子数据。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/home-wang_teacher-before.png" target="_blank"><img alt="教师端工作台-王老师修改前" src="2026-11-29-对比截图/home-wang_teacher-before.png"></a>
+        <a href="2026-11-29-对比截图/home-xiaocui-before.png" target="_blank"><img alt="教师端工作台-小翠老师修改前" src="2026-11-29-对比截图/home-xiaocui-before.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 双账号独立底座与待办/成果隔离</h3>
+        <ul>
+          <li>新增 <code>window.FdekMobileTeacherContext</code>，动态绑定教师姓名、工号、科室与职称。</li>
+          <li><code>buildTeacherTasks()</code> 按账号隔离「本月待办」：王老师展示消化科带教与排课待办，小翠老师展示神经外科教学查房与组卷待办。</li>
+          <li><code>loadAccountAchievements()</code> 为教师端对齐 PC 教学成果并按 <code>fdekAccountScopeSuffix()</code> 隔离。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/home-wang_teacher-after.png" target="_blank"><img alt="教师端工作台-王老师修改后" src="2026-11-29-对比截图/home-wang_teacher-after.png"></a>
+        <a href="2026-11-29-对比截图/home-xiaocui-after.png" target="_blank"><img alt="教师端工作台-小翠老师修改后" src="2026-11-29-对比截图/home-xiaocui-after.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-15">
+    <h2>15 · 科室管理员端 · 首页/常用服务改版与「临床教学活动」单次/批量发起对齐</h2>
+    <p>定位：科室管理员端 → 首页快捷入口 / 常用服务第一位 / 临床教学活动。实现文件：<a href="../../移动端/shared/tdesign-app.js">tdesign-app.js</a>。</p>
+    <div class="pair">
+      <div>
+        <h3>修改前 · 存在问题</h3>
+        <ul>
+          <li>首页顶部快捷入口第 1 项为「课程审核」，「常用服务」第 1 项为「题库管理」，缺少「临床教学活动」直达入口。</li>
+          <li>移动端科室管理员端无独立「临床教学活动」列表及「单次发起 / 批量发起 (8次/月)」功能。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/dept-home-before.png" target="_blank"><img alt="科室管理员首页修改前" src="2026-11-29-对比截图/dept-home-before.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 首页归位 + 移动端列表与单次/批量发起</h3>
+        <ul>
+          <li>首页快捷入口「课程审核」改为「临床教学活动」；「常用服务」第 1 项置顶为「临床教学活动」（「课程审核」保留在全部服务内）。</li>
+          <li>列表页移除「全部 / 儿科 / 儿外科」基地胶囊与顶部按钮，保留周期切换（本月 / 上月 / 近三月）、3 项月度达标 KPI 与三视图切换。</li>
+          <li>将「单次发起」与「批量发起（8次/月）」收拢至右下角悬浮新建按钮（<code>.floating-fab</code>），点击弹出选择菜单。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/dept-home-after.png" target="_blank"><img alt="科室管理员首页修改后" src="2026-11-29-对比截图/dept-home-after.png"></a>
+        <a href="2026-11-29-对比截图/dept-activities-list-after.png" target="_blank"><img alt="临床教学活动列表修改后" src="2026-11-29-对比截图/dept-activities-list-after.png"></a>
+        <a href="2026-11-29-对比截图/dept-activities-fab-after.png" target="_blank"><img alt="悬浮新建按钮菜单修改后" src="2026-11-29-对比截图/dept-activities-fab-after.png"></a>
+        <a href="2026-11-29-对比截图/dept-activities-single-after.png" target="_blank"><img alt="单次发起修改后" src="2026-11-29-对比截图/dept-activities-single-after.png"></a>
+        <a href="2026-11-29-对比截图/dept-activities-batch-after.png" target="_blank"><img alt="批量发起修改后" src="2026-11-29-对比截图/dept-activities-batch-after.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-16">
+    <h2>16 · PC 角色工作台新增顶部业务概览 KPI 四联卡与常用服务紧凑网格</h2>
+    <p>定位：PC 端 → <a href="../../manager.html">角色工作台 (manager.html)</a>。实现文件：<a href="../../pages/角色工作台/page.js">page.js</a>、<a href="../../pages/角色工作台/page.css">page.css</a>。</p>
+    <div class="pair">
+      <div>
+        <h3>修改前 · 存在问题</h3>
+        <ul>
+          <li>工作台主区顶部直接进入「常用服务」网格，缺少跨业务域的核心待办与运行体量概览，大白卡首屏略显空洞。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/角色工作台-KPI四联卡-修改前.png" target="_blank"><img style="max-width:100%" alt="角色工作台-KPI四联卡-修改前" src="2026-11-29-对比截图/角色工作台-KPI四联卡-修改前.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 业务概览四联卡</h3>
+        <ul>
+          <li>新增 <code>.wb-kpi-strip</code> 业务概览四联卡（待办与审批 / 本月在轮学员 / 本周教学日程 / 待审题库/课程），支持点击直达对应业务模块，下方「常用服务」同步收紧为 4 列紧凑网格。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/角色工作台-KPI四联卡-修改后.png" target="_blank"><img style="max-width:100%" alt="角色工作台-KPI四联卡-修改后" src="2026-11-29-对比截图/角色工作台-KPI四联卡-修改后.png"></a>
       </div>
     </div>
   </section>
 </main>
-<a href="#change-index" class="back-to-index">↑ 返回总清单</a>
+<a class="back-to-index" href="#change-index">↑ 返回总清单</a>
 <script>
-(function () {
-  var chips = document.querySelectorAll('#index-scope-chips .index-chip');
-  var search = document.getElementById('index-search');
-  var rows = document.querySelectorAll('#change-index-body tr');
-  var visibleCount = document.getElementById('index-visible-count');
-  var activeScope = 'all';
-  function applyFilter() {
-    var kw = (search.value || '').trim().toLowerCase();
-    var count = 0;
-    rows.forEach(function (tr) {
-      var scopeOk = activeScope === 'all' || tr.getAttribute('data-scope') === activeScope;
-      var textOk = !kw || tr.textContent.toLowerCase().indexOf(kw) !== -1;
-      var show = scopeOk && textOk;
-      tr.style.display = show ? '' : 'none';
-      if (show) count++;
+(function(){
+  const body = document.getElementById('change-index-body');
+  const search = document.getElementById('index-search');
+  const chips = document.querySelectorAll('#index-scope-chips .index-chip');
+  const visibleEl = document.getElementById('index-visible-count');
+  let activeScope = 'all';
+  function applyFilter(){
+    const q = (search.value || '').trim().toLowerCase();
+    let shown = 0;
+    body.querySelectorAll('tr').forEach(tr => {
+      const scope = tr.dataset.scope || '';
+      const scopeOk = activeScope === 'all' || scope === activeScope;
+      const textOk = !q || tr.textContent.toLowerCase().includes(q);
+      const show = scopeOk && textOk;
+      tr.hidden = !show;
+      if (show) shown++;
     });
-    visibleCount.textContent = String(count);
+    if (visibleEl) visibleEl.textContent = String(shown);
   }
-  chips.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      chips.forEach(function (c) { c.classList.remove('active'); });
-      btn.classList.add('active');
-      activeScope = btn.getAttribute('data-scope');
-      applyFilter();
-    });
-  });
+  chips.forEach(btn => btn.addEventListener('click', () => {
+    chips.forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    activeScope = btn.dataset.scope;
+    applyFilter();
+  }));
   search.addEventListener('input', applyFilter);
 })();
 </script>
