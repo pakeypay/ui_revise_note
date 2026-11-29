@@ -40,13 +40,13 @@
 <header>
   <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:4px">← 返回留痕总览（所有日期清单）</a></div>
   <h1>2026-11-29 · 修改前后对比</h1>
-  <div class="sub">共 <span id="index-total-count">14</span> 项修改记录 · 移动端学员端 5 大 Tab 全量巡检 + 教师端通用多账号底座与工作台对齐</div>
+  <div class="sub">共 <span id="index-total-count">15</span> 项修改记录 · 移动端学员端/教师端/科室管理员端改造与留痕</div>
 </header>
 <main>
   <section id="change-index">
     <h2>修改记录总清单（索引）</h2>
     <div class="summary-row">
-      <div class="summary-badge"><strong>记录总数</strong>：<span id="index-visible-count">14</span> 项</div>
+      <div class="summary-badge"><strong>记录总数</strong>：<span id="index-visible-count">15</span> 项</div>
     </div>
     <div class="index-toolbar">
       <div class="index-chips" id="index-scope-chips">
@@ -165,6 +165,13 @@
           <td><span class="scope-tag">双端</span></td>
           <td>教师端 → 工作台（本月待办 / 常用服务 / 成果申报）</td>
           <td>tdesign-app.js · 双账号对比（4 张）</td>
+        </tr>
+        <tr data-scope="双端">
+          <td>15</td>
+          <td><a href="#sec-15"><strong>科室管理员端 · 首页/常用服务改版与「临床教学活动」单次/批量发起对齐</strong></a></td>
+          <td><span class="scope-tag">双端</span></td>
+          <td>科室管理员端 → 首页 / 常用服务 / 临床教学活动</td>
+          <td>tdesign-app.js · 图文对比（5 张）</td>
         </tr>
       </tbody>
     </table>
@@ -565,6 +572,33 @@
         </ul>
         <a href="2026-11-29-对比截图/home-wang_teacher-after.png" target="_blank"><img alt="教师端工作台-王老师修改后" src="2026-11-29-对比截图/home-wang_teacher-after.png"></a>
         <a href="2026-11-29-对比截图/home-xiaocui-after.png" target="_blank"><img alt="教师端工作台-小翠老师修改后" src="2026-11-29-对比截图/home-xiaocui-after.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-15">
+    <h2>15 · 科室管理员端 · 首页/常用服务改版与「临床教学活动」单次/批量发起对齐</h2>
+    <p>定位：科室管理员端 → 首页快捷入口 / 常用服务第一位 / 临床教学活动。实现文件：<a href="../../移动端/shared/tdesign-app.js">tdesign-app.js</a>。</p>
+    <div class="pair">
+      <div>
+        <h3>修改前 · 存在问题</h3>
+        <ul>
+          <li>首页顶部快捷入口第 1 项为「课程审核」，「常用服务」第 1 项为「题库管理」，缺少「临床教学活动」直达入口。</li>
+          <li>移动端科室管理员端无独立「临床教学活动」列表及「单次发起 / 批量发起 (8次/月)」功能。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/dept-home-before.png" target="_blank"><img alt="科室管理员首页修改前" src="2026-11-29-对比截图/dept-home-before.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 首页归位 + 移动端列表与单次/批量发起</h3>
+        <ul>
+          <li>首页快捷入口「课程审核」改为「临床教学活动」；「常用服务」第 1 项置顶为「临床教学活动」（「课程审核」保留在全部服务内）。</li>
+          <li>点击进入移动 TDesign「临床教学活动」全屏页，对齐 PC <code>程主任.html?page=临床教学活动</code>：基地/周期筛选、3 项月度达标 KPI、三视图切换（活动实施列表 / 学员达标情况 / 教师授课情况）。</li>
+          <li>完整落地移动端「+ 单次发起」与「批量发起 (8次/月)」抽屉表单（4 小讲课 + 2 查房 + 2 病例讨论）。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/dept-home-after.png" target="_blank"><img alt="科室管理员首页修改后" src="2026-11-29-对比截图/dept-home-after.png"></a>
+        <a href="2026-11-29-对比截图/dept-activities-list-after.png" target="_blank"><img alt="临床教学活动列表修改后" src="2026-11-29-对比截图/dept-activities-list-after.png"></a>
+        <a href="2026-11-29-对比截图/dept-activities-single-after.png" target="_blank"><img alt="单次发起修改后" src="2026-11-29-对比截图/dept-activities-single-after.png"></a>
+        <a href="2026-11-29-对比截图/dept-activities-batch-after.png" target="_blank"><img alt="批量发起修改后" src="2026-11-29-对比截图/dept-activities-batch-after.png"></a>
       </div>
     </div>
   </section>
