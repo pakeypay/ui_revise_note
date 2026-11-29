@@ -40,13 +40,13 @@
 <header>
   <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:4px">← 返回留痕总览（所有日期清单）</a></div>
   <h1>2026-11-29 · 修改前后对比</h1>
-  <div class="sub">共 <span id="index-total-count">17</span> 项修改记录 · 移动端学员端/教师端/科室管理员端/手持终端改造与 PC 角色工作台留痕</div>
+  <div class="sub">共 <span id="index-total-count">19</span> 项修改记录 · 移动端学员端/教师端/科室管理员端/手持终端改造与 PC 角色工作台留痕</div>
 </header>
 <main>
   <section id="change-index">
     <h2>修改记录总清单（索引）</h2>
     <div class="summary-row">
-      <div class="summary-badge"><strong>记录总数</strong>：<span id="index-visible-count">17</span> 项</div>
+      <div class="summary-badge"><strong>记录总数</strong>：<span id="index-visible-count">19</span> 项</div>
     </div>
     <div class="index-toolbar">
       <div class="index-chips" id="index-scope-chips">
@@ -186,6 +186,20 @@
           <td><span class="scope-tag">移动端</span></td>
           <td>教师端 → 工作台（发起签到 / 本月待办 / 资源库）</td>
           <td>tdesign-app.js · 实测截图（2 张）</td>
+        </tr>
+        <tr data-scope="双端">
+          <td>18</td>
+          <td><a href="#sec-18"><strong>教师端第 2 站（我的授课）· 补齐「全部」状态筛选与 4 子模块 SSOT 核验</strong></a></td>
+          <td><span class="scope-tag">双端</span></td>
+          <td>教师端 → 我的授课（技能中心 / 线上 / 教学活动 / 临床思维）</td>
+          <td>tdesign-app.js · 双账号对比（4 张）</td>
+        </tr>
+        <tr data-scope="双端">
+          <td>19</td>
+          <td><a href="#sec-19"><strong>教师端第 3 站（我的轮转学员）· 小翠老师 SSOT 登记与双账号带教名单分流</strong></a></td>
+          <td><span class="scope-tag">双端</span></td>
+          <td>教师端 → 我的轮转学员（当前带教 / 历史记录 / 简介）</td>
+          <td>tdesign-app.js / rotations.js · 双账号对比（4 张）</td>
         </tr>
       </tbody>
     </table>
@@ -660,6 +674,52 @@
         </ul>
         <a href="2026-11-29-对比截图/teacher-signin-after.png" target="_blank"><img alt="教师端发起签到修改后" src="2026-11-29-对比截图/teacher-signin-after.png"></a>
         <a href="2026-11-29-对比截图/teacher-minicex-after.png" target="_blank"><img alt="教师端Mini-CEX待办修改后" src="2026-11-29-对比截图/teacher-minicex-after.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-18">
+    <h2>18 · 教师端第 2 站（我的授课）· 补齐「全部」状态筛选与 4 子模块 SSOT 核验</h2>
+    <p>定位：教师端 → 我的授课（技能中心课程 / 线上课程 / 临床教学活动 / 临床思维课程）。实现文件：<a href="../../移动端/shared/tdesign-app.js">tdesign-app.js</a>。</p>
+    <div class="pair">
+      <div>
+        <h3>修改前 · 存在问题</h3>
+        <ul>
+          <li>技能中心课程与临床教学活动缺少「全部」状态芯片，默认仅显示「进行中」，未展示待开课/已结课授课全貌。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/s2-wang_teacher-before.png" target="_blank"><img alt="我的授课-王老师修改前" src="2026-11-29-对比截图/s2-wang_teacher-before.png"></a>
+        <a href="2026-11-29-对比截图/s2-xiaocui-before.png" target="_blank"><img alt="我的授课-小翠老师修改前" src="2026-11-29-对比截图/s2-xiaocui-before.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 补齐全量视图与 4 模块 SSOT 核验</h3>
+        <ul>
+          <li><code>statesForKind</code> 与筛选计算属性统一补齐「全部」并默认展示全量课程与活动；线上课程（22 门）与临床思维课程（2 门）已与 PC 100% 同源。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/s2-wang_teacher-after.png" target="_blank"><img alt="我的授课-王老师修改后" src="2026-11-29-对比截图/s2-wang_teacher-after.png"></a>
+        <a href="2026-11-29-对比截图/s2-xiaocui-after.png" target="_blank"><img alt="我的授课-小翠老师修改后" src="2026-11-29-对比截图/s2-xiaocui-after.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-19">
+    <h2>19 · 教师端第 3 站（我的轮转学员）· 小翠老师 SSOT 登记与双账号带教名单分流</h2>
+    <p>定位：教师端 → 我的轮转学员。实现文件：<a href="../../移动端/shared/tdesign-app.js">tdesign-app.js</a>、<a href="../../移动端/shared/data/rotations.js">rotations.js</a>。</p>
+    <div class="pair">
+      <div>
+        <h3>修改前 · 存在问题</h3>
+        <ul>
+          <li><code>Rotations</code> 未登记「小翠老师」，导致 <code>advisorMe()</code> 回退为「王老师」，小翠老师（神经外科）串用王老师的 2 名当前学员与 38 条历史记录。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/s3-wang_teacher-before.png" target="_blank"><img alt="我的轮转学员-王老师修改前" src="2026-11-29-对比截图/s3-wang_teacher-before.png"></a>
+        <a href="2026-11-29-对比截图/s3-xiaocui-before.png" target="_blank"><img alt="我的轮转学员-小翠老师修改前" src="2026-11-29-对比截图/s3-xiaocui-before.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 双账号带教名单独立分流</h3>
+        <ul>
+          <li>在 <code>rotations.js</code> 登记 <code>ADV-DEMO-XIAOCUI</code>（小翠老师 · 神经外科），<code>rtBuildAdvisorRows</code> 按账号精准分流：王老师显示 <code>何梓涵 / 张明轩</code>（2 当前 / 38 历史），小翠老师显示神经外科带教 <code>王同学</code>（1 当前 / 17 历史）。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/s3-wang_teacher-after.png" target="_blank"><img alt="我的轮转学员-王老师修改后" src="2026-11-29-对比截图/s3-wang_teacher-after.png"></a>
+        <a href="2026-11-29-对比截图/s3-xiaocui-after.png" target="_blank"><img alt="我的轮转学员-小翠老师修改后" src="2026-11-29-对比截图/s3-xiaocui-after.png"></a>
       </div>
     </div>
   </section>
