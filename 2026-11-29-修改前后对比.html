@@ -40,13 +40,13 @@
 <header>
   <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:4px">← 返回留痕总览（所有日期清单）</a></div>
   <h1>2026-11-29 · 修改前后对比</h1>
-  <div class="sub">共 <span id="index-total-count">5</span> 项修改记录 · 移动端学员端首页工作台全量巡检、双账号底座（张明轩 &amp; 王同学）打通与 PC 逐字段对齐</div>
+  <div class="sub">共 <span id="index-total-count">6</span> 项修改记录 · 移动端学员端首页工作台全量巡检、双账号底座打通及手持终端 APP 极简千问重构</div>
 </header>
 <main>
   <section id="change-index">
     <h2>修改记录总清单（索引）</h2>
     <div class="summary-row">
-      <div class="summary-badge"><strong>记录总数</strong>：<span id="index-visible-count">5</span> 项</div>
+      <div class="summary-badge"><strong>记录总数</strong>：<span id="index-visible-count">6</span> 项</div>
     </div>
     <div class="index-toolbar">
       <div class="index-chips" id="index-scope-chips">
@@ -102,6 +102,13 @@
           <td><span class="scope-tag">双端</span></td>
           <td>学员端 → 我的画像 / PC 左侧菜单「我的成果」</td>
           <td>portrait-mobile.js, nav-data.js, mobile-role-registry.js · 图文对比（3 张）</td>
+        </tr>
+        <tr data-scope="移动端">
+          <td>06</td>
+          <td><a href="#sec-06"><strong>手持终端 APP 极简 IA + 2×2 柔彩磁贴重构（功能 100% 保留）</strong></a></td>
+          <td><span class="scope-tag">移动端</span></td>
+          <td>移动端 → 手持终端（index-qianwen.html 对比版）</td>
+          <td>移动端/手持终端/index-qianwen.html · 图文对比（4 张）</td>
         </tr>
       </tbody>
     </table>
@@ -238,6 +245,42 @@
           <li>精确绑定 <code>T2503</code>，显示「张明轩 · 儿科基地 · 2025 级 · 住培 2 年级 · 当前轮转：呼吸科」。</li>
         </ul>
         <a href="2026-11-29-对比截图/after_zhang_我的画像.png" target="_blank"><img alt="我的画像-张明轩修改后" src="2026-11-29-对比截图/after_zhang_我的画像.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-06">
+    <h2>06 · 手持终端 APP 极简 IA + 2×2 柔彩磁贴重构（独立对比页）</h2>
+    <p>定位：移动端 → <a href="../../移动端/手持终端/index-qianwen.html">手持终端极简精致版 (index-qianwen.html)</a>（原版 <a href="../../移动端/手持终端/index.html">index.html</a> 保持未动）。</p>
+    <div class="pair">
+      <div>
+        <h3>修改前 · 存在问题</h3>
+        <ul>
+          <li>采用 5 个独立页面（读取/盘点/定位/记录/设置）+ 底部三栏 Tab + 多处散落文字链接，入口分散、结构偏重。</li>
+          <li>灰底套白框的旧式卡片堆叠占空间，字号拆分为 8 个碎片档位（含 10px/11px/13px）。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/手持终端-修改前.png" target="_blank"><img alt="手持终端-修改前" src="2026-11-29-对比截图/手持终端-修改前.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 极简指挥台（首页）</h3>
+        <ul>
+          <li>移除底部三栏 Tab 与冗余头图，收敛为 <strong>2×2 柔彩大圆角磁贴</strong>（开始读取 / 盘点任务 / 标签定位 / 扫码同步）+ 一体式搜索/读取胶囊 + 右下角 <code>+</code> 新建按钮。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/手持终端-修改后-首页.png" target="_blank"><img alt="手持终端-修改后-首页" src="2026-11-29-对比截图/手持终端-修改后-首页.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 实时读取/盘点页</h3>
+        <ul>
+          <li>点击「开始读取」直达实时作业页：左上角标准 <code>&lt;</code> 返回、顶部可下拉切换任务（自由盘点/盘点清单/新建盘点）、<code>30px</code> 等宽实时计数（<code>4/8</code> 或 <code>N 个盘点</code>）、底部悬浮「暂停/继续」与「停止」胶囊。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/手持终端-修改后-实时盘点.png" target="_blank"><img alt="手持终端-修改后-实时盘点" src="2026-11-29-对比截图/手持终端-修改后-实时盘点.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 盘点任务与全量功能保留</h3>
+        <ul>
+          <li>底部居中黑圆 <code>✕</code> 单手关闭，<code>···</code> 菜单与设置抽屉完整保留原版全部功能（冲突副本存档导出、单条异常说明、分类/性质筛选、RFID/网络明细、同步摘要页）。</li>
+        </ul>
+        <a href="2026-11-29-对比截图/手持终端-修改后-盘点任务.png" target="_blank"><img alt="手持终端-修改后-盘点任务" src="2026-11-29-对比截图/手持终端-修改后-盘点任务.png"></a>
       </div>
     </div>
   </section>
