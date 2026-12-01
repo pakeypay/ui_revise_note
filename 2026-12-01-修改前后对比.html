@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-12-01 · 修改前后对比</title>
+<style>
+  body{margin:0;background:#f5f6f8;color:#1d2129;font:14px/1.7 -apple-system,'PingFang SC',sans-serif}
+  header{background:#1d5b97;color:#fff;padding:24px 36px}
+  header h1{font-size:22px;margin:0}
+  header .sub{margin-top:4px;opacity:.9;font-size:13px}
+  main{max-width:1400px;margin:24px auto 64px;padding:0 24px}
+  section{background:#fff;border:1px solid #e5e9f0;border-radius:12px;padding:24px;margin-top:24px}
+  section[id]{scroll-margin-top:20px}
+  #change-index{margin-top:0}
+  h2{font-size:18px;margin-top:0}
+  img{width:100%;max-width:360px;border:1px solid #e5e9f0;border-radius:8px;display:block;margin-top:10px}
+  a{color:#1d5b97;text-decoration:none}
+  a:hover{text-decoration:underline}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .index-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:12px 0 14px}
+  .index-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .index-chip{border:1px solid #d9dfe7;border-radius:999px;background:#fff;padding:4px 12px;font-size:12px;color:#4e5969;cursor:pointer}
+  .index-chip.active{background:#1d5b97;border-color:#1d5b97;color:#fff}
+  .index-search{border:1px solid #d9dfe7;border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;min-width:240px}
+  .summary-row{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 16px}
+  .summary-badge{background:#f2f6fb;border:1px solid #d6e4f5;border-radius:8px;padding:6px 12px;font-size:13px;color:#1d5b97}
+  .audit-table{width:100%;border-collapse:collapse;font-size:13px}
+  .audit-table th,.audit-table td{border:1px solid #e5e9f0;padding:9px 12px;text-align:left;vertical-align:top}
+  .audit-table th{background:#f7f8fa;font-weight:600}
+  .scope-tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;background:#eef4fb;color:#1d5b97;white-space:nowrap}
+  .back-to-index{position:fixed;right:24px;bottom:24px;z-index:50;background:#1d5b97;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;box-shadow:0 6px 18px rgba(29,91,151,.28)}
+  .back-to-index:hover{text-decoration:none;background:#164a7c}
+  @media(max-width:980px){.pair{grid-template-columns:1fr}.index-search{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:4px">← 返回留痕总览（所有日期清单）</a></div>
+  <h1>2026-12-01 · 修改前后对比</h1>
+  <div class="sub">共 <span id="index-total-count">3</span> 项修改记录 · 学员端轮转手册补齐管床登记 / 门急诊工作量（会议 3.1）· PC 工作台分组分层收纳</div>
+</header>
+<main>
+  <section id="change-index">
+    <h2>修改记录总清单（索引）</h2>
+    <div class="summary-row">
+      <div class="summary-badge"><strong>记录总数</strong>：<span id="index-visible-count">3</span> 项</div>
+    </div>
+    <div class="index-toolbar">
+      <div class="index-chips" id="index-scope-chips">
+        <button type="button" class="index-chip active" data-scope="all">全部</button>
+        <button type="button" class="index-chip" data-scope="PC端">PC端</button>
+        <button type="button" class="index-chip" data-scope="移动端">移动端</button>
+        <button type="button" class="index-chip" data-scope="双端">双端</button>
+      </div>
+      <input type="search" id="index-search" class="index-search" placeholder="筛选模块、文件或关键词…">
+    </div>
+    <table class="audit-table">
+      <thead>
+        <tr>
+          <th style="width:56px">序号</th>
+          <th style="width:32%">模块与改动主题（点击跳转）</th>
+          <th style="width:88px">端别</th>
+          <th style="width:26%">定位 / 触发路径</th>
+          <th>涉及文件与留痕形式</th>
+        </tr>
+      </thead>
+      <tbody id="change-index-body">
+        <tr data-scope="双端">
+          <td>01</td>
+          <td><a href="#sec-01"><strong>学员手册新增「管床登记」按月填报与达标汇总</strong></a></td>
+          <td><span class="scope-tag">双端</span></td>
+          <td>学员端 → 我的轮转 / 轮转手册 → 管床登记</td>
+          <td>handbook-pc.js、tdesign-app.js · 图文对比（4 张）</td>
+        </tr>
+        <tr data-scope="双端">
+          <td>02</td>
+          <td><a href="#sec-02"><strong>学员手册新增「门急诊工作量」逐条登记与日均达标</strong></a></td>
+          <td><span class="scope-tag">双端</span></td>
+          <td>学员端 → 我的轮转 / 轮转手册 → 门急诊工作量</td>
+          <td>handbook-pc.js、tdesign-app.js · 图文对比（4 张）</td>
+        </tr>
+        <tr data-scope="PC端">
+          <td>03</td>
+          <td><a href="#sec-03"><strong>工作台分组分层收纳：5 主域 + 其他服务，孤儿组不再独占一行</strong></a></td>
+          <td><span class="scope-tag">PC端</span></td>
+          <td>管理/教师/学员/基地入口 → 工作台（角色工作台）</td>
+          <td>account-hub.js、pages/角色工作台/page.js、page.css · 图文对比（6 张）</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="sec-01">
+    <h2>01 · 学员手册新增「管床登记」按月填报与达标汇总</h2>
+    <p>定位：PC 学员端 → 我的轮转 → 轮转手册 → 管床登记；移动端学员 → 轮转 Tab → 轮转手册。实现文件：<a href="../../shared/js/handbook-pc.js">handbook-pc.js</a>、<a href="../../shared/data/handbook-schemas.js">handbook-schemas.js</a>、<a href="../../移动端/shared/tdesign-app.js">tdesign-app.js</a>。</p>
+    <div class="pair">
+      <div>
+        <h3>修改前 · 存在问题</h3>
+        <ul>
+          <li>左侧已有「管床登记」导航，右侧仅标题、无填报表与达标口径，评审 3.5.1 无法在手册内留痕。</li>
+          <li>移动端手册分区未纳入管床类别，手风琴中看不到该项。</li>
+        </ul>
+        <a href="2026-12-01-对比截图/学员手册-管床登记-修改前.png" target="_blank"><img alt="PC 管床登记修改前" src="2026-12-01-对比截图/学员手册-管床登记-修改前.png"></a>
+        <a href="2026-12-01-对比截图/移动端学员手册-管床登记-修改前.png" target="_blank"><img alt="移动端管床登记修改前" src="2026-12-01-对比截图/移动端学员手册-管床登记-修改前.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 落地改造</h3>
+        <ul>
+          <li>按月登记日均管床数、当月收治人次、备注；轮转科室自动带入；儿科 3～6 张 / 年收治 100～150，儿外科 4～8 张 / ≥100。</li>
+          <li>页头展示要求值、已登记月份与累计收治达标标识；HIS 未对接前手工填报 + 指导医师审核。</li>
+        </ul>
+        <a href="2026-12-01-对比截图/学员手册-管床登记-修改后.png" target="_blank"><img alt="PC 管床登记修改后" src="2026-12-01-对比截图/学员手册-管床登记-修改后.png"></a>
+        <a href="2026-12-01-对比截图/移动端学员手册-管床登记-修改后.png" target="_blank"><img alt="移动端管床登记修改后" src="2026-12-01-对比截图/移动端学员手册-管床登记-修改后.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-02">
+    <h2>02 · 学员手册新增「门急诊工作量」逐条登记与日均达标</h2>
+    <p>定位：PC 学员端 → 我的轮转 → 轮转手册 → 门急诊工作量；移动端学员 → 轮转 Tab → 轮转手册。实现文件：<a href="../../shared/js/handbook-pc.js">handbook-pc.js</a>、<a href="../../shared/js/rotation-handbook-link.js">rotation-handbook-link.js</a>、<a href="../../移动端/shared/tdesign-app.js">tdesign-app.js</a>。</p>
+    <div class="pair">
+      <div>
+        <h3>修改前 · 存在问题</h3>
+        <ul>
+          <li>导航已有「门急诊工作量」，右侧空白，无法按出诊日期登记门诊/急诊例数。</li>
+          <li>移动端缺该类目，评审 3.5.2 日诊治/日急诊口径无法在学员手册体现。</li>
+        </ul>
+        <a href="2026-12-01-对比截图/学员手册-门急诊工作量-修改前.png" target="_blank"><img alt="PC 门急诊工作量修改前" src="2026-12-01-对比截图/学员手册-门急诊工作量-修改前.png"></a>
+        <a href="2026-12-01-对比截图/移动端学员手册-门急诊工作量-修改前.png" target="_blank"><img alt="移动端门急诊工作量修改前" src="2026-12-01-对比截图/移动端学员手册-门急诊工作量-修改前.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 落地改造</h3>
+        <ul>
+          <li>逐条登记出诊日期、出诊类别（门诊/急诊）、病种名称（联想病种目录）、例数、备注。</li>
+          <li>日诊治数/日急诊数按日期聚合；头部只读引用基地阈值（儿科 30/20、儿外科 40/20）并给出日均达标标识。</li>
+        </ul>
+        <a href="2026-12-01-对比截图/学员手册-门急诊工作量-修改后.png" target="_blank"><img alt="PC 门急诊工作量修改后" src="2026-12-01-对比截图/学员手册-门急诊工作量-修改后.png"></a>
+        <a href="2026-12-01-对比截图/移动端学员手册-门急诊工作量-修改后.png" target="_blank"><img alt="移动端门急诊工作量修改后" src="2026-12-01-对比截图/移动端学员手册-门急诊工作量-修改后.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-03">
+    <h2>03 · 工作台分组分层收纳：5 主域 + 其他服务，孤儿组不再独占一行</h2>
+    <p>定位：管理端 <code>manager.html</code> / 教师端 <code>王老师.html</code> / 学员端 <code>student.html</code> → 工作台。实现文件：<a href="../../shared/js/account-hub.js">account-hub.js</a>、<a href="../../pages/角色工作台/page.js">角色工作台/page.js</a>、<a href="../../pages/角色工作台/page.css">page.css</a>。</p>
+    <div class="pair">
+      <div>
+        <h3>修改前 · 12 个分组平铺，孤儿组瀑布</h3>
+        <ul>
+          <li>多角色并集（柴老师 = 超级管理员 + 基地管理员）把全部 12 个分类原样铺开，36 张卡里 6 个分组只有 1–2 张卡。</li>
+          <li>「题目分类、题目标签、任务参与人、视频管理配置区」等各占一整行大卡网格，滚到底形成单卡孤儿组瀑布，找不到功能。</li>
+        </ul>
+        <a href="2026-12-01-对比截图/before_管理员工作台-分组平铺.jpg" target="_blank"><img alt="管理员工作台分组平铺修改前" src="2026-12-01-对比截图/before_管理员工作台-分组平铺.jpg"></a>
+        <a href="2026-12-01-对比截图/before_管理员工作台-单卡孤儿组.png" target="_blank"><img alt="管理员工作台单卡孤儿组修改前" src="2026-12-01-对比截图/before_管理员工作台-单卡孤儿组.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 大分组保留大卡，其余统一收纳</h3>
+        <ul>
+          <li>规则：≥5 张卡的分组自动升主域（课程服务 7 / 空间和物资 9 / 评估管理 5），用户点名的师生管理 4、轮转管理 4 固定保留；admin 四个点名域始终保留。</li>
+          <li>其余 7 张收进「其他服务」紧凑卡区（图标 + 名称 + 原分类副标题），卡片尺寸与主域卡一致（验收反馈后调整：62px 高 / 34px 图标 / 14px 标题）。</li>
+          <li>覆盖角色：超级管理员、教师、学员、基地管理员；小角色（督导、技能中心管理员等）无大分组则保持原样。36 张卡全覆盖，0 遗漏。</li>
+        </ul>
+        <a href="2026-12-01-对比截图/after_管理员工作台-分层收纳.png" target="_blank"><img alt="管理员工作台分层收纳修改后" src="2026-12-01-对比截图/after_管理员工作台-分层收纳.png"></a>
+        <a href="2026-12-01-对比截图/after_其他服务-紧凑小卡.png" target="_blank"><img alt="其他服务紧凑小卡修改后" src="2026-12-01-对比截图/after_其他服务-紧凑小卡.png"></a>
+        <a href="2026-12-01-对比截图/after_教师工作台-分层收纳.png" target="_blank"><img alt="教师工作台分层收纳修改后" src="2026-12-01-对比截图/after_教师工作台-分层收纳.png"></a>
+        <a href="2026-12-01-对比截图/after_学员工作台-分层收纳.png" target="_blank"><img alt="学员工作台分层收纳修改后" src="2026-12-01-对比截图/after_学员工作台-分层收纳.png"></a>
+      </div>
+    </div>
+  </section>
+</main>
+<a class="back-to-index" href="#change-index">↑ 返回总清单</a>
+<script>
+(function(){
+  const body = document.getElementById('change-index-body');
+  const search = document.getElementById('index-search');
+  const chips = document.querySelectorAll('#index-scope-chips .index-chip');
+  const visibleEl = document.getElementById('index-visible-count');
+  let activeScope = 'all';
+  function applyFilter(){
+    const q = (search.value || '').trim().toLowerCase();
+    let shown = 0;
+    body.querySelectorAll('tr').forEach(tr => {
+      const scope = tr.dataset.scope || '';
+      const scopeOk = activeScope === 'all' || scope === activeScope;
+      const textOk = !q || tr.textContent.toLowerCase().includes(q);
+      const show = scopeOk && textOk;
+      tr.hidden = !show;
+      if (show) shown++;
+    });
+    if (visibleEl) visibleEl.textContent = String(shown);
+  }
+  chips.forEach(btn => btn.addEventListener('click', () => {
+    chips.forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    activeScope = btn.dataset.scope;
+    applyFilter();
+  }));
+  search.addEventListener('input', applyFilter);
+})();
+</script>
+</body>
+</html>
