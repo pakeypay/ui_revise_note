@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-12-02 · 修改前后对比</title>
+<style>
+  body{margin:0;background:#f5f6f8;color:#1d2129;font:14px/1.7 -apple-system,'PingFang SC',sans-serif}
+  header{background:#1d5b97;color:#fff;padding:24px 36px}
+  header h1{font-size:22px;margin:0}
+  header .sub{margin-top:4px;opacity:.9;font-size:13px}
+  main{max-width:1400px;margin:24px auto 64px;padding:0 24px}
+  section{background:#fff;border:1px solid #e5e9f0;border-radius:12px;padding:24px;margin-top:24px}
+  section[id]{scroll-margin-top:20px}
+  #change-index{margin-top:0}
+  h2{font-size:18px;margin-top:0}
+  img{width:100%;max-width:560px;border:1px solid #e5e9f0;border-radius:8px;display:block;margin-top:10px}
+  a{color:#1d5b97;text-decoration:none}
+  a:hover{text-decoration:underline}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:16px}
+  .audit-table{width:100%;border-collapse:collapse;font-size:13px}
+  .audit-table th,.audit-table td{border:1px solid #e5e9f0;padding:9px 12px;text-align:left;vertical-align:top}
+  .audit-table th{background:#f7f8fa;font-weight:600}
+  .scope-tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;background:#eef4fb;color:#1d5b97;white-space:nowrap}
+  .back-to-index{position:fixed;right:24px;bottom:24px;z-index:50;background:#1d5b97;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;box-shadow:0 6px 18px rgba(29,91,151,.28)}
+  @media(max-width:980px){.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px">← 返回留痕总览（所有日期清单）</a></div>
+  <h1>2026-12-02 · 修改前后对比</h1>
+  <div class="sub">共 4 组修改记录（24 张对比截图）· 评估管理全模块 14 页样式统一、去框套框、去 AI 味儿与空间管理标杆对齐</div>
+</header>
+<main>
+  <section id="change-index">
+    <h2>修改记录总清单（索引）</h2>
+    <table class="audit-table">
+      <thead><tr><th style="width:56px">序号</th><th style="width:36%">模块与改动主题</th><th style="width:72px">端别</th><th style="width:26%">定位路径</th><th>涉及文件与截图</th></tr></thead>
+      <tbody>
+        <tr><td>01</td><td><a href="#sec-01"><strong>评估管理 · 标准与计划（目标和框架 / 住培评估计划）样式与框套框治理</strong></a></td><td><span class="scope-tag">PC端</span></td><td>管理端 → 评估管理 → 标准与计划（目标与框架 / 住培评估计划）</td><td>pages/评估目标和框架/page.css、shared/styles/eval-ops.css · 图文对比（4 张）</td></tr>
+        <tr><td>02</td><td><a href="#sec-02"><strong>评估管理 · 住培蓝图（课程蓝图 / 轮转蓝图 / 评估蓝图）去 AI 味儿与表头吸顶</strong></a></td><td><span class="scope-tag">PC端</span></td><td>管理端 → 评估管理 → 住培蓝图（课程蓝图 / 轮转蓝图 / 评估蓝图）</td><td>pages/课程蓝图/page.css、pages/轮转蓝图/page.css、pages/评估蓝图/page.css · 图文对比（6 张）</td></tr>
+        <tr><td>03</td><td><a href="#sec-03"><strong>评估管理 · 评估资源（表单库 / 表单开发任务 / 考官与 SP）对齐空间管理标杆</strong></a></td><td><span class="scope-tag">PC端</span></td><td>管理端 → 评估管理 → 评估资源（评估表单库 / 表单开发任务 / 考官与 SP）</td><td>pages/评估工具库/page.js & page.css、pages/工具开发任务/page.css、pages/考官与SP/page.js & page.css · 图文对比（6 张）</td></tr>
+        <tr><td>04</td><td><a href="#sec-04"><strong>评估管理 · 实施监控与结果反馈（学员/教师/项目评估 / OSCE / 反馈与报告）统一收口</strong></a></td><td><span class="scope-tag">PC端</span></td><td>管理端 → 评估管理 → 评估实施与监控 / 结果与改进</td><td>shared/js/eval-admin-panel.js、pages/OSCE管理/page.css、pages/反馈与报告中心/page.js、shared/styles/arco-overrides.css · 图文对比（8 张）</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section id="sec-01">
+    <h2>01 · 评估管理 · 标准与计划（目标和框架 / 住培评估计划）样式与框套框治理</h2>
+    <p><strong>定位路径</strong>：管理端 → 评估管理 → 标准与计划（目标与框架 / 住培评估计划）<br><strong>修改文件</strong>：<code>pages/评估目标和框架/page.css、shared/styles/eval-ops.css</code></p>
+    <div class="pair">
+      <div><h3>修改前</h3><p>1)「目标与框架」主白卡内筛选区与表格各自嵌套圆角边框（框套框）；2)「住培评估计划」时间轴节点按钮呈现原生灰框、卡片圆角与标签样式不统一。</p></div>
+      <div><h3>修改后</h3><p>1) 剥离「目标与框架」内部筛选区与表格的外层边框，改用无框留白与发丝线分隔；2) 修复「住培评估计划」时间轴按钮样式，统一 16px 白底卡片、胶囊按钮与低饱和状态标签。</p></div>
+    </div>
+    <div class="pair">
+      <div><strong>评估目标和框架（改前）</strong><img src="2026-12-02-对比截图/eval-评估目标和框架-修改前.png" alt="评估目标和框架 修改前"></div>
+      <div><strong>评估目标和框架（改后）</strong><img src="2026-12-02-对比截图/eval-评估目标和框架-修改后.png" alt="评估目标和框架 修改后"></div>
+    </div>
+    <div class="pair">
+      <div><strong>住培评估计划（改前）</strong><img src="2026-12-02-对比截图/eval-评估计划-修改前.png" alt="住培评估计划 修改前"></div>
+      <div><strong>住培评估计划（改后）</strong><img src="2026-12-02-对比截图/eval-评估计划-修改后.png" alt="住培评估计划 修改后"></div>
+    </div>
+  </section>
+  <section id="sec-02">
+    <h2>02 · 评估管理 · 住培蓝图（课程蓝图 / 轮转蓝图 / 评估蓝图）去 AI 味儿与表头吸顶</h2>
+    <p><strong>定位路径</strong>：管理端 → 评估管理 → 住培蓝图（课程蓝图 / 轮转蓝图 / 评估蓝图）<br><strong>修改文件</strong>：<code>pages/课程蓝图/page.css、pages/轮转蓝图/page.css、pages/评估蓝图/page.css</code></p>
+    <div class="pair">
+      <div><h3>修改前</h3><p>1)「课程蓝图」顶部缺口提示带带粗橙色左边框与橙色描边药丸（保留树状图框不改）；2)「轮转蓝图」右侧校验卡片带粗红/橙竖线；3)「评估蓝图」矩阵表头未吸顶、右侧列偏宽。</p></div>
+      <div><h3>修改后</h3><p>1)「课程蓝图」保留树状图框不动，将缺口带收敛为浅灰中性胶囊；2)「轮转蓝图」校验面板改为连续列表+点状语义；3)「评估蓝图」容器补齐限高滚动使 thead 真正 sticky 吸顶并收敛列宽。</p></div>
+    </div>
+    <div class="pair">
+      <div><strong>课程蓝图（改前）</strong><img src="2026-12-02-对比截图/eval-课程蓝图-修改前.png" alt="课程蓝图 修改前"></div>
+      <div><strong>课程蓝图（改后）</strong><img src="2026-12-02-对比截图/eval-课程蓝图-修改后.png" alt="课程蓝图 修改后"></div>
+    </div>
+    <div class="pair">
+      <div><strong>轮转蓝图（改前）</strong><img src="2026-12-02-对比截图/eval-轮转蓝图-修改前.png" alt="轮转蓝图 修改前"></div>
+      <div><strong>轮转蓝图（改后）</strong><img src="2026-12-02-对比截图/eval-轮转蓝图-修改后.png" alt="轮转蓝图 修改后"></div>
+    </div>
+    <div class="pair">
+      <div><strong>评估蓝图（改前）</strong><img src="2026-12-02-对比截图/eval-评估蓝图-修改前.png" alt="评估蓝图 修改前"></div>
+      <div><strong>评估蓝图（改后）</strong><img src="2026-12-02-对比截图/eval-评估蓝图-修改后.png" alt="评估蓝图 修改后"></div>
+    </div>
+  </section>
+  <section id="sec-03">
+    <h2>03 · 评估管理 · 评估资源（表单库 / 表单开发任务 / 考官与 SP）对齐空间管理标杆</h2>
+    <p><strong>定位路径</strong>：管理端 → 评估管理 → 评估资源（评估表单库 / 表单开发任务 / 考官与 SP）<br><strong>修改文件</strong>：<code>pages/评估工具库/page.js & page.css、pages/工具开发任务/page.css、pages/考官与SP/page.js & page.css</code></p>
+    <div class="pair">
+      <div><h3>修改前</h3><p>1)「评估表单库」三行平铺药丸筛选且 1440 下右侧操作列被裁切；2)「表单开发任务」顶部 5 块等权重 KPI 卡片墙与方角按钮；3)「考官与 SP」添加按钮掉入卡片内、缺少顶栏 Tab 与搜索筛选。</p></div>
+      <div><h3>修改后</h3><p>1)「评估表单库」改用标准下拉筛选且 1440 下状态与操作完整可见；2)「表单开发任务」收拢为连续摘要条与胶囊按钮；3)「考官与 SP」将库别 Tab 与添加按钮移入顶栏并补齐标准搜索+下拉筛选。</p></div>
+    </div>
+    <div class="pair">
+      <div><strong>评估表单库（改前）</strong><img src="2026-12-02-对比截图/eval-评估工具库-修改前.png" alt="评估表单库 修改前"></div>
+      <div><strong>评估表单库（改后）</strong><img src="2026-12-02-对比截图/eval-评估工具库-修改后.png" alt="评估表单库 修改后"></div>
+    </div>
+    <div class="pair">
+      <div><strong>表单开发任务（改前）</strong><img src="2026-12-02-对比截图/eval-工具开发任务-修改前.png" alt="表单开发任务 修改前"></div>
+      <div><strong>表单开发任务（改后）</strong><img src="2026-12-02-对比截图/eval-工具开发任务-修改后.png" alt="表单开发任务 修改后"></div>
+    </div>
+    <div class="pair">
+      <div><strong>考官与 SP（改前）</strong><img src="2026-12-02-对比截图/eval-考官与SP-修改前.png" alt="考官与 SP 修改前"></div>
+      <div><strong>考官与 SP（改后）</strong><img src="2026-12-02-对比截图/eval-考官与SP-修改后.png" alt="考官与 SP 修改后"></div>
+    </div>
+  </section>
+  <section id="sec-04">
+    <h2>04 · 评估管理 · 实施监控与结果反馈（学员/教师/项目评估 / OSCE / 反馈与报告）统一收口</h2>
+    <p><strong>定位路径</strong>：管理端 → 评估管理 → 评估实施与监控 / 结果与改进<br><strong>修改文件</strong>：<code>shared/js/eval-admin-panel.js、pages/OSCE管理/page.css、pages/反馈与报告中心/page.js、shared/styles/arco-overrides.css</code></p>
+    <div class="pair">
+      <div><h3>修改前</h3><p>1)「学员/教师/项目评估」过程页存在与下方 Tab 重复的统计数字条；2)「OSCE 考务」存在框套框与 5 块 KPI 卡片墙；3)「反馈与报告」主 Tab 与基地切换位置倒置；4) 弹窗底部按钮未统一胶囊。</p></div>
+      <div><h3>修改后</h3><p>1) 删去重复统计区；2) OSCE 剥离框套框并将 5 块 KPI 收拢为连续摘要条，同时去掉结果页 AI 味提示条、重设场次卡片为结构化 3 列元数据网格；3)「反馈与报告」主 Tab 上移顶栏 L1-03、基地切换下移内容卡；4) 统一抽屉与模态弹窗底部按钮为胶囊体系，主操作统一为复旦品牌蓝 #175898，全页画布统一 #f7f8fa。</p></div>
+    </div>
+    <div class="pair">
+      <div><strong>住培学员评估（形成性）（改前）</strong><img src="2026-12-02-对比截图/eval-学员评估-形成性-修改前.png" alt="住培学员评估（形成性） 修改前"></div>
+      <div><strong>住培学员评估（形成性）（改后）</strong><img src="2026-12-02-对比截图/eval-学员评估-形成性-修改后.png" alt="住培学员评估（形成性） 修改后"></div>
+    </div>
+    <div class="pair">
+      <div><strong>OSCE 考务（设计）（改前）</strong><img src="2026-12-02-对比截图/eval-OSCE管理-修改前.png" alt="OSCE 考务（设计） 修改前"></div>
+      <div><strong>OSCE 考务（设计）（改后）</strong><img src="2026-12-02-对比截图/eval-OSCE管理-修改后.png" alt="OSCE 考务（设计） 修改后"></div>
+    </div>
+    <div class="pair">
+      <div><strong>OSCE 考务（结果）（改前）</strong><img src="2026-12-02-对比截图/eval-OSCE管理-结果-修改前.png" alt="OSCE 考务（结果） 修改前"></div>
+      <div><strong>OSCE 考务（结果）（改后）</strong><img src="2026-12-02-对比截图/eval-OSCE管理-结果-修改后.png" alt="OSCE 考务（结果） 修改后"></div>
+    </div>
+    <div class="pair">
+      <div><strong>反馈与报告（改前）</strong><img src="2026-12-02-对比截图/eval-反馈与报告中心-修改前.png" alt="反馈与报告 修改前"></div>
+      <div><strong>反馈与报告（改后）</strong><img src="2026-12-02-对比截图/eval-反馈与报告中心-修改后.png" alt="反馈与报告 修改后"></div>
+    </div>
+  </section>
+</main>
+<a class="back-to-index" href="#change-index">↑ 回到清单</a>
+</body>
+</html>
