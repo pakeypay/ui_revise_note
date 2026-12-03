@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-12-03 · 修改前后对比</title>
+<style>
+  body{margin:0;background:#f5f6f8;color:#1d2129;font:14px/1.7 -apple-system,'PingFang SC',sans-serif}
+  header{background:#1d5b97;color:#fff;padding:24px 36px}
+  header h1{font-size:22px;margin:0}
+  header .sub{margin-top:4px;opacity:.9;font-size:13px}
+  main{max-width:1400px;margin:24px auto 64px;padding:0 24px}
+  section{background:#fff;border:1px solid #e5e9f0;border-radius:12px;padding:24px;margin-top:24px}
+  section[id]{scroll-margin-top:20px}
+  #change-index{margin-top:0}
+  h2{font-size:18px;margin-top:0}
+  img{width:100%;max-width:560px;border:1px solid #e5e9f0;border-radius:8px;display:block;margin-top:10px}
+  a{color:#1d5b97;text-decoration:none}
+  a:hover{text-decoration:underline}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:16px}
+  .audit-table{width:100%;border-collapse:collapse;font-size:13px}
+  .audit-table th,.audit-table td{border:1px solid #e5e9f0;padding:9px 12px;text-align:left;vertical-align:top}
+  .audit-table th{background:#f7f8fa;font-weight:600}
+  .scope-tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;background:#eef4fb;color:#1d5b97;white-space:nowrap}
+  .back-to-index{position:fixed;right:24px;bottom:24px;z-index:50;background:#1d5b97;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;box-shadow:0 6px 18px rgba(29,91,151,.28)}
+  @media(max-width:980px){.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px">← 返回留痕总览（所有日期清单）</a></div>
+  <h1>2026-12-03 · 修改前后对比</h1>
+  <div class="sub">共 2 组修改记录（4 张对比截图）· 学员群体称谓统一为正式名称、责任导师分配新增儿科/儿外科基地筛选</div>
+</header>
+<main>
+  <section id="change-index">
+    <h2>修改记录总清单（索引）</h2>
+    <table class="audit-table">
+      <thead><tr><th style="width:56px">序号</th><th style="width:36%">模块与改动主题</th><th style="width:72px">端别</th><th style="width:26%">定位路径</th><th>涉及文件与截图</th></tr></thead>
+      <tbody>
+        <tr><td>01</td><td><a href="#sec-01"><strong>数据汇总 · 学员群体称谓统一（住培/专培/进修/护理 → 正式名称）</strong></a></td><td><span class="scope-tag">PC端</span></td><td>管理端 → 数据汇总 → 学员（在培学员构成 / 累计培训）</td><td>pages/数据汇总/page.js · 图文对比（2 张）</td></tr>
+        <tr><td>02</td><td><a href="#sec-02"><strong>责任导师分配 · 分类栏新增「儿科 / 儿外科」基地筛选</strong></a></td><td><span class="scope-tag">PC端</span></td><td>管理端 → 轮转管理 → 责任导师分配（学员视角）</td><td>pages/导师分配/page.js · 图文对比（2 张）</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section id="sec-01">
+    <h2>01 · 数据汇总 · 学员群体称谓统一为正式名称</h2>
+    <p><strong>定位路径</strong>：管理端 → 数据汇总 → 学员（在培学员构成 / 累计培训）<br><strong>修改文件</strong>：<code>pages/数据汇总/page.js</code></p>
+    <div class="pair">
+      <div><h3>修改前</h3><p>1)「在培学员构成」与「累计培训」图例使用简称：住培、专培、进修、本科生、研究生、护理；2) 下钻数据与说明文案同样使用简称，称谓不规范。</p></div>
+      <div><h3>修改后</h3><p>1) 统一为正式名称：住培医师、专培医师、进修医师、本科生、研究生、护理人员；2) 图例 label 同时是下钻数据树 key，一并同步学生树、年度树、课程树、月度图、累计培训图与说明文案，保证点击下钻仍能查到节点。</p></div>
+    </div>
+    <div class="pair">
+      <div><strong>学员群体图例（改前）</strong><img src="2026-12-03-对比截图/数据汇总-学员群体名称-修改前.png" alt="学员群体名称 修改前"></div>
+      <div><strong>学员群体图例（改后）</strong><img src="2026-12-03-对比截图/数据汇总-学员群体名称-修改后.png" alt="学员群体名称 修改后"></div>
+    </div>
+  </section>
+  <section id="sec-02">
+    <h2>02 · 责任导师分配 · 分类栏新增「儿科 / 儿外科」基地筛选</h2>
+    <p><strong>定位路径</strong>：管理端 → 轮转管理 → 责任导师分配（学员视角）<br><strong>修改文件</strong>：<code>pages/导师分配/page.js</code></p>
+    <div class="pair">
+      <div><h3>修改前</h3><p>分类栏只有互选状态筛选（全部状态 / 未选择 / 互选中 / 待处理 / 已确认），无法按学员所属基地（儿科、儿外科）过滤列表。</p></div>
+      <div><h3>修改后</h3><p>1) 状态胶囊栏右侧新增「全部基地 / 儿科 / 儿外科」筛选项，与状态筛选独立联动；2) 行数据补 base 字段，优先取学员自带基地、缺失时按当前轮转科室经 DEPT_MAP 推导；3) 切换招收年度时自动重置基地筛选。</p></div>
+    </div>
+    <div class="pair">
+      <div><strong>责任导师分配筛选栏（改前）</strong><img src="2026-12-03-对比截图/责任导师分配-基地筛选-修改前.png" alt="基地筛选 修改前"></div>
+      <div><strong>责任导师分配筛选栏（改后）</strong><img src="2026-12-03-对比截图/责任导师分配-基地筛选-修改后.png" alt="基地筛选 修改后"></div>
+    </div>
+  </section>
+</main>
+<a class="back-to-index" href="#change-index">↑ 回到清单</a>
+</body>
+</html>

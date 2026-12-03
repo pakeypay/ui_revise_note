@@ -160,19 +160,19 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
     <div class="metrics">
       <div class="m-card">
         <div class="m-label">归档总天数</div>
-        <div class="m-val">13<span class="m-unit">个工作日</span></div>
+        <div class="m-val">14<span class="m-unit">个工作日</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">全量修改与对比项</div>
-        <div class="m-val">104<span class="m-unit">项</span></div>
+        <div class="m-val">106<span class="m-unit">项</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">对比留痕截图总数</div>
-        <div class="m-val">381<span class="m-unit">张</span></div>
+        <div class="m-val">385<span class="m-unit">张</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">最新更新日期</div>
-        <div class="m-val" style="font-size:19px">2026-12-02</div>
+        <div class="m-val" style="font-size:19px">2026-12-03</div>
       </div>
     </div>
   </div>
@@ -182,8 +182,9 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
   <div class="toolbar-inner">
     <div class="filter-group" id="dateFilters">
       <span class="filter-label">日期：</span>
-      <button class="chip active" data-date="all">全部日期 (104)</button>
-      <button class="chip" data-date="2026-12-02">2026-12-02 (最新 · 4项)</button>
+      <button class="chip active" data-date="all">全部日期 (106)</button>
+      <button class="chip" data-date="2026-12-03">2026-12-03 (最新 · 2项)</button>
+      <button class="chip" data-date="2026-12-02">2026-12-02 (4项)</button>
       <button class="chip" data-date="2026-12-01">2026-12-01 (2项)</button>
       <button class="chip" data-date="2026-11-29">2026-11-29 (3项)</button>
       <button class="chip" data-date="2026-11-28">2026-11-28 (4项)</button>
@@ -212,12 +213,52 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
         <button class="view-btn active" id="btnSideBySide" title="左右并排对比">并排对比</button>
         <button class="view-btn" id="btnStacked" title="上下堆叠展示">单栏聚焦</button>
       </div>
-      <div class="stat-pill" id="counterPill">显示 104 / 104 项</div>
+      <div class="stat-pill" id="counterPill">显示 106 / 106 项</div>
     </div>
   </div>
 </div>
 
 <main id="mainContainer">
+
+<article class="item-card" id="2026-12-03-sec-01" data-date="2026-12-03" data-scope="PC端" data-search="数据汇总 · 学员群体称谓统一为正式名称 管理端 → 数据汇总 → 学员（在培学员构成 / 累计培训） pages/数据汇总/page.js">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="badge-row">
+        <span class="badge-num">#01</span>
+        <span class="badge-date">2026-12-03</span>
+        <span class="badge-scope">PC端</span>
+      </div>
+      <h2 class="item-title">01. 数据汇总 · 学员群体称谓统一为正式名称</h2>
+      <div class="item-meta"><strong>定位路径</strong>：管理端 → 数据汇总 → 学员（在培学员构成 / 累计培训）<br><strong>修改文件</strong>：<code>pages/数据汇总/page.js</code></div>
+    </div>
+  </div>
+  <div class="item-body">
+    <div class="compare-grid">
+      <div class="pane before"><h3>修改前</h3><p>1)「在培学员构成」与「累计培训」图例使用简称：住培、专培、进修、本科生、研究生、护理；2) 下钻数据与说明文案同样使用简称，称谓不规范。</p><div class="shot-block"><div class="shot-cap">学员群体图例（改前）</div><img src="2026-12-03-对比截图/数据汇总-学员群体名称-修改前.png" alt="学员群体图例（改前）" loading="lazy"></div></div>
+      <div class="pane after"><h3>修改后</h3><p>1) 统一为正式名称：住培医师、专培医师、进修医师、本科生、研究生、护理人员；2) 图例 label 同时是下钻数据树 key，一并同步学生树、年度树、课程树、月度图、累计培训图与说明文案，保证点击下钻仍能查到节点。</p><div class="shot-block"><div class="shot-cap">学员群体图例（改后）</div><img src="2026-12-03-对比截图/数据汇总-学员群体名称-修改后.png" alt="学员群体图例（改后）" loading="lazy"></div></div>
+    </div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-03-sec-02" data-date="2026-12-03" data-scope="PC端" data-search="责任导师分配 · 分类栏新增「儿科 / 儿外科」基地筛选 管理端 → 轮转管理 → 责任导师分配（学员视角） pages/导师分配/page.js">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="badge-row">
+        <span class="badge-num">#02</span>
+        <span class="badge-date">2026-12-03</span>
+        <span class="badge-scope">PC端</span>
+      </div>
+      <h2 class="item-title">02. 责任导师分配 · 分类栏新增「儿科 / 儿外科」基地筛选</h2>
+      <div class="item-meta"><strong>定位路径</strong>：管理端 → 轮转管理 → 责任导师分配（学员视角）<br><strong>修改文件</strong>：<code>pages/导师分配/page.js</code></div>
+    </div>
+  </div>
+  <div class="item-body">
+    <div class="compare-grid">
+      <div class="pane before"><h3>修改前</h3><p>分类栏只有互选状态筛选（全部状态 / 未选择 / 互选中 / 待处理 / 已确认），无法按学员所属基地（儿科、儿外科）过滤列表。</p><div class="shot-block"><div class="shot-cap">责任导师分配筛选栏（改前）</div><img src="2026-12-03-对比截图/责任导师分配-基地筛选-修改前.png" alt="责任导师分配筛选栏（改前）" loading="lazy"></div></div>
+      <div class="pane after"><h3>修改后</h3><p>1) 状态胶囊栏右侧新增「全部基地 / 儿科 / 儿外科」筛选项，与状态筛选独立联动；2) 行数据补 base 字段，优先取学员自带基地、缺失时按当前轮转科室经 DEPT_MAP 推导；3) 切换招收年度时自动重置基地筛选。</p><div class="shot-block"><div class="shot-cap">责任导师分配筛选栏（改后）</div><img src="2026-12-03-对比截图/责任导师分配-基地筛选-修改后.png" alt="责任导师分配筛选栏（改后）" loading="lazy"></div></div>
+    </div>
+  </div>
+</article>
 
 <article class="item-card" id="2026-12-02-sec-01" data-date="2026-12-02" data-scope="PC端" data-search="评估管理 · 标准与计划（目标和框架 / 住培评估计划）样式与框套框治理 管理端 → 评估管理 → 标准与计划（目标与框架 / 住培评估计划） pages/评估目标和框架/page.css、shared/styles/eval-ops.css">
   <div class="item-header">
