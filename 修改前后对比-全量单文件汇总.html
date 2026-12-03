@@ -160,19 +160,19 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
     <div class="metrics">
       <div class="m-card">
         <div class="m-label">归档总天数</div>
-        <div class="m-val">14<span class="m-unit">个工作日</span></div>
+        <div class="m-val">15<span class="m-unit">个工作日</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">全量修改与对比项</div>
-        <div class="m-val">106<span class="m-unit">项</span></div>
+        <div class="m-val">109<span class="m-unit">项</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">对比留痕截图总数</div>
-        <div class="m-val">385<span class="m-unit">张</span></div>
+        <div class="m-val">399<span class="m-unit">张</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">最新更新日期</div>
-        <div class="m-val" style="font-size:19px">2026-12-03</div>
+        <div class="m-val" style="font-size:19px">2026-12-04</div>
       </div>
     </div>
   </div>
@@ -182,8 +182,9 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
   <div class="toolbar-inner">
     <div class="filter-group" id="dateFilters">
       <span class="filter-label">日期：</span>
-      <button class="chip active" data-date="all">全部日期 (106)</button>
-      <button class="chip" data-date="2026-12-03">2026-12-03 (最新 · 2项)</button>
+      <button class="chip active" data-date="all">全部日期 (109)</button>
+      <button class="chip" data-date="2026-12-04">2026-12-04 (最新 · 3项)</button>
+      <button class="chip" data-date="2026-12-03">2026-12-03 (2项)</button>
       <button class="chip" data-date="2026-12-02">2026-12-02 (4项)</button>
       <button class="chip" data-date="2026-12-01">2026-12-01 (2项)</button>
       <button class="chip" data-date="2026-11-29">2026-11-29 (3项)</button>
@@ -213,12 +214,65 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
         <button class="view-btn active" id="btnSideBySide" title="左右并排对比">并排对比</button>
         <button class="view-btn" id="btnStacked" title="上下堆叠展示">单栏聚焦</button>
       </div>
-      <div class="stat-pill" id="counterPill">显示 106 / 106 项</div>
+      <div class="stat-pill" id="counterPill">显示 108 / 108 项</div>
     </div>
   </div>
 </div>
 
 <main id="mainContainer">
+
+<article class="item-card" id="2026-12-04-sec-01" data-date="2026-12-04" data-scope="PC端" data-search="轮转工作台 · 基地管理员质控大盘重构（四栏KPI + 科室负载 + 门禁预警） 管理端 → 轮转管理 → 轮转工作台（轮转数据概览） pages/轮转工作台/page.js, pages/轮转工作台/page.css">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-04</span>
+        <span class="badge-scope">PC端</span>
+        <span class="badge-num">#01</span>
+      </div>
+      <h2>轮转工作台 · 基地管理员质控大盘重构（四栏KPI + 科室负载 + 门禁预警）</h2>
+      <div class="item-meta">定位：管理端 → 轮转管理 → 轮转工作台（轮转数据概览） · 修改文件：<code>pages/轮转工作台/page.js, pages/轮转工作台/page.css</code></div>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="pane before"><h3>修改前</h3><p>基地管理员质控大盘仅展示「在培学员总数」单张卡片与「当前科室分布」环形图，大片留白且缺少科室月负载、出科门禁短板与排班异常预警。</p><div class="shot-block"><div class="shot-cap">轮转工作台质控大盘（改前）</div><img src="2026-12-04-对比截图/轮转工作台-修改前.png" alt="轮转工作台质控大盘（改前）" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>1) 补齐四栏核心 KPI 卡（在培学员总数、当前在科人数、本月出科门禁达标、出科考核首考合格率）；2) 右侧恢复「当前月科室负载与容量预警」看板并支持全部/异常筛选与点击穿透；3) 新增「出科门禁短板与行动信号」与「排班与质控异常预警」双栏质控区。</p><div class="shot-block"><div class="shot-cap">轮转工作台质控大盘（改后）</div><img src="2026-12-04-对比截图/轮转工作台-修改后.png" alt="轮转工作台质控大盘（改后）" loading="lazy"></div></div>
+  </div>
+</article>
+<article class="item-card" id="2026-12-04-sec-02" data-date="2026-12-04" data-scope="PC端" data-search="题库统计与题库管理 · 去掉简答（作业）后缀、掌握程度正名并新增难易程度分布 管理端 → 题库与试卷 → 题库工作台 / 题库管理 pages/题库统计/page.js, pages/题库统计/page.css, pages/题库管理/page.js, shared/data/questions.js">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-04</span>
+        <span class="badge-scope">PC端</span>
+        <span class="badge-num">#02</span>
+      </div>
+      <h2>题库统计与题库管理 · 去掉简答（作业）后缀、掌握程度正名并新增难易程度分布</h2>
+      <div class="item-meta">定位：管理端 → 题库与试卷 → 题库工作台 / 题库管理 · 修改文件：<code>pages/题库统计/page.js, pages/题库统计/page.css, pages/题库管理/page.js, shared/data/questions.js</code></div>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="pane before"><h3>修改前</h3><p>1) 题库统计题型分布显示「简答（作业）」，题库管理新建弹窗下拉显示「简答（仅作业）」；2) 掌握/熟悉/了解被命名为「掌握程度分布」，缺少「难易程度分布」统计。</p><div class="shot-block"><div class="shot-cap">题库工作台环形图分析（改前）</div><img src="2026-12-04-对比截图/题库统计-修改前.png" alt="题库工作台环形图分析（改前）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">题库管理新建弹窗题型（改前）</div><img src="2026-12-04-对比截图/题库管理-修改前.png" alt="题库管理新建弹窗题型（改前）" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>1) 统一去掉「（作业）」后缀显示为「简答」（后台组卷校验保留）；2) 原「掌握程度分布」正名为「教学要求分布」；3) 规范化 DIFF_GROUP（基础/易→易，中等→中，中高/高/难→难）并新增「难易程度分布」环形图，调整为 2×2 网格布局。</p><div class="shot-block"><div class="shot-cap">题库工作台环形图分析（改后）</div><img src="2026-12-04-对比截图/题库统计-修改后.png" alt="题库工作台环形图分析（改后）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">题库管理新建弹窗题型（改后）</div><img src="2026-12-04-对比截图/题库管理-修改后.png" alt="题库管理新建弹窗题型（改后）" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-04-sec-03" data-date="2026-12-04" data-scope="PC端" data-search="评估管理全模块 抽屉 弹窗 透明 入基地技能考 终结性评估任务 评估工作台 后台配置页 shared/styles/eval-module.css pages/入基地技能考/page.css">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="badge-row">
+        <span class="badge-num">#03</span>
+        <span class="badge-date">2026-12-04</span>
+        <span class="badge-scope">PC端</span>
+      </div>
+      <h2>评估管理全模块 · 修复抽屉/弹窗背景透明、表头错位与 --qw-* 令牌缺失</h2>
+      <div class="item-meta">定位：管理端 → 评估管理 → 住培学员评估（入基地技能考 / 终结性评估任务 / 评估工作台） · 修改文件：<code>shared/styles/eval-module.css, pages/入基地技能考/page.css, pages/评估工作台/page.css, pages/后台配置页/page.css</code></div>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="pane before"><h3>修改前</h3><p>1) <code>入基地技能考</code>、<code>终结性评估任务</code>、<code>评估工作台</code>、<code>后台配置页</code> 未加载 <code>qianwen-design-system.css</code>，<code>--qw-bg-card</code> 等 11~19 个令牌未定义；2) Arco Drawer Teleport 到 <code>body</code> 后，<code>.bee-score-drawer .arco-drawer</code> 等背景解析为透明；3) 成绩汇总表「课程免修」「公布状态」表头与数据列对齐错位；4) <code>后台配置页/page.css</code> 第 156 行存在 <code>var(--qw-bg-card)aeb</code> 语法错误。</p><div class="shot-block"><div class="shot-cap">入基地技能考 · 成绩汇总抽屉（改前）</div><img src="2026-12-04-对比截图/入基地技能考-成绩汇总抽屉-修改前.jpg" alt="入基地技能考成绩汇总抽屉（改前）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">入基地技能考 · 新建考试抽屉（改前）</div><img src="2026-12-04-对比截图/入基地技能考-新建考试抽屉-修改前.png" alt="入基地技能考新建考试抽屉（改前）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">终结性评估任务 · 规则抽屉（改前）</div><img src="2026-12-04-对比截图/终结性评估任务-抽屉弹窗-修改前.png" alt="终结性评估任务规则抽屉（改前）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">评估工作台 · 指标口径弹窗（改前）</div><img src="2026-12-04-对比截图/评估工作台-指标口径弹窗-修改前.png" alt="评估工作台指标口径弹窗（改前）" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>1) 在 <code>shared/styles/eval-module.css</code>、<code>pages/评估工作台/page.css</code>、<code>pages/后台配置页/page.css</code> 的 <code>:root</code> 补齐全套 <code>--qw-*</code> 兜底令牌；2) 为 <code>.bee-create-drawer .arco-drawer</code> 与 <code>.bee-score-drawer .arco-drawer</code> 强制设置 <code>background: var(--qw-bg-card, #ffffff) !important</code>，全仓 25 个评估模块缺失令牌清零；3) 对齐 <code>.bee-score-table</code> 5 列表头与单元格左对齐；4) 修复 <code>后台配置页/page.css</code> 语法拼写错误为 <code>#fffaeb</code>。</p><div class="shot-block"><div class="shot-cap">入基地技能考 · 成绩汇总抽屉（改后）</div><img src="2026-12-04-对比截图/入基地技能考-成绩汇总抽屉-修改后.png" alt="入基地技能考成绩汇总抽屉（改后）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">入基地技能考 · 新建考试抽屉（改后）</div><img src="2026-12-04-对比截图/入基地技能考-新建考试抽屉-修改后.png" alt="入基地技能考新建考试抽屉（改后）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">终结性评估任务 · 规则抽屉（改后）</div><img src="2026-12-04-对比截图/终结性评估任务-抽屉弹窗-修改后.png" alt="终结性评估任务规则抽屉（改后）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">评估工作台 · 指标口径弹窗（改后）</div><img src="2026-12-04-对比截图/评估工作台-指标口径弹窗-修改后.png" alt="评估工作台指标口径弹窗（改后）" loading="lazy"></div></div>
+  </div>
+</article>
 
 <article class="item-card" id="2026-12-03-sec-01" data-date="2026-12-03" data-scope="PC端" data-search="数据汇总 · 学员群体称谓统一为正式名称 管理端 → 数据汇总 → 学员（在培学员构成 / 累计培训） pages/数据汇总/page.js">
   <div class="item-header">
@@ -3614,7 +3668,7 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
     <div>
       <h3>修改前 · 存在问题</h3>
       <ul>
-        <li><strong>SSOT 与人数不一致</strong>：原组件默认角色未严格对齐 PC 导师 <code>周文浩</code> 且缺少 <code>people-profile.js / rotation-handbook-link.js</code> 依赖，导致显示 <code>当前责任学员 (0)</code>、<code>历史责任学员 (0)</code>（PC 为 <code>1</code> / <code>2</code>）。</li>
+        <li><strong>SSOT 与人数不一致</strong>：原组件默认角色未严格对齐 PC 导师 <code>王小明</code> 且缺少 <code>people-profile.js / rotation-handbook-link.js</code> 依赖，导致显示 <code>当前责任学员 (0)</code>、<code>历史责任学员 (0)</code>（PC 为 <code>1</code> / <code>2</code>）。</li>
         <li><strong>功能与信息缺口</strong>：缺失「更换导师 · 待你确认」区块与「剩余名额」校验提示；学员未使用 PC 真实头像图片且缺少工号/绑定方式/当前轮转科室/最近访谈与「轮转手册」操作；访谈审核仅支持查看、缺少「通过 / 退回（必填原因）」与推送通知；修改个人简介未对齐 PC 的 <code>PeopleProfile.BIO_FIELDS</code> 5 字段结构化表单。</li>
       </ul>
       <a href="2026-11-12-对比截图/移动端教师端-我的责任学员-现有入口.png" target="_blank"><img alt="移动端教师端我的责任学员修改前（0人空状态）" src="2026-11-12-对比截图/移动端教师端-我的责任学员-现有入口.png"></a>
@@ -3623,7 +3677,7 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
     <div>
       <h3>修改后 · 改动说明</h3>
       <ul>
-        <li><strong>SSOT 与人数完全对齐</strong>：对齐 <code>MENTOR_NAME = '周文浩'</code> 与全量 <code>Rotations.MENTOR_STUDENTS / MUTUAL / TRANSFERS</code>，当前展示 <code>1</code> 人（王雨桐，<code>2024001</code>，<code>带教 1 / 3 人</code>）、历史 <code>2</code> 条，并补齐「更换导师 · 待你确认」审批流（查看简介 / 不接收填因 / 接收）及「学员选择」<code>remainSlots</code> 剩余名额校验。</li>
+        <li><strong>SSOT 与人数完全对齐</strong>：对齐 <code>MENTOR_NAME = '王小明'</code> 与全量 <code>Rotations.MENTOR_STUDENTS / MUTUAL / TRANSFERS</code>，当前展示 <code>1</code> 人（王雨桐，<code>2024001</code>，<code>带教 1 / 3 人</code>）、历史 <code>2</code> 条，并补齐「更换导师 · 待你确认」审批流（查看简介 / 不接收填因 / 接收）及「学员选择」<code>remainSlots</code> 剩余名额校验。</li>
         <li><strong>卡片字段与操作闭环</strong>：统一采用 <code>PeopleProfile.avatarOf</code> 真实头像，补齐工号、招收年度、绑定方式、当前轮转科室、最近访谈；操作区补齐「查看（4 页签档案抽屉：基本信息/轮转历程/资质与成果/访谈记录）」「轮转手册（联动打开 <code>MobileHandbook</code> <code>mode=&quot;mentor&quot;</code>）」「访谈记录审核（支持通过与必填原因退回 + <code>pushMentorNotice</code>）」。</li>
         <li><strong>结构化个人简介</strong>：对齐 PC 端 <code>PeopleProfile.BIO_FIELDS</code> 5 字段编辑器（含专业方向必填校验与 <code>MentorDemo.updateMentorBio</code> 持久化），保留原有 <code>← 我的责任学员</code> 顶栏与首页入口。</li>
       </ul>
@@ -3659,7 +3713,7 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
     <div>
       <h3>修改前 · 存在问题</h3>
       <ul>
-        <li><strong>SSOT 口径不一致</strong>：按全科室过滤展示 <code>22 人</code>（张佳惠等），未按 PC <code>advisorMe()</code> 指导医师（王老师 / 周文浩）收口为当前 <code>2</code> 人（何梓涵、张明轩）与历史 <code>38</code> 条，且列表内残留硬编码的模拟「待审大病历 / 待写评语 / 360° 评价」分组。</li>
+        <li><strong>SSOT 口径不一致</strong>：按全科室过滤展示 <code>22 人</code>（张佳惠等），未按 PC <code>advisorMe()</code> 指导医师（王老师 / 王小明）收口为当前 <code>2</code> 人（何梓涵、张明轩）与历史 <code>38</code> 条，且列表内残留硬编码的模拟「待审大病历 / 待写评语 / 360° 评价」分组。</li>
         <li><strong>工具栏、头像与核心功能缺失</strong>：缺少顶部「搜索学员姓名或工号」与「修改个人简介」入口；学员卡片使用首字蓝块而非 PC 真实头像，字段与大病历成绩缺失；仅可看简版手册，缺少「评价表」「<code>NAT21-09</code> 住院病历书写质量评价量表（含在院/出院、AI 预评与分差、一票否决）」「大病历书写整体成绩评定」「催办（24h 冷却 + 消息通知）」以及历史带教「年份 + 月份」双筛选。</li>
       </ul>
       <a href="2026-11-12-对比截图/移动端教师端-轮转带教-排查现状.png" target="_blank"><img alt="移动端教师端轮转带教修改前（22人科室口径）" src="2026-11-12-对比截图/移动端教师端-轮转带教-排查现状.png"></a>
@@ -3764,7 +3818,7 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
       <ul>
         <li><strong>SSOT 收口 + 历史科室一键弹窗</strong>：顶部 Hero 与全景科室条对齐 PC（<code>呼吸科 · 王老师</code>、<code>7/24</code>、<code>73/91</code>、<code>2/2(13/43)</code>），点击 <code>7/24 历史轮转科室 ›</code> 弹出「历史轮转科室 (7)」半屏抽屉，支持年份/月份双筛选与直达该科手册。</li>
         <li><strong>4 列表格 + 一键 <code>+</code> 快捷登记</strong>：分类芯片与通用活动双行精简排列，表格对齐「名称 / 要求 / 完成 / 操作（蓝色圆形 <code>+</code> 与明细）」，点击 <code>+</code> 直接打开预填病种登记弹窗并即时回刷完成数。</li>
-        <li><strong>「我的导师」彻底纠偏与头像闭环</strong>：替换为学员视角的「我的责任导师（周文浩 · 正式导师 · 查看详情→全量档案与面谈记录）」，补齐当前指导医师（王老师）+ 7 位历史指导医师（支持年月筛选），全卡片使用圆形头像与结构化简介抽屉。</li>
+        <li><strong>「我的导师」彻底纠偏与头像闭环</strong>：替换为学员视角的「我的责任导师（王小明 · 正式导师 · 查看详情→全量档案与面谈记录）」，补齐当前指导医师（王老师）+ 7 位历史指导医师（支持年月筛选），全卡片使用圆形头像与结构化简介抽屉。</li>
       </ul>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
         <a href="2026-11-12-对比截图/移动端学员端-轮转手册-修改后.png" target="_blank"><img alt="移动端学员端轮转手册修改后（呼吸科全景条与4列表格+快捷按钮）" src="2026-11-12-对比截图/移动端学员端-轮转手册-修改后.png"></a>
