@@ -164,11 +164,11 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
       </div>
       <div class="m-card">
         <div class="m-label">全量修改与对比项</div>
-        <div class="m-val">109<span class="m-unit">项</span></div>
+        <div class="m-val">111<span class="m-unit">项</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">对比留痕截图总数</div>
-        <div class="m-val">399<span class="m-unit">张</span></div>
+        <div class="m-val">397<span class="m-unit">张</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">最新更新日期</div>
@@ -182,8 +182,8 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
   <div class="toolbar-inner">
     <div class="filter-group" id="dateFilters">
       <span class="filter-label">日期：</span>
-      <button class="chip active" data-date="all">全部日期 (109)</button>
-      <button class="chip" data-date="2026-12-04">2026-12-04 (最新 · 3项)</button>
+      <button class="chip active" data-date="all">全部日期 (111)</button>
+      <button class="chip" data-date="2026-12-04">2026-12-04 (最新 · 5项)</button>
       <button class="chip" data-date="2026-12-03">2026-12-03 (2项)</button>
       <button class="chip" data-date="2026-12-02">2026-12-02 (4项)</button>
       <button class="chip" data-date="2026-12-01">2026-12-01 (2项)</button>
@@ -214,7 +214,7 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
         <button class="view-btn active" id="btnSideBySide" title="左右并排对比">并排对比</button>
         <button class="view-btn" id="btnStacked" title="上下堆叠展示">单栏聚焦</button>
       </div>
-      <div class="stat-pill" id="counterPill">显示 108 / 108 项</div>
+      <div class="stat-pill" id="counterPill">显示 111 / 111 项</div>
     </div>
   </div>
 </div>
@@ -255,24 +255,58 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
     <div class="pane after"><h3>修改后</h3><p>1) 统一去掉「（作业）」后缀显示为「简答」（后台组卷校验保留）；2) 原「掌握程度分布」正名为「教学要求分布」；3) 规范化 DIFF_GROUP（基础/易→易，中等→中，中高/高/难→难）并新增「难易程度分布」环形图，调整为 2×2 网格布局。</p><div class="shot-block"><div class="shot-cap">题库工作台环形图分析（改后）</div><img src="2026-12-04-对比截图/题库统计-修改后.png" alt="题库工作台环形图分析（改后）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">题库管理新建弹窗题型（改后）</div><img src="2026-12-04-对比截图/题库管理-修改后.png" alt="题库管理新建弹窗题型（改后）" loading="lazy"></div></div>
   </div>
 </article>
-
-<article class="item-card" id="2026-12-04-sec-03" data-date="2026-12-04" data-scope="PC端" data-search="评估管理全模块 抽屉 弹窗 透明 入基地技能考 终结性评估任务 评估工作台 后台配置页 shared/styles/eval-module.css pages/入基地技能考/page.css">
+<article class="item-card" id="2026-12-04-sec-03" data-date="2026-12-04" data-scope="PC端" data-search="我的胜任力画像 · 移除「先修课程」限制与详情展示 学员端 → 我的胜任力画像 → 课程详情抽屉 pages/我的胜任力画像/page.js">
   <div class="item-header">
     <div class="item-title-wrap">
-      <div class="badge-row">
-        <span class="badge-num">#03</span>
+      <div class="item-badges">
         <span class="badge-date">2026-12-04</span>
         <span class="badge-scope">PC端</span>
+        <span class="badge-num">#03</span>
       </div>
-      <h2>评估管理全模块 · 修复抽屉/弹窗背景透明、表头错位与 --qw-* 令牌缺失</h2>
-      <div class="item-meta">定位：管理端 → 评估管理 → 住培学员评估（入基地技能考 / 终结性评估任务 / 评估工作台） · 修改文件：<code>shared/styles/eval-module.css, pages/入基地技能考/page.css, pages/评估工作台/page.css, pages/后台配置页/page.css</code></div>
+      <h2>我的胜任力画像 · 移除「先修课程」限制与详情展示</h2>
+      <div class="item-meta">定位：学员端 → 我的胜任力画像 → 课程详情抽屉 · 修改文件：<code>pages/我的胜任力画像/page.js</code></div>
     </div>
   </div>
   <div class="compare-grid">
-    <div class="pane before"><h3>修改前</h3><p>1) <code>入基地技能考</code>、<code>终结性评估任务</code>、<code>评估工作台</code>、<code>后台配置页</code> 未加载 <code>qianwen-design-system.css</code>，<code>--qw-bg-card</code> 等 11~19 个令牌未定义；2) Arco Drawer Teleport 到 <code>body</code> 后，<code>.bee-score-drawer .arco-drawer</code> 等背景解析为透明；3) 成绩汇总表「课程免修」「公布状态」表头与数据列对齐错位；4) <code>后台配置页/page.css</code> 第 156 行存在 <code>var(--qw-bg-card)aeb</code> 语法错误。</p><div class="shot-block"><div class="shot-cap">入基地技能考 · 成绩汇总抽屉（改前）</div><img src="2026-12-04-对比截图/入基地技能考-成绩汇总抽屉-修改前.jpg" alt="入基地技能考成绩汇总抽屉（改前）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">入基地技能考 · 新建考试抽屉（改前）</div><img src="2026-12-04-对比截图/入基地技能考-新建考试抽屉-修改前.png" alt="入基地技能考新建考试抽屉（改前）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">终结性评估任务 · 规则抽屉（改前）</div><img src="2026-12-04-对比截图/终结性评估任务-抽屉弹窗-修改前.png" alt="终结性评估任务规则抽屉（改前）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">评估工作台 · 指标口径弹窗（改前）</div><img src="2026-12-04-对比截图/评估工作台-指标口径弹窗-修改前.png" alt="评估工作台指标口径弹窗（改前）" loading="lazy"></div></div>
-    <div class="pane after"><h3>修改后</h3><p>1) 在 <code>shared/styles/eval-module.css</code>、<code>pages/评估工作台/page.css</code>、<code>pages/后台配置页/page.css</code> 的 <code>:root</code> 补齐全套 <code>--qw-*</code> 兜底令牌；2) 为 <code>.bee-create-drawer .arco-drawer</code> 与 <code>.bee-score-drawer .arco-drawer</code> 强制设置 <code>background: var(--qw-bg-card, #ffffff) !important</code>，全仓 25 个评估模块缺失令牌清零；3) 对齐 <code>.bee-score-table</code> 5 列表头与单元格左对齐；4) 修复 <code>后台配置页/page.css</code> 语法拼写错误为 <code>#fffaeb</code>。</p><div class="shot-block"><div class="shot-cap">入基地技能考 · 成绩汇总抽屉（改后）</div><img src="2026-12-04-对比截图/入基地技能考-成绩汇总抽屉-修改后.png" alt="入基地技能考成绩汇总抽屉（改后）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">入基地技能考 · 新建考试抽屉（改后）</div><img src="2026-12-04-对比截图/入基地技能考-新建考试抽屉-修改后.png" alt="入基地技能考新建考试抽屉（改后）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">终结性评估任务 · 规则抽屉（改后）</div><img src="2026-12-04-对比截图/终结性评估任务-抽屉弹窗-修改后.png" alt="终结性评估任务规则抽屉（改后）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">评估工作台 · 指标口径弹窗（改后）</div><img src="2026-12-04-对比截图/评估工作台-指标口径弹窗-修改后.png" alt="评估工作台指标口径弹窗（改后）" loading="lazy"></div></div>
+    <div class="pane before"><h3>修改前</h3><p>课程详情抽屉及选修校验中存在「先修课程」前置限制与「先修课程」展示区块。</p><div class="shot-block"><div class="shot-cap">胜任力画像课程详情（改前）</div><img src="2026-12-04-对比截图/胜任力画像-去先修课程-修改前.png" alt="胜任力画像课程详情（改前）" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>移除课程「先修课程」字段绑定、选修前置拦截及详情抽屉「先修课程」展示区块。</p><div class="shot-block"><div class="shot-cap">胜任力画像课程详情（改后）</div><img src="2026-12-04-对比截图/胜任力画像-去先修课程-修改后.png" alt="胜任力画像课程详情（改后）" loading="lazy"></div></div>
   </div>
 </article>
+<article class="item-card" id="2026-12-04-sec-04" data-date="2026-12-04" data-scope="PC端" data-search="学员管理 / 轮转模块 · 年级统一为「2026级 / 2025级 / 2024级」 管理端 → 学员管理 / 轮转工作台 / 轮转安排 / 轮转任务与考核 shared/data/people-registry.js, pages/学员管理/page.js, pages/轮转工作台/page.js, pages/轮转安排/page.js, pages/轮转任务与考核/page.js">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-04</span>
+        <span class="badge-scope">PC端</span>
+        <span class="badge-num">#04</span>
+      </div>
+      <h2>学员管理 / 轮转模块 · 年级统一为「2026级 / 2025级 / 2024级」</h2>
+      <div class="item-meta">定位：管理端 → 学员管理 / 轮转工作台 / 轮转安排 / 轮转任务与考核 · 修改文件：<code>shared/data/people-registry.js, pages/学员管理/page.js, pages/轮转工作台/page.js, pages/轮转安排/page.js, pages/轮转任务与考核/page.js</code></div>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="pane before"><h3>修改前</h3><p>住培与专培年级在多处展示为「一年级 / 二年级 / 三年级」，随跨年容易产生歧义。</p><div class="shot-block"><div class="shot-cap">学员管理年级展示（改前）</div><img src="2026-12-04-对比截图/学员管理-年级改年份-修改前.png" alt="学员管理年级展示（改前）" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>统一按入培年份展示为「2026级 / 2025级 / 2024级」，并同步筛选器、KPI 卡片及轮转梯队文案。</p><div class="shot-block"><div class="shot-cap">学员管理年级展示（改后）</div><img src="2026-12-04-对比截图/学员管理-年级改年份-修改后.png" alt="学员管理年级展示（改后）" loading="lazy"></div></div>
+  </div>
+</article>
+<article class="item-card" id="2026-12-04-sec-05" data-date="2026-12-04" data-scope="PC端" data-search="数据汇总 · 新增顶层时间筛选控件（年度 / 季度 / 月度 / 自定义区间） 管理端 → 数据汇总（5 个页签全量联动） pages/数据汇总/page.js, pages/数据汇总/page.css">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-04</span>
+        <span class="badge-scope">PC端</span>
+        <span class="badge-num">#05</span>
+      </div>
+      <h2>数据汇总 · 新增顶层时间筛选控件（年度 / 季度 / 月度 / 自定义区间）</h2>
+      <div class="item-meta">定位：管理端 → 数据汇总（5 个页签全量联动） · 修改文件：<code>pages/数据汇总/page.js, pages/数据汇总/page.css</code></div>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="pane before"><h3>修改前</h3><p>数据汇总顶部仅固定显示「2026 年 · 更新于 09-12」，无法切换季度、月度或自定义时间区间。</p><div class="shot-block"><div class="shot-cap">数据汇总顶层时间筛选（改前）</div><img src="2026-12-04-对比截图/数据汇总-时间筛选-修改前.png" alt="数据汇总顶层时间筛选（改前）" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>在顶栏新增「年度 / 季度 / 月度 / 自定义」时间筛选控件，区分存量指标（在培人数/师资总数/场地总数等保持不变）与流量指标（开课场次/培训人次/互评/预约等随所选区间动态换算），5 个页签联动生效。</p><div class="shot-block"><div class="shot-cap">数据汇总顶层时间筛选（改后）</div><img src="2026-12-04-对比截图/数据汇总-时间筛选-修改后.png" alt="数据汇总顶层时间筛选（改后）" loading="lazy"></div></div>
+  </div>
+</article>
+
 
 <article class="item-card" id="2026-12-03-sec-01" data-date="2026-12-03" data-scope="PC端" data-search="数据汇总 · 学员群体称谓统一为正式名称 管理端 → 数据汇总 → 学员（在培学员构成 / 累计培训） pages/数据汇总/page.js">
   <div class="item-header">
