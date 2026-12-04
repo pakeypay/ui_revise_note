@@ -30,7 +30,7 @@
 <header>
   <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px">← 返回留痕总览（所有日期清单）</a></div>
   <h1>2026-12-04 · 修改前后对比</h1>
-  <div class="sub">共 6 组修改记录（20 张对比截图）· 轮转工作台大盘重构、题库统计与管理规范化、评估管理全模块抽屉弹窗透明修复</div>
+  <div class="sub">共 5 组修改记录（12 张对比截图）· 轮转工作台大盘重构、题库统计与管理规范化、工作台功能入口优化与基地筛选扩展</div>
 </header>
 <main>
   <section id="change-index">
@@ -38,21 +38,20 @@
     <table class="audit-table">
       <thead><tr><th style="width:56px">序号</th><th style="width:36%">模块与改动主题</th><th style="width:72px">端别</th><th style="width:26%">定位路径</th><th>涉及文件与截图</th></tr></thead>
       <tbody>
-        <tr><td>01</td><td><a href="#sec-01"><strong>轮转工作台 · 基地管理员质控大盘重构（四栏KPI + 科室负载 + 门禁预警）</strong></a></td><td><span class="scope-tag">PC端</span></td><td>管理端 → 轮转管理 → 轮转工作台（轮转数据概览）</td><td>pages/轮转工作台/page.js, pages/轮转工作台/page.css · 图文对比（2 张）</td></tr>
+        <tr><td>01</td><td><a href="#sec-01"><strong>轮转工作台 · 基地管理员质控大盘重构（四栏KPI + 科室分布与月负载）</strong></a></td><td><span class="scope-tag">PC端</span></td><td>管理端 → 轮转管理 → 轮转工作台（轮转数据概览）</td><td>pages/轮转工作台/page.js, pages/轮转工作台/page.css · 图文对比（2 张）</td></tr>
         <tr><td>02</td><td><a href="#sec-02"><strong>题库统计与题库管理 · 去掉简答（作业）后缀、掌握程度正名并新增难易程度分布</strong></a></td><td><span class="scope-tag">PC端</span></td><td>管理端 → 题库与试卷 → 题库工作台 / 题库管理</td><td>pages/题库统计/page.js, pages/题库统计/page.css, pages/题库管理/page.js, shared/data/questions.js · 图文对比（4 张）</td></tr>
         <tr><td>03</td><td><a href="#sec-03"><strong>我的胜任力画像 · 移除「先修课程」限制与详情展示</strong></a></td><td><span class="scope-tag">PC端</span></td><td>学员端 → 我的胜任力画像 → 课程详情抽屉</td><td>pages/我的胜任力画像/page.js · 图文对比（2 张）</td></tr>
         <tr><td>04</td><td><a href="#sec-04"><strong>学员管理 / 轮转模块 · 年级统一为「2026级 / 2025级 / 2024级」</strong></a></td><td><span class="scope-tag">PC端</span></td><td>管理端 → 学员管理 / 轮转工作台 / 轮转安排 / 轮转任务与考核</td><td>shared/data/people-registry.js, pages/学员管理/page.js, pages/轮转工作台/page.js, pages/轮转安排/page.js, pages/轮转任务与考核/page.js · 图文对比（2 张）</td></tr>
         <tr><td>05</td><td><a href="#sec-05"><strong>数据汇总 · 新增顶层时间筛选控件（年度 / 季度 / 月度 / 自定义区间）</strong></a></td><td><span class="scope-tag">PC端</span></td><td>管理端 → 数据汇总（5 个页签全量联动）</td><td>pages/数据汇总/page.js, pages/数据汇总/page.css · 图文对比（2 张）</td></tr>
-        <tr><td>06</td><td><a href="#sec-06"><strong>评估管理全模块 · 修复抽屉/弹窗背景透明、表头错位与 --qw-* 令牌缺失</strong></a></td><td><span class="scope-tag">PC端</span></td><td>管理端 → 评估管理 → 住培学员评估（入基地技能考 / 终结性评估 / 结果分析）</td><td>shared/styles/eval-module.css, pages/入基地技能考/page.css, pages/评估工作台/page.css, pages/后台配置页/page.css · 图文对比（8 张）</td></tr>
       </tbody>
     </table>
   </section>
   <section id="sec-01">
-    <h2>01 · 轮转工作台 · 基地管理员质控大盘重构（四栏KPI + 科室负载 + 门禁预警）</h2>
+    <h2>01 · 轮转工作台 · 基地管理员质控大盘重构（四栏KPI + 科室分布与月负载）</h2>
     <p><strong>定位路径</strong>：管理端 → 轮转管理 → 轮转工作台（轮转数据概览）<br><strong>修改文件</strong>：<code>pages/轮转工作台/page.js, pages/轮转工作台/page.css</code></p>
     <div class="pair">
-      <div><h3>修改前</h3><p>基地管理员质控大盘仅展示「在培学员总数」单张卡片与「当前科室分布」环形图，大片留白且缺少科室月负载、出科门禁短板与排班异常预警。</p></div>
-      <div><h3>修改后</h3><p>1) 补齐四栏核心 KPI 卡（在培学员总数、当前在科人数、本月出科门禁达标、出科考核首考合格率）；2) 右侧恢复「当前月科室负载与容量预警」看板并支持全部/异常筛选与点击穿透；3) 新增「出科门禁短板与行动信号」与「排班与质控异常预警」双栏质控区。</p></div>
+      <div><h3>修改前</h3><p>基地管理员质控大盘仅展示少量零散卡片与单张环形图，大片留白且缺少科室月负载与出科考核核心口径。</p></div>
+      <div><h3>修改后</h3><p>1) 补齐四栏核心 KPI 卡（在培学员总数、当前在科人数、本月应出科学员、出科考核首考合格率）；2) 中栏左卡「当前科室分布」环形图展示各科人数与占比，右卡「当前月科室负载与容量预警」展示住培+进修占用、容量负载条与超容/轮空/缺人状态，支持全部/异常筛选与点击穿透。</p></div>
     </div>
     <div class="pair">
       <div><strong>轮转工作台质控大盘（改前）</strong><img src="2026-12-04-对比截图/轮转工作台-修改前.png" alt="轮转工作台质控大盘 修改前"></div>
@@ -109,30 +108,6 @@
     <div class="pair">
       <div><strong>数据汇总顶层时间筛选（改前）</strong><img src="2026-12-04-对比截图/数据汇总-时间筛选-修改前.png" alt="数据汇总顶层时间筛选 修改前"></div>
       <div><strong>数据汇总顶层时间筛选（改后）</strong><img src="2026-12-04-对比截图/数据汇总-时间筛选-修改后.png" alt="数据汇总顶层时间筛选 修改后"></div>
-    </div>
-  </section>
-  <section id="sec-06">
-    <h2>06 · 评估管理全模块 · 修复抽屉/弹窗背景透明、表头错位与 --qw-* 令牌缺失</h2>
-    <p><strong>定位路径</strong>：管理端 → 评估管理 → 住培学员评估（入基地技能考 / 终结性评估任务 / 评估工作台）<br><strong>修改文件</strong>：<code>shared/styles/eval-module.css, pages/入基地技能考/page.css, pages/评估工作台/page.css, pages/后台配置页/page.css</code></p>
-    <div class="pair">
-      <div><h3>修改前</h3><p>1) <code>入基地技能考</code>、<code>终结性评估任务</code>、<code>评估工作台</code>、<code>后台配置页</code> 未加载 <code>qianwen-design-system.css</code>，<code>--qw-bg-card</code> 等 11~19 个令牌未定义；2) Arco Drawer Teleport 到 <code>body</code> 后，<code>.bee-score-drawer .arco-drawer</code> 与 <code>.bee-create-drawer .arco-drawer</code> 的 <code>background: var(--qw-bg-card)</code> 解析为完全透明，内容与底层表格严重重叠；3) 成绩汇总表「课程免修」「公布状态」表头与数据列对齐错位；4) <code>后台配置页/page.css</code> 第 156 行存在 <code>var(--qw-bg-card)aeb</code> 语法拼写错误。</p></div>
-      <div><h3>修改后</h3><p>1) 在 <code>shared/styles/eval-module.css</code>、<code>pages/评估工作台/page.css</code>、<code>pages/后台配置页/page.css</code> 的 <code>:root</code> 补齐全套 <code>--qw-*</code> 兜底令牌；2) 为 <code>.bee-create-drawer .arco-drawer</code> 与 <code>.bee-score-drawer .arco-drawer</code> 强制设置 <code>background: var(--qw-bg-card, #ffffff) !important</code>，全仓 25 个评估模块缺失令牌清零；3) 对齐 <code>.bee-score-table</code> 5 列表头与单元格左对齐；4) 修复 <code>后台配置页/page.css</code> 语法拼写错误为 <code>#fffaeb</code>。</p></div>
-    </div>
-    <div class="pair">
-      <div><strong>入基地技能考 · 成绩汇总抽屉（改前）</strong><img src="2026-12-04-对比截图/入基地技能考-成绩汇总抽屉-修改前.jpg" alt="入基地技能考成绩汇总抽屉 修改前"></div>
-      <div><strong>入基地技能考 · 成绩汇总抽屉（改后）</strong><img src="2026-12-04-对比截图/入基地技能考-成绩汇总抽屉-修改后.png" alt="入基地技能考成绩汇总抽屉 修改后"></div>
-    </div>
-    <div class="pair">
-      <div><strong>入基地技能考 · 新建考试抽屉（改前）</strong><img src="2026-12-04-对比截图/入基地技能考-新建考试抽屉-修改前.png" alt="入基地技能考新建考试抽屉 修改前"></div>
-      <div><strong>入基地技能考 · 新建考试抽屉（改后）</strong><img src="2026-12-04-对比截图/入基地技能考-新建考试抽屉-修改后.png" alt="入基地技能考新建考试抽屉 修改后"></div>
-    </div>
-    <div class="pair">
-      <div><strong>终结性评估任务 · 规则抽屉（改前）</strong><img src="2026-12-04-对比截图/终结性评估任务-抽屉弹窗-修改前.png" alt="终结性评估任务规则抽屉 修改前"></div>
-      <div><strong>终结性评估任务 · 规则抽屉（改后）</strong><img src="2026-12-04-对比截图/终结性评估任务-抽屉弹窗-修改后.png" alt="终结性评估任务规则抽屉 修改后"></div>
-    </div>
-    <div class="pair">
-      <div><strong>评估工作台 · 指标口径弹窗（改前）</strong><img src="2026-12-04-对比截图/评估工作台-指标口径弹窗-修改前.png" alt="评估工作台指标口径弹窗 修改前"></div>
-      <div><strong>评估工作台 · 指标口径弹窗（改后）</strong><img src="2026-12-04-对比截图/评估工作台-指标口径弹窗-修改后.png" alt="评估工作台指标口径弹窗 修改后"></div>
     </div>
   </section>
 </main>
