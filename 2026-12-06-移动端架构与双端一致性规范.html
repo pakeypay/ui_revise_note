@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>2026-12-06 · 移动端与 PC 端一致性及管理端统一架构规范（图文版）</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --border: #e5e8ef;
+      --text: #1d2129;
+      --text-2: #4e5969;
+      --text-3: #86909c;
+      --brand: #165dff;
+      --brand-dark: #0f3a7d;
+      --brand-soft: #eef4ff;
+      --teal: #009a7a;
+      --teal-soft: #e8f8f3;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --shadow: 0 4px 16px rgba(15, 23, 42, .05);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      background: linear-gradient(135deg, #0f3a7d 0%, #165dff 100%);
+      color: #fff;
+      padding: 28px 32px 24px;
+    }
+    .header-inner { max-width: 1320px; margin: 0 auto; }
+    .back-link { display: inline-block; color: #dbeafe; font-size: 13px; margin-bottom: 10px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .badge {
+      display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; background: rgba(255,255,255,.16); color: #fff;
+    }
+    header h1 { margin: 0 0 8px; font-size: 24px; font-weight: 700; }
+    header .sub { margin: 0; font-size: 14px; color: #dbeafe; max-width: 960px; }
+    .toc-bar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255,255,255,.94); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .toc-inner {
+      max-width: 1320px; margin: 0 auto; padding: 10px 32px;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    }
+    .toc-chip {
+      padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 500;
+      background: #f2f4f8; color: var(--text-2); border: 1px solid transparent;
+    }
+    .toc-chip:hover { background: var(--brand-soft); color: var(--brand); text-decoration: none; border-color: #c7d9ff; }
+    main { max-width: 1320px; margin: 24px auto 64px; padding: 0 24px; }
+    section.card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 24px 28px; margin-bottom: 24px; box-shadow: var(--shadow);
+    }
+    section.card h2 {
+      margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+      font-size: 19px; color: #0f3a7d; display: flex; align-items: center; gap: 10px;
+    }
+    section.card h3 { margin: 20px 0 10px; font-size: 15.5px; color: var(--text); }
+    .callout {
+      padding: 12px 16px; border-radius: 10px; font-size: 13.5px; margin: 12px 0 16px;
+      border-left: 4px solid var(--brand); background: var(--brand-soft); color: #1e3a8a;
+    }
+    .callout.teal { border-left-color: var(--teal); background: var(--teal-soft); color: #065f46; }
+    .callout.amber { border-left-color: var(--amber); background: var(--amber-soft); color: #92400e; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 12px 0 18px; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: #f7f9fc; font-weight: 600; color: var(--text); }
+    code {
+      background: #f2f4f7; color: #c7254e; padding: 2px 6px; border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px;
+    }
+    .tag {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    }
+    .tag.teacher { background: #eef4ff; color: #165dff; }
+    .tag.student { background: #e8f8f3; color: #009a7a; }
+    .tag.admin { background: #fef3c7; color: #b45309; }
+    ul.spec-list { margin: 8px 0 16px; padding-left: 20px; }
+    ul.spec-list li { margin-bottom: 8px; font-size: 14px; }
+    .shot-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px; margin-top: 16px;
+    }
+    .shot-card {
+      background: #fafbfd; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .shot-card .cap { font-size: 13px; font-weight: 600; color: var(--text); }
+    .shot-card .subcap { font-size: 12px; color: var(--text-3); }
+    .shot-card img {
+      width: 100%; border-radius: 8px; border: 1px solid #dfe3eb; cursor: zoom-in;
+      background: #fff; display: block;
+    }
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, .82); z-index: 100;
+      display: none; align-items: center; justify-content: center; padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 92vw; max-height: 90vh; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+    .lightbox-close {
+      position: fixed; top: 18px; right: 24px; background: #fff; color: #111; border: none;
+      border-radius: 999px; width: 36px; height: 36px; font-size: 20px; cursor: pointer; font-weight: 700;
+    }
+    @media (max-width: 768px) {
+      header { padding: 20px 16px; }
+      .toc-inner { padding: 10px 16px; }
+      main { padding: 0 12px; }
+      section.card { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="back-link" href="index.html">← 返回 UI 留痕总览门户</a>
+    <div class="badge-row">
+      <span class="badge">2026-12-06 最新权威规范</span>
+      <span class="badge">移动端 H5 / TDesign</span>
+      <span class="badge">7 大保留角色</span>
+      <span class="badge">管理端统一 3-Tab</span>
+    </div>
+    <h1>移动端与 PC 端一致性及管理端统一架构规范（图文版）</h1>
+    <p class="sub">本规范为复旦大学附属儿科医院临床技能培训教学管理系统移动端的最高权威架构与开发口径。针对线上历史版本与当前 PC 端最新实现差异较大的现状，明确教师/学员双端对齐准则、管理端 3-Tab 统一架构、按角色严格过滤矩阵与实拍截图基准。</p>
+  </div>
+</header>
+
+<nav class="toc-bar">
+  <div class="toc-inner">
+    <a class="toc-chip" href="#sec-roles">一、保留角色与入口收口</a>
+    <a class="toc-chip" href="#sec-part-a">二、Part A · 教师与学员端（100% Follow PC）</a>
+    <a class="toc-chip" href="#sec-part-b">三、Part B · 管理端统一 3-Tab 架构</a>
+    <a class="toc-chip" href="#sec-matrix">四、按角色严格筛选矩阵</a>
+    <a class="toc-chip" href="#sec-boundary">五、待办 vs 消息 vs PC 展示边界</a>
+  </div>
+</nav>
+
+<main>
+
+  <section class="card" id="sec-roles">
+    <h2>一、移动端保留角色与入口收口清单</h2>
+    <div class="callout amber">
+      <strong>防误读归档说明：</strong>为避免历史演示入口造成研发或 AI 误读误改，移动端根目录仅保留以下 <strong>7 类指定角色/标杆账号入口</strong>，其余 9 个历史/非目标角色入口（督导专家、进修人员、系统运维、其余科室人员演示等）已统一移至 <code>移动端/archive/</code>。
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:90px">端别</th>
+          <th style="width:190px">角色 / 标杆账号</th>
+          <th>保留入口文件</th>
+          <th style="width:140px">账号 ID</th>
+          <th style="width:220px">角色标识 (ROLE / ROLE_KEY)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="tag teacher">教师端</span></td>
+          <td><strong>王老师</strong>（标杆）</td>
+          <td><code>移动端/teacher-tdesign.html</code>、<code>移动端/王老师.html</code></td>
+          <td><code>wang_teacher</code></td>
+          <td><code>teacher</code> / <code>teacher</code></td>
+        </tr>
+        <tr>
+          <td><span class="tag student">学员端</span></td>
+          <td><strong>王同学</strong>（儿外科）</td>
+          <td><code>移动端/student-tdesign.html</code>、<code>移动端/王同学-儿外科示例.html</code>、<code>移动端/王同学.html</code></td>
+          <td><code>wang_student</code></td>
+          <td><code>student</code> / <code>student-surgery</code></td>
+        </tr>
+        <tr>
+          <td><span class="tag student">学员端</span></td>
+          <td><strong>张明轩</strong>（儿科标杆）</td>
+          <td><code>移动端/学员-儿科示例.html</code></td>
+          <td><code>zhang_student</code></td>
+          <td><code>student</code> / <code>student-pediatrics</code></td>
+        </tr>
+        <tr>
+          <td><span class="tag admin">管理端</span></td>
+          <td><strong>院级管理员</strong></td>
+          <td><code>移动端/admin-tdesign.html</code></td>
+          <td><code>admin</code></td>
+          <td><code>admin</code> / <code>admin</code></td>
+        </tr>
+        <tr>
+          <td><span class="tag admin">管理端</span></td>
+          <td><strong>基地管理员（柴老师）</strong></td>
+          <td><code>移动端/柴老师.html</code></td>
+          <td><code>chai</code></td>
+          <td><code>admin</code> / <code>base-manager</code></td>
+        </tr>
+        <tr>
+          <td><span class="tag admin">管理端</span></td>
+          <td><strong>科室管理员（程主任/学科主任）</strong></td>
+          <td><code>移动端/department-manager-tdesign.html</code>、<code>移动端/程主任.html</code></td>
+          <td><code>cheng</code></td>
+          <td><code>admin</code> / <code>department-manager</code>（可切 <code>dept-leader</code>）</td>
+        </tr>
+        <tr>
+          <td><span class="tag admin">管理端</span></td>
+          <td><strong>技能中心管理员（谭老师）</strong></td>
+          <td><code>移动端/谭老师.html</code></td>
+          <td><code>tan</code></td>
+          <td><code>admin</code> / <code>skill-center-manager</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card" id="sec-part-a">
+    <h2>二、Part A · 教师端与学员端一致性规范（100% Follow PC）</h2>
+    <div class="callout teal">
+      <strong>核心原则：</strong>教师端与学员端以 <strong>PC 端为唯一全功能基准</strong>，在功能清单、二级页面与 Tab 结构、弹窗/抽屉操作、业务文案及数据源（SSOT）上严格与 PC 保持一致。<strong>唯一允许的移动端专属差异为「签到环节」</strong>（移动端支持扫码签到/展示二维码，PC 端以数字码/名单签到承接）。
+    </div>
+
+    <h3>1. 教师端（王老师）已校准对齐口径</h3>
+    <ul class="spec-list">
+      <li><strong>题库管理</strong>：统一命名为 <code>题库管理</code>（非“我的出题”），内部包含 <code>全院题库</code> 与 <code>我的出题</code> 双 Tab，支持新建/编辑/查看解析；教师端无 <code>试卷中心</code>。</li>
+      <li><strong>技能中心课程</strong>：顶层包含 <code>课程实施</code> 与 <code>课程开发</code> 双模式切换，与 PC 授课/开发口径一致。</li>
+      <li><strong>教学资源库</strong>：7 个导航库与 PC <code>cloud-renderer.js</code> 完全一致（最近访问、院级资源库、学科资源库、个人资源库、课程资源库、教学病例库、教学设备使用教程库），所属科室动态读取当前教师账号（王老师 → <code>消化科</code>）。</li>
+      <li><strong>委员会工作</strong>：含 <code>待复核</code>、<code>已复核</code>、<code>置信级别标准（EPA 1~3 年级）</code> 3 个 Tab。</li>
+      <li><strong>个人中心（我的）</strong>：<code>我的档案</code> 接入 <code>DossierProvider.getTeacherDossier</code> 8 大分区；<code>我的证书</code> 对齐 PC 5 本 <code>CERTS</code>（<code>FDCH</code> 编号体系）；<code>我的教师画像</code> 统一走同源组件；未读消息角标对齐 PC 为 <code>4</code>。</li>
+    </ul>
+
+    <div class="shot-grid">
+      <div class="shot-card">
+        <div class="cap">教师端首页 · 未读消息角标 4</div>
+        <div class="subcap">王老师 · 与 PC 端 SSOT 未读数对齐</div>
+        <img src="2026-12-06-对比截图/p3-teacher-home-msg4-修改后.png" alt="教师端首页">
+      </div>
+      <div class="shot-card">
+        <div class="cap">题库管理 · 全院题库 + 我的出题</div>
+        <div class="subcap">对齐 PC 端题库管理双 Tab</div>
+        <img src="2026-12-06-对比截图/p1-teacher-qbank-修改后.png" alt="教师端题库管理">
+      </div>
+      <div class="shot-card">
+        <div class="cap">技能中心课程 · 课程实施/开发切换</div>
+        <div class="subcap">内聚课程开发模式与开发任务</div>
+        <img src="2026-12-06-对比截图/p2-teacher-teaching-修改后.png" alt="技能中心课程">
+      </div>
+      <div class="shot-card">
+        <div class="cap">教学资源库 · 7 大导航库</div>
+        <div class="subcap">所属科室随账号动态切换（消化科）</div>
+        <img src="2026-12-06-对比截图/p1-teacher-resources-修改后.png" alt="教师端教学资源库">
+      </div>
+      <div class="shot-card">
+        <div class="cap">我的档案 · 8 大分区</div>
+        <div class="subcap">接入 DossierProvider 同源数据</div>
+        <img src="2026-12-06-对比截图/p0-teacher-archive-修改后.png" alt="教师端我的档案">
+      </div>
+      <div class="shot-card">
+        <div class="cap">我的证书 · 5 本 FDCH 证书</div>
+        <div class="subcap">与 PC 端 CERTS 完全一致</div>
+        <img src="2026-12-06-对比截图/p0-teacher-certs-修改后.png" alt="教师端我的证书">
+      </div>
+    </div>
+
+    <h3>2. 学员端（张明轩 / 王同学）已校准对齐口径</h3>
+    <ul class="spec-list">
+      <li><strong>我的档案</strong>：接入 <code>DossierProvider.getStudentDossier</code> 7 大分区，顶部分区导航采用两行换行全显。</li>
+      <li><strong>教学资源库</strong>：3 个导航库与 PC 一致（最近访问、学科资源库、课程资源库；隐藏院级资源库）。</li>
+      <li><strong>选课报名</strong>：<code>选课报名</code> / <code>我的报名</code> 2 个 Tab，去除硬编码假学分与先修要求。</li>
+      <li><strong>工作台与学习</strong>：补齐 <code>空间预约 / 物资借用 / 我的申请</code>，保留移动端 <code>扫码签到</code>；<code>预约训练</code> 支持月历动态切月；<code>成绩与评估记录</code> 含 3 格统计概览卡与 <code>含待开展</code> 筛选；张明轩（<code>T2503</code>）自适应学习与未读数（<code>0</code>）与 PC 完全一致。</li>
+    </ul>
+
+    <div class="shot-grid">
+      <div class="shot-card">
+        <div class="cap">学员端首页（张明轩）</div>
+        <div class="subcap">补齐空间物资入口，未读数 0 对齐 PC</div>
+        <img src="2026-12-06-对比截图/p3-student-home-修改后.png" alt="学员端首页">
+      </div>
+      <div class="shot-card">
+        <div class="cap">学员档案 · 7 分区两行全显</div>
+        <div class="subcap">接入学生档案同源数据</div>
+        <img src="2026-12-06-对比截图/p0-student-archive-修改后.png" alt="学员档案">
+      </div>
+      <div class="shot-card">
+        <div class="cap">选课报名 · 精简双 Tab</div>
+        <div class="subcap">去除假学分与多余 Tab</div>
+        <img src="2026-12-06-对比截图/p1-student-enroll-修改后.png" alt="学员选课报名">
+      </div>
+      <div class="shot-card">
+        <div class="cap">预约训练 · 月历动态切月</div>
+        <div class="subcap">与 PC 端预约排期联动</div>
+        <img src="2026-12-06-对比截图/p2-student-reserve-修改后.png" alt="学员预约训练">
+      </div>
+      <div class="shot-card">
+        <div class="cap">成绩与评估记录 · 3 格概览卡</div>
+        <div class="subcap">支持「含待开展」状态筛选</div>
+        <img src="2026-12-06-对比截图/p2-student-grades-修改后.png" alt="学员成绩与评估记录">
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="sec-part-b">
+    <h2>三、Part B · 管理端统一 3-Tab 架构规范（非教师 / 非学员端）</h2>
+    <div class="callout">
+      <strong>架构收口：</strong>院级管理员、基地管理员（柴老师）、科室管理员（程主任/学科主任）、技能中心管理员（谭老师）全部统一至单一共享脚本 <code>移动端/shared/tdesign-app.js</code>，采用完全一致的 <strong>首页 / 待办 / 我的</strong> 3-Tab 顶层结构。
+    </div>
+
+    <h3>1. 统一底部 3-Tab 结构</h3>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:120px">底部 Tab</th>
+          <th style="width:180px">页面定位</th>
+          <th>核心组成与交互</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 首页</strong></td>
+          <td>今日高优入口 + 服务大厅</td>
+          <td>① 顶部品牌/搜索 + 消息铃铛；② <strong><code>今日待办</code></strong>（原“本月待办”改名，聚焦今日紧急/截止事项）；③ <strong><code>常用服务</code></strong>（4~8 宫格，可自定义）+ <strong><code>全部服务</code></strong> 入口（点击进入二级页面展示全量服务，<strong>取消底部「工作台」Tab</strong>）。</td>
+        </tr>
+        <tr>
+          <td><strong>2. 待办</strong></td>
+          <td>全量可执行/审批中心</td>
+          <td>复用原院级管理员「事务」页框架：顶部状态 Tab（<code>全部 / 待处理 / 进行中 / 待签收 / 已完成</code>）+ 业务类型筛选芯片，<strong>按当前角色权限严格筛选</strong>，点击直达审批弹窗或业务页。</td>
+        </tr>
+        <tr>
+          <td><strong>3. 我的</strong></td>
+          <td>个人中心</td>
+          <td>复用原科室管理员「个人中心」框架并与 PC 端一致：展示账号名片、工作身份切换；已关联教师/师资身份的管理员可查看同源 <code>我的档案 / 我的证书 / 成果申报</code>，纯管理员账号展示基本信息与权限范围。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>2. 原功能模块迁移规则（功能不丢失、消除重复）</h3>
+    <ul class="spec-list">
+      <li><strong>去掉原科室工作台「待我审核」</strong>：因与新的底部 <code>待办</code> Tab 高度重合，彻底移除，所有审批统一收口至 <code>待办</code> Tab。</li>
+      <li><strong>「科室近况」迁入二级页面</strong>：原科室工作台 4 张近况卡（<code>科室轮转学员</code>、<code>科室活动</code>、<code>科室资源库</code>、<code>科室课程</code>）保留，放入首页 <code>常用服务</code> 与 <code>全部服务</code>，点击进入二级页面展示。</li>
+      <li><strong>「评估」Tab 迁入二级页面</strong>：取消原科室端底部「评估」Tab，转为首页 <code>常用服务</code> 与 <code>全部服务</code> 中的 <code>科室评估</code> 按钮，点击进入二级页面展示「评估工作台」与「科室评估任务」。</li>
+      <li><strong>「全部服务」统一为二级页面</strong>：取消原院级端底部「工作台」Tab，首页点击「全部服务」进入二级页面展示按业务分组的全部服务网格。</li>
+    </ul>
+
+    <div class="shot-grid">
+      <div class="shot-card">
+        <div class="cap">院级管理员 · 统一 3-Tab 首页</div>
+        <div class="subcap">取消冗余工作台 Tab，首页展示今日待办</div>
+        <img src="2026-12-06-对比截图/admin-3tab-院级-修改后.png" alt="院级管理员 3-Tab 首页">
+      </div>
+      <div class="shot-card">
+        <div class="cap">科室管理员 · 统一 3-Tab 首页</div>
+        <div class="subcap">「科室近况」「科室评估」进常用服务</div>
+        <img src="2026-12-06-对比截图/admin-3tab-科室-修改后.png" alt="科室管理员 3-Tab 首页">
+      </div>
+      <div class="shot-card">
+        <div class="cap">技能中心管理员 · 统一 3-Tab 首页</div>
+        <div class="subcap">空间/物资/考场服务集中入口</div>
+        <img src="2026-12-06-对比截图/admin-3tab-技能中心-修改后.png" alt="技能中心管理员 3-Tab 首页">
+      </div>
+      <div class="shot-card">
+        <div class="cap">统一「待办」Tab · 按角色过滤</div>
+        <div class="subcap">状态 Tab + 业务类型芯片 + 审批弹窗</div>
+        <img src="2026-12-06-对比截图/admin-3tab-待办-修改后.png" alt="管理端 待办 Tab">
+      </div>
+      <div class="shot-card">
+        <div class="cap">科室二级页 · 科室近况</div>
+        <div class="subcap">保留原工作台 4 张运行态势卡</div>
+        <img src="2026-12-06-对比截图/admin-3tab-科室近况-修改后.png" alt="科室近况二级页">
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="sec-matrix">
+    <h2>四、按角色严格筛选矩阵（待办 / 首页服务 / 近况与评估）</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:190px">管理员角色</th>
+          <th style="width:36%">「待办」Tab 允许的业务类型与范围</th>
+          <th>首页「常用服务 / 全部服务」核心模块</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>院级管理员</strong><br><code>admin</code></td>
+          <td>全院范围：<code>课程审核</code>（终审）、<code>表单开发</code>（二级审核）、<code>题库终审</code>、<code>师资/成果审批</code>、<code>空间/物资异常</code></td>
+          <td>全院服务：<code>课程审核</code>、<code>表单开发任务</code>、<code>题库管理</code>、<code>师资与成果</code>、<code>教学资源库</code>、<code>空间管理</code>、<code>物资管理</code>、<code>数据汇总</code></td>
+        </tr>
+        <tr>
+          <td><strong>基地管理员</strong><br><code>base-manager</code> · 柴老师</td>
+          <td>本基地（儿科基地）：<code>课程审核</code>（基地复审）、<code>轮转与出科审核</code>、<code>表单开发跟进</code>、<code>成果初审</code></td>
+          <td><code>轮转工作台</code>、<code>课程审核</code>、<code>临床教学活动</code>、<code>出科考核</code>、<code>表单开发跟进</code>、<code>题库管理</code>、<code>教学资源库</code>、<code>科室近况</code></td>
+        </tr>
+        <tr>
+          <td><strong>科室管理员</strong><br><code>department-manager</code> / <code>dept-leader</code> · 程主任</td>
+          <td>本科室（急诊科/呼吸科）：<code>教学活动初审</code>、<code>课程审核</code>（初审）、<code>题库审核</code>（初审）、<code>表单开发</code>（跟进/一级审核）、<code>里程碑审核</code></td>
+          <td><strong><code>科室近况</code></strong>（二级页 4 卡）、<strong><code>科室评估</code></strong>（二级页）、<code>临床教学活动</code>、<code>技能中心课程</code>、<code>轮转工作台</code>、<code>指导医师分配</code>、<code>出科考核</code>、<code>题库管理</code>、<code>教学资源库</code></td>
+        </tr>
+        <tr>
+          <td><strong>技能中心管理员</strong><br><code>skill-center-manager</code> · 谭老师</td>
+          <td>技能中心范围：<code>空间预约审批</code>、<code>物资借用/准备</code>、<code>物资归还签收</code>、<code>考场与排课调度</code></td>
+          <td><code>空间预约审批</code>、<code>空间管理</code>、<code>考场排课</code>、<code>物资准备</code>、<code>归还签收</code>、<code>物资管理</code>、<code>教学资源库</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card" id="sec-boundary">
+    <h2>五、「待办」vs「消息（铃铛）」vs「PC 端」展示边界</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:150px">概念</th>
+          <th style="width:180px">出现位置</th>
+          <th style="width:180px">归属与过滤</th>
+          <th>判定标准（放什么 / 不放什么）</th>
+          <th style="width:220px">流转规则</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>底部 <code>待办</code> Tab</strong></td>
+          <td>移动端管理端底部第 2 Tab</td>
+          <td><strong>按当前工作身份 + 数据范围严格过滤</strong></td>
+          <td><strong>必须需要“我”动手处理/审批的事项</strong>（通过/驳回/初审/终审/备货/签收/复核）</td>
+          <td>处理完状态流转为 <code>已完成/已通过/已驳回</code>，从 <code>待处理</code> 队列移除</td>
+        </tr>
+        <tr>
+          <td><strong>首页 <code>今日待办</code></strong></td>
+          <td>移动端首页顶部卡片</td>
+          <td>同上（当前身份）</td>
+          <td>从 <code>待办</code> 队列中截取<strong>今日到期 / 今日开课 / 加急</strong>的 Top 条目做速览直达</td>
+          <td>今日处理完后移出今日卡片</td>
+        </tr>
+        <tr>
+          <td><strong>顶部 <code>消息</code> 铃铛</strong></td>
+          <td>移动端顶部铃铛 / PC 右侧统一收件箱</td>
+          <td><strong>账户级（跨角色汇总）</strong></td>
+          <td><strong>只读通知流</strong>：结果通知（审批通过/驳回）、风险提醒（清场冲突）、互动提醒（催办）</td>
+          <td>点开/标已读仅消未读红点，历史留存</td>
+        </tr>
+        <tr>
+          <td><strong>PC 端对比</strong></td>
+          <td>PC 无独立左侧“待办”菜单，分散在工作台与各业务“待审核”Tab</td>
+          <td>同 PC 各模块权限</td>
+          <td>PC 大屏按模块分头审批；移动端因屏幕受限，将各模块待审批项聚合到底部 <code>待办</code> Tab</td>
+          <td>状态与业务口径保持与 PC 一致</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+  <button class="lightbox-close" type="button" aria-label="关闭">×</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+  document.querySelectorAll('.shot-card img').forEach(function (img) {
+    img.addEventListener('click', function () {
+      document.getElementById('lightboxImg').src = this.src;
+      document.getElementById('lightbox').classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>
