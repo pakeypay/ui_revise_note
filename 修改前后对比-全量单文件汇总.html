@@ -164,11 +164,11 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
       </div>
       <div class="m-card">
         <div class="m-label">全量修改与对比项</div>
-        <div class="m-val">120<span class="m-unit">项</span></div>
+        <div class="m-val">121<span class="m-unit">项</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">对比留痕截图总数</div>
-        <div class="m-val">427<span class="m-unit">张</span></div>
+        <div class="m-val">428<span class="m-unit">张</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">最新更新日期</div>
@@ -182,8 +182,8 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
   <div class="toolbar-inner">
     <div class="filter-group" id="dateFilters">
       <span class="filter-label">日期：</span>
-      <button class="chip active" data-date="all">全部日期 (120)</button>
-      <button class="chip" data-date="2026-12-06">2026-12-06 (最新 · 9项)</button>
+      <button class="chip active" data-date="all">全部日期 (121)</button>
+      <button class="chip" data-date="2026-12-06">2026-12-06 (最新 · 10项)</button>
       <button class="chip" data-date="2026-12-04">2026-12-04 (5项)</button>
       <button class="chip" data-date="2026-12-03">2026-12-03 (2项)</button>
       <button class="chip" data-date="2026-12-02">2026-12-02 (4项)</button>
@@ -215,12 +215,30 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
         <button class="view-btn active" id="btnSideBySide" title="左右并排对比">并排对比</button>
         <button class="view-btn" id="btnStacked" title="上下堆叠展示">单栏聚焦</button>
       </div>
-      <div class="stat-pill" id="counterPill">显示 120 / 120 项</div>
+      <div class="stat-pill" id="counterPill">显示 121 / 121 项</div>
     </div>
   </div>
 </div>
 
 <main id="mainContainer">
+
+<article class="item-card" id="2026-12-06-sec-10" data-date="2026-12-06" data-scope="PC端" data-search="题库域 &amp; 科室字典 · 补齐 3 处表单科室级联并统一分类口径为「其他」 题库管理 试卷中心 组卷组件 科室与映射管理">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-06</span>
+        <span class="badge-scope">PC端</span>
+        <span class="badge-num">#10</span>
+      </div>
+      <h2>题库域 &amp; 科室字典 · 补齐 3 处表单科室级联并统一分类口径为「其他」</h2>
+      <div class="item-meta">定位：题库管理（新建/编辑题目）、试卷中心（导入试卷）、组卷组件、科室与映射管理 · 修改文件：<code>pages/题库管理/page.js, pages/试卷中心/page.js, shared/js/compose-widget.js, shared/data/department-mapping.js</code></div>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="pane before"><h3>修改前</h3><p>1) 题库管理「新建/编辑题目 → 适用科室」、试卷中心「导入试卷 → 科室」、组卷组件「科室 / 范围」3 处仍使用旧 <code>&lt;a-optgroup&gt;</code> 分组下拉，同屏交互不统一；2) 科室字典与系统设置存在「其它」写法，与级联 5 类「其他」口径不一致。</p></div>
+    <div class="pane after"><h3>修改后</h3><p>1) 3 处全部替换为 <code>&lt;app-dept-cascader&gt;</code>，全题库域同屏交互完全一致；2) 统一将「其它」规范为「其他」，组件优先读取 <code>meta.category || meta.group</code>。</p><div class="shot-block"><div class="shot-cap">题库管理新建题目 · 适用科室级联（改后实测）</div><img src="2026-12-06-对比截图/题库域科室级联统一-修改后.png" alt="题库管理新建题目 适用科室级联（改后实测）" loading="lazy"></div></div>
+  </div>
+</article>
 
 <article class="item-card" id="2026-12-06-sec-01" data-date="2026-12-06" data-scope="PC端" data-search="公共组件 · 全站列表科室筛选器统一为「5 类一级科室级联 + 字母分组」胶囊选择器 全站列表筛选栏 shared/js/global-components.js, shared/styles/arco-overrides.css">
   <div class="item-header">

@@ -30,7 +30,7 @@
 <header>
   <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px">← 返回留痕总览（所有日期清单）</a></div>
   <h1>2026-12-06 · 修改前后对比</h1>
-  <div class="sub">共 9 组修改记录（28 张对比截图）· 科室筛选级联 + 开发任务闭环 + 双端对齐 P0~P3 + 左侧导航与顶栏字号层级重构</div>
+  <div class="sub">共 10 组修改记录（29 张对比截图）· 科室筛选级联 + 题库域3处表单级联补齐 + 开发任务闭环 + 双端对齐 P0~P3 + 左侧导航与顶栏字号层级重构</div>
 </header>
 <main>
   <section id="change-index">
@@ -47,6 +47,7 @@
         <tr><td>07</td><td><a href="#sec-07"><strong>双端对齐 P2（学员端）· 预约训练支持月份动态切换、成绩与评估记录补统计概览卡与含待开展筛选</strong></a></td><td><span class="scope-tag">移动端</span></td><td>移动端 → 学员端 → 预约训练 / 成绩与评估记录</td><td>移动端/shared/tdesign-app.js · 图文对比（4 张）</td></tr>
         <tr><td>08</td><td><a href="#sec-08"><strong>双端对齐 P3（双端 SSOT 收口）· 对齐王老师/张明轩未读消息数与默认账号口径，清理 PC/移动端历史硬编码</strong></a></td><td><span class="scope-tag">双端</span></td><td>移动端工作台 / PC 待办任务 &amp; 题库管理</td><td>移动端/shared/tdesign-app.js, pages/待办任务/page.js, pages/题库管理/page.js · 图文对比（3 张）</td></tr>
         <tr><td>09</td><td><a href="#sec-09"><strong>全站视觉基线（重点）· 左侧导航字号放大且一二三级同高同号（15px/40px），顶部工具栏字号与字重强化（18px/700）</strong></a></td><td><span class="scope-tag">PC端</span></td><td>全站 PC 角色入口与业务页（左侧导航 + 顶部工具栏）</td><td>shared/styles/sidebar.css, shared/styles/design-tokens.css · 图文对比（3 张）</td></tr>
+        <tr><td>10</td><td><a href="#sec-10"><strong>题库域 &amp; 科室字典 · 补齐 3 处表单科室级联并统一分类口径为「其他」</strong></a></td><td><span class="scope-tag">PC端</span></td><td>题库管理（新建/编辑题目）、试卷中心（导入试卷）、组卷组件、科室与映射管理</td><td>pages/题库管理/page.js, pages/试卷中心/page.js, shared/js/compose-widget.js, shared/data/department-mapping.js · 改后实测（1 张）</td></tr>
       </tbody>
     </table>
   </section>
@@ -187,6 +188,18 @@
     </div>
     <div class="pair">
       <div><strong>工作台展开态 · 一二级同高同字号 15px/40px（改后）</strong><img src="2026-12-06-对比截图/导航与顶栏字号-工作台展开-修改后.png" alt="工作台展开 一二级同高同字号 改后"></div>
+      <div></div>
+    </div>
+  </section>
+  <section id="sec-10">
+    <h2>10 · 题库域 &amp; 科室字典 · 补齐 3 处表单科室级联并统一分类口径为「其他」</h2>
+    <p><strong>定位路径</strong>：题库管理（新建/编辑题目 → 适用科室）、试卷中心（导入试卷 → 科室）、组卷组件（科室 / 范围）、科室与映射管理 / 系统设置<br><strong>修改文件</strong>：<code>pages/题库管理/page.js, pages/试卷中心/page.js, shared/js/compose-widget.js, shared/data/department-mapping.js, shared/js/department-mapping.js, pages/系统设置/page.js, pages/科室与映射管理/index.html, shared/js/global-components.js</code></p>
+    <div class="pair">
+      <div><h3>修改前</h3><p>1) 题库管理「新建/编辑题目 → 适用科室」、试卷中心「导入试卷 → 科室」、组卷组件「科室 / 范围」3 处仍使用旧 <code>&lt;a-optgroup&gt;</code> 分组下拉，与同页级联筛选交互不一致；2) 科室字典与设置页存在「其它」写法，与级联 5 类「其他」口径不统一。</p></div>
+      <div><h3>修改后</h3><p>1) 将上述 3 处全部替换为 <code>&lt;app-dept-cascader&gt;</code>（<code>:allow-clear="false"</code>），全题库域同屏交互完全一致；2) 将科室字典及系统设置/映射管理中的「其它」统一规范为「其他」，并在组件中优先读取 <code>meta.category || meta.group</code>。</p></div>
+    </div>
+    <div class="pair">
+      <div><strong>题库管理新建题目 · 适用科室级联（改后实测）</strong><img src="2026-12-06-对比截图/题库域科室级联统一-修改后.png" alt="题库管理新建题目 适用科室级联 修改后"></div>
       <div></div>
     </div>
   </section>
