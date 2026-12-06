@@ -164,11 +164,11 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
       </div>
       <div class="m-card">
         <div class="m-label">全量修改与对比项</div>
-        <div class="m-val">124<span class="m-unit">项</span></div>
+        <div class="m-val">125<span class="m-unit">项</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">对比留痕截图总数</div>
-        <div class="m-val">439<span class="m-unit">张</span></div>
+        <div class="m-val">441<span class="m-unit">张</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">最新更新日期</div>
@@ -182,8 +182,8 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
   <div class="toolbar-inner">
     <div class="filter-group" id="dateFilters">
       <span class="filter-label">日期：</span>
-      <button class="chip active" data-date="all">全部日期 (124)</button>
-      <button class="chip" data-date="2026-12-06">2026-12-06 (最新 · 13项)</button>
+      <button class="chip active" data-date="all">全部日期 (125)</button>
+      <button class="chip" data-date="2026-12-06">2026-12-06 (最新 · 14项)</button>
       <button class="chip" data-date="2026-12-04">2026-12-04 (5项)</button>
       <button class="chip" data-date="2026-12-03">2026-12-03 (2项)</button>
       <button class="chip" data-date="2026-12-02">2026-12-02 (4项)</button>
@@ -215,12 +215,29 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
         <button class="view-btn active" id="btnSideBySide" title="左右并排对比">并排对比</button>
         <button class="view-btn" id="btnStacked" title="上下堆叠展示">单栏聚焦</button>
       </div>
-      <div class="stat-pill" id="counterPill">显示 124 / 124 项</div>
+      <div class="stat-pill" id="counterPill">显示 125 / 125 项</div>
     </div>
   </div>
 </div>
 
 <main id="mainContainer">
+
+<article class="item-card" id="2026-12-06-sec-14" data-date="2026-12-06" data-scope="PC端" data-search="顶部工具栏 课程开发编辑器 课程审核 新建课程优化 分隔线 border-bottom app-page-toolbar">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-06</span>
+        <span class="badge-scope">PC端</span>
+      </div>
+      <h2>顶部工具栏 · 去掉课程开发编辑器、新建课程及课程审核详情页顶栏底部分隔线与阴影，融入浅灰画布</h2>
+      <div class="item-meta">定位：PC 端 → 技能中心课程（开发编辑器）/ 新建课程优化 / 课程开发 / 课程审核 · 修改文件：<code>shared/styles/course-dev.css, pages/新建课程优化/page.css, pages/课程开发/page.css, pages/课程审核/page.css</code></div>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="pane before"><h3>修改前</h3><p>课程开发编辑器与审核详情页顶部工具栏保留了 <code>1px solid #e5e6eb</code> 底部分隔线与阴影，与下方白色内容卡片形成“双线夹窄灰缝”。</p><div class="shot-block"><div class="shot-cap">课程开发编辑器（修改前：顶栏带 1px 底部分隔线）</div><img src="2026-12-06-对比截图/课程编辑器顶栏-修改前.jpg" alt="课程编辑器顶栏 修改前" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>统一移除课程开发编辑器、新建课程优化、课程开发与课程审核页顶栏 <code>border-bottom</code> 与 <code>box-shadow</code>，背景统一为 <code>#f7f8fa</code> 浅灰画布。</p><div class="shot-block"><div class="shot-cap">课程开发编辑器（修改后：顶栏融入 #f7f8fa 浅灰画布，无分隔线）</div><img src="2026-12-06-对比截图/课程编辑器顶栏-修改后.png" alt="课程编辑器顶栏 修改后" loading="lazy"></div></div>
+  </div>
+</article>
 
 <article class="item-card" id="2026-12-06-sec-13" data-date="2026-12-06" data-scope="PC端" data-search="教学日历 全院 科室日程 只看全院 clinical-calendar.js">
   <div class="item-header">
