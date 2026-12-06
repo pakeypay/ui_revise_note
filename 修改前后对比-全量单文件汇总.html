@@ -164,11 +164,11 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
       </div>
       <div class="m-card">
         <div class="m-label">全量修改与对比项</div>
-        <div class="m-val">118<span class="m-unit">项</span></div>
+        <div class="m-val">119<span class="m-unit">项</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">对比留痕截图总数</div>
-        <div class="m-val">421<span class="m-unit">张</span></div>
+        <div class="m-val">424<span class="m-unit">张</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">最新更新日期</div>
@@ -182,8 +182,8 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
   <div class="toolbar-inner">
     <div class="filter-group" id="dateFilters">
       <span class="filter-label">日期：</span>
-      <button class="chip active" data-date="all">全部日期 (118)</button>
-      <button class="chip" data-date="2026-12-06">2026-12-06 (最新 · 7项)</button>
+      <button class="chip active" data-date="all">全部日期 (119)</button>
+      <button class="chip" data-date="2026-12-06">2026-12-06 (最新 · 8项)</button>
       <button class="chip" data-date="2026-12-04">2026-12-04 (5项)</button>
       <button class="chip" data-date="2026-12-03">2026-12-03 (2项)</button>
       <button class="chip" data-date="2026-12-02">2026-12-02 (4项)</button>
@@ -215,7 +215,7 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
         <button class="view-btn active" id="btnSideBySide" title="左右并排对比">并排对比</button>
         <button class="view-btn" id="btnStacked" title="上下堆叠展示">单栏聚焦</button>
       </div>
-      <div class="stat-pill" id="counterPill">显示 118 / 118 项</div>
+      <div class="stat-pill" id="counterPill">显示 119 / 119 项</div>
     </div>
   </div>
 </div>
@@ -345,6 +345,24 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
   <div class="compare-grid">
     <div class="pane before"><h3>修改前</h3><p>1) 预约训练日历写死「2026年 5月」无法切月；2) 成绩与评估记录仅有阶段胶囊，缺统计概览卡与待开展筛选。</p><div class="shot-block"><div class="shot-cap">预约训练（改前：写死 2026年 5月）</div><img src="2026-12-06-对比截图/p2-student-reserve-修改前.png" alt="预约训练（改前）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">成绩与评估记录（改前）</div><img src="2026-12-06-对比截图/p2-student-grades-修改前.png" alt="成绩与评估记录（改前）" loading="lazy"></div></div>
     <div class="pane after"><h3>修改后</h3><p>1) 预约训练日历支持上下月动态切换；2) 成绩与评估记录顶部新增 3 格统计概览卡与「含待开展 / 仅已出结果」切换。</p><div class="shot-block"><div class="shot-cap">预约训练（改后：支持切至 2026年 6月）</div><img src="2026-12-06-对比截图/p2-student-reserve-修改后.png" alt="预约训练（改后）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">成绩与评估记录（改后：统计概览卡）</div><img src="2026-12-06-对比截图/p2-student-grades-修改后.png" alt="成绩与评估记录（改后）" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-06-sec-08" data-date="2026-12-06" data-scope="双端" data-search="双端对齐 P3 SSOT 王老师 张明轩 未读消息 硬编码">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-06</span>
+        <span class="badge-scope">双端</span>
+        <span class="badge-num">#08</span>
+      </div>
+      <h2>双端对齐 P3（SSOT 收口）· 对齐王老师/张明轩未读消息数与账号口径，清理历史硬编码</h2>
+      <div class="item-meta">定位：移动端首页 / PC 待办任务 / PC 题库管理 · 修改文件：<code>移动端/shared/tdesign-app.js, pages/待办任务/page.js, pages/题库管理/page.js</code></div>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="pane before"><h3>修改前</h3><p>1) 移动端教师未读角标 5 且兜底刘国强，学员张明轩未读角标 5 且兜底王同学；2) PC 端硬编码张老师/呼吸综合科。</p><div class="shot-block"><div class="shot-cap">学员端张明轩首页（改前：未读角标 5）</div><img src="2026-12-06-对比截图/p3-student-home-修改前.png" alt="学员首页（改前）" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>1) 移动端王老师未读角标对齐 PC 为 4，张明轩未读角标对齐 PC 为 0；2) PC 端动态读取 AccountHub 当前账号姓名与科室。</p><div class="shot-block"><div class="shot-cap">学员端张明轩首页（改后：未读角标 0）</div><img src="2026-12-06-对比截图/p3-student-home-修改后.png" alt="学员首页（改后）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">教师端王老师首页（改后：未读角标 4）</div><img src="2026-12-06-对比截图/p3-teacher-home-msg4-修改后.png" alt="教师首页（改后）" loading="lazy"></div></div>
   </div>
 </article>
 

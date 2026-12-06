@@ -30,7 +30,7 @@
 <header>
   <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px">← 返回留痕总览（所有日期清单）</a></div>
   <h1>2026-12-06 · 修改前后对比</h1>
-  <div class="sub">共 7 组修改记录（22 张对比截图）· 科室筛选级联 + 开发任务闭环 + 移动端对齐 PC（P0/P1/P2）</div>
+  <div class="sub">共 8 组修改记录（25 张对比截图）· 科室筛选级联 + 开发任务闭环 + 移动端对齐 PC（P0/P1/P2/P3 全部落地）</div>
 </header>
 <main>
   <section id="change-index">
@@ -45,6 +45,7 @@
         <tr><td>05</td><td><a href="#sec-05"><strong>双端对齐 P1（学员端）· 选课报名去假学分与多余Tab、工作台补齐空间物资、资源库补「最近访问」、修复张明轩串账号</strong></a></td><td><span class="scope-tag">移动端</span></td><td>移动端 → 学员端（张明轩）→ 选课报名 / 自适应学习 / 工作台 / 资源库</td><td>移动端/shared/tdesign-app.js, 移动端/学员-儿科示例.html · 图文对比（2 张）</td></tr>
         <tr><td>06</td><td><a href="#sec-06"><strong>双端对齐 P2（教师端）· 技能中心课程内聚课程开发切换、委员会补「置信级别标准」Tab、清理废弃画像分支</strong></a></td><td><span class="scope-tag">移动端</span></td><td>移动端 → 教师端 → 我的授课 / 委员会工作 / 我的教师画像</td><td>移动端/shared/tdesign-app.js · 图文对比（2 张）</td></tr>
         <tr><td>07</td><td><a href="#sec-07"><strong>双端对齐 P2（学员端）· 预约训练支持月份动态切换、成绩与评估记录补统计概览卡与含待开展筛选</strong></a></td><td><span class="scope-tag">移动端</span></td><td>移动端 → 学员端 → 预约训练 / 成绩与评估记录</td><td>移动端/shared/tdesign-app.js · 图文对比（4 张）</td></tr>
+        <tr><td>08</td><td><a href="#sec-08"><strong>双端对齐 P3（双端 SSOT 收口）· 对齐王老师/张明轩未读消息数与默认账号口径，清理 PC/移动端历史硬编码</strong></a></td><td><span class="scope-tag">双端</span></td><td>移动端工作台 / PC 待办任务 &amp; 题库管理</td><td>移动端/shared/tdesign-app.js, pages/待办任务/page.js, pages/题库管理/page.js · 图文对比（3 张）</td></tr>
       </tbody>
     </table>
   </section>
@@ -154,6 +155,22 @@
     <div class="pair">
       <div><strong>成绩与评估记录（改前：无统计概览卡）</strong><img src="2026-12-06-对比截图/p2-student-grades-修改前.png" alt="成绩与评估记录 改前"></div>
       <div><strong>成绩与评估记录（改后：3格统计卡 + 含待开展筛选）</strong><img src="2026-12-06-对比截图/p2-student-grades-修改后.png" alt="成绩与评估记录 改后"></div>
+    </div>
+  </section>
+  <section id="sec-08">
+    <h2>08 · 双端对齐 P3（双端 SSOT 收口）· 对齐王老师/张明轩未读消息数与默认账号口径，清理历史硬编码</h2>
+    <p><strong>定位路径</strong>：移动端首页 / PC 待办任务 / PC 题库管理<br><strong>修改文件</strong>：<code>移动端/shared/tdesign-app.js</code>, <code>pages/待办任务/page.js</code>, <code>pages/题库管理/page.js</code></p>
+    <div class="pair">
+      <div><h3>修改前</h3><p>1) 移动端教师端未读角标为 5 且兜底姓名写死刘国强，学员端张明轩未读角标为 5 且兜底姓名写死王同学；2) PC 端「待办任务」与「题库管理」硬编码「张老师 / 呼吸综合科」。</p></div>
+      <div><h3>修改后</h3><p>1) 移动端王老师未读角标对齐 PC 为 4、兜底改为王老师/消化科，张明轩未读角标对齐 PC 为 0、兜底改为张明轩/儿科/2025级；2) PC 端动态读取 AccountHub 当前账号姓名与科室。</p></div>
+    </div>
+    <div class="pair">
+      <div><strong>学员端张明轩首页（改前：未读角标 5）</strong><img src="2026-12-06-对比截图/p3-student-home-修改前.png" alt="学员首页 改前"></div>
+      <div><strong>学员端张明轩首页（改后：未读角标 0，对齐 PC）</strong><img src="2026-12-06-对比截图/p3-student-home-修改后.png" alt="学员首页 改后"></div>
+    </div>
+    <div class="pair">
+      <div><strong>教师端王老师首页（改后：未读角标 4，对齐 PC）</strong><img src="2026-12-06-对比截图/p3-teacher-home-msg4-修改后.png" alt="教师首页 改后"></div>
+      <div></div>
     </div>
   </section>
 </main>
