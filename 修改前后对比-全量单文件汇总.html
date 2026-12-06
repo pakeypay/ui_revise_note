@@ -234,9 +234,27 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
       <div class="item-meta">定位：课程开发/审核/池/实施/统计、教学活动、题库/试卷/病例、排课与计划、线上课程（20 个文件 43 处） · 修改文件：<code>shared/js/global-components.js, shared/styles/arco-overrides.css</code> 及各业务模块</div>
     </div>
   </div>
-  <div class="compare-grid">
-    <div class="pane before"><h3>修改前</h3><p>1) 全站「授课对象/适用对象」存在平铺 <code>&lt;a-select&gt;</code>、原生 <code>&lt;select&gt;</code>、<code>&lt;a-cascader&gt;</code> 与自定义 <code>&lt;audience-select&gt;</code> 多种不统一形态；2) 未区分「内容/规则资产态」与「开班/排课名单态」的二级数据源口径。</p></div>
-    <div class="pane after"><h3>修改后</h3><p>1) 抽离全局 <code>&lt;app-audience-cascader&gt;</code>，筛选栏为 36px 单选胶囊，新建/编辑表单支持 <code>:multiple="true"</code> 级联多选（含「全员通用」与组内「全体」）；<br>2) 按业务状态双态分流：<code>mode="stage"</code>（课程开发/审核/池标签、题库/试卷/病例、计划模板）住院医师二级显示<strong>培训阶段</strong>（一年级/二年级/三年级/全体）；<code>mode="cohort"</code>（课程池发起开班、课程实施、统计、我的授课、排课面向学员群体）住院医师二级显示<strong>入培批次</strong>（2026级（一年级）/ 2025级（二年级）/ 2024级（三年级）/ 全体），累计替换 20 个文件 43 处。</p><div class="shot-block"><div class="shot-cap">题库管理新建题目 · 适用对象级联多选（改后实测）</div><img src="2026-12-06-对比截图/授课对象级联-表单多选-修改后.png" alt="题库管理新建题目 适用对象级联多选（改后实测）" loading="lazy"></div></div>
+  <div class="item-body">
+    <div class="pair-grid">
+      <div class="pair-col">
+        <div class="col-header"><span class="tag-badge before">修改前</span></div>
+        <ul class="desc-list">
+          <li>全站「授课对象/适用对象」存在平铺 <code>&lt;a-select&gt;</code>、原生 <code>&lt;select&gt;</code>、<code>&lt;a-cascader&gt;</code> 与自定义 <code>&lt;audience-select&gt;</code> 多种不统一形态，文案混用「住培一年级 / 住培医师·三年级 / 住培生」。</li>
+          <li>未区分「内容/规则资产态」与「开班/排课名单态」的二级数据源口径。</li>
+        </ul>
+      </div>
+      <div class="pair-col">
+        <div class="col-header"><span class="tag-badge after">修改后</span></div>
+        <ul class="desc-list">
+          <li>抽离全局 <code>&lt;app-audience-cascader&gt;</code>，筛选栏为 36px 单选胶囊，新建/编辑表单支持 <code>:multiple="true"</code> 级联多选（含「全员通用」与组内「全体」）。</li>
+          <li>按业务状态双态分流：<code>mode="stage"</code>（课程开发/审核/池标签、题库/试卷/病例、计划模板）住院医师二级显示<strong>培训阶段</strong>（一年级/二年级/三年级/全体）；<code>mode="cohort"</code>（课程池发起开班、课程实施、统计、我的授课、排课面向学员群体）住院医师二级显示<strong>入培批次</strong>（2026级（一年级）/ 2025级（二年级）/ 2024级（三年级）/ 全体），累计替换 20 个文件 43 处。</li>
+        </ul>
+        <div class="img-wrap">
+          <img src="2026-12-06-对比截图/授课对象级联-表单多选-修改后.png" alt="题库管理新建题目 适用对象级联多选（改后实测）" loading="lazy">
+          <div class="img-caption"><span>题库管理新建题目 · 适用对象级联多选（改后实测）</span><span>点击查看大图</span></div>
+        </div>
+      </div>
+    </div>
   </div>
 </article>
 
@@ -269,9 +287,27 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
       <div class="item-meta">定位：题库管理（新建/编辑题目）、试卷中心（导入试卷）、组卷组件、科室与映射管理 · 修改文件：<code>pages/题库管理/page.js, pages/试卷中心/page.js, shared/js/compose-widget.js, shared/data/department-mapping.js</code></div>
     </div>
   </div>
-  <div class="compare-grid">
-    <div class="pane before"><h3>修改前</h3><p>1) 题库管理「新建/编辑题目 → 适用科室」、试卷中心「导入试卷 → 科室」、组卷组件「科室 / 范围」3 处仍使用旧 <code>&lt;a-optgroup&gt;</code> 分组下拉，同屏交互不统一；2) 科室字典与系统设置存在「其它」写法，与级联 5 类「其他」口径不一致。</p></div>
-    <div class="pane after"><h3>修改后</h3><p>1) 3 处全部替换为 <code>&lt;app-dept-cascader&gt;</code>，全题库域同屏交互完全一致；2) 统一将「其它」规范为「其他」，组件优先读取 <code>meta.category || meta.group</code>。</p><div class="shot-block"><div class="shot-cap">题库管理新建题目 · 适用科室级联（改后实测）</div><img src="2026-12-06-对比截图/题库域科室级联统一-修改后.png" alt="题库管理新建题目 适用科室级联（改后实测）" loading="lazy"></div></div>
+  <div class="item-body">
+    <div class="pair-grid">
+      <div class="pair-col">
+        <div class="col-header"><span class="tag-badge before">修改前</span></div>
+        <ul class="desc-list">
+          <li>题库管理「新建/编辑题目 → 适用科室」、试卷中心「导入试卷 → 科室」、组卷组件「科室 / 范围」3 处仍使用旧 <code>&lt;a-optgroup&gt;</code> 分组下拉，同屏交互不统一。</li>
+          <li>科室字典与系统设置存在「其它」写法，与级联 5 类「其他」口径不一致。</li>
+        </ul>
+      </div>
+      <div class="pair-col">
+        <div class="col-header"><span class="tag-badge after">修改后</span></div>
+        <ul class="desc-list">
+          <li>3 处全部替换为 <code>&lt;app-dept-cascader&gt;</code>，全题库域同屏交互完全一致。</li>
+          <li>统一将「其它」规范为「其他」，组件优先读取 <code>meta.category || meta.group</code>。</li>
+        </ul>
+        <div class="img-wrap">
+          <img src="2026-12-06-对比截图/题库域科室级联统一-修改后.png" alt="题库管理新建题目 适用科室级联（改后实测）" loading="lazy">
+          <div class="img-caption"><span>题库管理新建题目 · 适用科室级联（改后实测）</span><span>点击查看大图</span></div>
+        </div>
+      </div>
+    </div>
   </div>
 </article>
 
@@ -287,9 +323,31 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
       <div class="item-meta">定位：全站列表筛选栏（课程审核 / 课程池 / 教学活动 / 物资 / 空间 / 师资 / 题库 / 轮转 / 督导 / 评估等） · 修改文件：<code>shared/js/global-components.js, shared/styles/arco-overrides.css</code> 及各业务列表页</div>
     </div>
   </div>
-  <div class="compare-grid">
-    <div class="pane before"><h3>修改前</h3><p>1) 全站科室下拉在样式（胶囊 / 方角 / 原生 select）、宽度、清空方式与搜索能力上不统一；2) 46 个科室为扁平长列表，无一级科室分类也无字母分组，查找效率低。</p><div class="shot-block"><div class="shot-cap">列表科室筛选下拉（改前）</div><img src="2026-12-06-对比截图/科室筛选级联-修改前.png" alt="列表科室筛选下拉（改前）" loading="lazy"></div></div>
-    <div class="pane after"><h3>修改后</h3><p>1) 抽离全局公共组件 <code>&lt;app-dept-cascader&gt;</code> 与统一样式 <code>.app-dept-cascader</code>（36px 胶囊），一次性替换全站列表筛选栏科室下拉；2) 一级按后台配置 <code>全部科室 / 内科 / 外科 / 医技科室 / 其他</code> 5 类一级科室级联，悬停或选中「全部科室」右侧同样展示全量科室；3) 面板高度翻倍至 400px，右侧按拼音首字母分组展示并支持中文/拼音首字母搜索。</p><div class="shot-block"><div class="shot-cap">列表科室一级分类级联（改后）</div><img src="2026-12-06-对比截图/科室筛选级联-修改后.png" alt="列表科室一级分类级联（改后）" loading="lazy"></div></div>
+  <div class="item-body">
+    <div class="pair-grid">
+      <div class="pair-col">
+        <div class="col-header"><span class="tag-badge before">修改前</span></div>
+        <ul class="desc-list">
+          <li>全站科室下拉在样式（胶囊 / 方角 / 原生 select）、宽度、清空方式与搜索能力上不统一。</li>
+          <li>46 个科室为扁平长列表，无一级科室分类也无字母分组，查找效率低。</li>
+        </ul>
+        <div class="img-wrap">
+          <img src="2026-12-06-对比截图/科室筛选级联-修改前.png" alt="列表科室筛选下拉（改前）" loading="lazy">
+          <div class="img-caption"><span>列表科室筛选下拉（改前）</span><span>点击查看大图</span></div>
+        </div>
+      </div>
+      <div class="pair-col">
+        <div class="col-header"><span class="tag-badge after">修改后</span></div>
+        <ul class="desc-list">
+          <li>抽离全局公共组件 <code>&lt;app-dept-cascader&gt;</code> 与统一样式 <code>.app-dept-cascader</code>（36px 胶囊），一次性替换全站列表筛选栏科室下拉。</li>
+          <li>一级按后台配置 <code>全部科室 / 内科 / 外科 / 医技科室 / 其他</code> 5 类一级科室级联，悬停或选中「全部科室」右侧同样展示全量科室；面板高度 400px，右侧按拼音首字母分组并支持中文/拼音首字母搜索。</li>
+        </ul>
+        <div class="img-wrap">
+          <img src="2026-12-06-对比截图/科室筛选级联-修改后.png" alt="列表科室一级分类级联（改后）" loading="lazy">
+          <div class="img-caption"><span>列表科室一级分类级联（改后）</span><span>点击查看大图</span></div>
+        </div>
+      </div>
+    </div>
   </div>
 </article>
 
