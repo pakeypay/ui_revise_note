@@ -30,7 +30,7 @@
 <header>
   <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px">← 返回留痕总览（所有日期清单）</a></div>
   <h1>2026-12-06 · 修改前后对比</h1>
-  <div class="sub">共 1 组修改记录（2 张对比截图）· 全站列表科室筛选统一为「5 类一级科室级联 + 列表内字母分组」公共组件</div>
+  <div class="sub">共 2 组修改记录（7 张对比截图）· 科室筛选级联公共组件 + 课程开发任务查看/同意/拒绝/搜索筛选闭环</div>
 </header>
 <main>
   <section id="change-index">
@@ -39,6 +39,7 @@
       <thead><tr><th style="width:56px">序号</th><th style="width:36%">模块与改动主题</th><th style="width:72px">端别</th><th style="width:26%">定位路径</th><th>涉及文件与截图</th></tr></thead>
       <tbody>
         <tr><td>01</td><td><a href="#sec-01"><strong>公共组件 · 全站列表科室筛选器统一为「5 类一级科室级联 + 字母分组」胶囊选择器</strong></a></td><td><span class="scope-tag">PC端</span></td><td>全站列表筛选栏（课程审核 / 课程池 / 教学活动 / 物资 / 空间 / 师资 / 题库 / 轮转 / 督导 / 评估等）</td><td>shared/js/global-components.js, shared/styles/arco-overrides.css 及 40+ 列表页 · 图文对比（2 张）</td></tr>
+        <tr><td>02</td><td><a href="#sec-02"><strong>课程开发任务 · 列表搜索/状态筛选、二级详情抽屉及同意（新建课程）/拒绝（理由弹窗）全闭环</strong></a></td><td><span class="scope-tag">PC端</span></td><td>管理端/教师端 → 技能中心课程 / 线上课程 / 临床教学活动开发 → 开发任务抽屉</td><td>shared/data/course-dev-tasks.js, pages/技能中心课程/views/development.js, pages/在线课程/page.js, pages/临床教学活动开发/page.js · 图文对比（5 张）</td></tr>
       </tbody>
     </table>
   </section>
@@ -52,6 +53,26 @@
     <div class="pair">
       <div><strong>列表科室筛选下拉（改前）</strong><img src="2026-12-06-对比截图/科室筛选级联-修改前.png" alt="列表科室筛选下拉 修改前"></div>
       <div><strong>列表科室一级分类级联（改后）</strong><img src="2026-12-06-对比截图/科室筛选级联-修改后.png" alt="列表科室一级分类级联 修改后"></div>
+    </div>
+  </section>
+  <section id="sec-02">
+    <h2>02 · 课程开发任务 · 列表搜索/状态筛选、二级详情抽屉及同意（新建课程）/拒绝（理由弹窗）全闭环</h2>
+    <p><strong>定位路径</strong>：技能中心课程 / 线上课程 / 临床教学活动开发 → 顶部工具栏「开发任务」按钮<br><strong>修改文件</strong>：<code>shared/data/course-dev-tasks.js</code>, <code>pages/技能中心课程/views/development.js</code>, <code>pages/在线课程/page.js</code>, <code>pages/临床教学活动开发/page.js</code>, <code>pages/课程蓝图/page.js</code></p>
+    <div class="pair">
+      <div><h3>修改前</h3><p>1) 管理员端进入任务抽屉无操作按钮，仅教师/科室端可见简化版「接收/提交审核」；2) 缺乏关键词搜索与状态筛选；3) 无二级任务详情抽屉，无「拒绝（填写理由）」模态框与「同意并新建课程」确认弹窗；4) 已同意任务无法直接「查看课程」。</p></div>
+      <div><h3>修改后</h3><p>1) 课程开发老师与管理员老师均可操作；列表顶部新增关键词搜索与状态下拉筛选（含各状态数量）；2) 待接收任务展示「查看任务 / 拒绝 / 同意」，已同意任务展示「查看任务 / 查看课程」，已拒绝任务展示拒绝理由；3) 点击「查看任务」弹出二级详情抽屉展示完整信息；4) 「拒绝」弹窗强制填写理由并转为已拒绝；「同意」弹窗确认后自动创建并进入课程编辑页。</p></div>
+    </div>
+    <div class="pair">
+      <div><strong>开发任务抽屉（改前）</strong><img src="2026-12-06-对比截图/课程开发任务-修改前.jpg" alt="开发任务抽屉 修改前"></div>
+      <div><strong>任务列表搜索筛选与分状态操作（改后）</strong><img src="2026-12-06-对比截图/课程开发任务-列表与筛选-修改后.png" alt="任务列表搜索筛选与分状态操作 修改后"></div>
+    </div>
+    <div class="pair">
+      <div><strong>二级抽屉：任务详情与操作（改后）</strong><img src="2026-12-06-对比截图/课程开发任务-二级详情抽屉-修改后.png" alt="二级抽屉 任务详情 修改后"></div>
+      <div><strong>拒绝任务模态弹窗（必填拒绝理由 · 改后）</strong><img src="2026-12-06-对比截图/课程开发任务-拒绝理由弹窗-修改后.png" alt="拒绝任务模态弹窗 修改后"></div>
+    </div>
+    <div class="pair">
+      <div><strong>同意任务并新建课程模态弹窗（改后）</strong><img src="2026-12-06-对比截图/课程开发任务-同意新建课程弹窗-修改后.png" alt="同意任务并新建课程模态弹窗 修改后"></div>
+      <div></div>
     </div>
   </section>
 </main>

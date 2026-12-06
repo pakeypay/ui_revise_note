@@ -164,11 +164,11 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
       </div>
       <div class="m-card">
         <div class="m-label">全量修改与对比项</div>
-        <div class="m-val">112<span class="m-unit">项</span></div>
+        <div class="m-val">113<span class="m-unit">项</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">对比留痕截图总数</div>
-        <div class="m-val">399<span class="m-unit">张</span></div>
+        <div class="m-val">404<span class="m-unit">张</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">最新更新日期</div>
@@ -182,8 +182,8 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
   <div class="toolbar-inner">
     <div class="filter-group" id="dateFilters">
       <span class="filter-label">日期：</span>
-      <button class="chip active" data-date="all">全部日期 (112)</button>
-      <button class="chip" data-date="2026-12-06">2026-12-06 (最新 · 1项)</button>
+      <button class="chip active" data-date="all">全部日期 (113)</button>
+      <button class="chip" data-date="2026-12-06">2026-12-06 (最新 · 2项)</button>
       <button class="chip" data-date="2026-12-04">2026-12-04 (5项)</button>
       <button class="chip" data-date="2026-12-03">2026-12-03 (2项)</button>
       <button class="chip" data-date="2026-12-02">2026-12-02 (4项)</button>
@@ -215,7 +215,7 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
         <button class="view-btn active" id="btnSideBySide" title="左右并排对比">并排对比</button>
         <button class="view-btn" id="btnStacked" title="上下堆叠展示">单栏聚焦</button>
       </div>
-      <div class="stat-pill" id="counterPill">显示 112 / 112 项</div>
+      <div class="stat-pill" id="counterPill">显示 113 / 113 项</div>
     </div>
   </div>
 </div>
@@ -237,6 +237,24 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
   <div class="compare-grid">
     <div class="pane before"><h3>修改前</h3><p>1) 全站科室下拉在样式（胶囊 / 方角 / 原生 select）、宽度、清空方式与搜索能力上不统一；2) 46 个科室为扁平长列表，无一级科室分类也无字母分组，查找效率低。</p><div class="shot-block"><div class="shot-cap">列表科室筛选下拉（改前）</div><img src="2026-12-06-对比截图/科室筛选级联-修改前.png" alt="列表科室筛选下拉（改前）" loading="lazy"></div></div>
     <div class="pane after"><h3>修改后</h3><p>1) 抽离全局公共组件 <code>&lt;app-dept-cascader&gt;</code> 与统一样式 <code>.app-dept-cascader</code>（36px 胶囊），一次性替换全站列表筛选栏科室下拉；2) 一级按后台配置 <code>全部科室 / 内科 / 外科 / 医技科室 / 其他</code> 5 类一级科室级联，悬停或选中「全部科室」右侧同样展示全量科室；3) 面板高度翻倍至 400px，右侧按拼音首字母分组展示并支持中文/拼音首字母搜索。</p><div class="shot-block"><div class="shot-cap">列表科室一级分类级联（改后）</div><img src="2026-12-06-对比截图/科室筛选级联-修改后.png" alt="列表科室一级分类级联（改后）" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-06-sec-02" data-date="2026-12-06" data-scope="PC端" data-search="课程开发任务 查看任务 同意 拒绝 新建课程 搜索 状态筛选 二级抽屉 技能中心课程 线上课程 临床教学活动">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-06</span>
+        <span class="badge-scope">PC端</span>
+        <span class="badge-num">#02</span>
+      </div>
+      <h2>课程开发任务 · 列表搜索/状态筛选、二级详情抽屉及同意（新建课程）/拒绝（理由弹窗）全闭环</h2>
+      <div class="item-meta">定位：技能中心课程 / 线上课程 / 临床教学活动开发 → 开发任务抽屉 · 修改文件：<code>shared/data/course-dev-tasks.js, pages/技能中心课程/views/development.js, pages/在线课程/page.js, pages/临床教学活动开发/page.js, pages/课程蓝图/page.js</code></div>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="pane before"><h3>修改前</h3><p>1) 管理员端进入任务抽屉无操作按钮，仅教师/科室端可见简化版「接收/提交审核」；2) 缺乏关键词搜索与状态筛选；3) 无二级任务详情抽屉，无「拒绝（填写理由）」模态框与「同意并新建课程」确认弹窗；4) 已同意任务无法直接「查看课程」。</p><div class="shot-block"><div class="shot-cap">开发任务抽屉（改前）</div><img src="2026-12-06-对比截图/课程开发任务-修改前.jpg" alt="开发任务抽屉（改前）" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>1) 课程开发老师与管理员老师均可操作；列表顶部新增关键词搜索与状态下拉筛选；2) 待接收展示「查看任务 / 拒绝 / 同意」，已同意展示「查看任务 / 查看课程」；3) 点击「查看任务」弹出二级详情抽屉；4) 「拒绝」弹窗必填理由；「同意」弹窗确认后自动创建并进入课程编辑页。</p><div class="shot-block"><div class="shot-cap">任务列表搜索筛选与分状态操作（改后）</div><img src="2026-12-06-对比截图/课程开发任务-列表与筛选-修改后.png" alt="任务列表搜索筛选与分状态操作（改后）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">二级抽屉：任务详情与操作（改后）</div><img src="2026-12-06-对比截图/课程开发任务-二级详情抽屉-修改后.png" alt="二级抽屉：任务详情与操作（改后）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">拒绝任务模态弹窗（必填拒绝理由 · 改后）</div><img src="2026-12-06-对比截图/课程开发任务-拒绝理由弹窗-修改后.png" alt="拒绝任务模态弹窗（改后）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">同意任务并新建课程模态弹窗（改后）</div><img src="2026-12-06-对比截图/课程开发任务-同意新建课程弹窗-修改后.png" alt="同意任务并新建课程模态弹窗（改后）" loading="lazy"></div></div>
   </div>
 </article>
 
