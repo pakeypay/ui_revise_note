@@ -164,11 +164,11 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
       </div>
       <div class="m-card">
         <div class="m-label">全量修改与对比项</div>
-        <div class="m-val">121<span class="m-unit">项</span></div>
+        <div class="m-val">122<span class="m-unit">项</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">对比留痕截图总数</div>
-        <div class="m-val">428<span class="m-unit">张</span></div>
+        <div class="m-val">436<span class="m-unit">张</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">最新更新日期</div>
@@ -182,8 +182,8 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
   <div class="toolbar-inner">
     <div class="filter-group" id="dateFilters">
       <span class="filter-label">日期：</span>
-      <button class="chip active" data-date="all">全部日期 (121)</button>
-      <button class="chip" data-date="2026-12-06">2026-12-06 (最新 · 10项)</button>
+      <button class="chip active" data-date="all">全部日期 (122)</button>
+      <button class="chip" data-date="2026-12-06">2026-12-06 (最新 · 11项)</button>
       <button class="chip" data-date="2026-12-04">2026-12-04 (5项)</button>
       <button class="chip" data-date="2026-12-03">2026-12-03 (2项)</button>
       <button class="chip" data-date="2026-12-02">2026-12-02 (4项)</button>
@@ -215,12 +215,29 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
         <button class="view-btn active" id="btnSideBySide" title="左右并排对比">并排对比</button>
         <button class="view-btn" id="btnStacked" title="上下堆叠展示">单栏聚焦</button>
       </div>
-      <div class="stat-pill" id="counterPill">显示 121 / 121 项</div>
+      <div class="stat-pill" id="counterPill">显示 122 / 122 项</div>
     </div>
   </div>
 </div>
 
 <main id="mainContainer">
+
+<article class="item-card" id="2026-12-06-sec-11" data-date="2026-12-06" data-scope="移动端" data-search="移动端管理端重构 3-Tab 首页 待办 我的 院级管理员 基地管理员 科室管理员 技能中心管理员 科室近况 科室评估 tdesign-app.js archive">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-06</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>移动端管理端重构 · 非教师/学员角色收口为统一 3-Tab（首页 / 待办 / 我的）+ 按角色严格过滤 + 归档非目标入口</h2>
+      <div class="item-meta">定位：移动端 → 院级/基地/科室/技能中心管理员 · 修改文件：<code>移动端/shared/tdesign-app.js, admin-tdesign.html, 柴老师.html, 谭老师.html, mobile-role-registry.js, m-nav.html, nav.html, 移动端/archive/*</code></div>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="pane before"><h3>修改前</h3><p>1) 院级/基地/技能中心与科室管理员分散在 <code>admin-tdesign-app.js</code> 与 <code>tdesign-app.js</code> 两套脚本中，底部 Tab 结构不统一（科室端 4 Tab 含「工作台」「评估」且「待我审核」与待办高度重合，院级端 4 Tab「工作台」与全部服务重复）；2) 首页仍显示「本月待办」；3) 移动端根目录存在大量非目标历史角色入口。</p><div class="shot-block"><div class="shot-cap">院级管理员（改前：4 Tab 冗余工作台）</div><img src="2026-12-06-对比截图/admin-3tab-院级-修改前.png" alt="院级管理员 修改前" loading="lazy"></div><div class="shot-block"><div class="shot-cap">科室管理员（改前：4 Tab 含工作台与评估）</div><img src="2026-12-06-对比截图/admin-3tab-科室-修改前.png" alt="科室管理员 修改前" loading="lazy"></div><div class="shot-block"><div class="shot-cap">技能中心管理员（改前）</div><img src="2026-12-06-对比截图/admin-3tab-技能中心-修改前.png" alt="技能中心管理员 修改前" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>1) 收口至单一共享文件 <code>tdesign-app.js</code>，统一底部 3-Tab（<strong>首页 / 待办 / 我的</strong>）；2) 首页统一改为<strong>「今日待办」</strong>；3) 新增统一<strong>「待办」Tab</strong>，严格按角色过滤审批项并支持审批弹窗；4) 科室「待我审核」去掉，「科室近况」「科室评估」迁入首页常用服务与全部服务二级页；5) 移动端根目录仅保留 7 大目标角色，其余 9 个入口移入 <code>移动端/archive/</code> 并输出双端与管理端架构规范文档。</p><div class="shot-block"><div class="shot-cap">院级管理员（改后：统一 3-Tab + 今日待办）</div><img src="2026-12-06-对比截图/admin-3tab-院级-修改后.png" alt="院级管理员 修改后" loading="lazy"></div><div class="shot-block"><div class="shot-cap">科室管理员（改后：3-Tab + 科室近况/科室评估入常用服务）</div><img src="2026-12-06-对比截图/admin-3tab-科室-修改后.png" alt="科室管理员 修改后" loading="lazy"></div><div class="shot-block"><div class="shot-cap">技能中心管理员（改后：3-Tab + 空间/物资服务）</div><img src="2026-12-06-对比截图/admin-3tab-技能中心-修改后.png" alt="技能中心管理员 修改后" loading="lazy"></div><div class="shot-block"><div class="shot-cap">统一「待办」Tab（按角色权限严格过滤 + 审批弹窗）</div><img src="2026-12-06-对比截图/admin-3tab-待办-修改后.png" alt="管理端 待办Tab 修改后" loading="lazy"></div><div class="shot-block"><div class="shot-cap">科室二级页「科室近况」（4 张运行态势卡）</div><img src="2026-12-06-对比截图/admin-3tab-科室近况-修改后.png" alt="科室近况二级页 修改后" loading="lazy"></div></div>
+  </div>
+</article>
 
 <article class="item-card" id="2026-12-06-sec-10" data-date="2026-12-06" data-scope="PC端" data-search="题库域 &amp; 科室字典 · 补齐 3 处表单科室级联并统一分类口径为「其他」 题库管理 试卷中心 组卷组件 科室与映射管理">
   <div class="item-header">
