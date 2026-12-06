@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>移动端和 PC 端对比报告 · 教师端（王老师）&amp; 学员端（张明轩）</title>
+<style>
+  :root{
+    --primary:#175898;
+    --primary-dark:#114477;
+    --primary-bg:#f0f6fc;
+    --border:#e5e9f0;
+    --text:#1d2129;
+    --text-2:#4e5969;
+    --text-3:#86909c;
+    --bg:#f5f6f8;
+    --card:#ffffff;
+    --p0-bg:#fff1f0; --p0-bd:#ffccc7; --p0-fg:#cf1322;
+    --p1-bg:#fff7e6; --p1-bd:#ffd591; --p1-fg:#d46b08;
+    --p2-bg:#f0f5ff; --p2-bd:#adc6ff; --p2-fg:#1d39c4;
+    --p3-bg:#f6ffed; --p3-bd:#b7eb8f; --p3-fg:#389e0d;
+    --ok-bg:#e8fff0; --ok-bd:#b7f4cb; --ok-fg:#00873a;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:14px/1.65 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}
+
+  /* 顶部横幅 */
+  header{background:linear-gradient(135deg,#175898 0%,#1d6ab7 100%);color:#fff;padding:24px 32px 30px}
+  .header-inner{max-width:1360px;margin:0 auto}
+  .top-nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+  .back-link{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-size:13px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:999px}
+  .back-link:hover{background:rgba(255,255,255,.26)}
+  .brand-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);padding:4px 12px;border-radius:999px;font-size:12px;border:1px solid rgba(255,255,255,.24)}
+  header h1{margin:0;font-size:24px;font-weight:600;letter-spacing:-.2px}
+  header p{margin:8px 0 0;opacity:.92;font-size:14px;max-width:920px}
+
+  .metrics-strip{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+  .metric-card{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:10px 16px;min-width:155px}
+  .metric-label{font-size:12px;opacity:.85}
+  .metric-value{font-size:20px;font-weight:700;margin-top:2px}
+
+  main{max-width:1360px;margin:24px auto 80px;padding:0 24px}
+
+  /* 原则声明条 */
+  .principle-banner{background:#fff;border:1px solid var(--border);border-left:4px solid var(--primary);border-radius:10px;padding:16px 20px;margin-bottom:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .principle-item strong{display:block;font-size:13.5px;color:var(--primary);margin-bottom:4px}
+  .principle-item span{font-size:13px;color:var(--text-2)}
+
+  /* 筛选工具栏 */
+  .toolbar{position:sticky;top:10px;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:12px;padding:14px 18px;box-shadow:0 4px 16px rgba(0,0,0,.06);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+  .filter-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .chip{border:1px solid #d9dfe7;border-radius:999px;background:#fff;padding:5px 13px;font-size:12.5px;color:var(--text-2);cursor:pointer;transition:all .15s}
+  .chip:hover{border-color:var(--primary);color:var(--primary)}
+  .chip.active{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:500}
+  .search-input{border:1px solid #d9dfe7;border-radius:8px;padding:7px 12px;font:inherit;font-size:13px;min-width:250px;outline:none}
+  .search-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(23,88,152,.12)}
+  .count-pill{font-size:12px;color:var(--text-3);background:#f2f3f5;padding:4px 10px;border-radius:999px}
+
+  /* 章节标题 */
+  .sec-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:30px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--border)}
+  .sec-title h2{margin:0;font-size:19px;color:var(--text)}
+  .sec-sub{font-size:13px;color:var(--text-3)}
+
+  /* 标签 */
+  .badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11.5px;font-weight:600;border:1px solid transparent;white-space:nowrap}
+  .badge-p0{background:var(--p0-bg);border-color:var(--p0-bd);color:var(--p0-fg)}
+  .badge-p1{background:var(--p1-bg);border-color:var(--p1-bd);color:var(--p1-fg)}
+  .badge-p2{background:var(--p2-bg);border-color:var(--p2-bd);color:var(--p2-fg)}
+  .badge-p3{background:var(--p3-bg);border-color:var(--p3-bd);color:var(--p3-fg)}
+  .badge-ok{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok-fg)}
+  .badge-role{background:#f2f3f5;border-color:#e5e6eb;color:var(--text-2)}
+
+  /* PM 实证对比卡片 */
+  .pm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(560px,1fr));gap:18px;margin-bottom:24px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 22px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+  .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .card-head h3{margin:0;font-size:16px;color:var(--text)}
+  .shot-pair{display:grid;grid-template-columns:1.25fr 0.75fr;gap:14px;margin-top:12px;align-items:start}
+  .shot-box{border:1px solid var(--border);border-radius:8px;background:#fafbfc;padding:10px}
+  .shot-box figcaption{font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:8px;display:flex;justify-content:space-between}
+  .shot-box img{width:100%;height:auto;border-radius:6px;border:1px solid #e5e6eb;display:block;cursor:zoom-in}
+  .shot-mobile-wrap{max-width:280px;margin:0 auto}
+
+  /* 深度对比条目卡片 */
+  .diff-list{display:flex;flex-direction:column;gap:14px}
+  .diff-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+  .diff-card-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-bottom:10px;border-bottom:1px solid #f0f2f5;margin-bottom:12px}
+  .diff-title{font-size:15.5px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .diff-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  .col-box{background:#f9fafc;border:1px solid #eef0f4;border-radius:8px;padding:12px 14px}
+  .col-box.fix{background:#f0f6fc;border-color:#d6e4f5}
+  .col-label{font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+  .col-box.fix .col-label{color:var(--primary)}
+  .col-box ul{margin:0;padding-left:16px;font-size:13px;color:var(--text-2)}
+  .col-box li{margin-bottom:4px}
+  code{background:#f2f3f5;padding:1px 5px;border-radius:4px;font-size:12px;color:#c7254e;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+  /* 路线图表格 */
+  table.roadmap{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+  table.roadmap th,table.roadmap td{padding:12px 14px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;font-size:13px}
+  table.roadmap th{background:#f7f9fc;font-weight:600;color:var(--text)}
+
+  /* 图片灯箱 */
+  .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:999;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:94vw;max-height:92vh;border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+
+  footer{text-align:center;margin-top:40px;color:var(--text-3);font-size:12.5px}
+  @media(max-width:960px){
+    .diff-cols,.shot-pair,.pm-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="top-nav">
+      <a class="back-link" href="index.html">← 返回 UI 修改留痕总览门户</a>
+      <span class="brand-badge">复旦大学附属儿科医院 · 临床技能培训中心 · 双端一致性审计</span>
+    </div>
+    <h1>移动端和 PC 端对比报告（教师端 · 王老师 &amp; 学员端 · 张明轩）</h1>
+    <p>基于 PC 端（<code>王老师.html?role=teacher</code> / <code>张明轩.html</code>）与移动端（<code>移动端/teacher-tdesign.html</code> / <code>移动端/学员-儿科示例.html</code>）实机交互 + 源码逐层核查，覆盖一级页、二级页、三级 Tab、弹窗/抽屉、操作按钮、文案与数据源（SSOT）。</p>
+    <div class="metrics-strip">
+      <div class="metric-card"><div class="metric-label">基准原则</div><div class="metric-value">PC 为全功能基准</div></div>
+      <div class="metric-card"><div class="metric-label">对比角色样本</div><div class="metric-value">王老师 / 张明轩</div></div>
+      <div class="metric-card"><div class="metric-label">深度审计模块</div><div class="metric-value">23 个模块</div></div>
+      <div class="metric-card"><div class="metric-label">约定保留差异</div><div class="metric-value">移动端扫码签到</div></div>
+      <div class="metric-card"><div class="metric-label">报告日期</div><div class="metric-value">2026-12-06</div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="principle-banner">
+    <div class="principle-item">
+      <strong>1. 一致性目标（Follow PC）</strong>
+      <span>教师端与学员端的移动端须严格跟随 PC 端的功能清单、二级 Tab 结构、弹窗/抽屉能力、业务文案与数据源（SSOT）。</span>
+    </div>
+    <div class="principle-item">
+      <strong>2. 唯一允许的移动端专属差异</strong>
+      <span>仅「签到环节」允许移动端提供扫码签到（教师发起签到二维码 / 学员扫码签到），其余全部业务模块保持高度一致。</span>
+    </div>
+    <div class="principle-item">
+      <strong>3. 当前状态</strong>
+      <span>本页面为改造前基线对比与方案确认稿；待确认后按 P0 → P1 → P2 → P3 分四批实施改造并补充改后留痕。</span>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="filter-row" id="roleFilters">
+      <span style="font-size:12.5px;color:var(--text-3);font-weight:600">角色：</span>
+      <button class="chip active" data-role="all">全部</button>
+      <button class="chip" data-role="teacher">教师端 · 王老师</button>
+      <button class="chip" data-role="student">学员端 · 张明轩</button>
+    </div>
+    <div class="filter-row" id="prioFilters">
+      <span style="font-size:12.5px;color:var(--text-3);font-weight:600">优先级：</span>
+      <button class="chip active" data-prio="all">全部</button>
+      <button class="chip" data-prio="P0">P0 紧急</button>
+      <button class="chip" data-prio="P1">P1 入口文案</button>
+      <button class="chip" data-prio="P2">P2 二级弹窗</button>
+      <button class="chip" data-prio="P3">P3 数据源</button>
+    </div>
+    <div class="filter-row">
+      <input class="search-input" id="searchInput" type="search" placeholder="搜索模块、Tab、弹窗或字段名...">
+      <span class="count-pill" id="countPill">显示全部</span>
+    </div>
+  </div>
+
+  <!-- 一、PM 反馈实证 -->
+  <div class="sec-title">
+    <h2>一、PM（王松梅）反馈问题实证对比</h2>
+    <span class="sec-sub">实机截图 + 源码根因定位</span>
+  </div>
+
+  <div class="pm-grid">
+    <article class="card diff-item" data-role="teacher" data-prio="P0">
+      <div class="card-head">
+        <h3>1. 教师端「我的档案」「我的证书」与 PC 端内容不一致</h3>
+        <div><span class="badge badge-role">教师端 · 王老师</span> <span class="badge badge-p0">P0</span></div>
+      </div>
+      <p style="margin:0 0 8px;font-size:13px;color:var(--text-2)">
+        <strong>代码根因：</strong><br>
+        ① <strong>我的档案</strong>：PC 端 <code>pages/我的档案/page.js</code> 渲染 <code>DossierProvider</code> <strong>8 大分区完整师资档案</strong>（含年度审核结论、负责课程开发、主讲课程、带教/培训/考官记录）；移动端 <code>tdesign-app.js:4813-4922</code> 仅对学员接入了 <code>DossierProvider</code>，教师仍走 <code>mobile-personal-snapshot.js</code> 的 4 组简化静态快照。<br>
+        ② <strong>我的证书</strong>：PC 端 <code>pages/我的证书/page.js</code> 展示 <strong>5 本证书</strong>（3 有效 / 1 已过期 / 1 已作废，含金/银章、编号、成绩、二维码大图弹窗）；移动端教师快照仅 2 本，且个人中心列表角标错误绑定了 <code>{{ studentCertBadge }}</code>（<code>L3682</code>），导致外面显示 <code>3 本有效</code>、点进去只有 2 本。
+      </p>
+      <div class="shot-pair">
+        <figure class="shot-box">
+          <figcaption><span>PC 端：王老师「我的档案」（8 分区）</span><span>1440×900</span></figcaption>
+          <img src="2026-12-06-对比截图/parity-teacher-pc-archive.png" alt="PC教师我的档案">
+        </figure>
+        <figure class="shot-box">
+          <figcaption><span>移动端：个人中心 &amp; 我的档案</span><span>实机截图</span></figcaption>
+          <div class="shot-mobile-wrap"><img src="2026-12-06-对比截图/pm-teacher-mine.jpg" alt="PM反馈教师个人中心"></div>
+        </figure>
+      </div>
+      <div class="shot-pair">
+        <figure class="shot-box">
+          <figcaption><span>PC 端：王老师「我的证书」（5 本分年度）</span><span>1440×900</span></figcaption>
+          <img src="2026-12-06-对比截图/parity-teacher-pc-certs.png" alt="PC教师我的证书">
+        </figure>
+        <figure class="shot-box">
+          <figcaption><span>移动端：王老师「我的证书」（仅 2 本）</span><span>390×844</span></figcaption>
+          <div class="shot-mobile-wrap"><img src="2026-12-06-对比截图/parity-teacher-mobile-certs.png" alt="移动端教师我的证书"></div>
+        </figure>
+      </div>
+    </article>
+
+    <article class="card diff-item" data-role="student" data-prio="P0">
+      <div class="card-head">
+        <h3>2. 学员端（张明轩）「我的档案」分区 Tab 横向拉不动</h3>
+        <div><span class="badge badge-role">学员端 · 张明轩</span> <span class="badge badge-p0">P0</span></div>
+      </div>
+      <p style="margin:0 0 8px;font-size:13px;color:var(--text-2)">
+        <strong>代码根因：</strong><br>
+        移动端学员档案已接入 <code>DossierProvider</code> 7 大分区（内容与 PC 同源），但 <code>移动端/shared/tdesign-app.css:11384-11386</code> 的 <code>.sd-nav-bar</code> 设置了 <code>overflow-x: auto</code> 且隐藏了滚动条（<code>scrollbar-width: none</code>），桌面/非触控场景无法右滑看到第 5 个之后的分区（<code>学习记录 / 考核成绩 / 评价反馈</code>）。<br>
+        <strong>改造方案：</strong>将 <code>.sd-nav-bar</code> 改为 <code>flex-wrap: wrap</code> 两行紧凑排列，7 个分区按钮一次全显。
+      </p>
+      <div class="shot-pair">
+        <figure class="shot-box">
+          <figcaption><span>PC 端：张明轩「我的档案」（左侧 7 分区全显）</span><span>1440×900</span></figcaption>
+          <img src="2026-12-06-对比截图/parity-student-pc-archive.png" alt="PC学员我的档案">
+        </figure>
+        <figure class="shot-box">
+          <figcaption><span>移动端：7 分区 Tab 右侧截断拉不动</span><span>PM 截图</span></figcaption>
+          <div class="shot-mobile-wrap"><img src="2026-12-06-对比截图/pm-student-archive-tabs.jpg" alt="PM反馈学员档案Tab"></div>
+        </figure>
+      </div>
+    </article>
+  </div>
+
+  <!-- 二、教师端深度对比 -->
+  <div class="sec-title">
+    <h2>二、教师端（王老师）全量模块深度对比（二级页面 / Tab / 弹窗 / 数据）</h2>
+    <span class="sec-sub">PC 基准：<code>王老师.html?role=teacher</code> · 移动端：<code>移动端/teacher-tdesign.html</code></span>
+  </div>
+
+  <div class="diff-list">
+    <article class="diff-card diff-item" data-role="teacher" data-prio="P1">
+      <div class="diff-card-top">
+        <div class="diff-title"><span>1. 技能中心课程 &amp; 课程开发（二级 Tab 拆裂 + 编辑器缺失）</span><span class="badge badge-role">教师端</span><span class="badge badge-p1">P1</span><span class="badge badge-p2">P2</span></div>
+      </div>
+      <div class="diff-cols">
+        <div class="col-box">
+          <div class="col-label">PC 端现状（含二级/弹窗）</div>
+          <ul>
+            <li>左侧「技能中心课程」一级即双 Tab：<strong>课程开发</strong> 与 <strong>课程实施</strong>；</li>
+            <li>「课程开发」右上角含 <code>开发任务</code>、<code>+ 新建专项课程</code>、<code>+ 新建课程</code>，下方含 <code>单次课程/专项课程</code> × <code>学员课程/师资课程</code> 筛选 + 完整编辑器抽屉；</li>
+            <li>「我的授课」详情含 <code>课前信</code> 抽屉、<code>创建任务</code> 独立抽屉。</li>
+          </ul>
+        </div>
+        <div class="col-box">
+          <div class="col-label">移动端现状</div>
+          <ul>
+            <li>底部「我的授课」第 1 Tab 仅看课程实施，详情 3 Tab（课程任务/课程信息/评价反馈）；</li>
+            <li>「课程开发」被剥离到全部服务（<code>L8390</code>），仅 <code>开发中/待审核/审核通过</code> 3 态列表，待返修提示“回 PC 处理复杂结构”；</li>
+            <li>缺少新建课程/专项课程、双维度筛选、<code>课前信</code>与<code>创建任务</code>抽屉。</li>
+          </ul>
+        </div>
+        <div class="col-box fix">
+          <div class="col-label">改造方案</div>
+          <ul>
+            <li>在移动端「我的授课 › 技能中心课程」顶部补齐 <code>课程开发 / 课程实施</code> 切换，与 PC 结构对齐；</li>
+            <li>补齐 <code>单次/专项</code> 与 <code>学员/师资</code> 筛选、<code>+ 新建课程</code> 表单及 <code>课前信</code> 查看/发送入口。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="shot-box" style="margin-top:12px">
+        <figcaption><span>PC 端实机：王老师「技能中心课程」默认进入「课程开发」Tab（含双维度筛选与 3 个操作按钮）</span><span>1440×900</span></figcaption>
+        <img src="2026-12-06-对比截图/parity-teacher-pc-skill-course-dev.png" alt="PC技能中心课程开发" style="max-height:360px;object-fit:contain;background:#fff">
+      </div>
+    </article>
+
+    <article class="diff-card diff-item" data-role="teacher" data-prio="P1">
+      <div class="diff-card-top">
+        <div class="diff-title"><span>2. 题库管理（移动端降级只读）&amp; 多余入口「试卷中心」</span><span class="badge badge-role">教师端</span><span class="badge badge-p1">P1</span><span class="badge badge-p2">P2</span></div>
+      </div>
+      <div class="diff-cols">
+        <div class="col-box">
+          <div class="col-label">PC 端现状</div>
+          <ul>
+            <li>左侧「题库与试卷 › 题库管理」（<code>pages/题库管理/page.js</code>）：完整读写工作台，支持科室树、病种多选、新建题目、批量导入、AI 出题、编辑改版、送审、85% 相似题查重；</li>
+            <li>教师角色<strong>无「试卷中心」</strong>；</li>
+            <li>历史遗留：<code>page.js:98-99</code> 硬编码 <code>张老师 / 呼吸综合科</code>。</li>
+          </ul>
+        </div>
+        <div class="col-box">
+          <div class="col-label">移动端现状</div>
+          <ul>
+            <li>全部服务中改名为「<strong>我的出题</strong>」（<code>L23801</code>），点击跳 <code>service-readonly.html?view=qbank&amp;role=teacher</code> <strong>纯只读页</strong>，不可新建/编辑/送审；</li>
+            <li>存在 PC 教师端没有的多余入口「<strong>试卷中心</strong>」（<code>L627</code>）。</li>
+          </ul>
+        </div>
+        <div class="col-box fix">
+          <div class="col-label">改造方案</div>
+          <ul>
+            <li>移除移动端教师端多余的「试卷中心」；</li>
+            <li>将「我的出题」统一命名为「题库管理」，由只读页升级为可新建/编辑/送审（至少覆盖单题新增、修改重提与驳回查看）；</li>
+            <li>修正 PC 端硬编码 <code>张老师</code> 为当前登录教师账号。</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="diff-card diff-item" data-role="teacher" data-prio="P2">
+      <div class="diff-card-top">
+        <div class="diff-title"><span>3. 委员会工作（缺失第 3 Tab「置信级别标准」）</span><span class="badge badge-role">教师端</span><span class="badge badge-p2">P2</span></div>
+      </div>
+      <div class="diff-cols">
+        <div class="col-box">
+          <div class="col-label">PC 端现状</div>
+          <ul>
+            <li><code>pages/委员会工作/page.js:129-170</code> 含 <strong>3 个 Tab</strong>：<code>个案复核</code>、<code>已复核</code>、<strong><code>置信级别标准</code></strong>（含 EPA 1-3 年级标准表、修订提议表决弹窗）；</li>
+            <li>复核抽屉内含<code>委员意见对照</code>差异表与证据详情弹窗。</li>
+          </ul>
+        </div>
+        <div class="col-box">
+          <div class="col-label">移动端现状</div>
+          <ul>
+            <li>默认隐藏，需在「我的」打开<code>评估委员会成员（演示权限）</code>开关才出现；</li>
+            <li>内部仅有 <code>待复核 / 已复核</code> 2 个 Tab（<code>L9054</code>），<strong>缺失「置信级别标准」Tab 与修订表决</strong>。</li>
+          </ul>
+        </div>
+        <div class="col-box fix">
+          <div class="col-label">改造方案</div>
+          <ul>
+            <li>补齐第 3 个 Tab「置信级别标准」，支持查看 EPA 1-3 年级标准与修订表决；</li>
+            <li>对齐开关与菜单可见性规则。</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="diff-card diff-item" data-role="teacher" data-prio="P1">
+      <div class="diff-card-top">
+        <div class="diff-title"><span>4. 教学资源库（4 库命名与所属科室口径不一致）</span><span class="badge badge-role">教师端</span><span class="badge badge-p1">P1</span></div>
+      </div>
+      <div class="diff-cols">
+        <div class="col-box">
+          <div class="col-label">PC 端现状</div>
+          <ul>
+            <li>4 个库 Tab：<code>个人云盘</code>、<code>科室云盘</code>、<code>教学示范库</code>、<code>院级公共库</code>。</li>
+          </ul>
+        </div>
+        <div class="col-box">
+          <div class="col-label">移动端现状</div>
+          <ul>
+            <li>4 个库 Tab：<code>院级资源库</code>、<code>学科资源库</code>、<code>课程资源库</code>、<code>个人资源库</code>（<code>L4573</code>），缺<code>教学示范库</code>；</li>
+            <li>教师默认科室 fallback 写死 <code>PICU</code>（王老师实际为<code>消化科</code>）。</li>
+          </ul>
+        </div>
+        <div class="col-box fix">
+          <div class="col-label">改造方案</div>
+          <ul>
+            <li>统一 4 库命名与范围（补齐<code>教学示范库</code>）；</li>
+            <li>教师所属科室从当前账号读取（王老师 → <code>消化科</code>）。</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="diff-card diff-item" data-role="teacher" data-prio="P2">
+      <div class="diff-card-top">
+        <div class="diff-title"><span>5. 临床教学活动 &amp; 线上课程 &amp; 教师画像 &amp; 师资申请</span><span class="badge badge-role">教师端</span><span class="badge badge-p2">P2</span></div>
+      </div>
+      <div class="diff-cols">
+        <div class="col-box">
+          <div class="col-label">PC 端现状</div>
+          <ul>
+            <li><code>临床教学活动</code>：含列表/审核/学员/教师统计 Tab、达标要求抽屉、补录签到；</li>
+            <li><code>我的教师画像</code>：唯一同源组件；</li>
+            <li><code>师资申请</code>：4 项准入材料分别上传，<code>localStorage</code> key 为 <code>fdek.faculty.apply.v1</code>。</li>
+          </ul>
+        </div>
+        <div class="col-box">
+          <div class="col-label">移动端现状</div>
+          <ul>
+            <li><code>临床教学活动</code>：缺统计 Tab、达标规则抽屉与补录签到；</li>
+            <li><code>我的教师画像</code>：存在两套实现（<code>L4880</code> 同源组件 vs <code>L5055</code> 写死 <code>PICU副主任</code> 旧分支）；</li>
+            <li><code>师资申请</code>：简化为单一附件计数器，存储 key 不同。</li>
+          </ul>
+        </div>
+        <div class="col-box fix">
+          <div class="col-label">改造方案</div>
+          <ul>
+            <li>删除 <code>L5055</code> 废弃教师画像分支；</li>
+            <li><code>临床教学活动</code> 补齐补录签到与达标规则查看；</li>
+            <li><code>师资申请</code> 统一存储 key 与分项材料上传。</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="diff-card diff-item" data-role="teacher" data-prio="P3">
+      <div class="diff-card-top">
+        <div class="diff-title"><span>6. 工作台待办、未读消息与教学日历（数据源未同源）</span><span class="badge badge-role">教师端</span><span class="badge badge-p3">P3</span></div>
+      </div>
+      <div class="diff-cols">
+        <div class="col-box">
+          <div class="col-label">PC 端现状</div>
+          <ul>
+            <li>王老师工作台：待办 <code>2 项</code>（年度评估待确认、访谈记录待审核），未读消息 <code>4 条</code>；</li>
+            <li><code>教学日历</code>：完整 <code>FdekClinicalCalendar</code>。</li>
+          </ul>
+        </div>
+        <div class="col-box">
+          <div class="col-label">移动端现状</div>
+          <ul>
+            <li>待办 <code>5 项</code>（<code>buildTeacherTasks</code> 静态数组），未读消息 <code>5 条</code>，底部评估角标 <code>17</code>；</li>
+            <li><code>教学日历</code>：<code>calendarEvents.teacher</code> 静态 4 条数组；默认兜底姓名仍写 <code>刘国强</code>（<code>L595</code>）。</li>
+          </ul>
+        </div>
+        <div class="col-box fix">
+          <div class="col-label">改造方案</div>
+          <ul>
+            <li>统一 <code>wang_teacher</code> 待办、消息数与评估角标口径；</li>
+            <li>日历接入 <code>FdekClinicalCalendar</code> 同源事件数据，清理 <code>刘国强</code> 兜底残留。</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- 三、学员端深度对比 -->
+  <div class="sec-title">
+    <h2>三、学员端（张明轩 `zhang_student` / `T2503`）全量模块深度对比</h2>
+    <span class="sec-sub">PC 基准：<code>张明轩.html</code> · 移动端：<code>移动端/学员-儿科示例.html</code>（保留扫码签到）</span>
+  </div>
+
+  <div class="diff-list">
+    <article class="diff-card diff-item" data-role="student" data-prio="P0">
+      <div class="diff-card-top">
+        <div class="diff-title"><span>1. 账号串数据 Bug（自适应学习写死王同学）&amp; 入口依赖缺失</span><span class="badge badge-role">学员端</span><span class="badge badge-p0">P0</span></div>
+      </div>
+      <div class="diff-cols">
+        <div class="col-box">
+          <div class="col-label">PC 端现状</div>
+          <ul>
+            <li><code>张明轩.html</code> 全模块绑定 <code>T2503 / 张明轩 / 2025级 / 儿科</code>；</li>
+            <li>全部服务按当前学员数据加载。</li>
+          </ul>
+        </div>
+        <div class="col-box">
+          <div class="col-label">移动端现状</div>
+          <ul>
+            <li><code>tdesign-app.js:275-279</code> <code>FdekAdaptive</code> 初始化儿科轨道时，<code>STUDENT.name</code> 仍硬编码 <code>'王同学'</code>、<code>audience</code> 硬编码 <code>'gp/二年级'</code>；</li>
+            <li><code>学员-儿科示例.html</code> 缺引入 <code>handbook-program-v2.js</code> 等 7 个脚本（且按需加载漏了该文件）。</li>
+          </ul>
+        </div>
+        <div class="col-box fix">
+          <div class="col-label">改造方案</div>
+          <ul>
+            <li>修正 <code>FdekAdaptive</code> 动态读取 <code>PEDIATRIC_STUDENT</code> 姓名与年级（<code>张明轩 / 2025级</code>）；</li>
+            <li>在 <code>学员-儿科示例.html</code> 补齐与 <code>student-tdesign.html</code> 一致的脚本依赖。</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="diff-card diff-item" data-role="student" data-prio="P1">
+      <div class="diff-card-top">
+        <div class="diff-title"><span>2. 工作台缺失「空间预约 / 物资借用 / 我的申请」&amp; 临床思维入口不一致</span><span class="badge badge-role">学员端</span><span class="badge badge-p1">P1</span></div>
+      </div>
+      <div class="diff-cols">
+        <div class="col-box">
+          <div class="col-label">PC 端现状</div>
+          <ul>
+            <li>工作台包含 <code>空间预约</code>、<code>物资借用</code>、<code>我的申请</code>（弹窗办理）；</li>
+            <li><code>临床思维课程</code> 展示 2 门课程卡片与训练次数/最高分。</li>
+          </ul>
+        </div>
+        <div class="col-box">
+          <div class="col-label">移动端现状</div>
+          <ul>
+            <li><code>roleConfigs.student.apps</code> <strong>完全缺失</strong> <code>空间预约 / 物资借用 / 我的申请</code>；</li>
+            <li>从全部服务进入 <code>临床思维课程</code> Overlay（<code>L9390</code>）时仅显示静态引导卡，未复用 <code>学习</code> Tab 的 2 门课程卡片。</li>
+          </ul>
+        </div>
+        <div class="col-box fix">
+          <div class="col-label">改造方案</div>
+          <ul>
+            <li>学员端工作台补齐 <code>空间预约 / 物资借用 / 我的申请</code> 入口与弹窗；</li>
+            <li>全部服务 <code>临床思维课程</code> 统一复用课程卡片组件；保留<code>扫码签到</code>快捷入口。</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="diff-card diff-item" data-role="student" data-prio="P2">
+      <div class="diff-card-top">
+        <div class="diff-title"><span>3. 轮转手册（出科考核弹窗、评分明细、表单操作多处缩水）</span><span class="badge badge-role">学员端</span><span class="badge badge-p2">P2</span></div>
+      </div>
+      <div class="diff-cols">
+        <div class="col-box">
+          <div class="col-label">PC 端现状（<code>handbook-pc.js</code>）</div>
+          <ul>
+            <li>出科考核：理论考试旁有「<strong>去考试</strong>」跳转；非技能成绩支持「<strong>查看详情</strong>」弹窗；</li>
+            <li>技能考核弹窗：展示<strong>考官逐项评分明细 + 纸质评分表原图</strong>；</li>
+            <li>登记抽屉：含「<strong>继续添加</strong>」「保存草稿」、<code>bigrec</code> 批量提交、手术角色单选按钮组。</li>
+          </ul>
+        </div>
+        <div class="col-box">
+          <div class="col-label">移动端现状（<code>mobile-handbook</code>）</div>
+          <ul>
+            <li>缺失「去考试」按钮与普通成绩详情弹窗；</li>
+            <li><code>skillDetailVisible</code>（<code>L21551</code>）仅看考官总分与签字，<strong>无逐项评分明细与原图</strong>；</li>
+            <li>登记抽屉缺「继续添加」，手术角色退化为手输文本框。</li>
+          </ul>
+        </div>
+        <div class="col-box fix">
+          <div class="col-label">改造方案</div>
+          <ul>
+            <li>补齐「去考试」直跳理论考试、普通成绩详情弹窗；</li>
+            <li>技能考核弹窗补齐逐项评分表与原图预览；</li>
+            <li>登记抽屉补齐「继续添加」与手术角色单选选择器。</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="diff-card diff-item" data-role="student" data-prio="P1">
+      <div class="diff-card-top">
+        <div class="diff-title"><span>4. 我的课程分裂两套（含假 Toast）&amp; 选课报名多 Tab / 假学分</span><span class="badge badge-role">学员端</span><span class="badge badge-p1">P1</span></div>
+      </div>
+      <div class="diff-cols">
+        <div class="col-box">
+          <div class="col-label">PC 端现状</div>
+          <ul>
+            <li><code>我的课程</code>：双 Tab（技能中心/线上）+ 搜索 + 课程结构/类型下拉 + 视图切换；</li>
+            <li><code>选课报名</code>：2 个 Tab（<code>选课报名 | 我的报名</code>），无写死学分字段。</li>
+          </ul>
+        </div>
+        <div class="col-box">
+          <div class="col-label">移动端现状</div>
+          <ul>
+            <li><code>学习 › 技能中心课程</code> 缺搜索与结构/类型筛选；全部服务 <code>我的课程</code>（<code>L9329</code>）读独立静态数组，点「成绩/证书」只弹假 Toast；</li>
+            <li><code>选课报名</code> 多出 <code>必修目录</code> 第 3 Tab，卡片硬编码 <code>2.0 学分</code> 与 <code>先修要求：儿科基础理论</code>（<code>L8664</code>）。</li>
+          </ul>
+        </div>
+        <div class="col-box fix">
+          <div class="col-label">改造方案</div>
+          <ul>
+            <li>彻底移除全部服务 <code>我的课程</code> 静态假页，统一收口到同源课程视图并补齐筛选；</li>
+            <li><code>选课报名</code> 去掉硬编码假学分/先修要求，Tab 结构对齐 PC。</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="diff-card diff-item" data-role="student" data-prio="P1">
+      <div class="diff-card-top">
+        <div class="diff-title"><span>5. 教学资源库被隐藏「院级资源库」&amp; 预约训练无法切换月份</span><span class="badge badge-role">学员端</span><span class="badge badge-p1">P1</span><span class="badge badge-p2">P2</span></div>
+      </div>
+      <div class="diff-cols">
+        <div class="col-box">
+          <div class="col-label">PC 端现状</div>
+          <ul>
+            <li><code>教学资源库</code>：学员可见 3 个库（<code>院级资源库 / 学科资源库 / 课程资源库</code>）；</li>
+            <li><code>预约训练</code>：月历可切月份，支持「<strong>邀请同伴</strong>」弹窗。</li>
+          </ul>
+        </div>
+        <div class="col-box">
+          <div class="col-label">移动端现状</div>
+          <ul>
+            <li><code>tdesign-app.js:4591</code> 用 <code>v-if="role !== 'student'"</code> 隐藏了「院级资源库」；</li>
+            <li><code>预约训练</code>（<code>L6170</code>）楼层写死仅 5 楼、日历表头写死 <code>2026年 5月</code> 且 <code>&lt; &gt;</code> 按钮无效、缺「邀请同伴」。</li>
+          </ul>
+        </div>
+        <div class="col-box fix">
+          <div class="col-label">改造方案</div>
+          <ul>
+            <li>恢复学员端<code>院级资源库</code> Tab；</li>
+            <li>修复 <code>预约训练</code> 月份切换逻辑、放开楼层筛选、补齐「邀请同伴」弹窗。</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="diff-card diff-item" data-role="student" data-prio="P2">
+      <div class="diff-card-top">
+        <div class="diff-title"><span>6. 评估任务 &amp; 成绩与评估记录 &amp; 我的证书（筛选与大图弹窗缺失）</span><span class="badge badge-role">学员端</span><span class="badge badge-p2">P2</span></div>
+      </div>
+      <div class="diff-cols">
+        <div class="col-box">
+          <div class="col-label">PC 端现状</div>
+          <ul>
+            <li><code>评估任务</code>：含状态 + 科室 + <strong>年月</strong> + 实施级别筛选；</li>
+            <li><code>成绩与评估记录</code>：含<strong>统计概览卡片</strong> + 类型/科室/年月/<code>含待开展项目</code>多维筛选；</li>
+            <li><code>我的证书</code>：支持点击放大预览证书弹窗（带二维码）。</li>
+          </ul>
+        </div>
+        <div class="col-box">
+          <div class="col-label">移动端现状</div>
+          <ul>
+            <li><code>评估任务</code> 缺「年月」筛选；</li>
+            <li><code>成绩与评估记录</code>（<code>L9101</code>）只有阶段胶囊，无统计卡与多维筛选；</li>
+            <li><code>我的证书</code> 无大图预览弹窗。</li>
+          </ul>
+        </div>
+        <div class="col-box fix">
+          <div class="col-label">改造方案</div>
+          <ul>
+            <li><code>评估任务</code> 与 <code>成绩与评估记录</code> 补齐统计概览卡及年月/类型/科室/含待开展项目筛选；</li>
+            <li><code>我的证书</code> 增加证书大图预览弹窗。</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="diff-card diff-item" data-role="student" data-prio="P3">
+      <div class="diff-card-top">
+        <div class="diff-title"><span>7. 年度课程计划 / 学习日历 / 师资申请 / 首页待办（静态 Mock 收口）</span><span class="badge badge-role">学员端</span><span class="badge badge-p3">P3</span></div>
+      </div>
+      <div class="diff-cols">
+        <div class="col-box">
+          <div class="col-label">PC 端现状</div>
+          <ul>
+            <li><code>年度学习计划</code>：完整大纲与进度体系；</li>
+            <li><code>学习日历</code>：<code>FdekClinicalCalendar</code> 真实日程；</li>
+            <li><code>师资申请</code>：读写 <code>fdek.faculty.apply.v1</code>。</li>
+          </ul>
+        </div>
+        <div class="col-box">
+          <div class="col-label">移动端现状</div>
+          <ul>
+            <li><code>年度课程计划</code>（<code>L23909</code>）：硬编码 12 门静态数组且不可下钻；</li>
+            <li><code>日历</code>（<code>L543</code>）：硬编码 4 条；<code>首页待办</code>：静态 3 条；</li>
+            <li><code>师资申请</code>（<code>L4670</code>）：硬编码 2 条初始 Mock，未打通存储 key。</li>
+          </ul>
+        </div>
+        <div class="col-box fix">
+          <div class="col-label">改造方案</div>
+          <ul>
+            <li>接入 PC 同源大纲、日历事件、学员真实待办（含消息数对齐）；</li>
+            <li>打通 <code>师资申请</code> 本地存储 key，消除双端数据割裂。</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- 四、改造路线图 -->
+  <div class="sec-title">
+    <h2>四、四阶段改造实施路线图（待确认后执行）</h2>
+    <span class="sec-sub">每阶段完成后均用 <code>kimi-cu</code> / Puppeteer 实机验证并更新留痕</span>
+  </div>
+  <table class="roadmap">
+    <thead>
+      <tr><th style="width:90px">批次</th><th style="width:220px">目标</th><th>核心改造内容</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="badge badge-p0">P0 紧急</span></td>
+        <td>修复 PM 反馈与串账号 Bug</td>
+        <td>① 学员「我的档案」<code>.sd-nav-bar</code> 改为两行 <code>flex-wrap: wrap</code>；② 教师「我的档案」接入 <code>DossierProvider</code> 8 分区、「我的证书」接入 PC 5 本证书及详情弹窗、修复误用 <code>studentCertBadge</code>；③ 修复 <code>FdekAdaptive</code> 张明轩写死王同学 Bug 与 <code>学员-儿科示例.html</code> 缺脚本；清理 <code>L5055</code> 废弃教师画像分支。</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-p1">P1 入口文案</span></td>
+        <td>对齐一二级入口与导航文案</td>
+        <td>① 教师端：<code>技能中心课程</code> 内聚 <code>课程开发 / 课程实施</code>、移除 <code>试卷中心</code>、<code>我的出题</code> 统一为 <code>题库管理</code>、<code>教学资源库</code> 4 库命名对齐；② 学员端：恢复 <code>院级资源库</code>、合并 <code>我的课程</code> 分裂页与假 Toast、工作台补齐 <code>空间预约/物资借用/我的申请</code>、<code>选课报名</code> 清除硬编码学分。</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-p2">P2 二级弹窗</span></td>
+        <td>补齐二级页、Tab 与弹窗交互</td>
+        <td>① 教师端：补齐 <code>委员会工作</code>「置信级别标准」Tab、<code>题库管理</code> 读写能力、<code>课程开发</code> 新建与双维筛选、<code>课前信</code> 抽屉、<code>临床教学活动</code> 补录与达标规则；② 学员端：补齐 <code>轮转手册</code>「去考试」/ 技能逐项评分明细与原图 / 登记「继续添加」与单选、<code>预约训练</code> 切月与「邀请同伴」、<code>评估/成绩</code> 筛选与统计卡、<code>我的证书</code> 大图预览。</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-p3">P3 数据源</span></td>
+        <td>SSOT 同源数据全面收口</td>
+        <td>统一 <code>wang_teacher</code> 与 <code>zhang_student</code> 的待办、未读消息、教学/学习日历、年度课程计划、师资申请存储口径；清理 PC 端历史硬编码 <code>张老师</code> 与移动端兜底 <code>刘国强</code>。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <footer>
+    复旦大学附属儿科医院 · 临床技能培训教学管理系统 · 移动端与 PC 端一致性深度审计报告（2026-12-06）
+  </footer>
+</main>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lightboxImg" src="" alt="放大预览">
+</div>
+
+<script>
+(function(){
+  var role = 'all', prio = 'all', q = '';
+  var items = Array.from(document.querySelectorAll('.diff-item'));
+  var pill = document.getElementById('countPill');
+
+  function apply(){
+    var shown = 0;
+    items.forEach(function(el){
+      var rOk = role === 'all' || el.dataset.role === role;
+      var pOk = prio === 'all' || el.dataset.prio === prio;
+      var qOk = !q || el.textContent.toLowerCase().indexOf(q) !== -1;
+      var vis = rOk && pOk && qOk;
+      el.style.display = vis ? '' : 'none';
+      if (vis) shown++;
+    });
+    pill.textContent = '显示 ' + shown + ' / ' + items.length + ' 项';
+  }
+
+  document.querySelectorAll('#roleFilters .chip').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('#roleFilters .chip').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      role = btn.dataset.role;
+      apply();
+    });
+  });
+
+  document.querySelectorAll('#prioFilters .chip').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('#prioFilters .chip').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      prio = btn.dataset.prio;
+      apply();
+    });
+  });
+
+  document.getElementById('searchInput').addEventListener('input', function(e){
+    q = (e.target.value || '').trim().toLowerCase();
+    apply();
+  });
+
+  document.querySelectorAll('.shot-box img').forEach(function(img){
+    img.addEventListener('click', function(){
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightbox').classList.add('open');
+    });
+  });
+
+  apply();
+})();
+</script>
+</body>
+</html>
