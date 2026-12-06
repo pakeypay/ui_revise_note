@@ -30,7 +30,7 @@
 <header>
   <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px">← 返回留痕总览（所有日期清单）</a></div>
   <h1>2026-12-06 · 修改前后对比</h1>
-  <div class="sub">共 2 组修改记录（7 张对比截图）· 科室筛选级联公共组件 + 课程开发任务查看/同意/拒绝/搜索筛选闭环</div>
+  <div class="sub">共 5 组修改记录（16 张对比截图）· 科室筛选级联 + 开发任务闭环 + 移动端对齐 PC（P0/P1：档案/证书/题库管理/教学资源库/选课报名）</div>
 </header>
 <main>
   <section id="change-index">
@@ -40,6 +40,9 @@
       <tbody>
         <tr><td>01</td><td><a href="#sec-01"><strong>公共组件 · 全站列表科室筛选器统一为「5 类一级科室级联 + 字母分组」胶囊选择器</strong></a></td><td><span class="scope-tag">PC端</span></td><td>全站列表筛选栏（课程审核 / 课程池 / 教学活动 / 物资 / 空间 / 师资 / 题库 / 轮转 / 督导 / 评估等）</td><td>shared/js/global-components.js, shared/styles/arco-overrides.css 及 40+ 列表页 · 图文对比（2 张）</td></tr>
         <tr><td>02</td><td><a href="#sec-02"><strong>课程开发任务 · 列表搜索/状态筛选、二级详情抽屉及同意（新建课程）/拒绝（理由弹窗）全闭环</strong></a></td><td><span class="scope-tag">PC端</span></td><td>管理端/教师端 → 技能中心课程 / 线上课程 / 临床教学活动开发 → 开发任务抽屉</td><td>shared/data/course-dev-tasks.js, pages/技能中心课程/views/development.js, pages/在线课程/page.js, pages/临床教学活动开发/page.js · 图文对比（5 张）</td></tr>
+        <tr><td>03</td><td><a href="#sec-03"><strong>双端对齐 P0 · 教师「我的档案（8分区）/我的证书（5本）」对齐 PC + 学员档案分区 Tab 改两行</strong></a></td><td><span class="scope-tag">移动端</span></td><td>移动端 → 教师端/学员端 → 我的 → 我的档案 / 我的证书</td><td>移动端/shared/tdesign-app.js, tdesign-app.css, mobile-personal-snapshot.js · 图文对比（5 张）</td></tr>
+        <tr><td>04</td><td><a href="#sec-04"><strong>双端对齐 P1（教师端）·「我的出题」改回「题库管理」（全院题库+我的出题），移除多余「试卷中心」，「教学资源库」对齐 7 库</strong></a></td><td><span class="scope-tag">移动端</span></td><td>移动端 → 教师端 → 工作台 / 题库管理 / 教学资源库</td><td>移动端/shared/tdesign-app.js · 图文对比（5 张）</td></tr>
+        <tr><td>05</td><td><a href="#sec-05"><strong>双端对齐 P1（学员端）· 选课报名去假学分与多余Tab、工作台补齐空间物资、资源库补「最近访问」、修复张明轩串账号</strong></a></td><td><span class="scope-tag">移动端</span></td><td>移动端 → 学员端（张明轩）→ 选课报名 / 自适应学习 / 工作台 / 资源库</td><td>移动端/shared/tdesign-app.js, 移动端/学员-儿科示例.html · 图文对比（2 张）</td></tr>
       </tbody>
     </table>
   </section>
@@ -73,6 +76,54 @@
     <div class="pair">
       <div><strong>同意任务并新建课程模态弹窗（改后）</strong><img src="2026-12-06-对比截图/课程开发任务-同意新建课程弹窗-修改后.png" alt="同意任务并新建课程模态弹窗 修改后"></div>
       <div></div>
+    </div>
+  </section>
+  <section id="sec-03">
+    <h2>03 · 双端对齐 P0 · 教师「我的档案（8分区）/我的证书（5本）」对齐 PC + 学员档案分区 Tab 改两行</h2>
+    <p><strong>定位路径</strong>：移动端 → 教师端（王老师）/ 学员端（张明轩）→ 我的 → 我的档案 / 我的证书<br><strong>修改文件</strong>：<code>移动端/shared/tdesign-app.js</code>, <code>移动端/shared/tdesign-app.css</code>, <code>移动端/shared/data/mobile-personal-snapshot.js</code></p>
+    <div class="pair">
+      <div><h3>修改前</h3><p>1) 教师端「我的档案」仅读简化快照（4 组 t-cell），「我的证书」仅 2 本且列表角标错用学员数据（显示 3 本有效）；2) 学员端「我的档案」7 分区导航栏为单行横向滚动且隐藏滚动条，右侧按钮拉不动。</p></div>
+      <div><h3>修改后</h3><p>1) 教师端「我的档案」接入 <code>DossierProvider.getTeacherDossier</code> 完整 8 大分区；「我的证书」同步 PC 端 5 本 <code>CERTS</code> 并修复角标绑定；2) 学员端 <code>.sd-nav-bar</code> 改为 <code>flex-wrap: wrap</code> 两行全部展示。</p></div>
+    </div>
+    <div class="pair">
+      <div><strong>教师端个人中心与证书角标错位（改前）</strong><img src="2026-12-06-对比截图/pm-teacher-mine.jpg" alt="教师端个人中心 改前"></div>
+      <div><strong>教师端我的档案 8 分区（改后）</strong><img src="2026-12-06-对比截图/p0-teacher-archive-修改后.png" alt="教师端我的档案 改后"></div>
+    </div>
+    <div class="pair">
+      <div><strong>教师端我的证书 5 本同源（改后）</strong><img src="2026-12-06-对比截图/p0-teacher-certs-修改后.png" alt="教师端我的证书 改后"></div>
+      <div><strong>学员端我的档案 Tab 拉不动（改前） vs 两行全显（改后）</strong><img src="2026-12-06-对比截图/p0-student-archive-修改后.png" alt="学员端我的档案两行Tab 改后"></div>
+    </div>
+  </section>
+  <section id="sec-04">
+    <h2>04 · 双端对齐 P1（教师端）·「题库管理」（全院题库+我的出题）、移除「试卷中心」、「教学资源库」7库对齐</h2>
+    <p><strong>定位路径</strong>：移动端 → 教师端（王老师）→ 工作台 / 题库管理 / 教学资源库<br><strong>修改文件</strong>：<code>移动端/shared/tdesign-app.js</code></p>
+    <div class="pair">
+      <div><h3>修改前</h3><p>1) 教师端「我的出题」跳只读页且缺失「全院题库」，另有多余入口「试卷中心」；2)「教学资源库」仅 4 个库（缺最近访问/教学病例库/教学设备使用教程库），且默认科室写死 PICU。</p></div>
+      <div><h3>修改后</h3><p>1) 移除多余「试卷中心」，恢复「题库管理」入口与原生交互页，顶部提供「全院题库 / 我的出题」双 Tab 与新建试题/AI命题；2)「教学资源库」补齐 PC 同源 7 库，教师所属科室动态读取王老师「消化科」。</p></div>
+    </div>
+    <div class="pair">
+      <div><strong>教师端工作台（改前：我的出题+试卷中心）</strong><img src="2026-12-06-对比截图/p1-teacher-home-修改前.png" alt="教师工作台 改前"></div>
+      <div><strong>教师端工作台（改后：题库管理，去试卷中心）</strong><img src="2026-12-06-对比截图/p1-teacher-home-修改后.png" alt="教师工作台 改后"></div>
+    </div>
+    <div class="pair">
+      <div><strong>题库管理（改后：全院题库 + 我的出题 双Tab）</strong><img src="2026-12-06-对比截图/p1-teacher-qbank-修改后.png" alt="题库管理 改后"></div>
+      <div><strong>教学资源库（改前 4 库）</strong><img src="2026-12-06-对比截图/p1-teacher-resources-修改前.png" alt="教学资源库 改前"></div>
+    </div>
+    <div class="pair">
+      <div><strong>教学资源库（改后：7 库对齐 PC）</strong><img src="2026-12-06-对比截图/p1-teacher-resources-修改后.png" alt="教学资源库 改后"></div>
+      <div></div>
+    </div>
+  </section>
+  <section id="sec-05">
+    <h2>05 · 双端对齐 P1（学员端）· 选课报名去假学分/多余Tab、补空间物资与最近访问、修复张明轩串账号</h2>
+    <p><strong>定位路径</strong>：移动端 → 学员端（张明轩 <code>T2503</code>）→ 选课报名 / 自适应学习 / 工作台 / 教学资源库<br><strong>修改文件</strong>：<code>移动端/shared/tdesign-app.js</code>, <code>移动端/学员-儿科示例.html</code></p>
+    <div class="pair">
+      <div><h3>修改前</h3><p>1) 选课报名多出「必修目录」Tab 且卡片硬编码「2.0 学分 / 先修要求：儿科基础理论」；2) 自适应学习儿科轨道写死「王同学 / gp/二年级」；3) 缺空间物资入口与资源库「最近访问」，「临床思维课程」Overlay 仅静态引导。</p></div>
+      <div><h3>修改后</h3><p>1) 选课报名收口为「选课报名 / 我的报名」2 Tab 并移除假学分字段；2) 修复张明轩账号数据与脚本依赖；3) 补齐空间预约/物资借用/我的申请、资源库「最近访问」及临床思维课程卡片。</p></div>
+    </div>
+    <div class="pair">
+      <div><strong>选课报名（改前：3 Tab + 硬编码 2.0 学分）</strong><img src="2026-12-06-对比截图/p1-student-enroll-修改前.png" alt="选课报名 改前"></div>
+      <div><strong>选课报名（改后：2 Tab 对齐 PC）</strong><img src="2026-12-06-对比截图/p1-student-enroll-修改后.png" alt="选课报名 改后"></div>
     </div>
   </section>
 </main>

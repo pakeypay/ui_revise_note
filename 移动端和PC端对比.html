@@ -335,27 +335,26 @@
 
     <article class="diff-card diff-item" data-role="teacher" data-prio="P1">
       <div class="diff-card-top">
-        <div class="diff-title"><span>4. 教学资源库（4 库命名与所属科室口径不一致）</span><span class="badge badge-role">教师端</span><span class="badge badge-p1">P1</span></div>
+        <div class="diff-title"><span>4. 教学资源库（已按 cloud-renderer.js 校准：7 库完整对齐）</span><span class="badge badge-role">教师端</span><span class="badge badge-p1">P1</span></div>
       </div>
       <div class="diff-cols">
         <div class="col-box">
           <div class="col-label">PC 端现状</div>
           <ul>
-            <li>4 个库 Tab：<code>个人云盘</code>、<code>科室云盘</code>、<code>教学示范库</code>、<code>院级公共库</code>。</li>
+            <li>7 个导航库：<code>最近访问</code>、<code>院级资源库</code>、<code>学科资源库</code>、<code>个人资源库</code>、<code>课程资源库</code>、<code>教学病例库</code>、<code>教学设备使用教程库</code>。</li>
           </ul>
         </div>
         <div class="col-box">
-          <div class="col-label">移动端现状</div>
+          <div class="col-label">移动端现状（已修复）</div>
           <ul>
-            <li>4 个库 Tab：<code>院级资源库</code>、<code>学科资源库</code>、<code>课程资源库</code>、<code>个人资源库</code>（<code>L4573</code>），缺<code>教学示范库</code>；</li>
-            <li>教师默认科室 fallback 写死 <code>PICU</code>（王老师实际为<code>消化科</code>）。</li>
+            <li>原仅 4 库且默认科室写死 <code>PICU</code>；</li>
+            <li>现已补齐为完整 7 库，且教师所属科室动态读取当前账号（王老师 → <code>消化科</code>）。</li>
           </ul>
         </div>
         <div class="col-box fix">
           <div class="col-label">改造方案</div>
           <ul>
-            <li>统一 4 库命名与范围（补齐<code>教学示范库</code>）；</li>
-            <li>教师所属科室从当前账号读取（王老师 → <code>消化科</code>）。</li>
+            <li>已按 PC <code>cloud-renderer.js</code> 真实结构对齐 7 库与所属科室。</li>
           </ul>
         </div>
       </div>

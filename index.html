@@ -123,11 +123,11 @@
       </div>
       <div class="metric-card">
         <div class="metric-label">累计修改与走查项</div>
-        <div class="metric-value">114<span class="metric-unit">项</span></div>
+        <div class="metric-value">117<span class="metric-unit">项</span></div>
       </div>
       <div class="metric-card">
         <div class="metric-label">对比留痕截图</div>
-        <div class="metric-value">412<span class="metric-unit">张</span></div>
+        <div class="metric-value">423<span class="metric-unit">张</span></div>
       </div>
       <div class="metric-card">
         <div class="metric-label">最新更新日期</div>
@@ -141,6 +141,10 @@
         <div class="metric-label" style="color:#d46b08;font-weight:600">📱💻 双端一致性专题</div>
         <a href="移动端和PC端对比.html" style="color:#d46b08;font-weight:700;text-decoration:none;font-size:14px;display:inline-flex;align-items:center;gap:4px;margin-top:2px">移动端和 PC 端对比报告 →</a>
       </div>
+      <div class="metric-card" style="background:#f0f5ff;border:1px solid #adc6ff;box-shadow:0 4px 12px rgba(0,0,0,0.12)">
+        <div class="metric-label" style="color:#1d39c4;font-weight:600">🔍 设计稿 vs 线上对比专题</div>
+        <a href="2026-12-06-设计稿与线上对比留痕.html" style="color:#1d39c4;font-weight:700;text-decoration:none;font-size:14px;display:inline-flex;align-items:center;gap:4px;margin-top:2px">全量 55 页对比留痕报告 →</a>
+      </div>
     </div>
   </div>
 </header>
@@ -151,7 +155,7 @@
     <div class="filter-group" id="date-filter-group">
       <span style="font-size:13px;color:var(--color-text-secondary);font-weight:500;margin-right:4px">日期快速切换：</span>
       <button type="button" class="filter-chip active" data-date="all">全部日期（16 天）</button>
-      <button type="button" class="filter-chip" data-date="2026-12-06">2026-12-06（2 项）</button>
+      <button type="button" class="filter-chip" data-date="2026-12-06">2026-12-06（5 项）</button>
       <button type="button" class="filter-chip" data-date="2026-12-04">2026-12-04（5 项）</button>
       <button type="button" class="filter-chip" data-date="2026-12-03">2026-12-03（2 项）</button>
       <button type="button" class="filter-chip" data-date="2026-12-02">2026-12-02（4 项）</button>
@@ -173,6 +177,23 @@
   </div>
 
   <div class="days-stream" id="days-stream">
+    <div class="day-card featured" data-date="2026-12-06" data-keywords="设计稿 线上对比 ped.simyoung.com 工作台 教学日历 空间预约审批 评估表单库 55页">
+      <div class="day-header">
+        <div class="day-title-wrap">
+          <div class="day-meta-row">
+            <span class="date-badge">2026-12-06</span>
+            <span class="tag tag-latest">最新专题</span>
+            <span class="tag tag-audit">设计稿 vs 线上 55 页全量</span>
+          </div>
+          <h2 class="day-title">设计稿与线上版本（ped.simyoung.com）全量 55 页对比留痕</h2>
+          <p class="day-desc">逐页同页一对一真实截图对比（55 页线上实拍 + 51 页设计稿 + 4 页线上独有），覆盖功能/样式差异、SVG 画线标注及双向设计评审；含本次设计稿工作台卡片去副标题与右侧消息面板加宽至 398px 后的最新基线。</p>
+        </div>
+        <div class="day-actions">
+          <a class="btn-primary" href="2026-12-06-设计稿与线上对比留痕.html">打开全量 55 页对比报告 →</a>
+          <span class="stat-summary">55 个页面 · 106 张真实截图 · 7 项 P0 / 7 项 P1</span>
+        </div>
+      </div>
+    </div>
 
     <!-- 专题卡片: 移动端和 PC 端对比 -->
     <article class="day-card featured" data-date="2026-12-06" data-scope="双端对比" data-keywords="移动端和PC端对比 王老师 张明轩 教师端 学员端 我的档案 我的证书 课程开发 题库管理 轮转手册 委员会工作">
@@ -200,18 +221,21 @@
             <span class="date-badge">2026-12-06</span>
             <span class="tag tag-latest">最新更新</span>
           </div>
-          <h2 class="day-title">科室筛选级联公共组件 + 课程开发任务查看/同意/拒绝/筛选闭环</h2>
-          <p class="day-desc">1) 抽离全局 <code>&lt;app-dept-cascader&gt;</code> 统一全站科室筛选；2) 完善课程开发任务抽屉：增加搜索与状态筛选、二级任务详情抽屉、拒绝填写理由弹窗、同意并新建课程弹窗及已同意任务「查看课程」联动。</p>
+          <h2 class="day-title">科室筛选级联公共组件 + 课程开发任务闭环 + 双端对齐 P0/P1（王老师/张明轩）</h2>
+          <p class="day-desc">1) 抽离全局 <code>&lt;app-dept-cascader&gt;</code>；2) 完善课程开发任务闭环；3) 落地双端对齐 P0/P1：教师端「我的档案（8分区）/我的证书（5本）」「题库管理（全院题库+我的出题）」「教学资源库（7库）」、学员端「我的档案两行Tab / 选课报名 / 空间物资 / 张明轩账号修复」。</p>
         </div>
         <div class="day-actions">
-          <a class="btn-primary" href="2026-12-06-修改前后对比.html">查看图文对比（2 项 / 7 图）→</a>
+          <a class="btn-primary" href="2026-12-06-修改前后对比.html">查看图文对比（5 项 / 18 图）→</a>
         </div>
       </div>
       <div class="items-overview">
-        <div class="items-overview-title"><span>当日改动清单（2 项）</span></div>
+        <div class="items-overview-title"><span>当日改动清单（5 项）</span></div>
         <div class="items-grid">
           <a class="item-link" href="2026-12-06-修改前后对比.html#sec-01"><span class="item-num">01</span><span class="item-name">公共组件 · 全站列表科室筛选器统一为「5 类一级科室级联 + 字母分组」胶囊选择器</span></a>
           <a class="item-link" href="2026-12-06-修改前后对比.html#sec-02"><span class="item-num">02</span><span class="item-name">课程开发任务 · 列表搜索/状态筛选、二级详情抽屉及同意（新建课程）/拒绝（理由弹窗）全闭环</span></a>
+          <a class="item-link" href="2026-12-06-修改前后对比.html#sec-03"><span class="item-num">03</span><span class="item-name">双端对齐 P0 · 教师「我的档案（8分区）/我的证书（5本）」对齐 PC + 学员档案分区 Tab 改两行</span></a>
+          <a class="item-link" href="2026-12-06-修改前后对比.html#sec-04"><span class="item-num">04</span><span class="item-name">双端对齐 P1（教师端）· 题库管理（全院题库+我的出题）、移除试卷中心、教学资源库 7 库对齐</span></a>
+          <a class="item-link" href="2026-12-06-修改前后对比.html#sec-05"><span class="item-num">05</span><span class="item-name">双端对齐 P1（学员端）· 选课报名去假学分与多余Tab、补空间物资与最近访问、修张明轩账号</span></a>
         </div>
       </div>
     </article>

@@ -1,0 +1,3147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>2026-12-06 · 设计稿与线上版本（ped.simyoung.com）全量 55 页对比留痕</title>
+  <style>
+    :root {
+      --primary: #175898;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1d2129;
+      --muted: #646a73;
+      --border: #e5e8ef;
+      --danger: #f53f3f;
+      --warning: #ff7d00;
+      --info: #165dff;
+      --success: #00b42a;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .hero {
+      background: linear-gradient(135deg, #175898 0%, #1e6ab8 100%);
+      color: #fff;
+      padding: 26px 32px;
+    }
+    .hero-inner { max-width: 1520px; margin: 0 auto; }
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+    .hero h1 { margin: 0 0 6px; font-size: 22px; font-weight: 700; }
+    .hero p { margin: 0; font-size: 13.5px; opacity: .9; max-width: 900px; }
+    .back-link {
+      color: #fff;
+      text-decoration: none;
+      background: rgba(255,255,255,.16);
+      border: 1px solid rgba(255,255,255,.28);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .back-link:hover { background: rgba(255,255,255,.26); }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .kpi-box {
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    .kpi-box .k { font-size: 12px; opacity: .85; }
+    .kpi-box .v { font-size: 22px; font-weight: 700; margin-top: 2px; }
+
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255,255,255,.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 32px;
+    }
+    .sticky-inner {
+      max-width: 1520px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn.active { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 600; }
+    .search-input {
+      border: 1px solid #d9dfe7;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      min-width: 240px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+    .group-nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .g-pill {
+      text-decoration: none;
+      font-size: 12px;
+      color: var(--muted);
+      background: #f2f3f5;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .g-pill:hover { background: #e8f3ff; color: var(--primary); }
+
+    .main { max-width: 1520px; margin: 22px auto 72px; padding: 0 32px; }
+    .group-section { margin-bottom: 32px; }
+    .group-header h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      color: var(--primary);
+      border-left: 4px solid var(--primary);
+      padding-left: 10px;
+    }
+    .page-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.03);
+    }
+    .card-head { margin-bottom: 12px; }
+    .card-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .card-title-row h3 { margin: 0; font-size: 16px; font-weight: 700; }
+    .num-tag {
+      background: #eef4fc;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .sub-tag { font-size: 12.5px; color: var(--muted); }
+    .url-line { font-size: 12px; color: var(--muted); margin-top: 4px; word-break: break-all; }
+    .url-line code { background: #f2f3f5; padding: 1px 6px; border-radius: 4px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .badge-p0 { background: #ffece8; color: var(--danger); }
+    .badge-p1 { background: #fff7e8; color: var(--warning); }
+    .badge-p2 { background: #e8f3ff; color: var(--info); }
+    .badge-only { background: #f2f3f5; color: #4e5969; }
+    .badge-ok { background: #e8ffea; color: var(--success); }
+    .badge-online { background: #e8f3ff; color: var(--primary); }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .shot-col {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fafbfc;
+    }
+    .shot-head {
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .shot-wrap { position: relative; width: 100%; line-height: 0; background: #fff; }
+    .shot-wrap img { width: 100%; height: auto; display: block; cursor: zoom-in; }
+    .shot-wrap svg.overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; transition: opacity .2s; }
+    body.hide-lines svg.overlay { opacity: 0; }
+    .empty-design-box { padding: 48px 24px; text-align: center; color: var(--muted); font-size: 13px; }
+
+    .audit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .audit-box {
+      background: #f8f9fb;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .audit-box.warn { background: #fffaf5; border-color: #ffe2c4; }
+    .audit-box.info { background: #f5f8ff; border-color: #d6e4ff; }
+    .audit-box h4 { margin: 0 0 4px; font-size: 12.5px; font-weight: 700; }
+    .audit-box p { margin: 0; font-size: 12.5px; color: #333942; }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0,0,0,.82);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 94vh; border-radius: 8px; box-shadow: 0 12px 40px rgba(0,0,0,.5); }
+
+    @media (max-width: 1080px) {
+      .compare-grid, .audit-grid { grid-template-columns: 1fr; }
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div>
+          <h1>2026-12-06 · 设计稿与线上版本（ped.simyoung.com）全量 55 页对比留痕</h1>
+          <p>覆盖超级管理员全部 55 个叶级页面：逐页「线上真实截图 vs 本地设计稿截图」一对一对比、功能/样式差异盘点，以及线上与设计稿双向设计问题评审（含本次工作台卡片去副标题与右侧消息面板加宽至 398px 后的最新基线）。</p>
+        </div>
+        <a class="back-link" href="index.html">← 返回 UI 修改前后留痕总览</a>
+      </div>
+      <div class="kpi-strip">
+        <div class="kpi-box"><div class="k">全量审查页面</div><div class="v">55 页</div></div>
+        <div class="kpi-box"><div class="k">P0 严重缺失/故障</div><div class="v">7 页</div></div>
+        <div class="kpi-box"><div class="k">P1 布局/样式退化</div><div class="v">7 页</div></div>
+        <div class="kpi-box"><div class="k">P2 细节/一致度差异</div><div class="v">37 页</div></div>
+        <div class="kpi-box"><div class="k">线上独有页面</div><div class="v">4 页</div></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="filter-row">
+        <div class="btn-group">
+          <button class="btn active" onclick="setLevel('all', this)">全部 (55)</button>
+          <button class="btn" onclick="setLevel('P0', this)">P0 严重 (7)</button>
+          <button class="btn" onclick="setLevel('P1', this)">P1 退化 (7)</button>
+          <button class="btn" onclick="setLevel('P2', this)">P2 细节 (37)</button>
+          <button class="btn" onclick="setLevel('ONLINE_ONLY', this)">线上独有 (4)</button>
+          <button class="btn active" id="btnLines" onclick="toggleLines()">显示/隐藏画线标注</button>
+        </div>
+        <input class="search-input" id="searchInput" type="search" placeholder="搜索页面名称 / 模块 / 关键词..." oninput="applyFilters()" />
+      </div>
+      <nav class="group-nav">
+        <a class="g-pill" href="#group-1">全局门户与日历 (4)</a><a class="g-pill" href="#group-2">轮转管理 (6)</a><a class="g-pill" href="#group-3">课程管理 (6)</a><a class="g-pill" href="#group-4">空间管理 (4)</a><a class="g-pill" href="#group-5">物资管理 (5)</a><a class="g-pill" href="#group-6">教学资源库 (1)</a><a class="g-pill" href="#group-7">师生管理 (5)</a><a class="g-pill" href="#group-8">题库与试卷 (5)</a><a class="g-pill" href="#group-9">评估管理 (14)</a><a class="g-pill" href="#group-10">用户与权限 (4)</a><a class="g-pill" href="#group-11">讨论区管理 (1)</a>
+      </nav>
+    </div>
+  </div>
+
+  <main class="main">
+    
+    <section class="group-section" id="group-1">
+      <div class="group-header">
+        <h2>1. 全局门户与日历（共 4 页）</h2>
+      </div>
+      
+        <article class="page-card" id="page-01" data-group="全局门户与日历" data-level="P0" data-search="工作台 全局门户与日历 顶栏缺失 · 已按线上优化设计稿卡片与面板">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#01</span>
+              <h3>工作台</h3>
+              <span class="badge badge-p0">P0 严重缺失/故障</span>
+              <span class="sub-tag">顶栏缺失 · 已按线上优化设计稿卡片与面板</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGaG9tZS5odG1s</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p01_online.png" alt="工作台 线上" />
+                <svg class="overlay" viewBox="0 0 1000 625" preserveAspectRatio="none"><rect x="140" y="2" width="855" height="32" fill="rgba(245,63,63,0.12)" stroke="#f53f3f" stroke-width="2.5" stroke-dasharray="6,4" rx="4"/><text x="150" y="23" fill="#f53f3f" font-size="13" font-weight="bold">① 缺失顶部标题与 ⌘K 全局搜索框</text></svg>
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 工作台）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p01_design.png" alt="工作台 设计稿" />
+              <svg class="overlay" viewBox="0 0 1000 625" preserveAspectRatio="none"><rect x="140" y="2" width="855" height="36" fill="rgba(0,180,42,0.10)" stroke="#00b42a" stroke-width="2" rx="4"/><rect x="755" y="42" width="236" height="230" fill="rgba(22,93,255,0.08)" stroke="#165dff" stroke-width="2" stroke-dasharray="5,4" rx="6"/><text x="762" y="58" fill="#165dff" font-size="12" font-weight="bold">② 已加宽至 398px · 卡片已去副标题</text></svg>
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>线上版丢失外层常驻顶栏（工作台标题与全局搜索框 ⌘K）；常用功能仅 5 项（设计稿 12 项）；全部功能拆为 8 组 59 项（设计稿 6 组 36 项）；右侧互动面板缺少「切换身份处理 →」快捷按钮。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>本次已将设计稿服务卡片按线上版去掉副标题、改为紧凑单行居中图标样式，并将右侧消息面板加宽至 398px。线上版顶部无吸顶栏导致 KPI 卡直接贴顶，且左侧边栏底部多出 Business 折叠组与多余通知图标。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 缺少顶部全局搜索框 ⌘K，用户需先滚动到「全部功能」才能用局部搜索；2) 右侧通知列表前 5 条全是重复长标题且底部出现大段灰色系统说明，信息信噪比低；3) 常用功能仅 5 项，首屏右侧与下方留白失衡。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 原设计稿卡片带长副标题导致高度膨胀、扫视效率低（本次已修复对齐线上）；2) 原右侧消息面板仅 340px 偏窄（本次已调至 398px）；3) 全部服务 36 项与线上 59 项的菜单粒度尚未完全对齐。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-02" data-group="全局门户与日历" data-level="P0" data-search="教学日历 全局门户与日历 核心视图与筛选大面积缺失">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#02</span>
+              <h3>教学日历</h3>
+              <span class="badge badge-p0">P0 严重缺失/故障</span>
+              <span class="sub-tag">核心视图与筛选大面积缺失</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZ0ZWFjaGVyJTJGdGVhY2hpbmdfY2FsZW5kYXIuaHRtbCUzRnNjb3BlJTNEYWxs</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p02_online.png" alt="教学日历 线上" />
+                <svg class="overlay" viewBox="0 0 1000 625" preserveAspectRatio="none"><rect x="142" y="8" width="845" height="45" fill="rgba(245,63,63,0.12)" stroke="#f53f3f" stroke-width="2.5" stroke-dasharray="6,4" rx="4"/><text x="152" y="34" fill="#f53f3f" font-size="13" font-weight="bold">① 缺「科室矩阵视角」与「+ 发布通知」，仅剩月/年切换</text></svg>
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 教学日历）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p02_design.png" alt="教学日历 设计稿" />
+              <svg class="overlay" viewBox="0 0 1000 625" preserveAspectRatio="none"><rect x="142" y="4" width="845" height="36" fill="rgba(0,180,42,0.10)" stroke="#00b42a" stroke-width="2" rx="4"/><rect x="150" y="48" width="128" height="520" fill="rgba(22,93,255,0.08)" stroke="#165dff" stroke-width="2" stroke-dasharray="5,4" rx="6"/></svg>
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>设计稿具备「教学日历 / 科室矩阵视角」双 Tab、「月视图 / 周视图 / 议程」三视图、左侧 3 组树状多选（类型/授课对象/8科室日历）、右上角「+ 发布通知」及右侧当日排程面板；线上版退化为仅支持「月 / 年」切换 + 单一下拉筛选的旧版日历。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>线上版缺少外层常驻顶栏，标题「全院教学日历」与筛选控件挤在页面内部；日历网格缺少右侧详情侧栏联动与今日蓝圈高亮体系。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 只有月/年视图，无法满足教务排课最常用的「周视图」与「议程列表」；2) 科室只能单选不能多科室叠加对比；3) 点击日期缺少右侧常驻排程详情面板，查看当日安排需额外弹窗或跳转。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 教学日历未接入统一 app-page-toolbar（toolbarSticky=false），导致顶部导航样式与其他模块略有割裂；2) 左侧 3 组树状筛选全部展开时垂直高度较长，小屏下「全院」选项易被折叠到滚动区外。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-03" data-group="全局门户与日历" data-level="P1" data-search="数据汇总 全局门户与日历 顶栏搜索缺失 · 口径条下推首屏">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#03</span>
+              <h3>数据汇总</h3>
+              <span class="badge badge-p1">P1 布局/样式退化</span>
+              <span class="sub-tag">顶栏搜索缺失 · 口径条下推首屏</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZhbXAlMkZkYXRhLXN1bW1hcnklMkZkYXRhLXN1bW1hcnkuaHRtbA%3D%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p03_online.png" alt="数据汇总 线上" />
+                <svg class="overlay" viewBox="0 0 1000 625" preserveAspectRatio="none"><rect x="142" y="75" width="845" height="58" fill="rgba(255,125,0,0.14)" stroke="#ff7d00" stroke-width="2.5" stroke-dasharray="6,4" rx="6"/><text x="152" y="108" fill="#d46b08" font-size="13" font-weight="bold">① 大段口径说明条下推首屏图表约 100px</text></svg>
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 数据汇总）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p03_design.png" alt="数据汇总 设计稿" />
+              <svg class="overlay" viewBox="0 0 1000 625" preserveAspectRatio="none"><rect x="755" y="4" width="230" height="32" fill="rgba(0,180,42,0.12)" stroke="#00b42a" stroke-width="2" rx="4"/></svg>
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>设计稿顶部有全局搜索框 ⌘K；线上版无搜索框，将「刷新数据」移至右上角，并在 Tab 下方新增了「存量/区间口径说明条」。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>线上版新增的灰色口径说明条高度约 90px，把 4 张 KPI 卡片与核心图表整体下推，导致首屏下方 3 张 TOP 榜单完全被挤出首屏。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 口径说明属于低频帮助信息，常驻平铺在首屏最上方严重挤压黄金可视化区域（建议改为 ? 气泡提示或折叠提示）；2) 缺失顶部 ⌘K 搜索框。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿全为静态样例数字且缺少「存量 vs 流量区间」标记，研发接入真实数据时才被迫补了说明条；2) 首屏 2 张大图表与下方 3 张小卡片间距偏紧。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-04" data-group="全局门户与日历" data-level="ONLINE_ONLY" data-search="应用中心 全局门户与日历 线上独有页面（设计稿无对应页）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#04</span>
+              <h3>应用中心</h3>
+              <span class="badge badge-only">线上独有页</span>
+              <span class="sub-tag">线上独有页面（设计稿无对应页）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/tpl/oauthApps.html</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p04_online.png" alt="应用中心 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿</span><span class="badge badge-only">无对应设计页</span></div>
+            <div class="empty-design-box">
+              <strong>线上独有页面</strong>
+              <p>该页面为线上后台/低代码配置模板页（<code>/tpl/oauthApps.html</code>），本地设计稿中暂无对应页面。</p>
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>「应用中心」为线上运行环境专属配置/低代码表页面（URL: /tpl/oauthApps.html），本地交互设计稿中未包含此页面。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>线上版采用平台通用列表/应用模板，左侧边栏嵌套在统一蓝底导航中。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>低代码/通用模板页与主系统 Arco 卡片风格在圆角、筛选条密度和按钮层级上存在视觉割裂。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>设计稿缺少该管理后台配置入口，建议后续在用户与权限/应用中心补齐原型占位或设计规范。</p>
+            </div>
+          </div>
+        </article>
+        
+    </section>
+    
+    <section class="group-section" id="group-2">
+      <div class="group-header">
+        <h2>2. 轮转管理（共 6 页）</h2>
+      </div>
+      
+        <article class="page-card" id="page-05" data-group="轮转管理" data-level="P2" data-search="轮转工作台 轮转管理 结构基本对齐（设计稿含 0 个切换 / 0 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#05</span>
+              <h3>轮转工作台</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 0 个切换 / 0 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZjcyUyRnJvdGF0aW9uLXdvcmtiZW5jaC5odG1s</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p05_online.png" alt="轮转工作台 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 轮转工作台）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p05_design.png" alt="轮转工作台 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「轮转工作台」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：轮转数据概览 出科考核成绩 国家儿童医学中心 · 轮转质控基线 实时在培动态。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-06" data-group="轮转管理" data-level="P1" data-search="轮转安排 轮转管理 设计稿排班格过窄截断 · 线上多警告条">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#06</span>
+              <h3>轮转安排</h3>
+              <span class="badge badge-p1">P1 布局/样式退化</span>
+              <span class="sub-tag">设计稿排班格过窄截断 · 线上多警告条</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZjcyUyRnJvdGF0aW9uLW1hbmFnZW1lbnQuaHRtbA%3D%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p06_online.png" alt="轮转安排 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 轮转安排）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p06_design.png" alt="轮转安排 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>线上版顶部 Tab 为「学员视角 | 科室视角」，且多出黄色警告条「共 18 人培训基地未填或无法识别」；设计稿 Tab 为「学员排班 | 科室排班」。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>线上版排班时间块宽度更充裕，可完整显示「血液·2」「肾风·4」；设计稿时间块过窄导致全部截断成「急...」「消...」。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 黄色异常提示条常驻占用垂直空间，建议收纳进右上角「异常提醒」按钮；2) 部分测试账号（如联调学员）未填基地导致左侧列表混入空行。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 甘特图月度列宽过窄，绝大多数轮转块文字被截断为单字+省略号，实际排班时可读性差；2) 顶部 Tab 命名「学员排班/科室排班」与线上「学员视角/科室视角」需统一。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-07" data-group="轮转管理" data-level="P2" data-search="轮转进度 轮转管理 结构基本对齐（设计稿含 0 个切换 / 2 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#07</span>
+              <h3>轮转进度</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 0 个切换 / 2 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZjcyUyRnJvdGF0aW9uLXByb2dyZXNzLmh0bWw%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p07_online.png" alt="轮转进度 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 轮转进度）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p07_design.png" alt="轮转进度 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「轮转进度」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：轮转进度 国家儿童医学中心 · 轮转质控基线 实时在培动态。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-08" data-group="轮转管理" data-level="P2" data-search="责任导师分配 轮转管理 结构基本对齐（设计稿含 0 个切换 / 3 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#08</span>
+              <h3>责任导师分配</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 0 个切换 / 3 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZjcyUyRnJvdGF0aW9uLW1lbnRvci5odG1s</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p08_online.png" alt="责任导师分配 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 责任导师分配）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p08_design.png" alt="责任导师分配 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「责任导师分配」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：责任导师分配 更换申请 1 带教人数设置 开始互选。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-09" data-group="轮转管理" data-level="P2" data-search="轮转任务与考核 轮转管理 结构基本对齐（设计稿含 0 个切换 / 0 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#09</span>
+              <h3>轮转任务与考核</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 0 个切换 / 0 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZjcyUyRnJvdGF0aW9uLXRhc2tzLmh0bWw%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p09_online.png" alt="轮转任务与考核 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 轮转任务与考核）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p09_design.png" alt="轮转任务与考核 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「轮转任务与考核」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：轮转任务与考核 取消 覆盖所有科室 保存。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-10" data-group="轮转管理" data-level="P2" data-search="结业办理 轮转管理 结构基本对齐（设计稿含 0 个切换 / 3 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#10</span>
+              <h3>结业办理</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 0 个切换 / 3 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZjcyUyRnJvdGF0aW9uLWdyYWR1YXRpb24uaHRtbA%3D%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p10_online.png" alt="结业办理 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 结业办理）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p10_design.png" alt="结业办理 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「结业办理」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：结业信息 批量确认结业 (0) 导出名单。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+    </section>
+    
+    <section class="group-section" id="group-3">
+      <div class="group-header">
+        <h2>3. 课程管理（共 6 页）</h2>
+      </div>
+      
+        <article class="page-card" id="page-11" data-group="课程管理" data-level="P1" data-search="课程工作台 课程管理 线上缺少基地切换 · 空态环图偏大">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#11</span>
+              <h3>课程工作台</h3>
+              <span class="badge badge-p1">P1 布局/样式退化</span>
+              <span class="sub-tag">线上缺少基地切换 · 空态环图偏大</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZjb3Vyc2UlMkZjb3Vyc2Vfd29ya2JlbmNoLmh0bWw%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p11_online.png" alt="课程工作台 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 课程工作台）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p11_design.png" alt="课程工作台 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>线上版「科室开课次数」缺少右上角「儿科基地 | 儿外科基地」切换按钮，直接平铺了全院科室。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>整体结构还原度较高，但线上版 0 数据时两个大环形图占用了过高垂直空间。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 无数据状态下两个空白大圆环占据首屏 1/3 高度，信息密度过低；2) 缺少基地切换维度，大科室列表横向对齐略显松散。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 页面垂直模块过多（总览+技能中心+临床活动+线上+思维），滚动长度过长，缺乏快速锚点导航。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-12" data-group="课程管理" data-level="P1" data-search="技能中心课程 课程管理 默认落地阶段与顶栏壳差异">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#12</span>
+              <h3>技能中心课程</h3>
+              <span class="badge badge-p1">P1 布局/样式退化</span>
+              <span class="sub-tag">默认落地阶段与顶栏壳差异</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZjb3Vyc2UlMkZza2lsbC1jb3Vyc2UuaHRtbA%3D%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p12_online.png" alt="技能中心课程 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 技能中心课程）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p12_design.png" alt="技能中心课程 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>四阶段（课程开发 / 课程审核 / 课程池 / 课程实施）均已保留，但线上点击侧边栏默认落在「课程实施」，设计稿默认或可通过参数直达「课程开发」。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>线上版顶栏在 iframe 内部渲染，非外层统一吸顶壳；筛选栏与表格基本一致。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 管理员日常高频操作在「课程开发/审核」，默认落到「课程实施」增加了一次点击；2) 顶部无外层统一导航面包屑。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 工具栏右侧按钮在窄屏（&lt;1360px）下较多，存在换行风险；2) 二级胶囊 Tab 与筛选条层级嵌套略深（4 层头部）。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-13" data-group="课程管理" data-level="P2" data-search="临床教学活动 课程管理 结构基本对齐（设计稿含 0 个切换 / 3 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#13</span>
+              <h3>临床教学活动</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 0 个切换 / 3 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZjcyUyRmNsaW5pY2FsLWFjdGl2aXRpZXMtYWRtaW4uaHRtbA%3D%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p13_online.png" alt="临床教学活动 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 临床教学活动）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p13_design.png" alt="临床教学活动 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「临床教学活动」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：临床教学活动 双基地策略配置 活动类型字典 次数达标要求 重置演示数据 导出综合分析报表。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-14" data-group="课程管理" data-level="P1" data-search="线上课程 课程管理 线上多出按钮与精选区 · 设计稿筛选框截断">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#14</span>
+              <h3>线上课程</h3>
+              <span class="badge badge-p1">P1 布局/样式退化</span>
+              <span class="sub-tag">线上多出按钮与精选区 · 设计稿筛选框截断</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZjb3Vyc2UlMkZvbmxpbmUtY291cnNlLmh0bWw%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p14_online.png" alt="线上课程 线上" />
+                <svg class="overlay" viewBox="0 0 1000 625" preserveAspectRatio="none"><rect x="668" y="4" width="320" height="32" fill="rgba(22,93,255,0.10)" stroke="#165dff" stroke-width="2" rx="4"/></svg>
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 线上课程）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p14_design.png" alt="线上课程 设计稿" />
+              <svg class="overlay" viewBox="0 0 1000 625" preserveAspectRatio="none"><rect x="355" y="132" width="365" height="34" fill="rgba(245,63,63,0.14)" stroke="#f53f3f" stroke-width="2.5" rx="4"/><text x="360" y="126" fill="#f53f3f" font-size="12" font-weight="bold">① 设计稿筛选下拉框文字截断</text></svg>
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>线上版右上角多出「作业批改与发证」按钮，底部多出「官网线上课程精选」区块（设计稿无此两处）。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>设计稿 4 个筛选下拉框文字被截断为「全部授课...」「全部开课...」；线上版下拉框自适应宽度完整显示全称。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 空态下「暂无线上课程」占用了整块大白板，视觉重心偏空；2) 右上角 5 个按钮并排，视觉主次不够突出。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 筛选条 4 个下拉框宽度写死过窄，中文选项全部被截断出省略号，属于明显样式缺陷；2) 缺少线上已上线的「作业批改与发证」与「官网精选」入口。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-15" data-group="课程管理" data-level="P2" data-search="临床思维课程 课程管理 结构基本对齐（设计稿含 0 个切换 / 3 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#15</span>
+              <h3>临床思维课程</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 0 个切换 / 3 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZjb3Vyc2UlMkZjbGluaWNhbC10aGlua2luZy5odG1s</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p15_online.png" alt="临床思维课程 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 临床思维课程）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p15_design.png" alt="临床思维课程 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「临床思维课程」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：临床思维课程 免密直通SSO 模拟外部回传 进入外部平台管理端。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-16" data-group="课程管理" data-level="P1" data-search="排课与报名（技能中心课程） 课程管理 线上顶栏按钮换行下压 · 次级状态丢失">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#16</span>
+              <h3>排课与报名（技能中心课程）</h3>
+              <span class="badge badge-p1">P1 布局/样式退化</span>
+              <span class="sub-tag">线上顶栏按钮换行下压 · 次级状态丢失</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZjcyUyRmNvdXJzZS1zY2hlZHVsZS1lbnJvbGwuaHRtbA%3D%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p16_online.png" alt="排课与报名（技能中心课程） 线上" />
+                <svg class="overlay" viewBox="0 0 1000 625" preserveAspectRatio="none"><rect x="142" y="34" width="845" height="40" fill="rgba(255,125,0,0.14)" stroke="#ff7d00" stroke-width="2.5" rx="4"/><text x="150" y="58" fill="#d46b08" font-size="12" font-weight="bold">① 重复标题把右侧两个主按钮压到第二行</text></svg>
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 排课与报名（技能中心课程））</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p16_design.png" alt="排课与报名（技能中心课程） 设计稿" />
+              <svg class="overlay" viewBox="0 0 1000 625" preserveAspectRatio="none"><rect x="142" y="2" width="845" height="38" fill="rgba(0,180,42,0.10)" stroke="#00b42a" stroke-width="2" rx="4"/></svg>
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心「排课管理 / 报名管理」与新建排课计划 3 种方式均保留；但线上表格行内缺少次级状态标签（如「待确认列表与空间物资」）。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>线上版在「排课管理 | 报名管理」下方重复渲染了一行「排课管理」大标题，把「+ 新建排课计划」「收集全部教师可授课时间」压到了第二行；操作列从文字链变为 3 个带框小按钮。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 顶栏重复标题 + 按钮换行，白白浪费 56px 首屏高度；2) 操作列 3 个带框按钮在多行重复出现，视觉噪音远大于文字链。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 「上传本地课表」卡片在设计稿中无禁用灰态区分，容易让用户误以为已可点击（线上版做了 disabled 提示反而更严谨）。</p>
+            </div>
+          </div>
+        </article>
+        
+    </section>
+    
+    <section class="group-section" id="group-4">
+      <div class="group-header">
+        <h2>4. 空间管理（共 4 页）</h2>
+      </div>
+      
+        <article class="page-card" id="page-17" data-group="空间管理" data-level="P0" data-search="空间工作台 空间管理 线上房间占用块文本溢出重叠 Bug">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#17</span>
+              <h3>空间工作台</h3>
+              <span class="badge badge-p0">P0 严重缺失/故障</span>
+              <span class="sub-tag">线上房间占用块文本溢出重叠 Bug</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZjcyUyRmNzX3dvcmtiZW5jaC5odG1s</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p17_online.png" alt="空间工作台 线上" />
+                <svg class="overlay" viewBox="0 0 1000 625" preserveAspectRatio="none"><rect x="308" y="302" width="520" height="38" fill="rgba(245,63,63,0.16)" stroke="#f53f3f" stroke-width="2.5" rx="4"/><text x="315" y="295" fill="#f53f3f" font-size="12" font-weight="bold">① 文本未截断，直接溢出并与右侧色块文字重叠</text></svg>
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 空间工作台）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p17_design.png" alt="空间工作台 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>「当前空间状态 | 空间使用分析」、楼层筛选、「只看空闲」、矩阵/日历切换均已对齐；线上房间数 31 间（设计稿 43 间，因真实配置差异）。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>线上版 304 PBL培训室一行中，多个长课程名称未做 overflow:hidden / text-overflow:ellipsis 截断，文字直接冲出蓝色时间块并重叠覆盖相邻块！</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 严重 CSS 溢出 Bug：长课程名在 2 小时窄块内横向溢出并与下一节课程文字叠在一起，完全无法阅读；2) 顶部 Tab 仍在 iframe 内而非外层壳。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 3F/4F 教室列表较长时，顶部时间轴表头（08:00~20:00）未做粘性吸顶，向下滚动看 5F 教室时会失去时间刻度参照。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-18" data-group="空间管理" data-level="P0" data-search="空间预约审批 空间管理 非常驻顶栏 + 多余 5 格 KPI + 主按钮弱化">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#18</span>
+              <h3>空间预约审批</h3>
+              <span class="badge badge-p0">P0 严重缺失/故障</span>
+              <span class="sub-tag">非常驻顶栏 + 多余 5 格 KPI + 主按钮弱化</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZjcyUyRmNzX3NwYWNlX2FwcHJvdmFsLmh0bWw%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p18_online.png" alt="空间预约审批 线上" />
+                <svg class="overlay" viewBox="0 0 1000 625" preserveAspectRatio="none"><rect x="142" y="2" width="845" height="28" fill="rgba(245,63,63,0.14)" stroke="#f53f3f" stroke-width="2.5" rx="4"/><rect x="150" y="34" width="820" height="52" fill="rgba(255,125,0,0.14)" stroke="#ff7d00" stroke-width="2.5" stroke-dasharray="6,4" rx="6"/></svg>
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 空间预约审批）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p18_design.png" alt="空间预约审批 设计稿" />
+              <svg class="overlay" viewBox="0 0 1000 625" preserveAspectRatio="none"><rect x="142" y="2" width="845" height="36" fill="rgba(0,180,42,0.10)" stroke="#00b42a" stroke-width="2" rx="4"/></svg>
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>线上版在 Tab 上方硬插了 5 个大 KPI 卡片（待我审批 23 等），与下方 Tab 计数完全重复；待审批行右侧丢失深色「审批/协调」主按钮与「时段冲突」标签，全部变成「查看详情」。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>线上版顶部标题「空间预约审批」与右侧铃铛在 iframe 内非吸顶渲染，滚动列表时顶栏会消失；设计稿外层卡片容器包裹更整洁。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 非常驻顶栏导致滚动后失去页面标题上下文；2) 5 格 KPI 卡片与下方 Tab 数字 100% 重复，纯属视觉冗余且挤压表格首屏行数；3) 审批人无法一眼区分「待我审批」与「已办」的操作优先级。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿顶部工具栏右侧缺少快捷操作（如导出/批量审批）；2) 表格行内「时段冲突」仅用小标签提示，点击前无法直接预览冲突双方详情。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-19" data-group="空间管理" data-level="P2" data-search="空间资产管理 空间管理 结构基本对齐（设计稿含 0 个切换 / 0 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#19</span>
+              <h3>空间资产管理</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 0 个切换 / 0 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZjcyUyRmNzX3NwYWNlX2Fzc2V0cy5odG1s</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p19_online.png" alt="空间资产管理 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 空间资产管理）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p19_design.png" alt="空间资产管理 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「空间资产管理」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：空间资产管理 批量新增空间 新建空间。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-20" data-group="空间管理" data-level="P2" data-search="班牌和大屏管理 空间管理 结构基本对齐（设计稿含 0 个切换 / 0 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#20</span>
+              <h3>班牌和大屏管理</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 0 个切换 / 0 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZjcyUyRmNzX2Rpc3BsYXkuaHRtbA%3D%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p20_online.png" alt="班牌和大屏管理 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 班牌和大屏管理）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p20_design.png" alt="班牌和大屏管理 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「班牌和大屏管理」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：班牌与大屏管理 广播公告通知 新建电子班牌 新建信息大屏。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+    </section>
+    
+    <section class="group-section" id="group-5">
+      <div class="group-header">
+        <h2>5. 物资管理（共 5 页）</h2>
+      </div>
+      
+        <article class="page-card" id="page-21" data-group="物资管理" data-level="P2" data-search="物资工作台 物资管理 还原度高 · 徽标与 KPI 顺序微差">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#21</span>
+              <h3>物资工作台</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">还原度高 · 徽标与 KPI 顺序微差</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZwZWQlMkZwZWRfd29ya2JlbmNoLmh0bWw%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p21_online.png" alt="物资工作台 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 物资工作台）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p21_design.png" alt="物资工作台 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>整体功能完整对齐（搜索 ⌘K、4 类资产卡 + 4 类待办卡、近 8 个月趋势图、使用明细、待办列表）；线上版「年度物资」按钮缺少待处理红点数字 3。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>线上版使用明细底部显示动态环比（环比 -89%），设计稿为静态提示语；资产卡排列顺序略有不同。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 待办事项列表右侧「去准备/处理」按钮为统一样式，缺少逾期紧急度视觉区分；2) 顶部搜索框在 iframe 内非外层壳。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 使用明细右侧静态提示「建议提前确认高频物资状态」缺乏数据支撑，不如线上版的真实环比有价值。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-22" data-group="物资管理" data-level="P2" data-search="物资使用与归还 物资管理 结构基本对齐（设计稿含 0 个切换 / 6 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#22</span>
+              <h3>物资使用与归还</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 0 个切换 / 6 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZwZWQlMkZwZWRfdXNhZ2VfcmV0dXJuLmh0bWw%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p22_online.png" alt="物资使用与归还 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 物资使用与归还）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p22_design.png" alt="物资使用与归还 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「物资使用与归还」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：教学使用 临时借用 年度物资 3。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-23" data-group="物资管理" data-level="P2" data-search="物资档案 物资管理 结构基本对齐（设计稿含 0 个切换 / 3 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#23</span>
+              <h3>物资档案</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 0 个切换 / 3 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZwZWQlMkZwZWRfYXJjaGl2ZS5odG1s</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p23_online.png" alt="物资档案 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 物资档案）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p23_design.png" alt="物资档案 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「物资档案」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：物资档案 入库。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-24" data-group="物资管理" data-level="P2" data-search="维保管理 物资管理 结构基本对齐（设计稿含 2 个切换 / 6 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#24</span>
+              <h3>维保管理</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 2 个切换 / 6 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZwZWQlMkZwZWRfcmVwYWlyLmh0bWw%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p24_online.png" alt="维保管理 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 维保管理）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p24_design.png" alt="维保管理 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「维保管理」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：维修管理 保养管理 新建维修单。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-25" data-group="物资管理" data-level="P2" data-search="盘点管理 物资管理 结构基本对齐（设计稿含 0 个切换 / 3 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#25</span>
+              <h3>盘点管理</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 0 个切换 / 3 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZwZWQlMkZwZWRfaW52ZW50b3J5Lmh0bWw%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p25_online.png" alt="盘点管理 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 盘点管理）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p25_design.png" alt="盘点管理 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「盘点管理」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：盘点管理 刷新结果 导出当前盘点结果。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+    </section>
+    
+    <section class="group-section" id="group-6">
+      <div class="group-header">
+        <h2>6. 教学资源库（共 1 页）</h2>
+      </div>
+      
+        <article class="page-card" id="page-26" data-group="教学资源库" data-level="P2" data-search="教学资源库 教学资源库 结构基本对齐（设计稿含 0 个切换 / 1 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#26</span>
+              <h3>教学资源库</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 0 个切换 / 1 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZyYyUyRnJjX2xpYnJhcnkuaHRtbA%3D%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p26_online.png" alt="教学资源库 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 教学资源库）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p26_design.png" alt="教学资源库 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「教学资源库」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：教学资源库 按最近打开时间倒序展示，支持搜索；这里不直接管理资源。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+    </section>
+    
+    <section class="group-section" id="group-7">
+      <div class="group-header">
+        <h2>7. 师生管理（共 5 页）</h2>
+      </div>
+      
+        <article class="page-card" id="page-27" data-group="师生管理" data-level="P2" data-search="师生工作台 师生管理 结构基本对齐（设计稿含 0 个切换 / 1 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#27</span>
+              <h3>师生工作台</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 0 个切换 / 1 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZ1bSUyRnBlb3BsZV93b3JrYmVuY2guaHRtbA%3D%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p27_online.png" alt="师生工作台 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 师生工作台）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p27_design.png" alt="师生工作台 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「师生工作台」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：师生工作台 配置展示内容。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-28" data-group="师生管理" data-level="P1" data-search="师资管理 师生管理 设计稿右列被遮挡截断 · 线上完整">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#28</span>
+              <h3>师资管理</h3>
+              <span class="badge badge-p1">P1 布局/样式退化</span>
+              <span class="sub-tag">设计稿右列被遮挡截断 · 线上完整</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZ1bSUyRmZhY3VsdHlfbWFuYWdlLmh0bWw%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p28_online.png" alt="师资管理 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 师资管理）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p28_design.png" alt="师资管理 设计稿" />
+              <svg class="overlay" viewBox="0 0 1000 625" preserveAspectRatio="none"><rect x="815" y="160" width="42" height="420" fill="rgba(245,63,63,0.16)" stroke="#f53f3f" stroke-width="2.5" rx="4"/><text x="690" y="152" fill="#f53f3f" font-size="12" font-weight="bold">① 设计稿此列被操作列遮挡截断</text></svg>
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>顶部学科分类（医师/护理/医技/行政/科研）、本院/外院/国际师资、师资池/申请审批/年度审核均已对齐。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>线上版表格列宽分配合理，所有列完整展示；设计稿右侧「本年师资培训」列被固定操作列部分遮挡截断！</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 顶部「护理师资 待开发 / 医技师资 待开发」等 4 个不可用灰态标签直接暴露在主导航栏，容易给正式用户半成品观感。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 严重布局缺陷：1680px 视口下「本年师资培训」列仍被 sticky 操作列遮挡一半文字，需要缩减前序固定列宽或开启横向滚动提示。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-29" data-group="师生管理" data-level="P2" data-search="学员管理 师生管理 结构基本对齐（设计稿含 8 个切换 / 3 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#29</span>
+              <h3>学员管理</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 8 个切换 / 3 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZ1bSUyRnN0dWRlbnRfbWFuYWdlLmh0bWw%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p29_online.png" alt="学员管理 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 学员管理）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p29_design.png" alt="学员管理 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「学员管理」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：学员管理 导入本科生名单 导出名单。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-30" data-group="师生管理" data-level="P2" data-search="成果管理 师生管理 结构基本对齐（设计稿含 3 个切换 / 3 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#30</span>
+              <h3>成果管理</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 3 个切换 / 3 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZjcyUyRmFjaGlldmVtZW50X21hbmFnZS5odG1s</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p30_online.png" alt="成果管理 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 成果管理）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p30_design.png" alt="成果管理 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「成果管理」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：成果管理 导出记录 代教师/学员申报。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-31" data-group="师生管理" data-level="P2" data-search="发证管理 师生管理 结构基本对齐（设计稿含 0 个切换 / 3 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#31</span>
+              <h3>发证管理</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 0 个切换 / 3 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZjb3Vyc2UlMkZjZXJ0X21hbmFnZS5odG1s</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p31_online.png" alt="发证管理 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 发证管理）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p31_design.png" alt="发证管理 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「发证管理」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：证书管理 证书模板管理 证书发放。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+    </section>
+    
+    <section class="group-section" id="group-8">
+      <div class="group-header">
+        <h2>8. 题库与试卷（共 5 页）</h2>
+      </div>
+      
+        <article class="page-card" id="page-32" data-group="题库与试卷" data-level="P2" data-search="题库工作台 题库与试卷 结构基本对齐（设计稿含 0 个切换 / 0 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#32</span>
+              <h3>题库工作台</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 0 个切换 / 0 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZyYyUyRnFiYW5rX3dvcmtiZW5jaC5odG1s</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p32_online.png" alt="题库工作台 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 题库工作台）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p32_design.png" alt="题库工作台 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「题库工作台」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：题库工作台 进入题库管理。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-33" data-group="题库与试卷" data-level="P2" data-search="题库管理 题库与试卷 结构基本对齐（设计稿含 2 个切换 / 3 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#33</span>
+              <h3>题库管理</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 2 个切换 / 3 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZyYyUyRnFiYW5rX21hbmFnZS5odG1s</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p33_online.png" alt="题库管理 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 题库管理）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p33_design.png" alt="题库管理 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「题库管理」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：题库管理 题库审核 查重与冲突 批量导入 新建题目。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-34" data-group="题库与试卷" data-level="P2" data-search="试卷中心 题库与试卷 结构基本对齐（设计稿含 0 个切换 / 1 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#34</span>
+              <h3>试卷中心</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 0 个切换 / 1 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZyYyUyRnBhcGVyX2NlbnRlci5odG1s</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p34_online.png" alt="试卷中心 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 试卷中心）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p34_design.png" alt="试卷中心 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「试卷中心」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：试卷中心 导入试卷 组卷。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-35" data-group="题库与试卷" data-level="P2" data-search="题库设置 题库与试卷 结构基本对齐（设计稿含 0 个切换 / 1 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#35</span>
+              <h3>题库设置</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 0 个切换 / 1 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZyYyUyRnFiYW5rX3NldHRpbmdzLmh0bWw%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p35_online.png" alt="题库设置 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 题库设置）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p35_design.png" alt="题库设置 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「题库设置」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：题库设置。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-36" data-group="题库与试卷" data-level="P2" data-search="自适应学习 题库与试卷 结构基本对齐（设计稿含 3 个切换 / 0 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#36</span>
+              <h3>自适应学习</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 3 个切换 / 0 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZyYyUyRmFkYXB0aXZlLWxlYXJuaW5nJTJGYWRhcHRpdmUtbGVhcm5pbmcuaHRtbA%3D%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p36_online.png" alt="自适应学习 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 自适应学习）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p36_design.png" alt="自适应学习 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「自适应学习」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：自适应学习 规则与复核管理 · 院级管理员 刷新数据。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+    </section>
+    
+    <section class="group-section" id="group-9">
+      <div class="group-header">
+        <h2>9. 评估管理（共 14 页）</h2>
+      </div>
+      
+        <article class="page-card" id="page-37" data-group="评估管理" data-level="P2" data-search="目标与框架 评估管理 结构基本对齐（设计稿含 0 个切换 / 2 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#37</span>
+              <h3>目标与框架</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 0 个切换 / 2 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZhbXAlMkZldmFsLWZyYW1ld29yayUyRmV2YWwtZnJhbWV3b3JrLmh0bWw%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p37_online.png" alt="目标与框架 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 评估目标和框架）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p37_design.png" alt="目标与框架 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「目标与框架」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：学员评估框架 教师评估框架 项目评估框架。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-38" data-group="评估管理" data-level="P2" data-search="住培评估计划 评估管理 结构基本对齐（设计稿含 0 个切换 / 1 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#38</span>
+              <h3>住培评估计划</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 0 个切换 / 1 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZhbXAlMkZldmFsLXBsYW4lMkZwbGFuLmh0bWw%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p38_online.png" alt="住培评估计划 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 评估计划）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p38_design.png" alt="住培评估计划 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「住培评估计划」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：住培评估计划 儿科基地 儿外科基地 里程碑判定设置。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-39" data-group="评估管理" data-level="P2" data-search="课程蓝图 评估管理 结构基本对齐（设计稿含 0 个切换 / 0 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#39</span>
+              <h3>课程蓝图</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 0 个切换 / 0 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZjcyUyRmNvdXJzZS1ibHVlcHJpbnQuaHRtbA%3D%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p39_online.png" alt="课程蓝图 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 课程蓝图）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p39_design.png" alt="课程蓝图 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「课程蓝图」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：课程蓝图 年度课程开发任务进度总览 0 导出蓝图。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-40" data-group="评估管理" data-level="P2" data-search="轮转蓝图 评估管理 结构基本对齐（设计稿含 0 个切换 / 1 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#40</span>
+              <h3>轮转蓝图</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 0 个切换 / 1 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZjcyUyRnJvdGF0aW9uLWJsdWVwcmludC5odG1s</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p40_online.png" alt="轮转蓝图 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 轮转蓝图）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p40_design.png" alt="轮转蓝图 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「轮转蓝图」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：轮转蓝图 导出 保存草稿 同步至轮转安排。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-41" data-group="评估管理" data-level="P2" data-search="评估蓝图 评估管理 结构基本对齐（设计稿含 0 个切换 / 1 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#41</span>
+              <h3>评估蓝图</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 0 个切换 / 1 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZjcyUyRmFzc2Vzcy1ibHVlcHJpbnQuaHRtbA%3D%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p41_online.png" alt="评估蓝图 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 评估蓝图）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p41_design.png" alt="评估蓝图 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「评估蓝图」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：评估蓝图 查看表单开发任务 新建表单开发任务。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-42" data-group="评估管理" data-level="P0" data-search="评估表单库 评估管理 线上版操作列按钮完全丢失">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#42</span>
+              <h3>评估表单库</h3>
+              <span class="badge badge-p0">P0 严重缺失/故障</span>
+              <span class="sub-tag">线上版操作列按钮完全丢失</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZhbXAlMkZldmFsLXRvb2xraXQlMkZldmFsLXRvb2xraXQuaHRtbA%3D%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p42_online.png" alt="评估表单库 线上" />
+                <svg class="overlay" viewBox="0 0 1000 625" preserveAspectRatio="none"><rect x="920" y="130" width="60" height="450" fill="rgba(245,63,63,0.16)" stroke="#f53f3f" stroke-width="2.5" rx="4"/><text x="770" y="122" fill="#f53f3f" font-size="12" font-weight="bold">① 线上操作列完全空白（丢失编辑/派生）</text></svg>
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 评估工具库）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p42_design.png" alt="评估表单库 设计稿" />
+              <svg class="overlay" viewBox="0 0 1000 625" preserveAspectRatio="none"><rect x="898" y="145" width="75" height="430" fill="rgba(0,180,42,0.10)" stroke="#00b42a" stroke-width="2" rx="4"/></svg>
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>左侧 3 类工具切换（评估学员/教师/项目）、4 个筛选下拉与状态开关均保留；但线上版表格最后一列「操作」完全空白，丢失了设计稿的「编辑」「派生」按钮！</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>线上版无外层常驻顶栏；部分长表单名称在设计稿中做了省略号截断，线上版折行展示导致行高不一致。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 致命功能缺失：「操作」列有表头但全列空白，管理员无法编辑或派生任何评估表单；2) 顶部无吸顶常驻栏。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 工具名称过长时截断且无 tooltip 提示全称；2) 表头「条目数 表单类型」两列间距过近像连在一起。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-43" data-group="评估管理" data-level="P2" data-search="考官与SP 评估管理 结构基本对齐（设计稿含 0 个切换 / 1 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#43</span>
+              <h3>考官与SP</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 0 个切换 / 1 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZhbXAlMkZleGFtaW5lci1zcCUyRmV4YW1pbmVyLXNwLmh0bWw%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p43_online.png" alt="考官与SP 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 考官与SP）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p43_design.png" alt="考官与SP 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「考官与SP」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：考官库 (18) SP 库 (5) 添加考官 ▾。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-44" data-group="评估管理" data-level="P0" data-search="评估任务发布 评估管理 设计稿路由失效（回退工作台）· 线上可用">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#44</span>
+              <h3>评估任务发布</h3>
+              <span class="badge badge-p0">P0 严重缺失/故障</span>
+              <span class="sub-tag">设计稿路由失效（回退工作台）· 线上可用</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZhbXAlMkZldmFsLXRhc2slMkZwdWJsaXNoLmh0bWw%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p44_online.png" alt="评估任务发布 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 评估任务发布）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p44_design.png" alt="评估任务发布 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>线上版「评估任务发布」正常渲染（含导出结果 CSV、审计日志、新建评估任务及任务列表）；设计稿通过 ?page=评估任务发布 访问时路由未匹配，直接错误回退到了「工作台」！</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>线上版为空态列表（共 0 条），设计稿因路由断裂无法展示对应页面。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 空态表格仅有一行灰字「暂无任务」，缺少引导插画与「立即新建评估任务」空态 CTA。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 严重路由 Bug：manager.html / module-loader.js 未正确映射「评估任务发布」，导致该入口在设计稿中不可直达。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-45" data-group="评估管理" data-level="P2" data-search="住培学员评估 评估管理 结构基本对齐（设计稿含 4 个切换 / 1 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#45</span>
+              <h3>住培学员评估</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 4 个切换 / 1 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZhbXAlMkZlbnRyeS1leGFtJTJGZW50cnktZXhhbS5odG1s</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p45_online.png" alt="住培学员评估 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 学员评估）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p45_design.png" alt="住培学员评估 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「住培学员评估」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：基线评估 形成性评估 终结性评估 里程碑判定 新建考试。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-46" data-group="评估管理" data-level="P2" data-search="教师评估 评估管理 结构基本对齐（设计稿含 2 个切换 / 1 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#46</span>
+              <h3>教师评估</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 2 个切换 / 1 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZhbXAlMkZ0ZWFjaGVyLWV2YWwlMkZ0ZWFjaGVyLWV2YWwuaHRtbA%3D%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p46_online.png" alt="教师评估 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 教师评估）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p46_design.png" alt="教师评估 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「教师评估」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：过程评价 年度评估。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-47" data-group="评估管理" data-level="P2" data-search="OSCE 考务 评估管理 结构基本对齐（设计稿含 0 个切换 / 1 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#47</span>
+              <h3>OSCE 考务</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 0 个切换 / 1 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZhbXAlMkZvc2NlLW1nbXQlMkZvc2NlLW1nbXQuaHRtbA%3D%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p47_online.png" alt="OSCE 考务 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · OSCE管理）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p47_design.png" alt="OSCE 考务 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「OSCE 考务」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：年度OSCE设计 考试准备与对接 OSCE结果 新建年度方案。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-48" data-group="评估管理" data-level="P2" data-search="终结性评估任务 评估管理 结构基本对齐（设计稿含 4 个切换 / 4 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#48</span>
+              <h3>终结性评估任务</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 4 个切换 / 4 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZhbXAlMkZldmFsLXN1bW1hdGl2ZSUyRm1pbGVzdG9uZS5odG1s</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p48_online.png" alt="终结性评估任务 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 终结性评估任务）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p48_design.png" alt="终结性评估任务 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「终结性评估任务」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：基线评估 形成性评估 终结性评估 里程碑判定 OSCE成绩。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-49" data-group="评估管理" data-level="P2" data-search="结果分析 评估管理 结构基本对齐（设计稿含 0 个切换 / 2 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#49</span>
+              <h3>结果分析</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 0 个切换 / 2 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZhbXAlMkZyZXN1bHQtYW5hbHlzaXMlMkZyZXN1bHQtYW5hbHlzaXMuaHRtbA%3D%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p49_online.png" alt="结果分析 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 结果分析）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p49_design.png" alt="结果分析 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「结果分析」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：学员群体画像 教师群体画像 待开发 项目成效 待开发 指标口径 导出月报 / 画像数据 发起终结性评估。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-50" data-group="评估管理" data-level="P2" data-search="反馈与报告 评估管理 结构基本对齐（设计稿含 0 个切换 / 1 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#50</span>
+              <h3>反馈与报告</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 0 个切换 / 1 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZhbXAlMkZmZWVkYmFjay1jZW50ZXIlMkZmZWVkYmFjay1jZW50ZXIuaHRtbA%3D%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p50_online.png" alt="反馈与报告 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 反馈与报告中心）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p50_design.png" alt="反馈与报告 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「反馈与报告」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：年度谈话 发展报告 按责任导师查看。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+    </section>
+    
+    <section class="group-section" id="group-10">
+      <div class="group-header">
+        <h2>10. 用户与权限（共 4 页）</h2>
+      </div>
+      
+        <article class="page-card" id="page-51" data-group="用户与权限" data-level="P2" data-search="用户管理 用户与权限 结构基本对齐（设计稿含 4 个切换 / 3 个表格）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#51</span>
+              <h3>用户管理</h3>
+              <span class="badge badge-p2">P2 细节/一致度差异</span>
+              <span class="sub-tag">结构基本对齐（设计稿含 4 个切换 / 3 个表格）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkYlRTclOTQlQTglRTYlODglQjclRTclQUUlQTElRTclOTAlODYlMkZ1c2VyX21hbmFnZS5odG1s</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p51_online.png" alt="用户管理 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 用户管理）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p51_design.png" alt="用户管理 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>核心业务入口与「用户管理」主流程在线上与设计稿中均已覆盖；设计稿顶栏承载：用户管理 批量导出 批量导入 新建人员。主要差异在于线上版由独立壳嵌 iframe 驱动，跨页全局搜索 ⌘K 与账号身份联动入口未打通。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>1) 顶栏机制：设计稿采用外层 Shell 统一吸顶 toolbar，线上版顶栏在 iframe 内部自绘，滚动长列表时部分页面顶栏随内容滚走；2) 密度与质感：线上版部分表单/表格行距与边框投影略有简化，且左侧边栏底部多出 Business 组。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 页面级顶部缺少与外层壳的统一高度与投影规范；2) 多页空态（0 数据）仅展示空白表格，缺乏操作引导；3) 左侧边栏与右侧内容区存在两套独立滚动条。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 设计稿多采用理想化 Mock 数据，长文本极限截断、0 数据空态及极端权限下的降级展示考虑不足；2) 部分页面（如带「待开发」标签的 Tab）直接暴露在界面上，正式上线前需收敛。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-52" data-group="用户与权限" data-level="ONLINE_ONLY" data-search="科室管理 用户与权限 线上独有页面（设计稿无对应页）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#52</span>
+              <h3>科室管理</h3>
+              <span class="badge badge-only">线上独有页</span>
+              <span class="sub-tag">线上独有页面（设计稿无对应页）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/build/table/DeptInfo</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p52_online.png" alt="科室管理 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿</span><span class="badge badge-only">无对应设计页</span></div>
+            <div class="empty-design-box">
+              <strong>线上独有页面</strong>
+              <p>该页面为线上后台/低代码配置模板页（<code>/build/table/DeptInfo</code>），本地设计稿中暂无对应页面。</p>
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>「科室管理」为线上运行环境专属配置/低代码表页面（URL: /build/table/DeptInfo），本地交互设计稿中未包含此页面。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>线上版采用平台通用列表/应用模板，左侧边栏嵌套在统一蓝底导航中。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>低代码/通用模板页与主系统 Arco 卡片风格在圆角、筛选条密度和按钮层级上存在视觉割裂。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>设计稿缺少该管理后台配置入口，建议后续在用户与权限/应用中心补齐原型占位或设计规范。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-53" data-group="用户与权限" data-level="ONLINE_ONLY" data-search="专业管理 用户与权限 线上独有页面（设计稿无对应页）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#53</span>
+              <h3>专业管理</h3>
+              <span class="badge badge-only">线上独有页</span>
+              <span class="sub-tag">线上独有页面（设计稿无对应页）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/build/table/MajorInfo</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p53_online.png" alt="专业管理 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿</span><span class="badge badge-only">无对应设计页</span></div>
+            <div class="empty-design-box">
+              <strong>线上独有页面</strong>
+              <p>该页面为线上后台/低代码配置模板页（<code>/build/table/MajorInfo</code>），本地设计稿中暂无对应页面。</p>
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>「专业管理」为线上运行环境专属配置/低代码表页面（URL: /build/table/MajorInfo），本地交互设计稿中未包含此页面。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>线上版采用平台通用列表/应用模板，左侧边栏嵌套在统一蓝底导航中。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>低代码/通用模板页与主系统 Arco 卡片风格在圆角、筛选条密度和按钮层级上存在视觉割裂。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>设计稿缺少该管理后台配置入口，建议后续在用户与权限/应用中心补齐原型占位或设计规范。</p>
+            </div>
+          </div>
+        </article>
+        
+        <article class="page-card" id="page-54" data-group="用户与权限" data-level="ONLINE_ONLY" data-search="科室主任配置 用户与权限 线上独有页面（设计稿无对应页）">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#54</span>
+              <h3>科室主任配置</h3>
+              <span class="badge badge-only">线上独有页</span>
+              <span class="sub-tag">线上独有页面（设计稿无对应页）</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/build/table/DeptDirector</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p54_online.png" alt="科室主任配置 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿</span><span class="badge badge-only">无对应设计页</span></div>
+            <div class="empty-design-box">
+              <strong>线上独有页面</strong>
+              <p>该页面为线上后台/低代码配置模板页（<code>/build/table/DeptDirector</code>），本地设计稿中暂无对应页面。</p>
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>「科室主任配置」为线上运行环境专属配置/低代码表页面（URL: /build/table/DeptDirector），本地交互设计稿中未包含此页面。</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>线上版采用平台通用列表/应用模板，左侧边栏嵌套在统一蓝底导航中。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>低代码/通用模板页与主系统 Arco 卡片风格在圆角、筛选条密度和按钮层级上存在视觉割裂。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>设计稿缺少该管理后台配置入口，建议后续在用户与权限/应用中心补齐原型占位或设计规范。</p>
+            </div>
+          </div>
+        </article>
+        
+    </section>
+    
+    <section class="group-section" id="group-11">
+      <div class="group-header">
+        <h2>11. 讨论区管理（共 1 页）</h2>
+      </div>
+      
+        <article class="page-card" id="page-55" data-group="讨论区管理" data-level="P0" data-search="讨论区管理 讨论区管理 设计稿路由失效（回退工作台）· 线上可用">
+          <div class="card-head">
+            <div class="card-title-row">
+              <span class="num-tag">#55</span>
+              <h3>讨论区管理</h3>
+              <span class="badge badge-p0">P0 严重缺失/故障</span>
+              <span class="sub-tag">设计稿路由失效（回退工作台）· 线上可用</span>
+            </div>
+            <div class="url-line">线上：<code>https://ped.simyoung.com/#/site/JTJGcGFnZXMlMkZiYWNrZW5kJTJGZGlzY3Vzc2lvbl9nb3Zlcm4uaHRtbA%3D%3D</code></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="shot-col">
+              <div class="shot-head"><span>线上版本（ped.simyoung.com）</span><span class="badge badge-online">线上实拍</span></div>
+              <div class="shot-wrap">
+                <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p55_online.png" alt="讨论区管理 线上" />
+                
+              </div>
+            </div>
+            
+          <div class="shot-col">
+            <div class="shot-head"><span>本地设计稿（manager.html · 讨论区管理）</span><span class="badge badge-ok">设计稿</span></div>
+            <div class="shot-wrap">
+              <img loading="lazy" src="2026-12-06-设计稿与线上对比截图/p55_design.png" alt="讨论区管理 设计稿" />
+              
+            </div>
+          </div>
+        
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-box">
+              <h4>1. 功能与交互差异</h4>
+              <p>线上版「讨论区管理」正常渲染；设计稿通过 ?page=讨论区管理 访问时路由未匹配，直接错误回退到了「工作台」！</p>
+            </div>
+            <div class="audit-box">
+              <h4>2. 样式与布局差异</h4>
+              <p>线上版采用独立的后台管理表格风格，与主系统 Arco 风格存在代差。</p>
+            </div>
+            <div class="audit-box warn">
+              <h4>3. 线上版本设计问题评估</h4>
+              <p>1) 讨论区管理页面视觉风格偏早期后台模板，与新版工作台/评估系统卡片规范不统一。</p>
+            </div>
+            <div class="audit-box info">
+              <h4>4. 设计稿自身问题评估</h4>
+              <p>1) 严重路由 Bug：manager.html 未正确挂载「讨论区管理」模块，需要补齐 module-loader 映射。</p>
+            </div>
+          </div>
+        </article>
+        
+    </section>
+    
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightboxImg" src="" alt="放大预览" />
+  </div>
+
+  <script>
+    var currentLevel = 'all';
+    function setLevel(lvl, btn) {
+      currentLevel = lvl;
+      document.querySelectorAll('.btn-group .btn').forEach(function(b) {
+        if (b.id !== 'btnLines') b.classList.remove('active');
+      });
+      if (btn) btn.classList.add('active');
+      applyFilters();
+    }
+    function toggleLines() {
+      document.body.classList.toggle('hide-lines');
+      document.getElementById('btnLines').classList.toggle('active', !document.body.classList.contains('hide-lines'));
+    }
+    function applyFilters() {
+      var q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      document.querySelectorAll('.page-card').forEach(function(card) {
+        var matchLvl = currentLevel === 'all' || card.dataset.level === currentLevel;
+        var matchQ = !q || (card.dataset.search || '').toLowerCase().includes(q);
+        card.style.display = (matchLvl && matchQ) ? '' : 'none';
+      });
+      document.querySelectorAll('.group-section').forEach(function(sec) {
+        var anyVisible = Array.from(sec.querySelectorAll('.page-card')).some(function(c) {
+          return c.style.display !== 'none';
+        });
+        sec.style.display = anyVisible ? '' : 'none';
+      });
+    }
+    document.addEventListener('click', function(e) {
+      if (e.target.tagName === 'IMG' && e.target.closest('.shot-wrap')) {
+        document.getElementById('lightboxImg').src = e.target.src;
+        document.getElementById('lightbox').classList.add('open');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -164,11 +164,11 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
       </div>
       <div class="m-card">
         <div class="m-label">全量修改与对比项</div>
-        <div class="m-val">113<span class="m-unit">项</span></div>
+        <div class="m-val">116<span class="m-unit">项</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">对比留痕截图总数</div>
-        <div class="m-val">404<span class="m-unit">张</span></div>
+        <div class="m-val">415<span class="m-unit">张</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">最新更新日期</div>
@@ -182,8 +182,8 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
   <div class="toolbar-inner">
     <div class="filter-group" id="dateFilters">
       <span class="filter-label">日期：</span>
-      <button class="chip active" data-date="all">全部日期 (113)</button>
-      <button class="chip" data-date="2026-12-06">2026-12-06 (最新 · 2项)</button>
+      <button class="chip active" data-date="all">全部日期 (116)</button>
+      <button class="chip" data-date="2026-12-06">2026-12-06 (最新 · 5项)</button>
       <button class="chip" data-date="2026-12-04">2026-12-04 (5项)</button>
       <button class="chip" data-date="2026-12-03">2026-12-03 (2项)</button>
       <button class="chip" data-date="2026-12-02">2026-12-02 (4项)</button>
@@ -215,7 +215,7 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
         <button class="view-btn active" id="btnSideBySide" title="左右并排对比">并排对比</button>
         <button class="view-btn" id="btnStacked" title="上下堆叠展示">单栏聚焦</button>
       </div>
-      <div class="stat-pill" id="counterPill">显示 113 / 113 项</div>
+      <div class="stat-pill" id="counterPill">显示 116 / 116 项</div>
     </div>
   </div>
 </div>
@@ -255,6 +255,60 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
   <div class="compare-grid">
     <div class="pane before"><h3>修改前</h3><p>1) 管理员端进入任务抽屉无操作按钮，仅教师/科室端可见简化版「接收/提交审核」；2) 缺乏关键词搜索与状态筛选；3) 无二级任务详情抽屉，无「拒绝（填写理由）」模态框与「同意并新建课程」确认弹窗；4) 已同意任务无法直接「查看课程」。</p><div class="shot-block"><div class="shot-cap">开发任务抽屉（改前）</div><img src="2026-12-06-对比截图/课程开发任务-修改前.jpg" alt="开发任务抽屉（改前）" loading="lazy"></div></div>
     <div class="pane after"><h3>修改后</h3><p>1) 课程开发老师与管理员老师均可操作；列表顶部新增关键词搜索与状态下拉筛选；2) 待接收展示「查看任务 / 拒绝 / 同意」，已同意展示「查看任务 / 查看课程」；3) 点击「查看任务」弹出二级详情抽屉；4) 「拒绝」弹窗必填理由；「同意」弹窗确认后自动创建并进入课程编辑页。</p><div class="shot-block"><div class="shot-cap">任务列表搜索筛选与分状态操作（改后）</div><img src="2026-12-06-对比截图/课程开发任务-列表与筛选-修改后.png" alt="任务列表搜索筛选与分状态操作（改后）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">二级抽屉：任务详情与操作（改后）</div><img src="2026-12-06-对比截图/课程开发任务-二级详情抽屉-修改后.png" alt="二级抽屉：任务详情与操作（改后）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">拒绝任务模态弹窗（必填拒绝理由 · 改后）</div><img src="2026-12-06-对比截图/课程开发任务-拒绝理由弹窗-修改后.png" alt="拒绝任务模态弹窗（改后）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">同意任务并新建课程模态弹窗（改后）</div><img src="2026-12-06-对比截图/课程开发任务-同意新建课程弹窗-修改后.png" alt="同意任务并新建课程模态弹窗（改后）" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-06-sec-03" data-date="2026-12-06" data-scope="移动端" data-search="双端对齐 P0 教师 我的档案 我的证书 学员档案 两行Tab 王老师 张明轩">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-06</span>
+        <span class="badge-scope">移动端</span>
+        <span class="badge-num">#03</span>
+      </div>
+      <h2>双端对齐 P0 · 教师「我的档案（8分区）/我的证书（5本）」对齐 PC + 学员档案分区 Tab 改两行</h2>
+      <div class="item-meta">定位：移动端 → 教师端（王老师）/ 学员端（张明轩）→ 我的 → 我的档案 / 我的证书 · 修改文件：<code>移动端/shared/tdesign-app.js, tdesign-app.css, mobile-personal-snapshot.js</code></div>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="pane before"><h3>修改前</h3><p>1) 教师端「我的档案」仅读简化快照（4组），「我的证书」仅2本且角标错用学员数据；2) 学员端「我的档案」7分区导航为单行横向滚动且隐藏滚动条，右侧拉不动。</p><div class="shot-block"><div class="shot-cap">教师端个人中心与证书角标错位（改前）</div><img src="2026-12-06-对比截图/pm-teacher-mine.jpg" alt="教师端个人中心（改前）" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>1) 教师端「我的档案」接入 <code>DossierProvider.getTeacherDossier</code> 完整 8 分区；「我的证书」同步 PC 5 本 <code>CERTS</code> 并修复角标；2) 学员端 <code>.sd-nav-bar</code> 改为两行全显。</p><div class="shot-block"><div class="shot-cap">教师端我的档案 8 分区（改后）</div><img src="2026-12-06-对比截图/p0-teacher-archive-修改后.png" alt="教师端我的档案（改后）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">教师端我的证书 5 本同源（改后）</div><img src="2026-12-06-对比截图/p0-teacher-certs-修改后.png" alt="教师端我的证书（改后）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">学员端我的档案两行Tab全显（改后）</div><img src="2026-12-06-对比截图/p0-student-archive-修改后.png" alt="学员端我的档案（改后）" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-06-sec-04" data-date="2026-12-06" data-scope="移动端" data-search="双端对齐 P1 教师端 题库管理 全院题库 我的出题 试卷中心 教学资源库 7库">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-06</span>
+        <span class="badge-scope">移动端</span>
+        <span class="badge-num">#04</span>
+      </div>
+      <h2>双端对齐 P1（教师端）·「题库管理」（全院题库+我的出题）、移除「试卷中心」、「教学资源库」7库对齐</h2>
+      <div class="item-meta">定位：移动端 → 教师端 → 工作台 / 题库管理 / 教学资源库 · 修改文件：<code>移动端/shared/tdesign-app.js</code></div>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="pane before"><h3>修改前</h3><p>1) 教师端「我的出题」跳只读页且缺「全院题库」，另有多余「试卷中心」；2)「教学资源库」仅 4 库且默认科室写死 PICU。</p><div class="shot-block"><div class="shot-cap">教师端工作台（改前：我的出题+试卷中心）</div><img src="2026-12-06-对比截图/p1-teacher-home-修改前.png" alt="教师工作台（改前）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">教学资源库（改前：4 库）</div><img src="2026-12-06-对比截图/p1-teacher-resources-修改前.png" alt="教学资源库（改前）" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>1) 移除「试卷中心」，恢复「题库管理」入口与原生交互页，顶部提供「全院题库 / 我的出题」双 Tab；2)「教学资源库」补齐 PC 同源 7 库，科室动态读取王老师「消化科」。</p><div class="shot-block"><div class="shot-cap">教师端工作台（改后：题库管理）</div><img src="2026-12-06-对比截图/p1-teacher-home-修改后.png" alt="教师工作台（改后）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">题库管理（改后：全院题库 + 我的出题）</div><img src="2026-12-06-对比截图/p1-teacher-qbank-修改后.png" alt="题库管理（改后）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">教学资源库（改后：7 库对齐 PC）</div><img src="2026-12-06-对比截图/p1-teacher-resources-修改后.png" alt="教学资源库（改后）" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-06-sec-05" data-date="2026-12-06" data-scope="移动端" data-search="双端对齐 P1 学员端 选课报名 空间物资 最近访问 张明轩">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-06</span>
+        <span class="badge-scope">移动端</span>
+        <span class="badge-num">#05</span>
+      </div>
+      <h2>双端对齐 P1（学员端）· 选课报名去假学分/多余Tab、补空间物资与最近访问、修张明轩账号</h2>
+      <div class="item-meta">定位：移动端 → 学员端（张明轩 T2503）→ 选课报名 / 自适应学习 / 工作台 / 教学资源库 · 修改文件：<code>移动端/shared/tdesign-app.js, 移动端/学员-儿科示例.html</code></div>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="pane before"><h3>修改前</h3><p>1) 选课报名多出「必修目录」且硬编码 2.0 学分；2) 自适应学习写死「王同学 / gp/二年级」；3) 缺空间物资入口与资源库「最近访问」。</p><div class="shot-block"><div class="shot-cap">选课报名（改前：3 Tab + 2.0 学分）</div><img src="2026-12-06-对比截图/p1-student-enroll-修改前.png" alt="选课报名（改前）" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>1) 选课报名收口为 2 Tab 并移除假学分；2) 修复张明轩账号数据与脚本依赖；3) 补齐空间预约/物资借用/我的申请、资源库「最近访问」及临床思维课程卡片。</p><div class="shot-block"><div class="shot-cap">选课报名（改后：2 Tab 对齐 PC）</div><img src="2026-12-06-对比截图/p1-student-enroll-修改后.png" alt="选课报名（改后）" loading="lazy"></div></div>
   </div>
 </article>
 
