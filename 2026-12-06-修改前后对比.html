@@ -30,7 +30,7 @@
 <header>
   <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px">← 返回留痕总览（所有日期清单）</a></div>
   <h1>2026-12-06 · 修改前后对比</h1>
-  <div class="sub">共 1 组修改记录（2 张对比截图）· 全站列表科室筛选统一为 4 类基地级联 + A–Z 字母定位公共组件</div>
+  <div class="sub">共 1 组修改记录（2 张对比截图）· 全站列表科室筛选统一为「5 类一级科室级联 + 列表内字母分组」公共组件</div>
 </header>
 <main>
   <section id="change-index">
@@ -38,20 +38,20 @@
     <table class="audit-table">
       <thead><tr><th style="width:56px">序号</th><th style="width:36%">模块与改动主题</th><th style="width:72px">端别</th><th style="width:26%">定位路径</th><th>涉及文件与截图</th></tr></thead>
       <tbody>
-        <tr><td>01</td><td><a href="#sec-01"><strong>公共组件 · 全站列表科室筛选器统一为「4 类基地级联 + A–Z 字母定位」胶囊选择器</strong></a></td><td><span class="scope-tag">PC端</span></td><td>全站列表筛选栏（课程审核 / 课程池 / 教学活动 / 物资 / 空间 / 师资 / 题库 / 轮转 / 督导 / 评估等）</td><td>shared/js/global-components.js, shared/styles/arco-overrides.css 及 40+ 列表页 · 图文对比（2 张）</td></tr>
+        <tr><td>01</td><td><a href="#sec-01"><strong>公共组件 · 全站列表科室筛选器统一为「5 类一级科室级联 + 字母分组」胶囊选择器</strong></a></td><td><span class="scope-tag">PC端</span></td><td>全站列表筛选栏（课程审核 / 课程池 / 教学活动 / 物资 / 空间 / 师资 / 题库 / 轮转 / 督导 / 评估等）</td><td>shared/js/global-components.js, shared/styles/arco-overrides.css 及 40+ 列表页 · 图文对比（2 张）</td></tr>
       </tbody>
     </table>
   </section>
   <section id="sec-01">
-    <h2>01 · 公共组件 · 全站列表科室筛选器统一为「4 类基地级联 + A–Z 字母定位」胶囊选择器</h2>
+    <h2>01 · 公共组件 · 全站列表科室筛选器统一为「5 类一级科室级联 + 字母分组」胶囊选择器</h2>
     <p><strong>定位路径</strong>：全站列表筛选栏（课程审核 / 课程池 / 课程开发 / 课程实施 / 教学活动 / 物资 / 空间 / 师资 / 题库 / 轮转 / 督导 / 评估等）<br><strong>修改文件</strong>：<code>shared/js/global-components.js, shared/styles/arco-overrides.css</code> 及各业务列表页</p>
     <div class="pair">
-      <div><h3>修改前</h3><p>1) 全站科室下拉在样式（胶囊 / 方角 / 原生 select）、宽度、清空方式与搜索能力上不统一；2) 46 个科室为扁平长列表，无基地分类也无字母索引，查找效率低。</p></div>
-      <div><h3>修改后</h3><p>1) 抽离全局公共组件 <code>&lt;app-dept-cascader&gt;</code> 与统一样式 <code>.app-dept-cascader</code>（36px 胶囊），一次性替换全站列表筛选栏科室下拉；2) 一级按 <code>全部科室 / 儿科基地 / 儿外科基地 / 无基地归属</code> 4 类级联，悬停或选中「全部科室」右侧同样展示全量科室；3) 面板高度翻倍至 400px，右侧按拼音首字母分组并配备 A–Z 快速定位索引条及中文/拼音首字母搜索。</p></div>
+      <div><h3>修改前</h3><p>1) 全站科室下拉在样式（胶囊 / 方角 / 原生 select）、宽度、清空方式与搜索能力上不统一；2) 46 个科室为扁平长列表，无一级科室分类也无字母分组，查找效率低。</p></div>
+      <div><h3>修改后</h3><p>1) 抽离全局公共组件 <code>&lt;app-dept-cascader&gt;</code> 与统一样式 <code>.app-dept-cascader</code>（36px 胶囊），一次性替换全站列表筛选栏科室下拉；2) 一级按后台配置 <code>全部科室 / 内科 / 外科 / 医技科室 / 其他</code> 5 类一级科室级联，悬停或选中「全部科室」右侧同样展示全量科室；3) 面板高度翻倍至 400px，右侧按拼音首字母分组展示并支持中文/拼音首字母搜索。</p></div>
     </div>
     <div class="pair">
       <div><strong>列表科室筛选下拉（改前）</strong><img src="2026-12-06-对比截图/科室筛选级联-修改前.png" alt="列表科室筛选下拉 修改前"></div>
-      <div><strong>列表科室级联 + A–Z 定位（改后）</strong><img src="2026-12-06-对比截图/科室筛选级联-修改后.png" alt="列表科室级联 + A–Z 定位 修改后"></div>
+      <div><strong>列表科室一级分类级联（改后）</strong><img src="2026-12-06-对比截图/科室筛选级联-修改后.png" alt="列表科室一级分类级联 修改后"></div>
     </div>
   </section>
 </main>
