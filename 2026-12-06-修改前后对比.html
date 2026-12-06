@@ -30,7 +30,7 @@
 <header>
   <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px">← 返回留痕总览（所有日期清单）</a></div>
   <h1>2026-12-06 · 修改前后对比</h1>
-  <div class="sub">共 11 组修改记录（37 张对比截图）· 科室筛选级联 + 题库域3处表单级联补齐 + 开发任务闭环 + 双端对齐 P0~P3 + 管理端统一 3-Tab 架构重构 + 左侧导航与顶栏字号层级重构</div>
+  <div class="sub">共 12 组修改记录（38 张对比截图）· 科室筛选级联 + 题库域3处表单级联补齐 + 授课对象双态级联公共组件 + 开发任务闭环 + 双端对齐 P0~P3 + 管理端统一 3-Tab 架构重构 + 左侧导航与顶栏字号层级重构</div>
 </header>
 <main>
   <section id="change-index">
@@ -49,6 +49,7 @@
         <tr><td>09</td><td><a href="#sec-09"><strong>全站视觉基线（重点）· 左侧导航字号放大且一二三级同高同号（15px/40px），顶部工具栏字号与字重强化（18px/700）</strong></a></td><td><span class="scope-tag">PC端</span></td><td>全站 PC 角色入口与业务页（左侧导航 + 顶部工具栏）</td><td>shared/styles/sidebar.css, shared/styles/design-tokens.css · 图文对比（3 张）</td></tr>
         <tr><td>10</td><td><a href="#sec-10"><strong>题库域 &amp; 科室字典 · 补齐 3 处表单科室级联并统一分类口径为「其他」</strong></a></td><td><span class="scope-tag">PC端</span></td><td>题库管理（新建/编辑题目）、试卷中心（导入试卷）、组卷组件、科室与映射管理</td><td>pages/题库管理/page.js, pages/试卷中心/page.js, shared/js/compose-widget.js, shared/data/department-mapping.js · 改后实测（1 张）</td></tr>
         <tr><td>11</td><td><a href="#sec-11"><strong>移动端管理端重构 · 非教师/学员角色收口为统一 3-Tab（首页 / 待办 / 我的）+ 按角色严格过滤 + 归档非目标入口</strong></a></td><td><span class="scope-tag">移动端</span></td><td>移动端 → 院级管理员 / 基地管理员（柴老师）/ 科室管理员（程主任）/ 技能中心管理员（谭老师）</td><td>移动端/shared/tdesign-app.js, admin-tdesign.html, 柴老师.html, 谭老师.html, mobile-role-registry.js, docs/01-需求规格说明/移动端/000_移动端与PC端一致性及管理端统一架构规范_20261206.md · 图文对比（8 张）</td></tr>
+        <tr><td>12</td><td><a href="#sec-12"><strong>公共组件 · 全站「授课对象」筛选与表单统一为双态级联选择器（培训阶段 stage / 入培批次 cohort）</strong></a></td><td><span class="scope-tag">PC端</span></td><td>课程开发/审核/池/实施/统计、教学活动、题库/试卷/病例、排课与计划、线上课程等 20 个文件 43 处</td><td>shared/js/global-components.js, shared/styles/arco-overrides.css 及 20 个业务文件 · 改后实测（1 张）</td></tr>
       </tbody>
     </table>
   </section>
@@ -226,6 +227,18 @@
     <div class="pair">
       <div><strong>统一「待办」Tab（按角色权限严格过滤 + 审批弹窗）</strong><img src="2026-12-06-对比截图/admin-3tab-待办-修改后.png" alt="管理端 待办Tab 修改后"></div>
       <div><strong>科室二级页「科室近况」（4 张运行态势卡）</strong><img src="2026-12-06-对比截图/admin-3tab-科室近况-修改后.png" alt="科室近况二级页 修改后"></div>
+    </div>
+  </section>
+  <section id="sec-12">
+    <h2>12 · 公共组件 · 全站「授课对象」筛选与表单统一为双态级联选择器（培训阶段 stage / 入培批次 cohort）</h2>
+    <p><strong>定位路径</strong>：课程开发/审核/池/实施/统计、教学活动、题库/试卷/病例、排课与计划、线上课程等<br><strong>修改文件</strong>：<code>shared/js/global-components.js, shared/styles/arco-overrides.css</code> 及 <code>pages/技能中心课程/views/{development,audit,pool,implementation,stats}.js</code>、<code>pages/{课程审核,课程池,课程实施,技能中心课程统计,我的授课,临床教学活动实施,临床教学活动池,教学活动实施,临床思维课程,题库管理,试卷中心,题库设置,排课与报名,年度学习计划}/page.js</code>、<code>pages/课程工作台/dashboard.js</code>、<code>shared/js/{course-dev-renderer,compose-widget,teaching-case-components,online-course-hub,online-course-creator}.js</code></p>
+    <div class="pair">
+      <div><h3>修改前</h3><p>1) 全站「授课对象/适用对象」存在平铺 <code>&lt;a-select&gt;</code>、原生 <code>&lt;select&gt;</code>、<code>&lt;a-cascader&gt;</code> 与自定义 <code>&lt;audience-select&gt;</code> 多种不统一形态，文案混用「住培一年级 / 住培医师·三年级 / 住培生」；2) 未区分「内容/规则资产态」与「开班/排课名单态」的二级数据源口径。</p></div>
+      <div><h3>修改后</h3><p>1) 新增全局公共组件 <code>&lt;app-audience-cascader&gt;</code>（<code>shared/js/global-components.js</code>）及统一样式 <code>.app-audience-cascader</code>（<code>shared/styles/arco-overrides.css</code>），筛选栏为 36px 单选胶囊，新建/编辑表单支持 <code>:multiple="true"</code> 级联多选（含「全员通用」与组内「全体」）；<br>2) 按业务状态双态分流：<code>mode="stage"</code>（课程开发/审核/池标签、题库/试卷/病例、计划模板等资产类）住院医师二级显示<strong>培训阶段</strong>（一年级/二年级/三年级/全体）；<code>mode="cohort"</code>（课程池发起开班、课程实施、统计、我的授课、排课面向学员群体等名单类）住院医师二级显示<strong>入培批次</strong>（2026级（一年级）/ 2025级（二年级）/ 2024级（三年级）/ 全体），联动 <code>AudienceSettings</code> 与 <code>TrainingCohortData</code>；<br>3) 完成 20 个业务文件共 43 处替换，并通过 26 个 JS 文件语法校验及 <code>课程审核</code>(stage)、<code>课程实施</code>(cohort)、<code>题库管理</code>(表单多选) 三端实测。</p></div>
+    </div>
+    <div class="pair">
+      <div><strong>题库管理新建题目 · 适用对象级联多选（改后实测）</strong><img src="2026-12-06-对比截图/授课对象级联-表单多选-修改后.png" alt="题库管理新建题目 适用对象级联多选 修改后"></div>
+      <div></div>
     </div>
   </section>
 </main>

@@ -164,11 +164,11 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
       </div>
       <div class="m-card">
         <div class="m-label">全量修改与对比项</div>
-        <div class="m-val">122<span class="m-unit">项</span></div>
+        <div class="m-val">123<span class="m-unit">项</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">对比留痕截图总数</div>
-        <div class="m-val">436<span class="m-unit">张</span></div>
+        <div class="m-val">437<span class="m-unit">张</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">最新更新日期</div>
@@ -182,8 +182,8 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
   <div class="toolbar-inner">
     <div class="filter-group" id="dateFilters">
       <span class="filter-label">日期：</span>
-      <button class="chip active" data-date="all">全部日期 (122)</button>
-      <button class="chip" data-date="2026-12-06">2026-12-06 (最新 · 11项)</button>
+      <button class="chip active" data-date="all">全部日期 (123)</button>
+      <button class="chip" data-date="2026-12-06">2026-12-06 (最新 · 12项)</button>
       <button class="chip" data-date="2026-12-04">2026-12-04 (5项)</button>
       <button class="chip" data-date="2026-12-03">2026-12-03 (2项)</button>
       <button class="chip" data-date="2026-12-02">2026-12-02 (4项)</button>
@@ -215,12 +215,30 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
         <button class="view-btn active" id="btnSideBySide" title="左右并排对比">并排对比</button>
         <button class="view-btn" id="btnStacked" title="上下堆叠展示">单栏聚焦</button>
       </div>
-      <div class="stat-pill" id="counterPill">显示 122 / 122 项</div>
+      <div class="stat-pill" id="counterPill">显示 123 / 123 项</div>
     </div>
   </div>
 </div>
 
 <main id="mainContainer">
+
+<article class="item-card" id="2026-12-06-sec-12" data-date="2026-12-06" data-scope="PC端" data-search="公共组件 授课对象 适用对象 双态级联选择器 stage cohort 课程 题库 试卷 排课">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-06</span>
+        <span class="badge-scope">PC端</span>
+        <span class="badge-num">#12</span>
+      </div>
+      <h2>公共组件 · 全站「授课对象」筛选与表单统一为双态级联选择器（培训阶段 stage / 入培批次 cohort）</h2>
+      <div class="item-meta">定位：课程开发/审核/池/实施/统计、教学活动、题库/试卷/病例、排课与计划、线上课程（20 个文件 43 处） · 修改文件：<code>shared/js/global-components.js, shared/styles/arco-overrides.css</code> 及各业务模块</div>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="pane before"><h3>修改前</h3><p>1) 全站「授课对象/适用对象」存在平铺 <code>&lt;a-select&gt;</code>、原生 <code>&lt;select&gt;</code>、<code>&lt;a-cascader&gt;</code> 与自定义 <code>&lt;audience-select&gt;</code> 多种不统一形态；2) 未区分「内容/规则资产态」与「开班/排课名单态」的二级数据源口径。</p></div>
+    <div class="pane after"><h3>修改后</h3><p>1) 抽离全局 <code>&lt;app-audience-cascader&gt;</code>，筛选栏为 36px 单选胶囊，新建/编辑表单支持 <code>:multiple="true"</code> 级联多选（含「全员通用」与组内「全体」）；<br>2) 按业务状态双态分流：<code>mode="stage"</code>（课程开发/审核/池标签、题库/试卷/病例、计划模板）住院医师二级显示<strong>培训阶段</strong>（一年级/二年级/三年级/全体）；<code>mode="cohort"</code>（课程池发起开班、课程实施、统计、我的授课、排课面向学员群体）住院医师二级显示<strong>入培批次</strong>（2026级（一年级）/ 2025级（二年级）/ 2024级（三年级）/ 全体），累计替换 20 个文件 43 处。</p><div class="shot-block"><div class="shot-cap">题库管理新建题目 · 适用对象级联多选（改后实测）</div><img src="2026-12-06-对比截图/授课对象级联-表单多选-修改后.png" alt="题库管理新建题目 适用对象级联多选（改后实测）" loading="lazy"></div></div>
+  </div>
+</article>
 
 <article class="item-card" id="2026-12-06-sec-11" data-date="2026-12-06" data-scope="移动端" data-search="移动端管理端重构 3-Tab 首页 待办 我的 院级管理员 基地管理员 科室管理员 技能中心管理员 科室近况 科室评估 tdesign-app.js archive">
   <div class="item-header">
