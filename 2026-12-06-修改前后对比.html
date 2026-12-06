@@ -30,7 +30,7 @@
 <header>
   <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px">← 返回留痕总览（所有日期清单）</a></div>
   <h1>2026-12-06 · 修改前后对比</h1>
-  <div class="sub">共 12 组修改记录（38 张对比截图）· 科室筛选级联 + 题库域3处表单级联补齐 + 授课对象双态级联公共组件 + 开发任务闭环 + 双端对齐 P0~P3 + 管理端统一 3-Tab 架构重构 + 左侧导航与顶栏字号层级重构</div>
+  <div class="sub">共 13 组修改记录（40 张对比截图）· 科室筛选级联 + 题库域3处表单级联补齐 + 授课对象双态级联公共组件 + 开发任务闭环 + 双端对齐 P0~P3 + 管理端统一 3-Tab 架构重构 + 教学日历全院层级调整 + 左侧导航与顶栏字号层级重构</div>
 </header>
 <main>
   <section id="change-index">
@@ -50,6 +50,7 @@
         <tr><td>10</td><td><a href="#sec-10"><strong>题库域 &amp; 科室字典 · 补齐 3 处表单科室级联并统一分类口径为「其他」</strong></a></td><td><span class="scope-tag">PC端</span></td><td>题库管理（新建/编辑题目）、试卷中心（导入试卷）、组卷组件、科室与映射管理</td><td>pages/题库管理/page.js, pages/试卷中心/page.js, shared/js/compose-widget.js, shared/data/department-mapping.js · 改后实测（1 张）</td></tr>
         <tr><td>11</td><td><a href="#sec-11"><strong>移动端管理端重构 · 非教师/学员角色收口为统一 3-Tab（首页 / 待办 / 我的）+ 按角色严格过滤 + 归档非目标入口</strong></a></td><td><span class="scope-tag">移动端</span></td><td>移动端 → 院级管理员 / 基地管理员（柴老师）/ 科室管理员（程主任）/ 技能中心管理员（谭老师）</td><td>移动端/shared/tdesign-app.js, admin-tdesign.html, 柴老师.html, 谭老师.html, mobile-role-registry.js, docs/01-需求规格说明/移动端/000_移动端与PC端一致性及管理端统一架构规范_20261206.md · 图文对比（8 张）</td></tr>
         <tr><td>12</td><td><a href="#sec-12"><strong>公共组件 · 全站「授课对象」筛选与表单统一为双态级联选择器（培训阶段 stage / 入培批次 cohort）</strong></a></td><td><span class="scope-tag">PC端</span></td><td>课程开发/审核/池/实施/统计、教学活动、题库/试卷/病例、排课与计划、线上课程等 20 个文件 43 处</td><td>shared/js/global-components.js, shared/styles/arco-overrides.css 及 20 个业务文件 · 改后实测（1 张）</td></tr>
+        <tr><td>13</td><td><a href="#sec-13"><strong>教学日历 ·「全院」独立层移至「科室日程」展开首项，并移除「只看全院」文字按钮</strong></a></td><td><span class="scope-tag">PC端</span></td><td>教学日历 → 左侧日历筛选栏</td><td>shared/js/clinical-calendar.js · 图文对比（2 张）</td></tr>
       </tbody>
     </table>
   </section>
@@ -239,6 +240,18 @@
     <div class="pair">
       <div><strong>题库管理新建题目 · 适用对象级联多选（改后实测）</strong><img src="2026-12-06-对比截图/授课对象级联-表单多选-修改后.png" alt="题库管理新建题目 适用对象级联多选 修改后"></div>
       <div></div>
+    </div>
+  </section>
+  <section id="sec-13">
+    <h2>13 · 教学日历 ·「全院」独立层移至「科室日程」展开首项，并移除「只看全院」文字按钮</h2>
+    <p><strong>定位路径</strong>：PC 端 → 教学日历 → 左侧日历筛选栏<br><strong>修改文件</strong>：<code>shared/js/clinical-calendar.js</code></p>
+    <div class="pair">
+      <div><h3>修改前</h3><p>1) 左侧「日历」区块右上角存在「只看全院」文字按钮；2) 「全院」独立复选行位于「科室日程」8 个科室子列表最下方，与全院级别活动的位置关系不够直观。</p></div>
+      <div><h3>修改后</h3><p>1) 移除「只看全院」文字按钮；2) 将「全院」（独立 <code>layers.base</code> 层，非“全选科室”）移至「科室日程」展开子列表的第一项，便于按全院级活动与各科室活动同层勾选。</p></div>
+    </div>
+    <div class="pair">
+      <div><strong>教学日历左侧栏（修改前）</strong><img src="2026-12-06-对比截图/教学日历-全院位置-修改前.png" alt="教学日历 修改前"></div>
+      <div><strong>教学日历左侧栏（修改后：全院置首 + 移除只看全院）</strong><img src="2026-12-06-对比截图/教学日历-全院位置-修改后.png" alt="教学日历 修改后"></div>
     </div>
   </section>
 </main>

@@ -164,11 +164,11 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
       </div>
       <div class="m-card">
         <div class="m-label">全量修改与对比项</div>
-        <div class="m-val">123<span class="m-unit">项</span></div>
+        <div class="m-val">124<span class="m-unit">项</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">对比留痕截图总数</div>
-        <div class="m-val">437<span class="m-unit">张</span></div>
+        <div class="m-val">439<span class="m-unit">张</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">最新更新日期</div>
@@ -182,8 +182,8 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
   <div class="toolbar-inner">
     <div class="filter-group" id="dateFilters">
       <span class="filter-label">日期：</span>
-      <button class="chip active" data-date="all">全部日期 (123)</button>
-      <button class="chip" data-date="2026-12-06">2026-12-06 (最新 · 12项)</button>
+      <button class="chip active" data-date="all">全部日期 (124)</button>
+      <button class="chip" data-date="2026-12-06">2026-12-06 (最新 · 13项)</button>
       <button class="chip" data-date="2026-12-04">2026-12-04 (5项)</button>
       <button class="chip" data-date="2026-12-03">2026-12-03 (2项)</button>
       <button class="chip" data-date="2026-12-02">2026-12-02 (4项)</button>
@@ -215,12 +215,29 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
         <button class="view-btn active" id="btnSideBySide" title="左右并排对比">并排对比</button>
         <button class="view-btn" id="btnStacked" title="上下堆叠展示">单栏聚焦</button>
       </div>
-      <div class="stat-pill" id="counterPill">显示 123 / 123 项</div>
+      <div class="stat-pill" id="counterPill">显示 124 / 124 项</div>
     </div>
   </div>
 </div>
 
 <main id="mainContainer">
+
+<article class="item-card" id="2026-12-06-sec-13" data-date="2026-12-06" data-scope="PC端" data-search="教学日历 全院 科室日程 只看全院 clinical-calendar.js">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-06</span>
+        <span class="badge-scope">PC端</span>
+      </div>
+      <h2>教学日历 ·「全院」独立层移至「科室日程」展开首项，并移除「只看全院」文字按钮</h2>
+      <div class="item-meta">定位：PC 端 → 教学日历 → 左侧日历筛选栏 · 修改文件：<code>shared/js/clinical-calendar.js</code></div>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="pane before"><h3>修改前</h3><p>1) 左侧「日历」区块右上角存在「只看全院」文字按钮；2) 「全院」独立复选行位于「科室日程」8 个科室子列表最下方。</p><div class="shot-block"><div class="shot-cap">教学日历左侧栏（修改前）</div><img src="2026-12-06-对比截图/教学日历-全院位置-修改前.png" alt="教学日历 修改前" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>1) 移除「只看全院」文字按钮；2) 将「全院」（独立 <code>layers.base</code> 层，非“全选科室”）移至「科室日程」展开子列表的第一项。</p><div class="shot-block"><div class="shot-cap">教学日历左侧栏（修改后：全院置首 + 移除只看全院）</div><img src="2026-12-06-对比截图/教学日历-全院位置-修改后.png" alt="教学日历 修改后" loading="lazy"></div></div>
+  </div>
+</article>
 
 <article class="item-card" id="2026-12-06-sec-12" data-date="2026-12-06" data-scope="PC端" data-search="公共组件 授课对象 适用对象 双态级联选择器 stage cohort 课程 题库 试卷 排课">
   <div class="item-header">
