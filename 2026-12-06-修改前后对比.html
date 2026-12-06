@@ -30,7 +30,7 @@
 <header>
   <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px">← 返回留痕总览（所有日期清单）</a></div>
   <h1>2026-12-06 · 修改前后对比</h1>
-  <div class="sub">共 8 组修改记录（25 张对比截图）· 科室筛选级联 + 开发任务闭环 + 移动端对齐 PC（P0/P1/P2/P3 全部落地）</div>
+  <div class="sub">共 9 组修改记录（28 张对比截图）· 科室筛选级联 + 开发任务闭环 + 双端对齐 P0~P3 + 左侧导航与顶栏字号层级重构</div>
 </header>
 <main>
   <section id="change-index">
@@ -46,6 +46,7 @@
         <tr><td>06</td><td><a href="#sec-06"><strong>双端对齐 P2（教师端）· 技能中心课程内聚课程开发切换、委员会补「置信级别标准」Tab、清理废弃画像分支</strong></a></td><td><span class="scope-tag">移动端</span></td><td>移动端 → 教师端 → 我的授课 / 委员会工作 / 我的教师画像</td><td>移动端/shared/tdesign-app.js · 图文对比（2 张）</td></tr>
         <tr><td>07</td><td><a href="#sec-07"><strong>双端对齐 P2（学员端）· 预约训练支持月份动态切换、成绩与评估记录补统计概览卡与含待开展筛选</strong></a></td><td><span class="scope-tag">移动端</span></td><td>移动端 → 学员端 → 预约训练 / 成绩与评估记录</td><td>移动端/shared/tdesign-app.js · 图文对比（4 张）</td></tr>
         <tr><td>08</td><td><a href="#sec-08"><strong>双端对齐 P3（双端 SSOT 收口）· 对齐王老师/张明轩未读消息数与默认账号口径，清理 PC/移动端历史硬编码</strong></a></td><td><span class="scope-tag">双端</span></td><td>移动端工作台 / PC 待办任务 &amp; 题库管理</td><td>移动端/shared/tdesign-app.js, pages/待办任务/page.js, pages/题库管理/page.js · 图文对比（3 张）</td></tr>
+        <tr><td>09</td><td><a href="#sec-09"><strong>全站视觉基线（重点）· 左侧导航字号放大且一二三级同高同号（15px/40px），顶部工具栏字号与字重强化（18px/700）</strong></a></td><td><span class="scope-tag">PC端</span></td><td>全站 PC 角色入口与业务页（左侧导航 + 顶部工具栏）</td><td>shared/styles/sidebar.css, shared/styles/design-tokens.css · 图文对比（3 张）</td></tr>
       </tbody>
     </table>
   </section>
@@ -170,6 +171,22 @@
     </div>
     <div class="pair">
       <div><strong>教师端王老师首页（改后：未读角标 4，对齐 PC）</strong><img src="2026-12-06-对比截图/p3-teacher-home-msg4-修改后.png" alt="教师首页 改后"></div>
+      <div></div>
+    </div>
+  </section>
+  <section id="sec-09">
+    <h2>09 · 全站视觉基线（重点）· 左侧导航字号放大且一二三级同高同号（15px/40px），顶部工具栏字号与字重强化（18px/700）</h2>
+    <p><strong>定位路径</strong>：全站 PC 角色入口（<code>manager.html</code>、<code>base-manager.html</code>、<code>student.html</code> 等）与所有二级业务页左侧导航 + 顶部工具栏<br><strong>修改文件</strong>：<code>shared/styles/sidebar.css</code>, <code>shared/styles/design-tokens.css</code></p>
+    <div class="pair">
+      <div><h3>修改前</h3><p>1) 左侧导航使用 <code>Alibaba PuHuiTi 3.0</code> 的 <code>14px / font-weight: 400 / line-height: 1</code> 配合 <code>36px</code> 行高，由于普惠体字面偏小，在深蓝底反白下视觉显著偏小偏轻（客户反馈明显过小）；2) 顶部工具栏标题与 Tab 为 <code>16px / 500~600</code>，与左侧导航拉不开主次层级。</p></div>
+      <div><h3>修改后</h3><p>1) 保持 <code>Alibaba PuHuiTi 3.0</code> 字体不变，将左侧导航一、二、三级全部统一为 <strong><code>15px</code> 字号 + <code>40px</code> 组件高度 + <code>line-height: 1.35</code></strong>，项间距收于适中 <code>3px</code>，一级采用 <code>font-weight: 500</code>（选中 <code>600</code>）并微调亮度与图标至 <code>19~20px</code>；2) 顶部工具栏标题与 Tab 统一放大至 <strong><code>18px</code></strong>、字重强化为 <strong><code>700</code></strong>（未激活 Tab <code>600</code>），主次层级清晰明确。</p></div>
+    </div>
+    <div class="pair">
+      <div><strong>教学日历 · 左侧导航 14px 与顶栏 16px（改前）</strong><img src="2026-12-06-对比截图/导航与顶栏字号-修改前.jpg" alt="导航与顶栏字号 改前"></div>
+      <div><strong>教学日历 · 左导 15px/40px + 顶栏 18px/700（改后）</strong><img src="2026-12-06-对比截图/导航与顶栏字号-教学日历-修改后.png" alt="教学日历 导航与顶栏 改后"></div>
+    </div>
+    <div class="pair">
+      <div><strong>工作台展开态 · 一二级同高同字号 15px/40px（改后）</strong><img src="2026-12-06-对比截图/导航与顶栏字号-工作台展开-修改后.png" alt="工作台展开 一二级同高同字号 改后"></div>
       <div></div>
     </div>
   </section>

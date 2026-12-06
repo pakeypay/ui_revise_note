@@ -164,11 +164,11 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
       </div>
       <div class="m-card">
         <div class="m-label">全量修改与对比项</div>
-        <div class="m-val">119<span class="m-unit">项</span></div>
+        <div class="m-val">120<span class="m-unit">项</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">对比留痕截图总数</div>
-        <div class="m-val">424<span class="m-unit">张</span></div>
+        <div class="m-val">427<span class="m-unit">张</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">最新更新日期</div>
@@ -182,8 +182,8 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
   <div class="toolbar-inner">
     <div class="filter-group" id="dateFilters">
       <span class="filter-label">日期：</span>
-      <button class="chip active" data-date="all">全部日期 (119)</button>
-      <button class="chip" data-date="2026-12-06">2026-12-06 (最新 · 8项)</button>
+      <button class="chip active" data-date="all">全部日期 (120)</button>
+      <button class="chip" data-date="2026-12-06">2026-12-06 (最新 · 9项)</button>
       <button class="chip" data-date="2026-12-04">2026-12-04 (5项)</button>
       <button class="chip" data-date="2026-12-03">2026-12-03 (2项)</button>
       <button class="chip" data-date="2026-12-02">2026-12-02 (4项)</button>
@@ -215,7 +215,7 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
         <button class="view-btn active" id="btnSideBySide" title="左右并排对比">并排对比</button>
         <button class="view-btn" id="btnStacked" title="上下堆叠展示">单栏聚焦</button>
       </div>
-      <div class="stat-pill" id="counterPill">显示 119 / 119 项</div>
+      <div class="stat-pill" id="counterPill">显示 120 / 120 项</div>
     </div>
   </div>
 </div>
@@ -363,6 +363,24 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
   <div class="compare-grid">
     <div class="pane before"><h3>修改前</h3><p>1) 移动端教师未读角标 5 且兜底刘国强，学员张明轩未读角标 5 且兜底王同学；2) PC 端硬编码张老师/呼吸综合科。</p><div class="shot-block"><div class="shot-cap">学员端张明轩首页（改前：未读角标 5）</div><img src="2026-12-06-对比截图/p3-student-home-修改前.png" alt="学员首页（改前）" loading="lazy"></div></div>
     <div class="pane after"><h3>修改后</h3><p>1) 移动端王老师未读角标对齐 PC 为 4，张明轩未读角标对齐 PC 为 0；2) PC 端动态读取 AccountHub 当前账号姓名与科室。</p><div class="shot-block"><div class="shot-cap">学员端张明轩首页（改后：未读角标 0）</div><img src="2026-12-06-对比截图/p3-student-home-修改后.png" alt="学员首页（改后）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">教师端王老师首页（改后：未读角标 4）</div><img src="2026-12-06-对比截图/p3-teacher-home-msg4-修改后.png" alt="教师首页（改后）" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-06-sec-09" data-date="2026-12-06" data-scope="PC端" data-search="全站视觉基线 左侧导航 字号 15px 40px 顶部工具栏 18px 700 Alibaba PuHuiTi sidebar.css design-tokens.css">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-06</span>
+        <span class="badge-scope">PC端</span>
+        <span class="badge-num">#09</span>
+      </div>
+      <h2>全站视觉基线（重点）· 左侧导航字号放大且一二三级同高同号（15px/40px），顶部工具栏字号与字重强化（18px/700）</h2>
+      <div class="item-meta">定位：全站 PC 角色入口与二级业务页 · 修改文件：<code>shared/styles/sidebar.css, shared/styles/design-tokens.css</code></div>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="pane before"><h3>修改前</h3><p>1) 左侧导航使用 <code>Alibaba PuHuiTi 3.0</code> 的 <code>14px / 400 / line-height: 1</code> 配合 <code>36px</code> 行高，在深蓝底反白下视觉偏小偏轻；2) 顶部工具栏标题与 Tab 为 <code>16px / 500~600</code>，与左侧导航主次层级不够明显。</p><div class="shot-block"><div class="shot-cap">教学日历 · 左侧导航 14px 与顶栏 16px（改前）</div><img src="2026-12-06-对比截图/导航与顶栏字号-修改前.jpg" alt="导航与顶栏字号（改前）" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>1) 保持 <code>Alibaba PuHuiTi 3.0</code> 不变，左侧导航一、二、三级统一为 <strong><code>15px / 40px</code></strong>（<code>line-height: 1.35</code>，项间距 <code>3px</code>）；2) 顶部工具栏标题与 Tab 统一放大加粗至 <strong><code>18px / 700</code></strong>（未激活 Tab <code>600</code>），主次清晰。</p><div class="shot-block"><div class="shot-cap">教学日历 · 左导 15px/40px + 顶栏 18px/700（改后）</div><img src="2026-12-06-对比截图/导航与顶栏字号-教学日历-修改后.png" alt="教学日历 导航与顶栏（改后）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">工作台展开态 · 一二级同高同字号 15px/40px（改后）</div><img src="2026-12-06-对比截图/导航与顶栏字号-工作台展开-修改后.png" alt="工作台展开 一二级同高同字号（改后）" loading="lazy"></div></div>
   </div>
 </article>
 
