@@ -160,19 +160,19 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
     <div class="metrics">
       <div class="m-card">
         <div class="m-label">归档总天数</div>
-        <div class="m-val">15<span class="m-unit">个工作日</span></div>
+        <div class="m-val">16<span class="m-unit">个工作日</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">全量修改与对比项</div>
-        <div class="m-val">111<span class="m-unit">项</span></div>
+        <div class="m-val">112<span class="m-unit">项</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">对比留痕截图总数</div>
-        <div class="m-val">397<span class="m-unit">张</span></div>
+        <div class="m-val">399<span class="m-unit">张</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">最新更新日期</div>
-        <div class="m-val" style="font-size:19px">2026-12-04</div>
+        <div class="m-val" style="font-size:19px">2026-12-06</div>
       </div>
     </div>
   </div>
@@ -182,8 +182,9 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
   <div class="toolbar-inner">
     <div class="filter-group" id="dateFilters">
       <span class="filter-label">日期：</span>
-      <button class="chip active" data-date="all">全部日期 (111)</button>
-      <button class="chip" data-date="2026-12-04">2026-12-04 (最新 · 5项)</button>
+      <button class="chip active" data-date="all">全部日期 (112)</button>
+      <button class="chip" data-date="2026-12-06">2026-12-06 (最新 · 1项)</button>
+      <button class="chip" data-date="2026-12-04">2026-12-04 (5项)</button>
       <button class="chip" data-date="2026-12-03">2026-12-03 (2项)</button>
       <button class="chip" data-date="2026-12-02">2026-12-02 (4项)</button>
       <button class="chip" data-date="2026-12-01">2026-12-01 (2项)</button>
@@ -214,12 +215,30 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
         <button class="view-btn active" id="btnSideBySide" title="左右并排对比">并排对比</button>
         <button class="view-btn" id="btnStacked" title="上下堆叠展示">单栏聚焦</button>
       </div>
-      <div class="stat-pill" id="counterPill">显示 111 / 111 项</div>
+      <div class="stat-pill" id="counterPill">显示 112 / 112 项</div>
     </div>
   </div>
 </div>
 
 <main id="mainContainer">
+
+<article class="item-card" id="2026-12-06-sec-01" data-date="2026-12-06" data-scope="PC端" data-search="公共组件 · 全站列表科室筛选器统一为「4 类基地级联 + A–Z 字母定位」胶囊选择器 全站列表筛选栏 shared/js/global-components.js, shared/styles/arco-overrides.css">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-06</span>
+        <span class="badge-scope">PC端</span>
+        <span class="badge-num">#01</span>
+      </div>
+      <h2>公共组件 · 全站列表科室筛选器统一为「4 类基地级联 + A–Z 字母定位」胶囊选择器</h2>
+      <div class="item-meta">定位：全站列表筛选栏（课程审核 / 课程池 / 教学活动 / 物资 / 空间 / 师资 / 题库 / 轮转 / 督导 / 评估等） · 修改文件：<code>shared/js/global-components.js, shared/styles/arco-overrides.css</code> 及各业务列表页</div>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="pane before"><h3>修改前</h3><p>1) 全站科室下拉在样式（胶囊 / 方角 / 原生 select）、宽度、清空方式与搜索能力上不统一；2) 46 个科室为扁平长列表，无基地分类也无字母索引，查找效率低。</p><div class="shot-block"><div class="shot-cap">列表科室筛选下拉（改前）</div><img src="2026-12-06-对比截图/科室筛选级联-修改前.png" alt="列表科室筛选下拉（改前）" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>1) 抽离全局公共组件 <code>&lt;app-dept-cascader&gt;</code> 与统一样式 <code>.app-dept-cascader</code>（36px 胶囊），一次性替换全站列表筛选栏科室下拉；2) 一级按 <code>全部科室 / 儿科基地 / 儿外科基地 / 无基地归属</code> 4 类级联，悬停或选中「全部科室」右侧同样展示全量科室；3) 面板高度翻倍至 400px，右侧按拼音首字母分组并配备 A–Z 快速定位索引条及中文/拼音首字母搜索。</p><div class="shot-block"><div class="shot-cap">列表科室级联 + A–Z 定位（改后）</div><img src="2026-12-06-对比截图/科室筛选级联-修改后.png" alt="列表科室级联 + A–Z 定位（改后）" loading="lazy"></div></div>
+  </div>
+</article>
 
 <article class="item-card" id="2026-12-04-sec-01" data-date="2026-12-04" data-scope="PC端" data-search="轮转工作台 · 基地管理员质控大盘重构（四栏KPI + 科室分布与月负载） 管理端 → 轮转管理 → 轮转工作台（轮转数据概览） pages/轮转工作台/page.js, pages/轮转工作台/page.css">
   <div class="item-header">
