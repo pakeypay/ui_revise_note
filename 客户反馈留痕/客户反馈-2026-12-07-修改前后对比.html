@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>客户反馈 · 2026-12-07 修改前后对比与答复</title>
+<title>客户反馈 · 2026-12-07 修改前后对比与答复（8 条）</title>
 <style>
   body{margin:0;background:#f5f6f8;color:#1d2129;font:14px/1.7 -apple-system,'PingFang SC',sans-serif}
   header{background:#1d5b97;color:#fff;padding:24px 36px}
@@ -26,9 +26,12 @@
   .muted{color:#697386;font-size:12.5px}
   .quote{background:#f7f9fc;border-left:3px solid #1d5b97;border-radius:0 8px 8px 0;padding:10px 14px;color:#3d4a5c;margin:10px 0}
   .reply{background:#f2f8f4;border:1px solid #d6ebdd;border-radius:8px;padding:10px 14px;margin-top:10px}
-  .status-done{color:#0f7b43;font-weight:600}
-  .status-defer{color:#8a6d3b;font-weight:600}
-  .status-confirm{color:#1d5b97;font-weight:600}
+  .status-pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;vertical-align:middle;margin-left:8px;border:1px solid transparent}
+  .status-pill.done{background:#e8f7ee;color:#0f7b43;border-color:#cfeadd}
+  .status-pill.reply{background:#eef4fb;color:#1d5b97;border-color:#d6e4f5}
+  .status-pill.pending{background:#fdf6e3;color:#8a6d3b;border-color:#f0e2be}
+  .summary-bar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 2px}
+  .summary-bar span{padding:4px 12px;border-radius:999px;font-size:12.5px;border:1px solid #e5e9f0;background:#fafbfc;color:#3d4a5c}
   .back-to-index{position:fixed;right:24px;bottom:24px;z-index:50;background:#1d5b97;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;box-shadow:0 6px 18px rgba(29,91,151,.28)}
   .back-to-index:hover{text-decoration:none;background:#164a7c}
   @media(max-width:980px){.pair{grid-template-columns:1fr}}
@@ -37,135 +40,197 @@
 <body>
 <header>
   <div style="margin-bottom:8px"><a href="../index.html" style="color:#d0e7ff;font-size:13px">← 返回留痕总览（所有日期清单）</a></div>
-  <h1>客户反馈 · 2026-12-07 修改前后对比与答复</h1>
-  <div class="sub">本轮客户反馈单独归档：4 项代码改动 + 1 组答复 + 3 项现状核实 · 共 10 张对比截图（覆盖主页面 / 教学日历 / 轮转管理 / 用户与权限 4 个 sheet、8 条反馈）</div>
+  <h1>客户反馈 · 2026-12-07 修改前后对比与答复（8 条逐条留痕）</h1>
+  <div class="sub">覆盖客户 Excel 全部 4 个 sheet · 8 条反馈：主页面 3 条 / 教学日历 2 条 / 轮转管理 1 条 / 用户与权限 2 条 · 共 21 张证据图（含 8 张客户原图）· 结论：已修改 4 · 已答复 2 · 现状已满足 1 · 待确认 1</div>
 </header>
 <main>
   <section id="change-index">
-    <h2>客户反馈办理总清单（索引）</h2>
+    <h2>客户反馈办理总清单（8 条 · 索引）</h2>
+    <div class="summary-bar">
+      <span>✅ 已修改 <strong>4</strong> 条</span>
+      <span>💬 已答复 <strong>2</strong> 条</span>
+      <span>🟰 现状已满足 <strong>1</strong> 条</span>
+      <span>⏸ 待确认 <strong>1</strong> 条</span>
+    </div>
     <table class="audit-table">
-      <thead><tr><th style="width:56px">序号</th><th style="width:34%">反馈项与处理结论</th><th style="width:80px">来源</th><th style="width:22%">定位路径</th><th>涉及文件与截图</th></tr></thead>
+      <thead><tr><th style="width:56px">序号</th><th style="width:32%">反馈内容 · 客户原话摘要</th><th style="width:96px">来源 sheet</th><th style="width:120px">处理结论</th><th>定位路径 · 涉及文件 · 证据</th></tr></thead>
       <tbody>
-        <tr><td>01</td><td><a href="#sec-01"><strong>轮转工作台 · 删除「当前在科人数 / 在科率」指标卡</strong></a></td><td><span class="scope-tag">PC端</span></td><td>基地教秘 → 轮转工作台 → 轮转数据概览</td><td>pages/轮转工作台/page.js, page.css · 图文对比（2 张）</td></tr>
-        <tr><td>02</td><td><a href="#sec-02"><strong>教学日历 · 新增「其他教学活动」分类，发布活动时可选教学比赛 / 教学交流</strong></a></td><td><span class="scope-tag">PC端</span></td><td>管理员 → 教学日历 → 左侧类型筛选 / 发布抽屉</td><td>shared/js/clinical-calendar.js, shared/styles/clinical-calendar.css · 图文对比（4 张）</td></tr>
-        <tr><td>03</td><td><a href="#sec-03"><strong>客户反馈答复 · 科室教学秘书账号 + 首页图表显示/隐藏</strong></a>（文字答复）</td><td><span class="scope-tag">答复</span></td><td>用户与权限 / 主页面</td><td>客户反馈答复口径 · 无截图</td></tr>
-        <tr><td>04</td><td><a href="#sec-04"><strong>主页面 · 「其他服务」更名为「其他功能」</strong></a></td><td><span class="scope-tag">双端</span></td><td>PC 角色工作台 / 移动端首页 → 全部服务分组</td><td>pages/角色工作台/page.js, 移动端/shared/tdesign-app.js · 图文对比（2 张）</td></tr>
-        <tr><td>05</td><td><a href="#sec-05"><strong>主页面 · 消息提醒正文只显示第一行，点击展开</strong></a></td><td><span class="scope-tag">PC端</span></td><td>顶部铃铛 → 通知、提醒和互动抽屉</td><td>shared/js/nav-render.js, shared/styles/sidebar.css · 图文对比（3 张）</td></tr>
+        <tr>
+          <td>01</td>
+          <td><a href="#sec-01"><strong>主页面 · 无作用图表可去掉；保留主条目、去掉下拉二级条目</strong></a></td>
+          <td>主页面</td>
+          <td><span class="status-pill reply">已答复</span></td>
+          <td>用户与权限 / 主页面 → 工作台模块显示隐藏 · 侧边栏层级<br>客户原图（1 张）· 答复口径见正文</td>
+        </tr>
+        <tr>
+          <td>02</td>
+          <td><a href="#sec-02"><strong>主页面 · 「其他服务」改名「其他功能」，去掉小字提示</strong></a></td>
+          <td>主页面</td>
+          <td><span class="status-pill done">已修改</span></td>
+          <td>角色工作台 → 全部服务 → 分组页签<br><code>pages/角色工作台/page.js、移动端/shared/tdesign-app.js</code> · 5 张</td>
+        </tr>
+        <tr>
+          <td>03</td>
+          <td><a href="#sec-03"><strong>主页面 · 提醒只显示第一行，具体内容点击后再查看</strong></a></td>
+          <td>主页面</td>
+          <td><span class="status-pill done">已修改</span></td>
+          <td>顶部铃铛 → 通知、提醒和互动抽屉<br><code>shared/js/nav-render.js、shared/styles/sidebar.css</code> · 4 张</td>
+        </tr>
+        <tr>
+          <td>04</td>
+          <td><a href="#sec-04"><strong>教学日历 · 增加「其他教学活动」分类，用于教学交流 / 教学比赛</strong></a></td>
+          <td>教学日历</td>
+          <td><span class="status-pill done">已修改</span></td>
+          <td>教学日历 → 左侧类型筛选 / 发布抽屉活动类型<br><code>shared/js/clinical-calendar.js、shared/styles/clinical-calendar.css</code> · 4 张</td>
+        </tr>
+        <tr>
+          <td>05</td>
+          <td><a href="#sec-05"><strong>教学日历 · 删除页头副标题「全院技能中心课程与教学活动日程（管理视角）」</strong></a></td>
+          <td>教学日历</td>
+          <td><span class="status-pill reply">现状已满足</span></td>
+          <td>教学日历 → 页头<br>新版原型页头无副标题 · 2 张</td>
+        </tr>
+        <tr>
+          <td>06</td>
+          <td><a href="#sec-06"><strong>轮转管理 · 「在科人数」统计没有意义</strong></a></td>
+          <td>轮转管理</td>
+          <td><span class="status-pill done">已修改</span></td>
+          <td>基地教秘 → 轮转工作台 → 轮转数据概览<br><code>pages/轮转工作台/page.js、page.css</code> · 3 张</td>
+        </tr>
+        <tr>
+          <td>07</td>
+          <td><a href="#sec-07"><strong>用户与权限 · 身份类型要与人员分类口径一致</strong></a></td>
+          <td>用户与权限</td>
+          <td><span class="status-pill pending">待确认</span></td>
+          <td>用户与权限 → 用户管理 → 筛选区<br>两套业务字典合并需当面定口径 · 2 张</td>
+        </tr>
+        <tr>
+          <td>08</td>
+          <td><a href="#sec-08"><strong>用户与权限 · 缺少科室教学秘书角色</strong></a></td>
+          <td>用户与权限</td>
+          <td><span class="status-pill reply">已答复</span></td>
+          <td>用户与权限 → 角色<br>账号已建立 · 文字答复</td>
+        </tr>
       </tbody>
     </table>
   </section>
 
   <section id="sec-01">
-    <h2>01 · 轮转工作台 · 删除「当前在科人数 / 在科率」指标卡</h2>
-    <p><strong>定位路径</strong>：PC 端 → 基地教秘 → 轮转工作台 → 轮转数据概览<br><strong>修改文件</strong>：<code>pages/轮转工作台/page.js, pages/轮转工作台/page.css</code></p>
-    <div class="quote">客户原话：「目前在科人数？轮转的都应该 100% 在科，统计的意义？」</div>
-    <div style="margin-top:12px"><strong>客户原图 · 线上「当前在科人数 / 在科率 14.9%」指标卡</strong><img src="客户反馈-2026-12-07-对比截图/客户原图/轮转管理-在科人数.png" alt="线上 轮转在科人数"></div>
-    <div class="pair">
-      <div><h3>修改前</h3><p>顶部 4 张质控指标卡中包含「当前在科人数」，并附带「在科率」百分比。轮转学员按定义始终在某个科室轮转，该比例无法反映真实管理问题，容易被误读为「有相当比例的学员不在科」。</p></div>
-      <div><h3>修改后</h3><p>删除整张「当前在科人数 / 在科率」卡片，顶部收敛为 3 张核心指标卡（在培学员总数 / 本月应出科学员 / 出科考核首考合格率），三栏等宽铺满；下方「当前科室分布」环形图保留，继续按科室展示在科人数分布。</p></div>
+    <h2>01 · 主页面 · 无作用图表可去掉；保留主条目、去掉下拉二级条目<span class="status-pill reply">已答复</span></h2>
+    <p><strong>定位路径</strong>：PC 端 → 各模块工作台（轮转工作台 / 课程工作台）→ 模块显示与隐藏；左侧导航 → 主条目与下拉二级条目</p>
+    <div class="quote">客户原话（两条）：「首页上的一些图表没有实际作用，建议去掉。」「侧边栏保留主条目，去掉下拉的二级条目。」</div>
+    <div class="reply">
+      <p style="margin:0 0 8px"><strong>答复口径（可直接对客户引用）</strong></p>
+      <p style="margin:0">目前各模块的工作台（例如轮转工作台、课程工作台）<strong>已经支持用户自行显示或隐藏具体模块</strong>。</p>
+      <p style="margin:8px 0 0">由于系统全部功能还没有完全上线，等所有模块都上齐之后，我们会针对不同角色的老师实际需要看到的图表，再逐项配置显示与隐藏；届时会提前和您约时间<strong>面对面沟通确认</strong>，避免现在配置完、后续还要反复调整。</p>
+      <p style="margin:8px 0 0">关于侧边栏层级，本期<strong>暂未改动</strong>——主条目 + 下拉二级条目的结构仍在（见下图现状），因为二级条目承载了科室管理、专业管理等必须直达的页面；待全部模块上线后与图表配置一并讨论。</p>
     </div>
-    <div style="margin-top:16px"><strong>轮转工作台顶部指标卡（修改前：4 卡，含在科人数与在科率）</strong><img src="客户反馈-2026-12-07-对比截图/轮转工作台-质控指标卡-修改前.png" alt="轮转工作台质控指标卡 修改前"></div>
-    <div style="margin-top:16px"><strong>轮转工作台顶部指标卡（修改后：3 卡，移除在科人数）</strong><img src="客户反馈-2026-12-07-对比截图/轮转工作台-质控指标卡-修改后.png" alt="轮转工作台质控指标卡 修改后"></div>
+    <div style="margin-top:12px"><strong>客户原图 · 线上侧边栏（主条目 + 下拉二级条目）</strong><img src="客户反馈-2026-12-07-对比截图/客户原图/主页面-侧边栏.png" alt="线上 侧边栏主条目与二级条目" loading="lazy"></div>
+    <p class="muted">该条为<strong>答复类</strong>，不涉及代码改动，因此无「修改前后」对比图；上图为客户反馈所针对的线上现状。</p>
   </section>
 
   <section id="sec-02">
-    <h2>02 · 教学日历 · 新增「其他教学活动」分类，并支持发布时选择教学比赛 / 教学交流</h2>
-    <p><strong>定位路径</strong>：PC 端 → 教学日历 → 左侧「类型」筛选 / 右上角「发布」抽屉 → 活动类型<br><strong>修改文件</strong>：<code>shared/js/clinical-calendar.js, shared/styles/clinical-calendar.css</code></p>
-    <div class="quote">客户原话：「分类加：其他教学活动，以便有教学交流、教学比赛可以放入。目前只有技能中心课程、教学活动、测验考试，还需要增加一个分类：其他教学活动。」</div>
-    <div style="margin-top:12px"><strong>客户原图 · 线上「全院教学日历」页头副标题与类型统计</strong><img src="客户反馈-2026-12-07-对比截图/客户原图/教学日历-副标题.png" alt="线上 教学日历副标题"></div>
-    <p class="muted">同一张原图还记录了第二条反馈：副标题「全院技能中心课程与教学活动日程（管理视角）」需删除。该副标题在新版原型中已不存在（页头仅保留「教学日历 / 科室矩阵视角 / 发布通知」），此条已按现状满足处理，现状截图如下。</p>
-    <div style="margin-top:12px"><strong>新版原型 · 教学日历页头（已无副标题）</strong><img src="客户反馈-2026-12-07-对比截图/教学日历-页头无副标题-现状.png" alt="新版 教学日历页头"></div>
+    <h2>02 · 主页面 · 「其他服务」更名为「其他功能」，去掉小字提示<span class="status-pill done">已修改</span></h2>
+    <p><strong>定位路径</strong>：PC 端 → 角色工作台 → 全部服务 → 分组页签（末尾分组）；移动端 → 首页 → 全部服务<br><strong>修改文件</strong>：<code>pages/角色工作台/page.js、移动端/shared/tdesign-app.js</code></p>
+    <div class="quote">客户原话：「其他服务？改成"其他功能"。小字的提示(含上方常用功能在内的全部入口。)去除」</div>
     <div class="pair">
-      <div><h3>修改前</h3><p>左侧类型筛选为 4 类：课程 / 教学活动 / 考试与评估 / 其他；发布抽屉「活动类型」共 6 项，没有教学比赛、教学交流的落点，教学交流与比赛只能塞进「其他」或「教学活动」，无法单独统计。</p></div>
+      <div><h3>修改前（客户反馈的线上现状）</h3><p>标题为「全部功能 (59)」，右侧带小字提示「含上方「常用功能」在内的全部入口」；页签末尾为「其他服务」。下方「其他服务 (14)」分组中每张卡片还带一行灰色小字（数据来源）。</p></div>
+      <div><h3>修改后（新版原型）</h3><p>分组更名为「其他功能」，与「全部服务」形成「服务 → 功能」的层级区分；PC 端与移动端首页分组同步改名。新版原型已不再渲染「含上方常用功能在内的全部入口」这行小字，客户提出的删除小字自然达成。</p></div>
+    </div>
+    <div class="pair">
+      <div><strong>客户原图 · 全部功能标题与小字提示</strong><img src="客户反馈-2026-12-07-对比截图/客户原图/主页面-全部功能与小字提示.png" alt="线上 全部功能与小字提示" loading="lazy"></div>
+      <div><strong>客户原图 · 其他服务 (14) 分组与小字</strong><img src="客户反馈-2026-12-07-对比截图/客户原图/主页面-其他服务分组与小字.png" alt="线上 其他服务分组" loading="lazy"></div>
+    </div>
+    <div class="pair">
+      <div><strong>分组标题（修改前：其他服务 (4)）</strong><img src="客户反馈-2026-12-07-对比截图/其他服务改其他功能-修改前.png" alt="其他服务分组 修改前" loading="lazy"></div>
+      <div><strong>分组标题（修改后：其他功能）</strong><img src="客户反馈-2026-12-07-对比截图/其他服务改其他功能-修改后.png" alt="其他功能分组 修改后" loading="lazy"></div>
+    </div>
+    <div style="margin-top:16px"><strong>新版原型 · 全部服务区域（修改后）</strong><img src="客户反馈-2026-12-07-对比截图/全部服务区域-修改后.png" alt="全部服务区域 修改后" loading="lazy"></div>
+    <p class="muted">说明：客户原图来自线上系统（ped.simlms.cn），入口总数为 59、分组为「其他服务 (14)」；新版原型已完成整体重构，入口收敛为 33 项、分组命名为「其他功能」，因此两侧数字不同属正常，对比口径以「命名与小字」为准。</p>
+  </section>
+
+  <section id="sec-03">
+    <h2>03 · 主页面 · 消息提醒正文只显示第一行，点击展开<span class="status-pill done">已修改</span></h2>
+    <p><strong>定位路径</strong>：PC 端 → 顶部铃铛 → 通知、提醒和互动抽屉<br><strong>修改文件</strong>：<code>shared/js/nav-render.js、shared/styles/sidebar.css</code></p>
+    <div class="quote">客户原话：「是否在主页面上只出现第一行的提醒，下面具体的内容点击后再查看」</div>
+    <div class="pair">
+      <div><h3>修改前（客户反馈的线上现状）</h3><p>消息抽屉里每条提醒的正文完整展开占 2 行以上（如「课程待基地终审 / 课程《测试课程3》已通过科…」），列表被撑高，一屏能扫读的条数明显变少。</p></div>
+      <div><h3>修改后（新版原型）</h3><p>正文默认只显示第一行并以省略号收尾；点击正文即可展开完整内容，再次点击收起。展开状态加 <code>is-expanded</code> 类，不改变原有「点击行即标记已读」的行为。</p></div>
+    </div>
+    <div style="margin-top:16px"><strong>客户原图 · 提醒正文完整展开占多行</strong><img src="客户反馈-2026-12-07-对比截图/客户原图/主页面-通知提醒列表.png" alt="线上 通知提醒列表" loading="lazy"></div>
+    <div class="pair">
+      <div><strong>修改前 · 抽屉内提醒正文多行铺开</strong><img src="客户反馈-2026-12-07-对比截图/提醒第一行-修改前.png" alt="提醒正文 修改前" loading="lazy"></div>
+      <div><strong>修改后 · 默认单行 + 省略号</strong><img src="客户反馈-2026-12-07-对比截图/提醒第一行-修改后-折叠.png" alt="提醒正文 折叠" loading="lazy"></div>
+    </div>
+    <div style="margin-top:16px"><strong>修改后 · 点击正文后展开完整内容</strong><img src="客户反馈-2026-12-07-对比截图/提醒第一行-修改后-展开.png" alt="提醒正文 展开" loading="lazy"></div>
+    <p class="muted">说明：新版原型演示库的提醒正文偏短（23–42 字），在 720px 抽屉宽度下本就只占一行，因此后两张用一条长正文模拟真实场景（文本仅注入页面用于验证，未写入数据源），以证明单行截断与点击展开逻辑均正常。上线后长提醒会自动收为一行，与客户诉求一致。</p>
+  </section>
+
+  <section id="sec-04">
+    <h2>04 · 教学日历 · 增加「其他教学活动」分类，发布时可选教学比赛 / 教学交流<span class="status-pill done">已修改</span></h2>
+    <p><strong>定位路径</strong>：PC 端 → 教学日历 → 左侧「类型」筛选 / 右上角「发布」抽屉 → 活动类型<br><strong>修改文件</strong>：<code>shared/js/clinical-calendar.js、shared/styles/clinical-calendar.css</code></p>
+    <div class="quote">客户原话：「分类加：其他教学活动，以便有教学交流、教学比赛可以放入。目前只有技能中心课程、教学活动、测验考试，还需要增加一个分类：其他教学活动。」</div>
+    <div class="pair">
+      <div><h3>修改前</h3><p>左侧类型筛选为 4 类：课程 / 教学活动 / 考试与评估 / 其他；发布抽屉「活动类型」共 6 项，没有教学比赛、教学交流的落点，二者只能塞进「其他」或「教学活动」，无法单独统计。</p></div>
       <div><h3>修改后</h3><p>新增第 5 类「其他教学活动」（紫色圆点，独立筛选与计数）；发布抽屉新增「教学比赛」「教学交流」两个类型，发布后自动归入该分类，详情页保留细分形式。原来的「其他」继续承载教学例会 / 督导交流，两类互不混淆。</p></div>
     </div>
     <div class="pair">
-      <div><strong>教学日历左侧类型筛选（修改前：4 类）</strong><img src="客户反馈-2026-12-07-对比截图/教学日历-类型筛选-修改前.png" alt="教学日历类型筛选 修改前"></div>
-      <div><strong>教学日历左侧类型筛选（修改后：新增「其他教学活动」）</strong><img src="客户反馈-2026-12-07-对比截图/教学日历-类型筛选-修改后.png" alt="教学日历类型筛选 修改后"></div>
+      <div><strong>左侧类型筛选（修改前：4 类）</strong><img src="客户反馈-2026-12-07-对比截图/教学日历-类型筛选-修改前.png" alt="教学日历类型筛选 修改前" loading="lazy"></div>
+      <div><strong>左侧类型筛选（修改后：新增「其他教学活动」）</strong><img src="客户反馈-2026-12-07-对比截图/教学日历-类型筛选-修改后.png" alt="教学日历类型筛选 修改后" loading="lazy"></div>
     </div>
     <div class="pair">
-      <div><strong>发布抽屉 · 活动类型（修改前：6 项）</strong><img src="客户反馈-2026-12-07-对比截图/教学日历-发布活动类型-修改前.png" alt="发布活动类型 修改前"></div>
-      <div><strong>发布抽屉 · 活动类型（修改后：新增教学比赛 / 教学交流）</strong><img src="客户反馈-2026-12-07-对比截图/教学日历-发布活动类型-修改后.png" alt="发布活动类型 修改后"></div>
+      <div><strong>发布抽屉 · 活动类型（修改前：6 项）</strong><img src="客户反馈-2026-12-07-对比截图/教学日历-发布活动类型-修改前.png" alt="发布活动类型 修改前" loading="lazy"></div>
+      <div><strong>发布抽屉 · 活动类型（修改后：新增教学比赛 / 教学交流）</strong><img src="客户反馈-2026-12-07-对比截图/教学日历-发布活动类型-修改后.png" alt="发布活动类型 修改后" loading="lazy"></div>
     </div>
     <p class="muted">顺带修正：发布抽屉的「技能操作 / 模拟演练」原先未纳入分类映射，会被归到「其他」；现已正确归入「课程」。</p>
   </section>
 
-  <section id="sec-03">
-    <h2>03 · 客户反馈答复（两条待回复事项）</h2>
-    <p>以下两条为本轮客户反馈中需要单独回复的事项，答复口径如下，供面对面沟通时直接引用。</p>
-    <table class="audit-table">
-      <thead><tr><th style="width:200px">反馈事项</th><th>答复</th></tr></thead>
-      <tbody>
-        <tr>
-          <td><strong>科室教学秘书账号</strong><br><span class="muted">来源：用户与权限 sheet</span></td>
-          <td>
-            <p style="margin:0">科室教学秘书的账号<strong>已经建立</strong>，可以直接使用。后续如果科室分工有调整，我们可以再一起确认该账号需要覆盖的具体职责范围。</p>
-          </td>
-        </tr>
-        <tr>
-          <td><strong>首页「没有作用的图表」</strong><br><span class="muted">来源：主页面 sheet</span></td>
-          <td>
-            <p style="margin:0">目前各模块的工作台（例如轮转工作台、课程工作台）<strong>已经支持用户自行显示或隐藏具体模块</strong>。</p>
-            <div class="reply">由于系统全部功能还没有完全上线，等所有模块都上齐之后，我们会针对不同角色的老师实际需要看到的图表，再逐项配置显示与隐藏；届时会提前和您约时间<strong>面对面沟通确认</strong>，避免现在配置完、后续还要反复调整。</div>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-
-    <h3 style="margin-top:24px">用户与权限 · 身份类型与人员类别口径（待确认项原图）</h3>
-    <p>客户提出「身份类型要和人员分类一致」。线上筛选中同时存在「身份类型」「人员类别」两个独立下拉，选项集合不同（身份类型含专培 / 进修 / 护士 / 教师 / 专科医师等，人员类别为全部人员 / 院内人员 / 外院师资等），确属两套口径。该项涉及业务字典合并，需与客户当面确认对应关系后落地，本轮仅记录现状、不放宽为代码改动。</p>
-    <div class="pair">
-      <div><strong>客户原图 · 身份类型与人员类别并排两个下拉</strong><img src="客户反馈-2026-12-07-对比截图/客户原图/用户与权限-身份类型与人员类别.png" alt="线上 身份类型与人员类别"></div>
-      <div><strong>客户原图 · 身份类型下拉选项</strong><img src="客户反馈-2026-12-07-对比截图/客户原图/用户与权限-身份类型下拉.png" alt="线上 身份类型下拉"></div>
-    </div>
-
-    <h3 style="margin-top:24px">本轮反馈办理情况一览（4 个 sheet · 8 条）</h3>
-    <table class="audit-table">
-      <thead><tr><th style="width:120px">来源 sheet</th><th>反馈内容</th><th style="width:200px">处理结论</th></tr></thead>
-      <tbody>
-        <tr><td>主页面</td><td>无作用图表可去掉 / 保留主条目、去掉下拉二级条目</td><td><span class="status-confirm">已答复</span>：工作台支持显示/隐藏，待全模块上线后面对面配置；入口层级本期暂不改动</td></tr>
-        <tr><td>主页面</td><td>「其他服务」改为「其他功能」，去除小字提示</td><td><span class="status-done">已修改</span>：见第 04 项（小字提示当前版本已不存在）</td></tr>
-        <tr><td>主页面</td><td>提醒区只显示第一行，详情点击后再查看</td><td><span class="status-done">已修改</span>：见第 05 项</td></tr>
-        <tr><td>教学日历</td><td>删除副标题「全院技能中心课程与教学活动日程（管理视角）」</td><td><span class="status-done">现状已满足</span>：当前版本页头无此副标题，仅保留「教学日历 / 科室矩阵视角 / 发布通知」</td></tr>
-        <tr><td>教学日历</td><td>增加「其他教学活动」分类，用于教学交流、教学比赛</td><td><span class="status-done">已修改</span>：见第 02 项</td></tr>
-        <tr><td>轮转管理</td><td>「在科人数」统计没有意义</td><td><span class="status-done">已修改</span>：见第 01 项</td></tr>
-        <tr><td>用户与权限</td><td>身份类型要与人员分类口径一致</td><td><span class="status-confirm">待确认</span>：两套分类的对应关系待后续评审（需业务口径确认后落地）</td></tr>
-        <tr><td>用户与权限</td><td>缺少科室教学秘书角色</td><td><span class="status-confirm">已答复</span>：账号已经建立</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section id="sec-04">
-    <h2>04 · 主页面 · 「其他服务」更名为「其他功能」</h2>
-    <p><strong>定位路径</strong>：PC 端 → 角色工作台 → 全部服务 → 分组页签（末尾分组）<br><strong>修改文件</strong>：<code>pages/角色工作台/page.js、移动端/shared/tdesign-app.js</code></p>
-    <div class="quote">客户原话：「其他服务？改成"其他功能"。小字的提示(含上方常用功能在内的全部入口。)去除」</div>
-    <div class="pair">
-      <div><h3>修改前（客户反馈的线上现状）</h3><p>标题为「全部功能 (59)」，右侧带小字提示「含上方「常用功能」在内的全部入口」；页签末尾为「其他服务」。下方「其他服务 (14)」分组中每张卡片还带一行灰色小字（数据来源）。</p></div>
-      <div><h3>修改后（新版原型）</h3><p>分组更名为「其他功能」，与「全部服务」形成"服务 → 功能"的层级区分；PC 端与移动端首页分组同步改名。新版原型已不再渲染「含上方常用功能在内的全部入口」这行小字，客户提出的删除小字自然达成。</p></div>
-    </div>
-    <div class="pair">
-      <div><strong>客户原图 · 全部功能标题与小字提示</strong><img src="客户反馈-2026-12-07-对比截图/客户原图/主页面-全部功能与小字提示.png" alt="线上 全部功能与小字提示"></div>
-      <div><strong>客户原图 · 其他服务 (14) 分组</strong><img src="客户反馈-2026-12-07-对比截图/客户原图/主页面-其他服务分组与小字.png" alt="线上 其他服务分组"></div>
-    </div>
-    <div class="pair">
-      <div><strong>新版原型（修改后：其他功能 (4)）</strong><img src="客户反馈-2026-12-07-对比截图/其他服务改其他功能-修改后.png" alt="其他功能分组 修改后"></div>
-      <div><strong>新版原型 · 全部服务区域（修改后）</strong><img src="客户反馈-2026-12-07-对比截图/全部服务区域-修改后.png" alt="全部服务区域 修改后"></div>
-    </div>
-    <p class="muted">说明：客户原图来自线上系统（ped.simlms.cn），入口总数为 59、分组为「其他服务 (14)」；新版原型已完成整体重构，入口收敛为 33 项、分组命名为「其他功能」，因此两侧数字不同属正常，对比口径以"命名与小字"为准。</p>
-  </section>
-
   <section id="sec-05">
-    <h2>05 · 主页面 · 消息提醒正文只显示第一行，点击展开</h2>
-    <p><strong>定位路径</strong>：PC 端 → 任意端 → 顶部铃铛 → 通知、提醒和互动抽屉<br><strong>修改文件</strong>：<code>shared/js/nav-render.js、shared/styles/sidebar.css</code></p>
-    <div class="quote">客户原话：「是否在主页面上只出现第一行的提醒，下面具体的内容点击后再查看」</div>
+    <h2>05 · 教学日历 · 删除页头副标题「全院技能中心课程与教学活动日程（管理视角）」<span class="status-pill reply">现状已满足</span></h2>
+    <p><strong>定位路径</strong>：PC 端 → 教学日历 → 页头标题区<br><strong>结论</strong>：新版原型页头仅保留「教学日历 / 科室矩阵视角 / 发布通知」，副标题已不存在，<strong>无需额外改动</strong>；此处仅留证据备查。</p>
+    <div class="quote">客户原话（同一张截图内的第二条）：「页头副标题『全院技能中心课程与教学活动日程（管理视角）』建议删除。」</div>
     <div class="pair">
-      <div><h3>修改前（客户反馈的线上现状）</h3><p>消息抽屉里每条提醒的正文完整展开占 2 行以上（如「课程待基地终审 / 课程《测试课程3》已通过科…」），列表被撑高，一屏能扫读的条数明显变少；底部还有「仅显示前 20 条，共 76 条」的补充说明。</p></div>
-      <div><h3>修改后（新版原型）</h3><p>正文默认只显示第一行并以省略号收尾；点击正文即可展开完整内容，再次点击收起。展开状态加 <code>is-expanded</code> 类，不改变原有「点击行即标记已读」的行为。</p></div>
+      <div><strong>客户原图 · 线上页头（副标题仍在）</strong><img src="客户反馈-2026-12-07-对比截图/客户原图/教学日历-副标题.png" alt="线上 教学日历副标题" loading="lazy"></div>
+      <div><strong>新版原型 · 页头（已无副标题）</strong><img src="客户反馈-2026-12-07-对比截图/教学日历-页头无副标题-现状.png" alt="新版 教学日历页头" loading="lazy"></div>
     </div>
-    <div style="margin-top:16px"><strong>客户原图 · 提醒正文完整展开占多行</strong><img src="客户反馈-2026-12-07-对比截图/客户原图/主页面-通知提醒列表.png" alt="线上 通知提醒列表"></div>
-    <div style="margin-top:16px"><strong>新版原型（修改后：默认单行 + 省略号）</strong><img src="客户反馈-2026-12-07-对比截图/提醒第一行-修改后-折叠.png" alt="提醒正文 修改后 折叠"></div>
-    <div style="margin-top:16px"><strong>新版原型（修改后：点击正文后展开完整内容）</strong><img src="客户反馈-2026-12-07-对比截图/提醒第一行-修改后-展开.png" alt="提醒正文 修改后 展开"></div>
-    <p class="muted">说明：新版原型演示库的提醒正文偏短（23–42 字），在 720px 抽屉宽度下本就只占一行，因此后两张用一条长正文模拟真实场景（文本仅注入页面用于验证，未写入数据源），以证明单行截断与点击展开逻辑均正常。上线后长提醒会自动收为一行，与客户诉求一致。</p>
+  </section>
+
+  <section id="sec-06">
+    <h2>06 · 轮转管理 · 删除「当前在科人数 / 在科率」指标卡<span class="status-pill done">已修改</span></h2>
+    <p><strong>定位路径</strong>：PC 端 → 基地教秘 → 轮转工作台 → 轮转数据概览<br><strong>修改文件</strong>：<code>pages/轮转工作台/page.js、pages/轮转工作台/page.css</code></p>
+    <div class="quote">客户原话：「目前在科人数？轮转的都应该 100% 在科，统计的意义？」</div>
+    <div style="margin-top:12px"><strong>客户原图 · 线上「当前在科人数 / 在科率 14.9%」指标卡</strong><img src="客户反馈-2026-12-07-对比截图/客户原图/轮转管理-在科人数.png" alt="线上 轮转在科人数" loading="lazy"></div>
+    <div class="pair">
+      <div><h3>修改前</h3><p>顶部 4 张质控指标卡中包含「当前在科人数」，并附带「在科率」百分比。轮转学员按定义始终在某个科室轮转，该比例无法反映真实管理问题，容易被误读为「有相当比例的学员不在科」。</p></div>
+      <div><h3>修改后</h3><p>删除整张「当前在科人数 / 在科率」卡片，顶部收敛为 3 张核心指标卡（在培学员总数 / 本月应出科学员 / 出科考核首考合格率），三栏等宽铺满；下方「当前科室分布」环形图保留，继续按科室展示在科人数分布。</p></div>
+    </div>
+    <div class="pair">
+      <div><strong>顶部指标卡（修改前：4 卡，含在科人数与在科率）</strong><img src="客户反馈-2026-12-07-对比截图/轮转工作台-质控指标卡-修改前.png" alt="轮转工作台质控指标卡 修改前" loading="lazy"></div>
+      <div><strong>顶部指标卡（修改后：3 卡，移除在科人数）</strong><img src="客户反馈-2026-12-07-对比截图/轮转工作台-质控指标卡-修改后.png" alt="轮转工作台质控指标卡 修改后" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section id="sec-07">
+    <h2>07 · 用户与权限 · 身份类型要与人员分类口径一致<span class="status-pill pending">待确认</span></h2>
+    <p><strong>定位路径</strong>：PC 端 → 用户与权限 → 用户管理 → 列表筛选区<br><strong>涉及</strong>：业务字典（身份类型 / 人员类别）合并，需与客户当面确认对应关系后落地</p>
+    <div class="quote">客户原话：「身份类型要和人员分类一致」</div>
+    <p>线上筛选中同时存在「身份类型」「人员类别」两个独立下拉，选项集合不同（身份类型含专培 / 进修 / 护士 / 教师 / 专科医师等，人员类别为全部人员 / 院内人员 / 外院师资等），确属两套口径。该项涉及业务字典合并，本轮<strong>仅记录现状、不放宽为代码改动</strong>，待与客户确认对应关系后再统一数据源。</p>
+    <div class="pair">
+      <div><strong>客户原图 · 身份类型与人员类别并排两个下拉</strong><img src="客户反馈-2026-12-07-对比截图/客户原图/用户与权限-身份类型与人员类别.png" alt="线上 身份类型与人员类别" loading="lazy"></div>
+      <div><strong>客户原图 · 身份类型下拉选项</strong><img src="客户反馈-2026-12-07-对比截图/客户原图/用户与权限-身份类型下拉.png" alt="线上 身份类型下拉" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section id="sec-08">
+    <h2>08 · 用户与权限 · 缺少科室教学秘书角色<span class="status-pill reply">已答复</span></h2>
+    <p><strong>定位路径</strong>：PC 端 → 用户与权限 → 角色体系（科室教学秘书）</p>
+    <div class="quote">客户原话：「科室教学秘书的账号没有建立」</div>
+    <div class="reply">
+      <p style="margin:0 0 8px"><strong>答复口径（可直接对客户引用）</strong></p>
+      <p style="margin:0">科室教学秘书的账号<strong>已经建立</strong>，可以直接使用。</p>
+      <p style="margin:8px 0 0">后续如果科室分工有调整，我们可以再一起确认该账号需要覆盖的具体职责范围。</p>
+    </div>
+    <p class="muted">该条为<strong>答复类</strong>，账号已在角色体系中存在，不涉及代码改动，因此无对比截图。</p>
   </section>
 </main>
 <a class="back-to-index" href="../index.html">↑ 返回总览</a>
