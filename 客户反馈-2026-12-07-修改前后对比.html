@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>客户反馈 · 2026-12-07 修改前后对比与答复</title>
+<style>
+  body{margin:0;background:#f5f6f8;color:#1d2129;font:14px/1.7 -apple-system,'PingFang SC',sans-serif}
+  header{background:#1d5b97;color:#fff;padding:24px 36px}
+  header h1{font-size:22px;margin:0}
+  header .sub{margin-top:4px;opacity:.9;font-size:13px}
+  main{max-width:1400px;margin:24px auto 64px;padding:0 24px}
+  section{background:#fff;border:1px solid #e5e9f0;border-radius:12px;padding:24px;margin-top:24px}
+  section[id]{scroll-margin-top:20px}
+  #change-index{margin-top:0}
+  h2{font-size:18px;margin-top:0}
+  h3{font-size:15px;margin:0 0 8px}
+  img{width:100%;border:1px solid #e5e9f0;border-radius:8px;display:block;margin-top:8px}
+  a{color:#1d5b97;text-decoration:none}
+  a:hover{text-decoration:underline}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:16px}
+  .audit-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+  .audit-table th,.audit-table td{border:1px solid #e5e9f0;padding:9px 12px;text-align:left;vertical-align:top}
+  .audit-table th{background:#f7f8fa;font-weight:600}
+  .scope-tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;background:#eef4fb;color:#1d5b97;white-space:nowrap}
+  .muted{color:#697386;font-size:12.5px}
+  .quote{background:#f7f9fc;border-left:3px solid #1d5b97;border-radius:0 8px 8px 0;padding:10px 14px;color:#3d4a5c;margin:10px 0}
+  .reply{background:#f2f8f4;border:1px solid #d6ebdd;border-radius:8px;padding:10px 14px;margin-top:10px}
+  .status-done{color:#0f7b43;font-weight:600}
+  .status-defer{color:#8a6d3b;font-weight:600}
+  .status-confirm{color:#1d5b97;font-weight:600}
+  .back-to-index{position:fixed;right:24px;bottom:24px;z-index:50;background:#1d5b97;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;box-shadow:0 6px 18px rgba(29,91,151,.28)}
+  .back-to-index:hover{text-decoration:none;background:#164a7c}
+  @media(max-width:980px){.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px">← 返回留痕总览（所有日期清单）</a></div>
+  <h1>客户反馈 · 2026-12-07 修改前后对比与答复</h1>
+  <div class="sub">本轮客户反馈单独归档：2 项代码改动 + 1 组待回复事项答复 · 共 6 张对比截图</div>
+</header>
+<main>
+  <section id="change-index">
+    <h2>客户反馈办理总清单（索引）</h2>
+    <table class="audit-table">
+      <thead><tr><th style="width:56px">序号</th><th style="width:34%">反馈项与处理结论</th><th style="width:80px">来源</th><th style="width:22%">定位路径</th><th>涉及文件与截图</th></tr></thead>
+      <tbody>
+        <tr><td>01</td><td><a href="#sec-01"><strong>轮转工作台 · 删除「当前在科人数 / 在科率」指标卡</strong></a></td><td><span class="scope-tag">PC端</span></td><td>基地教秘 → 轮转工作台 → 轮转数据概览</td><td>pages/轮转工作台/page.js, page.css · 图文对比（2 张）</td></tr>
+        <tr><td>02</td><td><a href="#sec-02"><strong>教学日历 · 新增「其他教学活动」分类，发布活动时可选教学比赛 / 教学交流</strong></a></td><td><span class="scope-tag">PC端</span></td><td>管理员 → 教学日历 → 左侧类型筛选 / 发布抽屉</td><td>shared/js/clinical-calendar.js, shared/styles/clinical-calendar.css · 图文对比（4 张）</td></tr>
+        <tr><td>03</td><td><a href="#sec-03"><strong>客户反馈答复 · 科室教学秘书账号 + 首页图表显示/隐藏</strong></a>（文字答复）</td><td><span class="scope-tag">答复</span></td><td>用户与权限 / 主页面</td><td>客户反馈答复口径 · 无截图</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="sec-01">
+    <h2>01 · 轮转工作台 · 删除「当前在科人数 / 在科率」指标卡</h2>
+    <p><strong>定位路径</strong>：PC 端 → 基地教秘 → 轮转工作台 → 轮转数据概览<br><strong>修改文件</strong>：<code>pages/轮转工作台/page.js, pages/轮转工作台/page.css</code></p>
+    <div class="quote">客户原话：「目前在科人数？轮转的都应该 100% 在科，统计的意义？」</div>
+    <div class="pair">
+      <div><h3>修改前</h3><p>顶部 4 张质控指标卡中包含「当前在科人数」，并附带「在科率」百分比。轮转学员按定义始终在某个科室轮转，该比例无法反映真实管理问题，容易被误读为「有相当比例的学员不在科」。</p></div>
+      <div><h3>修改后</h3><p>删除整张「当前在科人数 / 在科率」卡片，顶部收敛为 3 张核心指标卡（在培学员总数 / 本月应出科学员 / 出科考核首考合格率），三栏等宽铺满；下方「当前科室分布」环形图保留，继续按科室展示在科人数分布。</p></div>
+    </div>
+    <div style="margin-top:16px"><strong>轮转工作台顶部指标卡（修改前：4 卡，含在科人数与在科率）</strong><img src="客户反馈-2026-12-07-对比截图/轮转工作台-质控指标卡-修改前.png" alt="轮转工作台质控指标卡 修改前"></div>
+    <div style="margin-top:16px"><strong>轮转工作台顶部指标卡（修改后：3 卡，移除在科人数）</strong><img src="客户反馈-2026-12-07-对比截图/轮转工作台-质控指标卡-修改后.png" alt="轮转工作台质控指标卡 修改后"></div>
+  </section>
+
+  <section id="sec-02">
+    <h2>02 · 教学日历 · 新增「其他教学活动」分类，并支持发布时选择教学比赛 / 教学交流</h2>
+    <p><strong>定位路径</strong>：PC 端 → 教学日历 → 左侧「类型」筛选 / 右上角「发布」抽屉 → 活动类型<br><strong>修改文件</strong>：<code>shared/js/clinical-calendar.js, shared/styles/clinical-calendar.css</code></p>
+    <div class="quote">客户原话：「分类加：其他教学活动，以便有教学交流、教学比赛可以放入。目前只有技能中心课程、教学活动、测验考试，还需要增加一个分类：其他教学活动。」</div>
+    <div class="pair">
+      <div><h3>修改前</h3><p>左侧类型筛选为 4 类：课程 / 教学活动 / 考试与评估 / 其他；发布抽屉「活动类型」共 6 项，没有教学比赛、教学交流的落点，教学交流与比赛只能塞进「其他」或「教学活动」，无法单独统计。</p></div>
+      <div><h3>修改后</h3><p>新增第 5 类「其他教学活动」（紫色圆点，独立筛选与计数）；发布抽屉新增「教学比赛」「教学交流」两个类型，发布后自动归入该分类，详情页保留细分形式。原来的「其他」继续承载教学例会 / 督导交流，两类互不混淆。</p></div>
+    </div>
+    <div class="pair">
+      <div><strong>教学日历左侧类型筛选（修改前：4 类）</strong><img src="客户反馈-2026-12-07-对比截图/教学日历-类型筛选-修改前.png" alt="教学日历类型筛选 修改前"></div>
+      <div><strong>教学日历左侧类型筛选（修改后：新增「其他教学活动」）</strong><img src="客户反馈-2026-12-07-对比截图/教学日历-类型筛选-修改后.png" alt="教学日历类型筛选 修改后"></div>
+    </div>
+    <div class="pair">
+      <div><strong>发布抽屉 · 活动类型（修改前：6 项）</strong><img src="客户反馈-2026-12-07-对比截图/教学日历-发布活动类型-修改前.png" alt="发布活动类型 修改前"></div>
+      <div><strong>发布抽屉 · 活动类型（修改后：新增教学比赛 / 教学交流）</strong><img src="客户反馈-2026-12-07-对比截图/教学日历-发布活动类型-修改后.png" alt="发布活动类型 修改后"></div>
+    </div>
+    <p class="muted">顺带修正：发布抽屉的「技能操作 / 模拟演练」原先未纳入分类映射，会被归到「其他」；现已正确归入「课程」。</p>
+  </section>
+
+  <section id="sec-03">
+    <h2>03 · 客户反馈答复（两条待回复事项）</h2>
+    <p>以下两条为本轮客户反馈中需要单独回复的事项，答复口径如下，供面对面沟通时直接引用。</p>
+    <table class="audit-table">
+      <thead><tr><th style="width:200px">反馈事项</th><th>答复</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>科室教学秘书账号</strong><br><span class="muted">来源：用户与权限 sheet</span></td>
+          <td>
+            <p style="margin:0">科室教学秘书的账号<strong>已经建立</strong>，可以直接使用。后续如果科室分工有调整，我们可以再一起确认该账号需要覆盖的具体职责范围。</p>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>首页「没有作用的图表」</strong><br><span class="muted">来源：主页面 sheet</span></td>
+          <td>
+            <p style="margin:0">目前各模块的工作台（例如轮转工作台、课程工作台）<strong>已经支持用户自行显示或隐藏具体模块</strong>。</p>
+            <div class="reply">由于系统全部功能还没有完全上线，等所有模块都上齐之后，我们会针对不同角色的老师实际需要看到的图表，再逐项配置显示与隐藏；届时会提前和您约时间<strong>面对面沟通确认</strong>，避免现在配置完、后续还要反复调整。</div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin-top:24px">本轮反馈办理情况一览</h3>
+    <table class="audit-table">
+      <thead><tr><th style="width:120px">来源 sheet</th><th>反馈内容</th><th style="width:180px">处理结论</th></tr></thead>
+      <tbody>
+        <tr><td>主页面</td><td>无作用图表可去掉 / 保留主条目、去掉下拉二级条目</td><td><span class="status-confirm">已答复</span>：工作台支持显示/隐藏，待全模块上线后面对面配置；入口层级本期暂不改动</td></tr>
+        <tr><td>主页面</td><td>「其他服务」改为「其他功能」，去除小字提示</td><td><span class="status-defer">暂不修改</span></td></tr>
+        <tr><td>主页面</td><td>提醒区只显示第一行，详情点击后再查看</td><td><span class="status-defer">暂不修改</span></td></tr>
+        <tr><td>教学日历</td><td>删除副标题「全院技能中心课程与教学活动日程（管理视角）」</td><td><span class="status-defer">暂不修改</span></td></tr>
+        <tr><td>教学日历</td><td>增加「其他教学活动」分类，用于教学交流、教学比赛</td><td><span class="status-done">已修改</span>：见第 02 项</td></tr>
+        <tr><td>轮转管理</td><td>「在科人数」统计没有意义</td><td><span class="status-done">已修改</span>：见第 01 项</td></tr>
+        <tr><td>用户与权限</td><td>身份类型要与人员分类口径一致</td><td><span class="status-confirm">待确认</span>：两套分类的对应关系待后续评审</td></tr>
+        <tr><td>用户与权限</td><td>缺少科室教学秘书角色</td><td><span class="status-confirm">已答复</span>：账号已经建立</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+<a class="back-to-index" href="index.html">↑ 返回总览</a>
+</body>
+</html>
