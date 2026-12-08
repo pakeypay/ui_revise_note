@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-12-08 · 修改前后对比</title>
+<style>
+  body{margin:0;background:#f5f6f8;color:#1d2129;font:14px/1.7 -apple-system,'PingFang SC',sans-serif}
+  header{background:#1d5b97;color:#fff;padding:24px 36px}
+  header h1{font-size:22px;margin:0}
+  header .sub{margin-top:4px;opacity:.9;font-size:13px}
+  main{max-width:1400px;margin:24px auto 64px;padding:0 24px}
+  section{background:#fff;border:1px solid #e5e9f0;border-radius:12px;padding:24px;margin-top:24px}
+  h2{font-size:18px;margin-top:0}
+  img{width:100%;max-width:560px;border:1px solid #e5e9f0;border-radius:8px;display:block;margin-top:10px}
+  a{color:#1d5b97;text-decoration:none}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:16px}
+  .audit-table{width:100%;border-collapse:collapse;font-size:13px}
+  .audit-table th,.audit-table td{border:1px solid #e5e9f0;padding:9px 12px;text-align:left;vertical-align:top}
+  .audit-table th{background:#f7f8fa;font-weight:600}
+  .scope-tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;background:#eef4fb;color:#1d5b97;white-space:nowrap}
+  @media(max-width:980px){.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px">← 返回留痕总览（所有日期清单）</a></div>
+  <h1>2026-12-08 · 修改前后对比</h1>
+  <div class="sub">共 1 组修改记录（6 张截图）· 移动端评估表单库导入弹层（mEvalImportVisible）IA 改造，覆盖 4 角色壳</div>
+</header>
+<main>
+  <section id="change-index">
+    <h2>修改记录总清单（索引）</h2>
+    <table class="audit-table">
+      <thead><tr><th style="width:56px">序号</th><th style="width:36%">模块与改动主题</th><th style="width:72px">端别</th><th style="width:26%">定位路径</th><th>涉及文件与截图</th></tr></thead>
+      <tbody>
+        <tr><td>01</td><td><a href="#sec-01"><strong>移动端评估 · 从表单库导入弹层（mEvalImportVisible）触控/边框/预览 IA 改造</strong></a></td><td><span class="scope-tag">移动端</span></td><td>评估发起 → 表单来源「表单库」→ 从表单库选择（教师/院级/科室教秘等 4 角色壳共用）</td><td>移动端/shared/tdesign-app.js、移动端/shared/tdesign-app.css · IA 评分 59 → 84（6 张）</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section id="sec-01">
+    <h2>01 · 移动端评估 · 从表单库导入弹层 IA 改造</h2>
+    <p><strong>定位路径</strong>：评估发起 → 表单来源「表单库」→ 从表单库选择<br>
+    <strong>修改文件</strong>：<code>移动端/shared/tdesign-app.js</code>（模板与交互）、<code>移动端/shared/tdesign-app.css</code>（m-cec 组件契约与触控）</p>
+    <div class="pair">
+      <div><h3>修改前（IA 59/100）</h3><p>1) 筛选胶囊/分段/搜索框高度 34–36px，触控不达标（走查量化：触控过小 ×89）；2) 每行一张带框大卡（112px），外卡套内卡、边框过密（×73）；3) 内容预览常驻独立卡（1.5 屏），点行后预览出现在屏外无反馈；4) 弹层可滚 1865px≈2.8 屏；5) 头部/底部侧 padding 14px。</p></div>
+      <div><h3>修改后（IA 84/100）</h3><p>1) 全部触控区 44px（筛选胶囊 44、分段 44、搜索 44），覆盖 normalize 36px compact 档；2) 列表改无边框列表行（选中行 inset 蓝条），行高 91.6px，外卡套内卡消除；3) 预览改行内按需展开（点行展开/再点收起），底部新增「已选：表单名」反馈条；4) 可滚 1305px≈2 屏；5) padding 统一 16px。字段、文案、过滤口径、导入逻辑零改动。</p></div>
+    </div>
+    <div class="pair">
+      <div><strong>改前 · 打开</strong><img src="2026-12-08-对比截图/evalimport-教师-改前-打开.png" alt="改前 打开"></div>
+      <div><strong>改后 · 打开</strong><img src="2026-12-08-对比截图/evalimport-教师-改后-打开.png" alt="改后 打开"></div>
+    </div>
+    <div class="pair">
+      <div><strong>改前 · 底部与常驻预览卡</strong><img src="2026-12-08-对比截图/evalimport-教师-改前-底部与预览卡.png" alt="改前 预览卡"></div>
+      <div><strong>改后 · 点行内联预览</strong><img src="2026-12-08-对比截图/evalimport-教师-改后-行内预览.png" alt="改后 行内预览"></div>
+    </div>
+    <div class="pair">
+      <div><strong>改后 · 科室教秘壳（反馈口径，scope 胶囊 44px）</strong><img src="2026-12-08-对比截图/evalimport-科室教秘-改后-反馈口径.png" alt="改后 科室教秘"></div>
+      <div><strong>改后 · 院级管理员壳</strong><img src="2026-12-08-对比截图/evalimport-院级管理-改后.png" alt="改后 院级管理"></div>
+    </div>
+    <p><strong>剩余问题（下一轮）</strong>：meta 信息（标签+量表+项数+时机）两行展示，行高可再压；--m-tap-compact 36px 是全局 normalize 档位，本弹层已局部覆盖 44px，全局提升留给「底部 Tab」队列项统一决策。</p>
+  </section>
+</main>
+</body>
+</html>
