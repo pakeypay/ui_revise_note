@@ -26,7 +26,7 @@
 <header>
   <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px">← 返回留痕总览（所有日期清单）</a></div>
   <h1>2026-12-08 · 修改前后对比</h1>
-  <div class="sub">共 1 组修改记录（6 张截图）· 移动端评估表单库导入弹层（mEvalImportVisible）IA 改造，覆盖 4 角色壳</div>
+  <div class="sub">共 2 组修改记录（10 张截图）· 移动端评估表单库导入弹层（mEvalImportVisible）&amp; 底部 Tab / 入口索引 IA 改造</div>
 </header>
 <main>
   <section id="change-index">
@@ -35,6 +35,7 @@
       <thead><tr><th style="width:56px">序号</th><th style="width:36%">模块与改动主题</th><th style="width:72px">端别</th><th style="width:26%">定位路径</th><th>涉及文件与截图</th></tr></thead>
       <tbody>
         <tr><td>01</td><td><a href="#sec-01"><strong>移动端评估 · 从表单库导入弹层（mEvalImportVisible）触控/边框/预览 IA 改造</strong></a></td><td><span class="scope-tag">移动端</span></td><td>评估发起 → 表单来源「表单库」→ 从表单库选择（教师/院级/科室教秘等 4 角色壳共用）</td><td>移动端/shared/tdesign-app.js、移动端/shared/tdesign-app.css · IA 评分 59 → 84（6 张）</td></tr>
+        <tr><td>02</td><td><a href="#sec-02"><strong>移动端入口索引（m-nav）&amp; 全壳底部导航（.bottom-nav）触控/字号/对齐 IA 改造</strong></a></td><td><span class="scope-tag">移动端</span></td><td>移动端入口导航（m-nav.html）+ 全角色壳底部导航（.bottom-nav）及全局 --m-tap-compact</td><td>移动端/m-nav.html、移动端/shared/mobile-ui-normalize.css · IA 评分 61 → 89（4 张）</td></tr>
       </tbody>
     </table>
   </section>
@@ -59,6 +60,23 @@
       <div><strong>改后 · 院级管理员壳</strong><img src="2026-12-08-对比截图/evalimport-院级管理-改后.png" alt="改后 院级管理"></div>
     </div>
     <p><strong>剩余问题（下一轮）</strong>：meta 信息（标签+量表+项数+时机）两行展示，行高可再压；--m-tap-compact 36px 是全局 normalize 档位，本弹层已局部覆盖 44px，全局提升留给「底部 Tab」队列项统一决策。</p>
+  </section>
+  <section id="sec-02">
+    <h2>02 · 移动端入口索引（m-nav）&amp; 全壳底部导航（.bottom-nav）IA 改造</h2>
+    <p><strong>定位路径</strong>：移动端入口索引（<code>移动端/m-nav.html</code>）+ 全角色壳底部导航（<code>.bottom-nav</code>）<br>
+    <strong>修改文件</strong>：<code>移动端/m-nav.html</code>（字号/触控/分区导航/头部分层）、<code>移动端/shared/mobile-ui-normalize.css</code>（<code>--m-tap-compact</code> 全局 44px + 底部导航契约）</p>
+    <div class="pair">
+      <div><h3>修改前（IA 61/100）</h3><p>1) <code>m-nav.html</code> 实测小字 ×40（11/11.5/12.5/13.5/15/17/23px 混用）、小触控 ×25（导航胶囊 32px、打开按钮 34px、搜索框 38px）、顶部横向溢出 ×3 且无右边缘渐隐提示；2) <code>.port-head</code> 标题/计数/说明三者并排，导致「4 个角色」竖排折成 4 行；3) 全壳 <code>.bottom-nav</code> 行高 1.2（14.4px），缺单行省略契约，全局 <code>--m-tap-compact</code> 仍为 36px。</p></div>
+      <div><h3>修改后（IA 89/100）</h3><p>1) <code>m-nav.html</code> 字号收口为 4 档（12/18、14/22、16/24、20/28），小字 40 → 0；导航胶囊/搜索框/打开按钮全部 ≥ 44px，<code>.portbar</code> 补右边缘渐隐 + 点击自动居中；2) <code>.port-head</code> 改为标题+计数上行、说明文字独立下行，消除竖排折行；3) 全壳 <code>.bottom-nav</code> 高 60px、按钮 ≥ 52px、12/18 行高 + 单行省略、角标 999px 圆角，全局 <code>--m-tap-compact</code> 提升至 44px。入口链接与文案零改动。</p></div>
+    </div>
+    <div class="pair">
+      <div><strong>改前 · 入口索引（390×844）</strong><img src="2026-12-08-对比截图/bottomtab-m-nav-改前.png" alt="m-nav 改前"></div>
+      <div><strong>改后 · 入口索引（390×844）</strong><img src="2026-12-08-对比截图/bottomtab-m-nav-改后.png" alt="m-nav 改后"></div>
+    </div>
+    <div class="pair">
+      <div><strong>改前 · 教师壳底部导航（390×844）</strong><img src="2026-12-08-对比截图/bottomtab-teacher-改前.png" alt="底部导航 改前"></div>
+      <div><strong>改后 · 教师壳底部导航（390×844）</strong><img src="2026-12-08-对比截图/bottomtab-teacher-改后.png" alt="底部导航 改后"></div>
+    </div>
   </section>
 </main>
 </body>

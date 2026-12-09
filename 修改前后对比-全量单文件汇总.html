@@ -160,19 +160,19 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
     <div class="metrics">
       <div class="m-card">
         <div class="m-label">归档总天数</div>
-        <div class="m-val">17<span class="m-unit">个工作日</span></div>
+        <div class="m-val">18<span class="m-unit">个工作日</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">全量修改与对比项</div>
-        <div class="m-val">130<span class="m-unit">项</span></div>
+        <div class="m-val">131<span class="m-unit">项</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">对比留痕截图总数</div>
-        <div class="m-val">453<span class="m-unit">张</span></div>
+        <div class="m-val">455<span class="m-unit">张</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">最新更新日期</div>
-        <div class="m-val" style="font-size:19px">2026-12-07</div>
+        <div class="m-val" style="font-size:19px">2026-12-09</div>
       </div>
     </div>
   </div>
@@ -182,7 +182,8 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
   <div class="toolbar-inner">
     <div class="filter-group" id="dateFilters">
       <span class="filter-label">日期：</span>
-      <button class="chip active" data-date="all">全部日期 (130)</button>
+      <button class="chip active" data-date="all">全部日期 (131)</button>
+      <button class="chip" data-date="2026-12-09">2026-12-09 (最新 · 1项)</button>
       <button class="chip" data-date="2026-12-07" style="border-color:#d3adf7;color:#722ed1">🗣️ 客户反馈 · 2026-12-07 (5项)</button>
       <button class="chip" data-date="2026-12-06">2026-12-06 (14项)</button>
       <button class="chip" data-date="2026-12-04">2026-12-04 (5项)</button>
@@ -216,12 +217,29 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
         <button class="view-btn active" id="btnSideBySide" title="左右并排对比">并排对比</button>
         <button class="view-btn" id="btnStacked" title="上下堆叠展示">单栏聚焦</button>
       </div>
-      <div class="stat-pill" id="counterPill">显示 130 / 130 项</div>
+      <div class="stat-pill" id="counterPill">显示 131 / 131 项</div>
     </div>
   </div>
 </div>
 
 <main id="mainContainer">
+
+<article class="item-card" id="2026-12-09-sec-12" data-date="2026-12-09" data-scope="PC端" data-search="空间预约审批 有冲突 待协调 待处理 时段冲突 状态 筛选项 审批">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-09</span>
+        <span class="badge-scope">PC端</span>
+      </div>
+      <h2>空间预约审批 · 移除「有冲突」状态与「待协调」筛选项，统一归口为「待处理」</h2>
+      <div class="item-meta">定位：PC 端 → 空间管理 → 空间预约审批 · 修改文件：<code>pages/空间预约审批/page.js, pages/空间预约审批/page.css, shared/js/status-dictionary.js, pages/空间工作台/page.js</code></div>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="pane before"><h3>修改前</h3><p>列表「审批状态」列将带冲突标记的记录覆盖显示为「有冲突」，与审批状态混淆；顶部状态筛选栏含「待协调」胶囊且待处理项写作「待我审批」，操作按钮写作「审批/协调」。</p><div class="shot-block"><div class="shot-cap">空间预约审批（修改前：状态列显示「有冲突」+ 筛选含「待我审批 / 待协调」）</div><img src="2026-12-09-对比截图/空间预约审批-状态与筛选-修改前.png" alt="空间预约审批 修改前" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>状态列不再受冲突属性覆写，冲突记录仍显示「待处理」，主题旁「时段冲突」风险标签予以保留；移除「待协调」筛选项并将原协调态归入 <code>pending</code>，待审批筛选项统一更名为「待处理」，操作按钮精简为「审批」。</p><div class="shot-block"><div class="shot-cap">空间预约审批（修改后：状态统一「待处理」+ 筛选去「待协调」+ 保留「时段冲突」提示）</div><img src="2026-12-09-对比截图/空间预约审批-状态与筛选-修改后.png" alt="空间预约审批 修改后" loading="lazy"></div></div>
+  </div>
+</article>
 
 <article class="item-card" id="2026-12-07-sec-01" data-date="2026-12-07" data-scope="PC端" data-search="客户反馈 轮转工作台 在科人数 在科率 指标卡">
   <div class="item-header"><div class="item-title-wrap"><div class="item-badges"><span class="badge-date">2026-12-07</span><span class="badge-scope" style="background:#f7edff;color:#722ed1;border:1px solid #e6ccff;font-weight:600">🗣️ 客户反馈</span><span class="badge-scope">PC端</span></div><h3>轮转工作台 · 删除「当前在科人数 / 在科率」指标卡</h3></div></div>

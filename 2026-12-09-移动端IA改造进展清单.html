@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>移动端 IA 改造全量进展清单（2026-12-09）</title>
+<style>
+  :root {
+    --bg: #f5f7fa;
+    --surface: #ffffff;
+    --line: #e5e9f0;
+    --line-strong: #d0d7e2;
+    --ink: #1d2129;
+    --ink-2: #4e5969;
+    --ink-3: #86909c;
+    --blue: #175898;
+    --blue-bg: #edf4fb;
+    --green: #0f766e;
+    --green-bg: #e6f7f2;
+    --amber: #b45309;
+    --amber-bg: #fff7e6;
+    --red: #b42318;
+    --red-bg: #fef3f2;
+    --slate: #475569;
+    --slate-bg: #f1f5f9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 14px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  }
+  header {
+    background: var(--blue);
+    color: #fff;
+    padding: 24px 32px 22px;
+  }
+  .header-inner, main {
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+  .top-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+  .top-links a {
+    color: #d6e9ff;
+    text-decoration: none;
+  }
+  .top-links a:hover { text-decoration: underline; }
+  header h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  header .sub {
+    margin-top: 6px;
+    font-size: 13px;
+    opacity: .9;
+  }
+  main {
+    padding: 20px 32px 56px;
+  }
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .metric-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .metric-label {
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+  .metric-val {
+    font-size: 24px;
+    font-weight: 700;
+    margin-top: 2px;
+    line-height: 1.2;
+  }
+  .metric-val.done { color: var(--green); }
+  .metric-val.check { color: var(--amber); }
+  .metric-val.todo { color: var(--red); }
+  .metric-note {
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-top: 4px;
+  }
+  .toolbar {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+    align-items: center;
+  }
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .filter-label {
+    font-size: 12px;
+    color: var(--ink-3);
+    font-weight: 600;
+    margin-right: 2px;
+  }
+  .chip {
+    border: 1px solid var(--line-strong);
+    background: #fff;
+    color: var(--ink-2);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .chip:hover { border-color: var(--blue); color: var(--blue); }
+  .chip.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+    font-weight: 600;
+  }
+  .search-input {
+    margin-left: auto;
+    min-width: 240px;
+    padding: 7px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 13px;
+  }
+  .search-input:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px var(--blue-bg);
+  }
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .table-scroll {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1020px;
+  }
+  thead th {
+    position: sticky;
+    top: 0;
+    background: #f8fafc;
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line-strong);
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    font-size: 13px;
+  }
+  tbody tr:hover { background: #fafcff; }
+  tbody tr:last-child td { border-bottom: 0; }
+  .role-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .role-student { background: #fff7e6; color: #b45309; }
+  .role-teacher { background: #e6f7f2; color: #0f766e; }
+  .role-manager { background: #edf4fb; color: #175898; }
+  .role-shared  { background: #f2eefb; color: #5f4b8b; }
+  .tab-name {
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .mod-name {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .mod-code {
+    display: inline-block;
+    margin-top: 3px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    color: var(--ink-3);
+    background: var(--slate-bg);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .st-done  { background: var(--green-bg); color: var(--green); }
+  .st-check { background: var(--amber-bg); color: var(--amber); }
+  .st-todo  { background: var(--red-bg);   color: var(--red); }
+  .detail-text {
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+  .detail-text strong { color: var(--ink); }
+  .commit-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: var(--slate);
+    white-space: nowrap;
+  }
+  .links-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .action-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--blue);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .action-link:hover { text-decoration: underline; }
+  .action-link.sub { color: var(--ink-2); font-weight: 500; }
+  .empty-row {
+    text-align: center;
+    padding: 36px;
+    color: var(--ink-3);
+  }
+  .legend-box {
+    margin-top: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 12px;
+    color: var(--ink-2);
+    line-height: 1.8;
+  }
+  .legend-box strong { color: var(--ink); }
+  @media (max-width: 900px) {
+    header, main { padding-left: 16px; padding-right: 16px; }
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .search-input { width: 100%; margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="top-links">
+      <a href="../../移动端/m-nav.html" target="_blank">📱 移动端角色入口总导航 ↗</a>
+      <a href="2026-12-08-修改前后对比.html" target="_blank">📊 2026-12-08 修改前后对比 ↗</a>
+      <a href="index.html" target="_blank">🗂 留痕总览门户 ↗</a>
+      <a href="2026-12-06-移动端UI走查/index.html" target="_blank">🔍 12-06 移动端 UI 走查全量报告 ↗</a>
+    </div>
+    <h1>移动端 IA 与视觉改造进展总表（按角色 · 功能 Tab · 功能模块）</h1>
+    <div class="sub">统计基线：2026-12-09 · 覆盖学员端 / 教师端 / 管理端及跨角色共用模块；状态区分「已完成」「基础归一化覆盖/待专项核验」「待改造（12-06 重点队列）」</div>
+  </div>
+</header>
+
+<main>
+  <section class="metrics" id="metrics"></section>
+
+  <section class="toolbar">
+    <div class="filter-group" id="roleFilters">
+      <span class="filter-label">端别：</span>
+      <button class="chip active" data-role="all">全部</button>
+      <button class="chip" data-role="student">学员端</button>
+      <button class="chip" data-role="teacher">教师端</button>
+      <button class="chip" data-role="manager">管理端</button>
+      <button class="chip" data-role="shared">跨角色共用</button>
+    </div>
+    <div class="filter-group" id="statusFilters">
+      <span class="filter-label">状态：</span>
+      <button class="chip active" data-status="all">全部</button>
+      <button class="chip" data-status="done">✅ 已完成</button>
+      <button class="chip" data-status="check">🟡 待专项核验</button>
+      <button class="chip" data-status="todo">⬜ 待改造（队列）</button>
+    </div>
+    <input type="search" id="searchInput" class="search-input" placeholder="搜索模块、Tab、弹层名或说明…">
+  </section>
+
+  <section class="table-wrap">
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:110px">端 / 角色</th>
+            <th style="width:120px">功能 Tab</th>
+            <th style="width:210px">功能模块 / 弹层</th>
+            <th style="width:125px">完成状态</th>
+            <th>完成情况说明（PC 基线一致性 · IA 与视觉重构 · 遗留问题）</th>
+            <th style="width:140px">提交 / 队列</th>
+            <th style="width:140px">验收入口</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="legend-box">
+    <strong>状态口径说明：</strong><br>
+    • <strong>✅ 已完成</strong>：以 PC 端为基线实现功能、数据、文案一致，并已完成移动端 IA 结构与视觉规范（4 档字号 / 44px 触控 / 去卡片囚笼 / 无横向溢出）重构与实测验收。<br>
+    • <strong>🟡 待专项核验</strong>：已与 PC 端保持数据/功能一致并被全局归一化样式（<code>mobile-ui-normalize.css</code>）覆盖，当前无严重阻断，但尚未逐屏做专项 IA 打分与改前后留痕。<br>
+    • <strong>⬜ 待改造（重点队列）</strong>：列入 12-06 量化走查 Top-12 优先队列（目前已完成 #1、#2，剩余 #3–#12 共 10 项；全站弹层总池 101 个）。
+  </section>
+</main>
+
+<script>
+const ROWS = [
+  // ================= 学员端 =================
+  {
+    role: "student", roleLabel: "学员端", tab: "我的 Tab",
+    module: "我的档案", code: "personal / archive",
+    status: "done", statusText: "已完成 IA 重构",
+    detail: "已完成 IA 和视觉重构。以 PC 端为基线实现功能、数据、文案一致；改造成「总览目录 + 下钻子页」，消除 8 屏平铺与 9 列宽表（首屏 8 屏→1 屏，表格 5→0，横向溢出→0，IA 评分 19→93）。",
+    ref: "4f784523",
+    links: [
+      { label: "打开学员端(儿科)", href: "../../移动端/学员-儿科示例.html?role=student-pediatrics" },
+      { label: "打开学员端(儿外科)", href: "../../移动端/王同学-儿外科示例.html?role=student-surgery" }
+    ]
+  },
+  {
+    role: "student", roleLabel: "学员端", tab: "我的 Tab",
+    module: "我的画像", code: "personal / portrait",
+    status: "done", statusText: "已完成 IA 重构",
+    detail: "已完成 PC 端完全一致对齐与移动端 IA/视觉重构；接入头像勋章组件，字号、颜色、圆角、行高统一收敛。",
+    ref: "c0059c97 / 65378906 / 319322e7",
+    links: [{ label: "打开学员端(儿科)", href: "../../移动端/学员-儿科示例.html?role=student-pediatrics" }]
+  },
+  {
+    role: "student", roleLabel: "学员端", tab: "我的 Tab",
+    module: "我的证书", code: "personal / certificates",
+    status: "done", statusText: "已完成 IA 重构",
+    detail: "已完成 PC 端对齐与视觉重构；证书数据抽取为双端共享模块（SSOT），移动端改为年度分组卡片并支持真实证书模板预览。",
+    ref: "1bc6707a / dff5cebc",
+    links: [{ label: "打开学员端(儿科)", href: "../../移动端/学员-儿科示例.html?role=student-pediatrics" }]
+  },
+  {
+    role: "student", roleLabel: "学员端", tab: "我的 Tab",
+    module: "成果申报", code: "achievements",
+    status: "done", statusText: "已完成 IA 重构",
+    detail: "已完成 PC 端对齐与逐页 IA 修正；成果列表年份兼容学员记录，支持申报与审核进展查看。",
+    ref: "c0059c97 / f8ea36a2 / 65378906",
+    links: [{ label: "打开学员端(儿科)", href: "../../移动端/学员-儿科示例.html?role=student-pediatrics" }]
+  },
+  {
+    role: "student", roleLabel: "学员端", tab: "轮转 Tab",
+    module: "轮转切换弹层", code: "deptSwitchVisible",
+    status: "done", statusText: "已完成(5步法 · 93分)",
+    detail: "已严格按 5 步法重做 IA（74→93 分，390/1200 双视口通过）：标题与 44px 年/月双筛选吸顶固定、中部独立滚动列表、替换禁用色 #165dff 为品牌蓝、消除 11.5px 非标字号，小触控 2→0。",
+    ref: "队列 #11 · 5步法完成",
+    links: [
+      { label: "查看 5 步过程与对比", href: "2026-12-09-修改前后对比.html#sec-11" },
+      { label: "打开学员端(SSOT)", href: "../../移动端/student-tdesign.html" }
+    ]
+  },
+  {
+    role: "student", roleLabel: "学员端", tab: "轮转 Tab",
+    module: "轮转手册", code: "rotationSubTab = handbook",
+    status: "done", statusText: "已核验(有提升空间)",
+    detail: "【有提升空间】已保留原有结构做最小化一致性修补：切科/带教/加号/明细全部补齐 44px 触控（小触控 5→0），无溢出；后续若需深改可进一步收敛手册内 11/11.5px 细字与分组密度。",
+    ref: "最小化核验 · 有提升空间",
+    links: [{ label: "打开学员端(儿科)", href: "../../移动端/学员-儿科示例.html?role=student-pediatrics" }]
+  },
+  {
+    role: "student", roleLabel: "学员端", tab: "轮转 Tab",
+    module: "我的责任导师 / 指导医师", code: "rotation / mentor",
+    status: "done", statusText: "已核验(有提升空间)",
+    detail: "【有提升空间】已保留原有结构做最小化一致性修补：下一站入口与年/月筛选补齐 44px 触控（小触控 3→0、小字 0、无溢出）；后续可进一步收敛字号档位（当前 6 档含 14.5px）。",
+    ref: "最小化核验 · 有提升空间",
+    links: [{ label: "打开学员端(儿科)", href: "../../移动端/学员-儿科示例.html?role=student-pediatrics" }]
+  },
+  {
+    role: "student", roleLabel: "学员端", tab: "学习 Tab",
+    module: "线下/线上课程与随堂测验", code: "teaching / student-quiz",
+    status: "done", statusText: "已核验(有提升空间)",
+    detail: "【有提升空间】已保留原有结构做最小化一致性修补：全页 10px 标签收口至 12px（小字 9→0、小触控 0、无溢出，页高 1.3 屏）；后续可按需细化课程卡字段层级。",
+    ref: "最小化核验 · 有提升空间",
+    links: [{ label: "打开学员端(SSOT)", href: "../../移动端/student-tdesign.html" }]
+  },
+  {
+    role: "student", roleLabel: "学员端", tab: "评估 Tab",
+    module: "评估任务列表与评估批阅", code: "assessment / mEvalGradingPopup",
+    status: "done", statusText: "核心弹层已完成",
+    detail: "核心评估作答/批阅弹层（mEvalGradingPopup）已完成向导式 IA 改造；评估列表主屏走查记录小触控 ×26，后续随评估列表收口。",
+    ref: "518bad97",
+    links: [{ label: "打开学员端(SSOT)", href: "../../移动端/student-tdesign.html" }]
+  },
+  {
+    role: "student", roleLabel: "学员端", tab: "首页 Tab",
+    module: "今日待办 / 扫码签到 / 常用服务", code: "home",
+    status: "done", statusText: "已核验(有提升空间)",
+    detail: "【有提升空间】已完成「本月待办」→「今日待办」更名，待办按钮 40→44px（小字 0、小触控 0、页高 1 屏、无溢出）；后续可进一步统一 15px→14/16px 字阶。",
+    ref: "最小化核验 · 有提升空间",
+    links: [{ label: "打开学员端(SSOT)", href: "../../移动端/student-tdesign.html" }]
+  },
+
+  // ================= 教师端 =================
+  {
+    role: "teacher", roleLabel: "教师端", tab: "我的 Tab",
+    module: "我的档案（8 分区）", code: "personal / archive",
+    status: "done", statusText: "已完成 IA 重构",
+    detail: "已完成 IA 和视觉重构；下钻子页 + 统一记录卡结构，字段/文案/显示名与 PC 端完全一致（走共享账号数据），消除 8 胶囊 3 行折行与卡片囚笼。",
+    ref: "1b20fd44 / ee7910e8 / 4e82fdd6",
+    links: [{ label: "打开教师端(王老师)", href: "../../移动端/teacher-tdesign.html?role=teacher" }]
+  },
+  {
+    role: "teacher", roleLabel: "教师端", tab: "我的 Tab",
+    module: "我的教师画像", code: "personal / portrait",
+    status: "done", statusText: "已完成 IA 重构",
+    detail: "已完成 PC 端一致对齐与总览下钻重构；含五优评价、发展目标与头像勋章组件，字号/色板/行高收敛。",
+    ref: "c0059c97 / 319322e7",
+    links: [{ label: "打开教师端(王老师)", href: "../../移动端/teacher-tdesign.html?role=teacher" }]
+  },
+  {
+    role: "teacher", roleLabel: "教师端", tab: "我的 Tab",
+    module: "我的证书 & 资质与成果 & 成果申报", code: "certificates / qualifications / achievements",
+    status: "done", statusText: "已完成 IA 重构",
+    detail: "已完成 PC 端一致对齐与视觉重构；双端共享证书数据并支持真实模板预览，统一资质页卡片高度与成果申报流。",
+    ref: "8b402a74 / 73116ac3 / 65378906",
+    links: [{ label: "打开教师端(王老师)", href: "../../移动端/teacher-tdesign.html?role=teacher" }]
+  },
+  {
+    role: "teacher", roleLabel: "教师端", tab: "我的授课 Tab",
+    module: "发起教学活动", code: "activityLaunchVisible",
+    status: "done", statusText: "已完成 IA 重构",
+    detail: "已完成 IA 和视觉重构（评分 4/10 → 8.5/10）；改为 5 段式卡片表单 + 活动池选择层，并接入临床教学活动场次与考勤 SSOT 新域。",
+    ref: "df668846 / 752e043b",
+    links: [{ label: "打开教师端(王老师)", href: "../../移动端/teacher-tdesign.html?role=teacher" }]
+  },
+  {
+    role: "teacher", roleLabel: "教师端", tab: "我的授课 Tab",
+    module: "新建活动弹层", code: "showNewActivityPopup",
+    status: "done", statusText: "已完成(5步法 · 88分)",
+    detail: "已严格按 5 步法重做 IA（56→88 分，390/1200 双视口通过）：13 张零散白卡重组为 4 段编号白卡，15 项活动类型改下拉选择（省 316px），小触控 33→0，边框 51→29，吸底常驻类型/科室/时长/人数摘要。",
+    ref: "队列 #6 · 5步法完成",
+    links: [
+      { label: "查看 5 步过程与对比", href: "2026-12-09-修改前后对比.html#sec-07" },
+      { label: "打开教师端(王老师)", href: "../../移动端/teacher-tdesign.html?role=teacher" }
+    ]
+  },
+  {
+    role: "teacher", roleLabel: "教师端", tab: "我的授课 Tab",
+    module: "教学开发创建弹层", code: "teaDevCreatePopup",
+    status: "done", statusText: "已完成(5步法 · 90分)",
+    detail: "已严格按 5 步法重做 IA（62→90 分，390/1200 双视口通过）：7 字段重组为 3 段编号白卡（表单定位/目的与场景/起始模板渐进展开），消除 15.5px，小触控 3→0，边框 34→22，吸底常驻实时摘要。",
+    ref: "队列 #9 · 5步法完成",
+    links: [
+      { label: "查看 5 步过程与对比", href: "2026-12-09-修改前后对比.html#sec-09" },
+      { label: "打开教师端(王老师)", href: "../../移动端/teacher-tdesign.html?role=teacher" }
+    ]
+  },
+  {
+    role: "teacher", roleLabel: "教师端", tab: "我的授课 Tab",
+    module: "课程包编辑弹层", code: "showPackageEditorPopup",
+    status: "done", statusText: "已完成(5步法 · 92分)",
+    detail: "已严格按 5 步法重做 IA（35→92 分，390/1200 双视口通过）：彻底修复 checkbox 被撑宽至 100% 导致 1 字竖排 20.5 屏的严重崩坏（11,990→793px，1.4 屏）；2 段编号白卡 + 内置课程搜索 + 渐进展开 + 吸底已选门数摘要。",
+    ref: "队列 #10 · 5步法完成",
+    links: [
+      { label: "查看 5 步过程与对比", href: "2026-12-09-修改前后对比.html#sec-10" },
+      { label: "打开教师端(王老师)", href: "../../移动端/teacher-tdesign.html?role=teacher" }
+    ]
+  },
+  {
+    role: "teacher", roleLabel: "教师端", tab: "我的轮转学员 Tab",
+    module: "带教学员列表与手册审核", code: "students",
+    status: "done", statusText: "已核验(有提升空间)",
+    detail: "【有提升空间】已保留原有结构做最小化一致性修补：搜索框与「修改个人简介」36→44px、10px 标签收口至 12px（小字 2→0、小触控 2→0、页高 1 屏）；后续可做卡片字段精简。",
+    ref: "最小化核验 · 有提升空间",
+    links: [{ label: "打开教师端(王老师)", href: "../../移动端/teacher-tdesign.html?role=teacher" }]
+  },
+  {
+    role: "teacher", roleLabel: "教师端", tab: "评估 Tab",
+    module: "评估批阅弹层", code: "mEvalGradingPopup",
+    status: "done", statusText: "已完成 IA 重构",
+    detail: "已完成向导式 IA 重构，分步引导批阅并收敛表单库导入入口。",
+    ref: "518bad97",
+    links: [{ label: "打开教师端(王老师)", href: "../../移动端/teacher-tdesign.html?role=teacher" }]
+  },
+  {
+    role: "teacher", roleLabel: "教师端", tab: "评估 Tab",
+    module: "评估任务列表主屏", code: "assessment",
+    status: "done", statusText: "已核验(有提升空间)",
+    detail: "【有提升空间】已按方案 B 最小化收口：默认展示前 6 条 + 展开全部 18 条（页高 3925→1386px，-65%），10px 标签收口至 12px（小字 20→0、小触控 0），弱化卡片外框（边框 61→19）；后续仍有卡片信息密度与筛选分组的深改空间。",
+    ref: "最小化核验(B) · 有提升空间",
+    links: [{ label: "打开教师端(王老师)", href: "../../移动端/teacher-tdesign.html?role=teacher" }]
+  },
+  {
+    role: "teacher", roleLabel: "教师端", tab: "工作台 Tab",
+    module: "今日待办 / 教学日历 / 常用服务", code: "home",
+    status: "done", statusText: "已核验(有提升空间)",
+    detail: "【有提升空间】已完成「本月待办」→「今日待办」更名，待办按钮 40→44px（小字 0、小触控 0、页高 1 屏、无溢出）；后续可进一步统一 15px→14/16px 字阶。",
+    ref: "最小化核验 · 有提升空间",
+    links: [{ label: "打开教师端(王老师)", href: "../../移动端/teacher-tdesign.html?role=teacher" }]
+  },
+
+  // ================= 管理端 =================
+  {
+    role: "manager", roleLabel: "管理端（院/基/科/技能）", tab: "整体架构",
+    module: "管理端统一 3-Tab 架构", code: "首页 / 待办 / 我的",
+    status: "done", statusText: "已完成架构收敛",
+    detail: "院级管理员、基地管理员（柴老师）、科室教秘（程主任）、技能中心（谭老师）已统一收敛为 3-Tab 架构，按角色过滤权限与数据范围。",
+    ref: "eb5ba43f",
+    links: [
+      { label: "院级管理员", href: "../../移动端/admin-tdesign.html?role=admin" },
+      { label: "科室教秘", href: "../../移动端/department-manager-tdesign.html?role=department-manager" }
+    ]
+  },
+  {
+    role: "manager", roleLabel: "管理端（院/基/科/技能）", tab: "我的 Tab",
+    module: "个人中心 / 证书 / 角色入口收敛", code: "mine",
+    status: "done", statusText: "已完成数据与视觉收敛",
+    detail: "已完成其他角色「我的」Tab 数据与视觉收敛：证书 0→3/5 本，角色标签与功能入口按管理身份精准收敛。",
+    ref: "4f1a98e5",
+    links: [
+      { label: "基地(柴老师)", href: "../../移动端/柴老师.html?role=base-manager" },
+      { label: "技能中心(谭老师)", href: "../../移动端/谭老师.html?role=skill-center-manager" }
+    ]
+  },
+  {
+    role: "manager", roleLabel: "管理端（院/基/科/技能）", tab: "待办 Tab",
+    module: "统一待办筛选与审批详情弹窗", code: "todo / showAdminTodoPopup",
+    status: "done", statusText: "已完成规范统一",
+    detail: "已统一 7 大标准模块筛选芯片与角色权限过滤口径，支持待办审批弹窗闭环处理。",
+    ref: "9c567432 / eb5ba43f",
+    links: [{ label: "院级管理员", href: "../../移动端/admin-tdesign.html?role=admin" }]
+  },
+  {
+    role: "manager", roleLabel: "管理端（科室）", tab: "首页 / 服务二级页",
+    module: "导师分配弹层", code: "deptAdvisorAssignPopup",
+    status: "done", statusText: "已完成(5步法 · 92分)",
+    detail: "已严格按 5 步法重做 IA（58→92 分，390/1200 双视口通过）：消除外卡套内卡（边框 34→7），学员默认展 6 人可展开全部，02 指导医师池直出首屏，字号 7→3 档并替换禁用色 #0052d9 为品牌蓝，吸底等宽按钮+摘要。",
+    ref: "队列 #4 · 5步法完成",
+    links: [
+      { label: "查看 5 步过程与对比", href: "2026-12-09-修改前后对比.html#sec-06" },
+      { label: "科室教秘", href: "../../移动端/department-manager-tdesign.html?role=department-manager" }
+    ]
+  },
+  {
+    role: "manager", roleLabel: "管理端（科室）", tab: "首页 / 服务二级页",
+    module: "科室活动发布弹层", code: "deptActPublishPopup",
+    status: "done", statusText: "已完成(5步法 · 92分)",
+    detail: "已严格按 5 步法重做 IA（68→92 分，390/1200 双视口通过）：3 段编号白卡 + 住院医师默认展 6 人可展开全部（总高 1.23 屏）+ 吸底实时摘要，消除 15.5px 非标字号，边框 28→15。",
+    ref: "队列 #12 · 5步法完成",
+    links: [
+      { label: "查看 5 步过程与对比", href: "2026-12-09-修改前后对比.html#sec-08" },
+      { label: "科室教秘", href: "../../移动端/department-manager-tdesign.html?role=department-manager" }
+    ]
+  },
+
+  // ================= 跨角色共用 =================
+  {
+    role: "shared", roleLabel: "跨角色共用", tab: "入口导航",
+    module: "移动端角色入口索引页", code: "移动端/m-nav.html",
+    status: "done", statusText: "已完成 · 队列 #2",
+    detail: "已完成 IA 与视觉重构（远端 b7f8567d，IA 58→98）：4 档字号收口（小字 40→0）、触控 ≥44px、分区导航右缘渐隐与标题分层。",
+    ref: "队列 #2 · b7f8567d",
+    links: [
+      { label: "打开入口索引", href: "../../移动端/m-nav.html" },
+      { label: "查看 12-08 对比", href: "2026-12-08-修改前后对比.html#sec-02" }
+    ]
+  },
+  {
+    role: "shared", roleLabel: "跨角色共用", tab: "全局框架",
+    module: "底部导航栏 & 全局触控令牌", code: ".bottom-nav / --m-tap-compact",
+    status: "done", statusText: "本地已完成(待推送)",
+    detail: "本地已完成增强（6d8a8ee6）：.bottom-nav 高度 60px、按钮 ≥52px、12/18 行高 + 单行省略契约、角标 999px 圆角；全局 --m-tap-compact 从 36px 提升至 44px（待代理恢复后合入远端）。",
+    ref: "本地 6d8a8ee6",
+    links: [
+      { label: "查看 12-08 对比", href: "2026-12-08-修改前后对比.html#sec-02" },
+      { label: "教师端验证", href: "../../移动端/teacher-tdesign.html?role=teacher" }
+    ]
+  },
+  {
+    role: "shared", roleLabel: "跨角色共用", tab: "评估（4 角色共用）",
+    module: "评估表单库导入弹层", code: "mEvalImportVisible",
+    status: "done", statusText: "已完成 · 队列 #1",
+    detail: "已完成 IA 和视觉重构（IA 59→84）：全部触控 44px、去框列表行、内容预览改行内按需展开 + 底部「已选」反馈条，4 角色壳一次修复。",
+    ref: "队列 #1 · 5095d1e2",
+    links: [{ label: "查看 12-08 对比", href: "2026-12-08-修改前后对比.html#sec-01" }]
+  },
+  {
+    role: "shared", roleLabel: "跨角色共用", tab: "二级页（全角色）",
+    module: "教学资源库", code: "overlay = resources",
+    status: "done", statusText: "已完成双端对齐",
+    detail: "已完成双端统一数据源与权限/检索/预览/批量/导航管理对齐 PC，修复真实入口数据空白、tab 重叠并移除多余只读提示文案。",
+    ref: "b6a4aaa4 / c144066c / 15cf9c6b",
+    links: [{ label: "教师端验证", href: "../../移动端/teacher-tdesign.html?role=teacher" }]
+  },
+  {
+    role: "shared", roleLabel: "跨角色共用", tab: "二级页（督导/教师）",
+    module: "督导日历", code: "overlay = sup-calendar",
+    status: "done", statusText: "已完成 IA 重构",
+    detail: "已完成 IA 和视觉重构：月历格改为计数点 + 下方当日明细列表，彻底解决月格被文字胶囊撑高变形问题。",
+    ref: "e3745a25",
+    links: [{ label: "教师端验证", href: "../../移动端/teacher-tdesign.html?role=teacher" }]
+  },
+  {
+    role: "shared", roleLabel: "跨角色共用", tab: "服务弹层（4 角色）",
+    module: "技能预约弹层", code: "showTrainingBookingPopup",
+    status: "done", statusText: "已完成(5步法 · 91分)",
+    detail: "已严格按 5 步法重做 IA（62→91 分，390/1200 双视口通过）：只读身份改顶部 1 行摘要条、4 段编号白卡（01 基本信息 → 02 选择场地前置 → 03 训练项目 → 04 同伴单行）、房间列表去重框、吸底常驻已选场地与冲突提示。",
+    ref: "队列 #3 · 5步法重做",
+    links: [
+      { label: "查看 5 步过程与对比", href: "2026-12-09-修改前后对比.html#sec-02" },
+      { label: "教师端入口", href: "../../移动端/teacher-tdesign.html?role=teacher" }
+    ]
+  },
+  {
+    role: "shared", roleLabel: "跨角色共用", tab: "服务弹层（4 角色）",
+    module: "教室预约弹层", code: "showRoomBookingPopup",
+    status: "done", statusText: "已完成(5步法 · 90分)",
+    detail: "已严格按 5 步法重做 IA（63→90 分，390/1200 双视口通过）：只读身份改顶部 1 行摘要条、3 段编号白卡（01 基本信息 → 02 选择场地直出首屏 → 03 选填配套）、楼层胶囊右缘渐隐、吸底常驻已选场地与时段。",
+    ref: "队列 #5 · 5步法重做",
+    links: [
+      { label: "查看 5 步过程与对比", href: "2026-12-09-修改前后对比.html#sec-03" },
+      { label: "教师端入口", href: "../../移动端/teacher-tdesign.html?role=teacher" }
+    ]
+  },
+  {
+    role: "shared", roleLabel: "跨角色共用", tab: "课程弹层（4 角色）",
+    module: "线上课程筛选弹层", code: "showOnlineFilterPopup",
+    status: "done", statusText: "已完成(5步法 · 93分)",
+    detail: "已严格按 5 步法重做 IA（74→93 分，390/1200 双视口通过）：三段吸顶吸底结构 + 顶部已选计数胶囊 + 具体科室默认展 6 项一键展开全部（渐进披露），字号收口 12/14/16。",
+    ref: "队列 #7 · 5步法重做",
+    links: [
+      { label: "查看 5 步过程与对比", href: "2026-12-09-修改前后对比.html#sec-05" },
+      { label: "教师端入口", href: "../../移动端/teacher-tdesign.html?role=teacher" }
+    ]
+  },
+  {
+    role: "shared", roleLabel: "跨角色共用", tab: "服务弹层（4 角色）",
+    module: "物资预约弹层", code: "showMaterialBookingPopup",
+    status: "done", statusText: "已完成(5步法 · 91分)",
+    detail: "已严格按 5 步法重做 IA（66→91 分，390/1200 双视口通过）：01 查找并勾选物资前置首屏、消除双滚动容器、修复缩略图拉伸、分类胶囊右缘渐隐、吸底常驻已选数量与归还提示。",
+    ref: "队列 #8 · 5步法重做",
+    links: [
+      { label: "查看 5 步过程与对比", href: "2026-12-09-修改前后对比.html#sec-04" },
+      { label: "教师端入口", href: "../../移动端/teacher-tdesign.html?role=teacher" }
+    ]
+  }
+];
+
+let curRole = "all";
+let curStatus = "all";
+
+function renderMetrics() {
+  const total = ROWS.length;
+  const done = ROWS.filter(r => r.status === "done").length;
+  const check = ROWS.filter(r => r.status === "check").length;
+  const todo = ROWS.filter(r => r.status === "todo").length;
+  document.getElementById("metrics").innerHTML = `
+    <div class="metric-card">
+      <div class="metric-label">总计梳理模块 / 弹层</div>
+      <div class="metric-val">${total}</div>
+      <div class="metric-note">覆盖 3 大端 + 跨角色共用（全站弹层池 101 个）</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">✅ 已完成（IA 重构 / 双端对齐）</div>
+      <div class="metric-val done">${done}</div>
+      <div class="metric-note">含 12-06 重点队列 #1、#2 与「我的」全模块</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">🟡 基础归一化覆盖（待专项核验）</div>
+      <div class="metric-val check">${check}</div>
+      <div class="metric-note">已对齐 PC 数据/逻辑，暂未做逐屏打分留痕</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">⬜ 待改造（重点队列剩余）</div>
+      <div class="metric-val todo">${todo}</div>
+      <div class="metric-note">12-06 量化 Top-12 剩余 #3–#12 共 10 项</div>
+    </div>
+  `;
+}
+
+function renderTable() {
+  const kw = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+  const list = ROWS.filter(r => {
+    if (curRole !== "all" && r.role !== curRole) return false;
+    if (curStatus !== "all" && r.status !== curStatus) return false;
+    if (kw) {
+      const hay = `${r.roleLabel} ${r.tab} ${r.module} ${r.code} ${r.statusText} ${r.detail} ${r.ref}`.toLowerCase();
+      if (!hay.includes(kw)) return false;
+    }
+    return true;
+  });
+
+  const tbody = document.getElementById("tbody");
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="7" class="empty-row">当前筛选条件下无匹配项</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = list.map(r => {
+    const stClass = r.status === "done" ? "st-done" : r.status === "check" ? "st-check" : "st-todo";
+    const stIcon = r.status === "done" ? "✅" : r.status === "check" ? "🟡" : "⬜";
+    const linksHtml = (r.links || []).map((lk, idx) =>
+      `<a class="action-link ${idx > 0 ? 'sub' : ''}" href="${lk.href}" target="_blank" rel="noopener">${lk.label} ↗</a>`
+    ).join("");
+    return `
+      <tr>
+        <td><span class="role-tag role-${r.role}">${r.roleLabel}</span></td>
+        <td class="tab-name">${r.tab}</td>
+        <td>
+          <div class="mod-name">${r.module}</div>
+          <span class="mod-code">${r.code}</span>
+        </td>
+        <td><span class="status-pill ${stClass}">${stIcon} ${r.statusText}</span></td>
+        <td class="detail-text">${r.detail}</td>
+        <td><span class="commit-code">${r.ref}</span></td>
+        <td><div class="links-cell">${linksHtml}</div></td>
+      </tr>
+    `;
+  }).join("");
+}
+
+document.getElementById("roleFilters").addEventListener("click", e => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  curRole = btn.dataset.role;
+  document.querySelectorAll("#roleFilters .chip").forEach(b => b.classList.toggle("active", b === btn));
+  renderTable();
+});
+
+document.getElementById("statusFilters").addEventListener("click", e => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  curStatus = btn.dataset.status;
+  document.querySelectorAll("#statusFilters .chip").forEach(b => b.classList.toggle("active", b === btn));
+  renderTable();
+});
+
+document.getElementById("searchInput").addEventListener("input", renderTable);
+
+renderMetrics();
+renderTable();
+</script>
+</body>
+</html>

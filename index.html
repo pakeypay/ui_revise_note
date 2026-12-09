@@ -119,23 +119,23 @@
     <div class="metrics-strip">
       <div class="metric-card">
         <div class="metric-label">归档天数</div>
-        <div class="metric-value">17<span class="metric-unit">个工作日</span></div>
+        <div class="metric-value">18<span class="metric-unit">个工作日</span></div>
       </div>
       <div class="metric-card">
         <div class="metric-label">累计修改与走查项</div>
-        <div class="metric-value">130<span class="metric-unit">项</span></div>
+        <div class="metric-value">142<span class="metric-unit">项</span></div>
       </div>
       <div class="metric-card">
         <div class="metric-label">对比留痕截图</div>
-        <div class="metric-value">453<span class="metric-unit">张</span></div>
+        <div class="metric-value">485<span class="metric-unit">张</span></div>
       </div>
       <div class="metric-card">
         <div class="metric-label">最新更新日期</div>
-        <div class="metric-value" style="font-size:19px">2026-12-07</div>
+        <div class="metric-value" style="font-size:19px">2026-12-09</div>
       </div>
       <div class="metric-card" style="background:#ffffff;border:none;box-shadow:0 4px 12px rgba(0,0,0,0.12)">
         <div class="metric-label" style="color:#175898;font-weight:600">⚡ 全量聚合模式</div>
-        <a href="修改前后对比.html" style="color:#175898;font-weight:700;text-decoration:none;font-size:14px;display:inline-flex;align-items:center;gap:4px;margin-top:2px">打开单文件全量对比 (130项/453图) →</a>
+        <a href="修改前后对比.html" style="color:#175898;font-weight:700;text-decoration:none;font-size:14px;display:inline-flex;align-items:center;gap:4px;margin-top:2px">打开单文件全量对比 (131项/455图) →</a>
       </div>
       <div class="metric-card" style="background:#fff7e6;border:1px solid #ffd591;box-shadow:0 4px 12px rgba(0,0,0,0.12)">
         <div class="metric-label" style="color:#d46b08;font-weight:600">📱💻 双端一致性专题</div>
@@ -158,8 +158,9 @@
   <div class="toolbar-card">
     <div class="filter-group" id="date-filter-group">
       <span style="font-size:13px;color:var(--color-text-secondary);font-weight:500;margin-right:4px">日期快速切换：</span>
-      <button type="button" class="filter-chip active" data-date="all">全部日期（17 天）</button>
-      <button type="button" class="filter-chip" data-date="2026-12-08">2026-12-08（移动端 IA · 1 项）</button>
+      <button type="button" class="filter-chip active" data-date="all">全部日期（18 天）</button>
+      <button type="button" class="filter-chip" data-date="2026-12-09">2026-12-09（最新 · 12 项）</button>
+      <button type="button" class="filter-chip" data-date="2026-12-08">2026-12-08（移动端 IA · 2 项）</button>
       <button type="button" class="filter-chip" data-date="2026-12-07">2026-12-07（客户反馈 · 8 条）</button>
       <button type="button" class="filter-chip" data-date="2026-12-06">2026-12-06（14 项）</button>
       <button type="button" class="filter-chip" data-date="2026-12-04">2026-12-04（5 项）</button>
@@ -183,25 +184,51 @@
   </div>
 
   <div class="days-stream" id="days-stream">
-    <article class="day-card featured" data-date="2026-12-08" data-scope="移动端" data-keywords="移动端 IA 评估 表单库 导入弹层 mEvalImportVisible 触控 44px 边框 预览 教师 院级管理员 科室教秘">
+    <article class="day-card featured" data-date="2026-12-09" data-scope="双端" data-keywords="空间预约审批 有冲突 待协调 待处理 时段冲突 状态 筛选 移动端 IA 今日待办 技能预约 教室预约 物资预约 线上课程筛选 导师分配 新建活动 科室活动发布 教学开发 课程包编辑 轮转切换">
+      <div class="day-header">
+        <div class="day-title-wrap">
+          <div class="day-meta-row">
+            <span class="date-badge">2026-12-09</span>
+            <span class="tag tag-latest">最新更新</span>
+          </div>
+          <h2 class="day-title">空间预约审批状态与筛选收敛（去「有冲突」状态与「待协调」筛选项）+ 移动端 IA Top-12 全量收官</h2>
+          <p class="day-desc">PC 端空间预约审批移除状态列「有冲突」与筛选项「待协调」，统一归口为「待处理」并保留主题旁「时段冲突」风险提示；同步收录本日移动端首页改「今日待办」及重点队列 #3–#12 共 10 项弹层五步 IA 重构。</p>
+        </div>
+        <div class="day-actions">
+          <a class="btn-primary" href="2026-12-09-修改前后对比.html">查看前后对比（12 项 / 32 图）→</a>
+          <span class="stat-summary">12 项改动 · 32 张对比截图</span>
+        </div>
+      </div>
+      <div class="items-overview">
+        <div class="items-overview-title"><span>本轮改动清单（12 项）</span></div>
+        <div class="items-grid">
+          <a class="item-link" href="2026-12-09-修改前后对比.html#sec-12"><span class="item-num">12</span><span class="item-name">空间预约审批 · 移除「有冲突」状态与「待协调」筛选项，统一归口为「待处理」（保留时段冲突标签）</span><span class="item-badge">PC端</span></a>
+          <a class="item-link" href="2026-12-09-修改前后对比.html#sec-01"><span class="item-num">01</span><span class="item-name">首页 Tab · 「本月待办」统一更名为「今日待办」</span><span class="item-badge">移动端</span></a>
+          <a class="item-link" href="2026-12-09-修改前后对比.html#sec-02"><span class="item-num">02-11</span><span class="item-name">移动端 IA 队列 #3–#12（技能/教室/物资预约、筛选、导师分配、新建/科室活动、教学开发、课程包、轮转切换）</span><span class="item-badge">移动端</span></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="day-card featured" data-date="2026-12-08" data-scope="移动端" data-keywords="移动端 IA 评估 表单库 导入弹层 mEvalImportVisible 底部 Tab m-nav bottom-nav 触控 44px 边框 预览 教师 院级管理员 科室教秘">
       <div class="day-header">
         <div class="day-title-wrap">
           <div class="day-meta-row">
             <span class="date-badge">2026-12-08</span>
             <span class="tag tag-latest">移动端 IA 走查</span>
           </div>
-          <h2 class="day-title">评估表单库导入弹层（mEvalImportVisible）触控 / 边框 / 预览 IA 改造，4 角色壳共用</h2>
-          <p class="day-desc">走查队列第 1 项：全部触控区提至 44px（局部覆盖 normalize 36px compact 档）；列表每行去框大卡改无边框列表行（112→91.6px），消除外卡套内卡；内容预览从 1.5 屏常驻卡改为点行行内按需展开，底部新增「已选」反馈条；头/底 padding 统一 16px。字段、文案、过滤口径、导入逻辑零改动，IA 59 → 84。</p>
+          <h2 class="day-title">评估表单库导入弹层 &amp; 底部 Tab / 入口索引 IA 改造，全角色壳共用</h2>
+          <p class="day-desc">走查队列第 1–2 项：① 评估表单库导入弹层触控提至 44px、无框列表行 + 行内展开预览（IA 59 → 84）；② 移动端入口索引（m-nav.html）字号 4 档收口（小字 40 → 0）、触控 ≥44px、分区导航右缘渐隐与标题分层，全壳底部导航（.bottom-nav）60px/52px 触控与 12/18 行高，全局 --m-tap-compact 提至 44px（IA 61 → 89）。</p>
         </div>
         <div class="day-actions">
-          <a class="btn-primary" href="2026-12-08-修改前后对比.html">查看前后对比（1 项 / 6 图）→</a>
-          <span class="stat-summary">1 项改动 · 6 张对比截图 · 含交接文档</span>
+          <a class="btn-primary" href="2026-12-08-修改前后对比.html">查看前后对比（2 项 / 10 图）→</a>
+          <span class="stat-summary">2 项改动 · 10 张对比截图 · 含交接文档</span>
         </div>
       </div>
       <div class="items-overview">
-        <div class="items-overview-title"><span>本轮改动清单（1 项）</span></div>
+        <div class="items-overview-title"><span>本轮改动清单（2 项）</span></div>
         <div class="items-grid">
           <a class="item-link" href="2026-12-08-修改前后对比.html#sec-01"><span class="item-num">01</span><span class="item-name">从表单库导入弹层：触控 44px + 列表去框 + 预览行内展开（教师/院级/科室教秘等 4 角色壳一次修复）</span></a>
+          <a class="item-link" href="2026-12-08-修改前后对比.html#sec-02"><span class="item-num">02</span><span class="item-name">底部 Tab &amp; 入口索引（m-nav）：字号 4 档收口（小字 40→0）+ 44px 触控 + .bottom-nav 契约与 --m-tap-compact 全局 44px</span></a>
         </div>
       </div>
     </article>

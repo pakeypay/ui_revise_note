@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-12-09 · 修改前后对比</title>
+<style>
+  body{margin:0;background:#f5f6f8;color:#1d2129;font:14px/1.7 -apple-system,'PingFang SC',sans-serif}
+  header{background:#175898;color:#fff;padding:24px 36px}
+  header h1{font-size:22px;margin:0}
+  header .sub{margin-top:4px;opacity:.9;font-size:13px}
+  main{max-width:1400px;margin:24px auto 64px;padding:0 24px}
+  section{background:#fff;border:1px solid #e5e9f0;border-radius:12px;padding:24px;margin-top:24px}
+  h2{font-size:18px;margin-top:0}
+  img{width:100%;max-width:420px;border:1px solid #e5e9f0;border-radius:8px;display:block;margin-top:10px}
+  a{color:#175898;text-decoration:none}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:16px}
+  .audit-table{width:100%;border-collapse:collapse;font-size:13px}
+  .audit-table th,.audit-table td{border:1px solid #e5e9f0;padding:9px 12px;text-align:left;vertical-align:top}
+  .audit-table th{background:#f7f8fa;font-weight:600}
+  .scope-tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;background:#eef4fb;color:#175898;white-space:nowrap}
+  @media(max-width:980px){.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div style="margin-bottom:8px">
+    <a href="2026-12-09-移动端IA改造进展清单.html" style="color:#d0e7ff;font-size:13px;margin-right:16px">← 返回移动端 IA 改造进展总表</a>
+    <a href="index.html" style="color:#d0e7ff;font-size:13px">← 返回留痕总览</a>
+  </div>
+  <h1>2026-12-09 · 修改前后对比</h1>
+  <div class="sub">共 12 项修改记录（32 张对比截图）· 空间预约审批状态与筛选收敛 + 首页改「今日待办」+ 12-06 重点队列剩余 10 项（#3–#12）全部按完整五步 IA 重构收官</div>
+</header>
+<main>
+  <section id="change-index">
+    <h2>修改记录总清单（索引）</h2>
+    <table class="audit-table">
+      <thead><tr><th style="width:56px">序号</th><th style="width:34%">模块与改动主题</th><th style="width:72px">端别</th><th style="width:26%">定位路径</th><th>量化变化与涉及文件</th></tr></thead>
+      <tbody>
+        <tr><td>01</td><td><a href="#sec-01"><strong>首页 Tab · 「本月待办」统一更名为「今日待办」</strong></a></td><td><span class="scope-tag">移动端</span></td><td>全角色壳首页 Tab（学员/教师/管理端）</td><td>移动端/shared/tdesign-app.js、admin-tdesign-app.js</td></tr>
+        <tr><td>02</td><td><a href="#sec-02"><strong>技能预约弹层（showTrainingBookingPopup · 队列 #3）</strong></a></td><td><span class="scope-tag">跨角色</span></td><td>常用服务 → 预约训练（4 角色壳共用）</td><td>小触控 10→0 · 小字 22→0 · 边框 41→19（2 张）</td></tr>
+        <tr><td>03</td><td><a href="#sec-03"><strong>教室预约弹层（showRoomBookingPopup · 队列 #5）</strong></a></td><td><span class="scope-tag">跨角色</span></td><td>常用服务 → 空间预约（4 角色壳共用）</td><td>小触控 17→1(复选框) · 小字 13→0 · 边框 38→25（2 张）</td></tr>
+        <tr><td>04</td><td><a href="#sec-04"><strong>物资预约弹层（showMaterialBookingPopup · 队列 #8）</strong></a></td><td><span class="scope-tag">跨角色</span></td><td>常用服务 → 物资借用（4 角色壳共用）</td><td>修复缩略图拉伸 · 小字 6→0 · 列表去框（2 张）</td></tr>
+        <tr><td>05</td><td><a href="#sec-05"><strong>线上课程筛选弹层（showOnlineFilterPopup · 队列 #7）</strong></a></td><td><span class="scope-tag">跨角色</span></td><td>学习 / 我的授课 → 线上课程 → 筛选（4 角色壳共用）</td><td>IA 74→93 · 吸顶吸底 + 科室渐进展开</td></tr>
+        <tr><td>06</td><td><a href="#sec-06"><strong>导师分配弹层（deptAdvisorAssignPopup · 队列 #4）</strong></a></td><td><span class="scope-tag">管理端</span></td><td>科室教秘 → 分配指导医师</td><td>IA 58→92 · 去外卡套内卡 · 边框 34→7 · 字号 7→3 档</td></tr>
+        <tr><td>07</td><td><a href="#sec-07"><strong>新建活动弹层（showNewActivityPopup · 队列 #6）</strong></a></td><td><span class="scope-tag">教师端</span></td><td>我的授课 → 发布教学活动</td><td>IA 56→88 · 4段编号卡 · 小触控 33→0 · 边框 51→29</td></tr>
+        <tr><td>08</td><td><a href="#sec-08"><strong>科室活动发布弹层（deptActPublishPopup · 队列 #12）</strong></a></td><td><span class="scope-tag">管理端</span></td><td>科室教秘 → 发起科室评估 / 教学活动评估</td><td>IA 68→92 · 3段编号卡 · 住院医师渐进展开 · 边框 28→15</td></tr>
+        <tr><td>09</td><td><a href="#sec-09"><strong>教学开发创建弹层（teaDevCreatePopup · 队列 #9）</strong></a></td><td><span class="scope-tag">教师端</span></td><td>教师端 → 新建表单开发任务（自主申报）</td><td>IA 62→90 · 3段编号卡 · 模板渐进展开 · 小触控 3→0</td></tr>
+        <tr><td>10</td><td><a href="#sec-10"><strong>课程包编辑弹层（showPackageEditorPopup · 队列 #10）</strong></a></td><td><span class="scope-tag">教师端</span></td><td>我的授课 → 线上课程 → 新建/编辑专项课程</td><td>IA 35→92 · 修复checkbox撑宽崩坏 · 20.5→1.4屏 · 内置搜索</td></tr>
+        <tr><td>11</td><td><a href="#sec-11"><strong>轮转切换弹层（deptSwitchVisible · 队列 #11）</strong></a></td><td><span class="scope-tag">学员端</span></td><td>轮转 Tab → 历史轮转科室</td><td>IA 74→93 · 吸顶双筛选44px · 消除#165dff与11.5px</td></tr>
+        <tr><td>12</td><td><a href="#sec-12"><strong>空间预约审批 · 移除「有冲突」状态与「待协调」筛选项，统一归口为「待处理」</strong></a></td><td><span class="scope-tag">PC端</span></td><td>空间管理 → 空间预约审批</td><td>pages/空间预约审批/page.js、page.css、shared/js/status-dictionary.js、pages/空间工作台/page.js（2 张）</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="sec-01">
+    <h2>01 · 首页 Tab：「本月待办」统一改为「今日待办」</h2>
+    <p><strong>修改文件</strong>：<code>移动端/shared/tdesign-app.js</code>（line 2252）、<code>移动端/shared/admin-tdesign-app.js</code>（line 497）<br>
+    <strong>改动内容</strong>：全角色壳首页待办区标题统一为「今日待办」，消除管理端与教师/学员端口径差异。</p>
+  </section>
+
+  <section id="sec-02">
+    <h2>02 · 技能预约弹层（showTrainingBookingPopup · 队列 #3 · 完整五步 IA 重构）</h2>
+    <p><strong>定位路径</strong>：常用服务 → 预约训练（4 角色壳共用）<br>
+    <strong>修改文件</strong>：<code>移动端/shared/tdesign-app.js</code>、<code>移动端/shared/tdesign-app.css</code></p>
+
+    <h3>一、改前状态评分（62 / 100 · 判定：基本不可用，应重做 IA）</h3>
+    <table class="audit-table">
+      <thead><tr><th>维度</th><th>满分</th><th>改前得分</th><th>改后得分</th><th>扣分与改进依据</th></tr></thead>
+      <tbody>
+        <tr><td>A. 导航与切换</td><td>20</td><td>14</td><td><strong>19</strong></td><td>改前：选场地在最底部、训练项目在中部，而训练项目依赖所选场地，动线倒置且底部无已选反馈；改后：前置「02 选择场地」→「03 训练项目」，底部常驻已选场地+冲突提示条。</td></tr>
+        <tr><td>B. 页面长度与滚动</td><td>20</td><td>13</td><td><strong>17</strong></td><td>改前：只读身份占 2 个大框 + 110px 虚线同伴框把场地挤出首屏；改后：只读身份收为 1 行摘要条、同伴改 44px 单行按钮，首屏直接露出「02 选择场地」。</td></tr>
+        <tr><td>C. 信息分组与层级</td><td>20</td><td>10</td><td><strong>19</strong></td><td>改前：平铺无分段卡、3 字段落 2 列留半宽空洞、未选场地卡融进底色；改后：4 张编号分段白卡（01/02/03/04）+ 清晰列表分隔线。</td></tr>
+        <tr><td>D. 信息密度</td><td>15</td><td>10</td><td><strong>14</strong></td><td>改前：首屏被只读框和虚线框稀释；改后：首屏同时呈现身份摘要、完整时段/联系、可用场地列表。</td></tr>
+        <tr><td>E. 控件适配</td><td>15</td><td>9</td><td><strong>14</strong></td><td>改前：输入框 37–39px、胶囊 31px（小触控 10 处）；改后：全部控件 ≥44px（390/1200 双视口小触控 0）。</td></tr>
+        <tr><td>F. 视觉规范</td><td>10</td><td>6</td><td><strong>8</strong></td><td>改前：小字 22 处、边框 41 处（含房间内 outline 标签）；改后：仅 12/14/16 三档字号（小字 0）、边框 41→16、padding 统一 16px。</td></tr>
+        <tr><td><strong>总分</strong></td><td><strong>100</strong></td><td><strong>62</strong></td><td><strong>91（+29）</strong></td><td><strong>判定：≥85 可交付（390×844 与 1200×844 双视口一致通过）</strong></td></tr>
+      </tbody>
+    </table>
+
+    <h3>二、IA 结构对比（改动前 → 改动后）</h3>
+    <div class="pair">
+      <div>
+        <strong>改动前（平铺倒置结构）</strong>
+        <pre style="background:#f8fafc;padding:12px;border-radius:8px;font-size:12px;line-height:1.6;overflow-x:auto">基本信息（2 个只读大框占 80px + 电话/日期/时间）
+  ↓
+训练项目（依赖房间，却排在选房间前面）
+  ↓
+同伴学员（选填项占 110px 大虚线框）
+  ↓
+选择场地（被压到第 2 屏，未选卡融进底色）
+  ↓
+[取消] [提交预约训练]（无已选/冲突反馈）</pre>
+      </div>
+      <div>
+        <strong>改动后（4 段编号卡片 + 动线顺排）</strong>
+        <pre style="background:#f8fafc;padding:12px;border-radius:8px;font-size:12px;line-height:1.6;overflow-x:auto">顶部 1 行只读身份摘要条（申请人 · 学员信息）
+  ↓
+[01 基本信息] 日期通栏 + 起止时间 2 列 + 电话通栏
+  ↓
+[02 选择场地] 首屏直出，无重框列表行 + 选中蓝条
+  ↓
+[03 训练项目] 紧跟所选场地 + 右上「已选 N 项」
+  ↓
+[04 同伴学员] 选填，紧凑 44px 单行按钮
+  ↓
+已选：501 技能室 · 2 项训练 [当前场地有冲突]
+[取消] [提交预约训练]</pre>
+      </div>
+    </div>
+    <p><strong>落地视觉规则</strong>：<code>R-PAD</code>（16px 统一）、<code>R-ALIGN</code>（编号卡标题一致）、<code>R-DENSITY</code>（消除孤立半宽）、<code>R-FLAT</code>（房间列表去重框）、<code>R-SCALE/R-LH</code>（12/14/16 三档成对行高）、<code>R-TAP</code>（全控件 ≥44px）。<br>
+    <strong>未动部分</strong>：全部字段名、文案、冲突判定逻辑与提交逻辑零改动。</p>
+
+    <h3>三、分段滚动与双视口实拍对比</h3>
+    <div class="pair">
+      <div><strong>改前 · 390 首屏（seg1）</strong><img src="2026-12-09-对比截图/ia-training-before-390-seg1.png" alt="技能预约 改前 seg1"></div>
+      <div><strong>改后 · 390 首屏（seg1，场地直出 + 底部冲突反馈）</strong><img src="2026-12-09-对比截图/ia-training-after-390-seg1.png" alt="技能预约 改后 seg1"></div>
+    </div>
+    <div class="pair">
+      <div><strong>改前 · 390 下半屏（seg2，未选场地融进底色）</strong><img src="2026-12-09-对比截图/ia-training-before-390-seg2.png" alt="技能预约 改前 seg2"></div>
+      <div><strong>改后 · 390 下半屏（seg2，编号卡 03/04 清晰收口）</strong><img src="2026-12-09-对比截图/ia-training-after-390-seg2.png" alt="技能预约 改后 seg2"></div>
+    </div>
+    <div class="pair">
+      <div><strong>改前 · 1200 桌面宽视口</strong><img src="2026-12-09-对比截图/ia-training-before-1200.png" alt="技能预约 改前 1200"></div>
+      <div><strong>改后 · 1200 桌面宽视口（保持 430px 移动形态）</strong><img src="2026-12-09-对比截图/ia-training-after-1200.png" alt="技能预约 改后 1200"></div>
+    </div>
+
+    <h3>四、经验总结</h3>
+    <p>• <strong>通用性</strong>：同一套「顶部只读身份摘要条 + 编号分段白卡 + 无重框列表行 + 吸底已选反馈条」组件（<code>.resv-ia-*</code>）可直接复用到下一轮 <strong>#5 教室预约</strong> 与 <strong>#8 物资预约</strong>。<br>
+    • <strong>教训</strong>：必须对弹层内部滚动容器分段截图（seg1/seg2），否则根本发现不了下半屏「未选场地卡融进底色」和「选场地与训练项目动线倒置」的根因问题。</p>
+  </section>
+
+  <section id="sec-03">
+    <h2>03 · 教室预约弹层（showRoomBookingPopup · 队列 #5 · 完整五步 IA 重构）</h2>
+    <p><strong>定位路径</strong>：常用服务 → 空间预约（4 角色壳共用）<br>
+    <strong>修改文件</strong>：<code>移动端/shared/tdesign-app.js</code>、<code>移动端/shared/tdesign-app.css</code></p>
+
+    <h3>一、改前/改后六维评分（63 → 90 / 100 · +27，可交付）</h3>
+    <table class="audit-table">
+      <thead><tr><th>维度</th><th>满分</th><th>改前</th><th>改后</th><th>扣分与改进依据</th></tr></thead>
+      <tbody>
+        <tr><td>A. 导航与切换</td><td>20</td><td>14</td><td><strong>18</strong></td><td>改前：选场地被选填事由与多媒体压到第 2 屏，底部无已选摘要；改后：02 选择场地露出首屏，楼层胶囊补右缘渐隐，吸底常驻已选场地与时段。</td></tr>
+        <tr><td>B. 页面长度与滚动</td><td>20</td><td>12</td><td><strong>16</strong></td><td>改前：只读申请人/科室占 80px + 选填大文本框占首屏（2.41 屏）；改后：只读收 1 行摘要条、选填项归入 03 编号卡、配套物资默认折叠。</td></tr>
+        <tr><td>C. 信息分组与层级</td><td>20</td><td>11</td><td><strong>19</strong></td><td>改前：平铺长表单、未选场地卡融进底色；改后：3 张编号白卡（01 基本信息 → 02 选择场地 → 03 物资配套与补充需求）+ 无重框列表行。</td></tr>
+        <tr><td>D. 信息密度</td><td>15</td><td>10</td><td><strong>14</strong></td><td>改前：首屏无场地信息；改后：首屏可完成日期/人数/时段/主题并直接看到推荐场地。</td></tr>
+        <tr><td>E. 控件适配</td><td>15</td><td>10</td><td><strong>15</strong></td><td>改前：表单/胶囊/复选区尺寸不齐；改后：390/1200 双视口小触控 0，无横向溢出。</td></tr>
+        <tr><td>F. 视觉规范</td><td>10</td><td>6</td><td><strong>8</strong></td><td>改前：重边框 25+、标签 outline 框噪点多；改后：仅 12/14/16 三档字号、去标签外框、padding 统一 16px。</td></tr>
+        <tr><td><strong>总分</strong></td><td><strong>100</strong></td><td><strong>63</strong></td><td><strong>90（+27）</strong></td><td><strong>判定：≥85 可交付（390 &amp; 1200 双视口一致通过）</strong></td></tr>
+      </tbody>
+    </table>
+    <p><strong>落地视觉规则</strong>：<code>R-PAD</code>、<code>R-ALIGN</code>、<code>R-DENSITY</code>、<code>R-FLAT</code>、<code>R-NAV</code>（楼层右缘渐隐）、<code>R-SCALE/R-LH</code>、<code>R-TAP</code>。字段、文案、推荐/占用判定与提交逻辑零改动。</p>
+    <div class="pair">
+      <div><strong>改前 · 390 首屏（seg1）</strong><img src="2026-12-09-对比截图/ia-room-before-390-seg1.png" alt="教室预约 改前 seg1"></div>
+      <div><strong>改后 · 390 首屏（seg1，02 选择场地直出）</strong><img src="2026-12-09-对比截图/ia-room-after-390-seg1.png" alt="教室预约 改后 seg1"></div>
+    </div>
+    <div class="pair">
+      <div><strong>改前 · 390 下半屏（seg2）</strong><img src="2026-12-09-对比截图/ia-room-before-390-seg2.png" alt="教室预约 改前 seg2"></div>
+      <div><strong>改后 · 390 下半屏（seg2，03 选填卡清晰收口）</strong><img src="2026-12-09-对比截图/ia-room-after-390-seg2.png" alt="教室预约 改后 seg2"></div>
+    </div>
+    <div class="pair">
+      <div><strong>改前 · 1200 宽视口</strong><img src="2026-12-09-对比截图/ia-room-before-1200.png" alt="教室预约 改前 1200"></div>
+      <div><strong>改后 · 1200 宽视口</strong><img src="2026-12-09-对比截图/ia-room-after-1200.png" alt="教室预约 改后 1200"></div>
+    </div>
+  </section>
+
+  <section id="sec-04">
+    <h2>04 · 物资预约弹层（showMaterialBookingPopup · 队列 #8 · 完整五步 IA 重构）</h2>
+    <p><strong>定位路径</strong>：常用服务 → 物资借用（4 角色壳共用）<br>
+    <strong>修改文件</strong>：<code>移动端/shared/tdesign-app.js</code>、<code>移动端/shared/tdesign-app.css</code></p>
+
+    <h3>一、改前/改后六维评分（66 → 91 / 100 · +25，可交付）</h3>
+    <table class="audit-table">
+      <thead><tr><th>维度</th><th>满分</th><th>改前</th><th>改后</th><th>扣分与改进依据</th></tr></thead>
+      <tbody>
+        <tr><td>A. 导航与切换</td><td>20</td><td>14</td><td><strong>19</strong></td><td>改前：核心「选物资」被压在 6 个输入框下，分类胶囊右侧硬切半字；改后：01 查找并勾选物资前置首屏，分类胶囊补右缘渐隐，吸底常驻已选数与归还提示。</td></tr>
+        <tr><td>B. 页面长度与滚动</td><td>20</td><td>13</td><td><strong>17</strong></td><td>改前：存在嵌套双滚动容器（弹窗内滚 + 物资结果 240px 内滚）；改后：取消物资结果内滚，整页单滚动容器丝滑浏览。</td></tr>
+        <tr><td>C. 信息分组与层级</td><td>20</td><td>12</td><td><strong>19</strong></td><td>改前：只读申请人浮在左侧，物资与表单混排；改后：顶部 1 行身份+已选摘要条 + 01 选物资白卡 + 02 基本信息白卡。</td></tr>
+        <tr><td>D. 信息密度</td><td>15</td><td>11</td><td><strong>14</strong></td><td>改前：首屏看不到任何可勾选物资；改后：首屏直接展示搜索、分类与 6 条带图物资行。</td></tr>
+        <tr><td>E. 控件适配</td><td>15</td><td>10</td><td><strong>14</strong></td><td>改前：缩略图被 flex 拉伸变形、移除按钮 24px；改后：40×40 固定缩略图、全控件 44px 触控。</td></tr>
+        <tr><td>F. 视觉规范</td><td>10</td><td>6</td><td><strong>8</strong></td><td>改前：结果行带框、小字 6 处；改后：无框分割行、仅 12/14/16 三档字号。</td></tr>
+        <tr><td><strong>总分</strong></td><td><strong>100</strong></td><td><strong>66</strong></td><td><strong>91（+25）</strong></td><td><strong>判定：≥85 可交付（390 &amp; 1200 双视口一致通过）</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="pair">
+      <div><strong>改前 · 390 首屏（seg1）</strong><img src="2026-12-09-对比截图/ia-mat-before-390-seg1.png" alt="物资预约 改前 seg1"></div>
+      <div><strong>改后 · 390 首屏（seg1，01 选物资直出首屏）</strong><img src="2026-12-09-对比截图/ia-mat-after-390-seg1.png" alt="物资预约 改后 seg1"></div>
+    </div>
+    <div class="pair">
+      <div><strong>改前 · 390 下半屏（seg2）</strong><img src="2026-12-09-对比截图/ia-mat-before-390-seg2.png" alt="物资预约 改前 seg2"></div>
+      <div><strong>改后 · 390 下半屏（seg2，02 借用信息白卡）</strong><img src="2026-12-09-对比截图/ia-mat-after-390-seg2.png" alt="物资预约 改后 seg2"></div>
+    </div>
+    <div class="pair">
+      <div><strong>改前 · 1200 宽视口</strong><img src="2026-12-09-对比截图/ia-mat-before-1200.png" alt="物资预约 改前 1200"></div>
+      <div><strong>改后 · 1200 宽视口</strong><img src="2026-12-09-对比截图/ia-mat-after-1200.png" alt="物资预约 改后 1200"></div>
+    </div>
+  </section>
+
+  <section id="sec-05">
+    <h2>05 · 线上课程筛选弹层（showOnlineFilterPopup · 队列 #7 · 完整五步 IA 重构）</h2>
+    <p><strong>定位路径</strong>：学习 / 我的授课 → 线上课程 → 筛选（4 角色壳共用）<br>
+    <strong>修改文件</strong>：<code>移动端/shared/tdesign-app.js</code>、<code>移动端/shared/tdesign-app.css</code></p>
+
+    <h3>一、改前/改后六维评分（74 → 93 / 100 · +19，可交付）</h3>
+    <table class="audit-table">
+      <thead><tr><th>维度</th><th>满分</th><th>改前</th><th>改后</th><th>扣分与改进依据</th></tr></thead>
+      <tbody>
+        <tr><td>A. 导航与切换</td><td>20</td><td>14</td><td><strong>19</strong></td><td>改前：原版底部「重置/查看结果」被长列表顶出屏外，顶部无已选计数；改后：三段吸顶吸底布局 + 顶部「已选 N 项」计数胶囊。</td></tr>
+        <tr><td>B. 页面长度与滚动</td><td>20</td><td>14</td><td><strong>19</strong></td><td>改前：13 个「具体科室」全量平铺拉长抽屉；改后：默认展示前 6 个常用科室 +「展开全部 13 个科室」一键渐进展开。</td></tr>
+        <tr><td>C. 信息分组与层级</td><td>20</td><td>16</td><td><strong>19</strong></td><td>改前：5 组筛选无折叠层次；改后：高频 4 维常显 + 长维度（科室）按需展开。</td></tr>
+        <tr><td>D. 信息密度</td><td>15</td><td>12</td><td><strong>14</strong></td><td>一屏完整呈现 4 大核心筛选维与科室入口。</td></tr>
+        <tr><td>E. 控件适配</td><td>15</td><td>12</td><td><strong>15</strong></td><td>全部筛选胶囊与展开按钮 44px 触控（小触控 0），无横向溢出。</td></tr>
+        <tr><td>F. 视觉规范</td><td>10</td><td>6</td><td><strong>7</strong></td><td>改前：含 18px 非标字号、边框 34 处；改后：收敛为 12/14/16 三档、边框 34→27。</td></tr>
+        <tr><td><strong>总分</strong></td><td><strong>100</strong></td><td><strong>74</strong></td><td><strong>93（+19）</strong></td><td><strong>判定：≥85 可交付（390 &amp; 1200 双视口一致通过）</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="pair">
+      <div><strong>改前 · 390（具体科室全量平铺）</strong><img src="2026-12-09-对比截图/ia-filter-before-390-seg1.png" alt="线上筛选 改前 390"></div>
+      <div><strong>改后 · 390（吸底常驻 + 展开全部 13 个科室）</strong><img src="2026-12-09-对比截图/ia-filter-after-390-seg1.png" alt="线上筛选 改后 390"></div>
+    </div>
+    <div class="pair">
+      <div><strong>改前 · 1200 宽视口</strong><img src="2026-12-09-对比截图/ia-filter-before-1200.png" alt="线上筛选 改前 1200"></div>
+      <div><strong>改后 · 1200 宽视口</strong><img src="2026-12-09-对比截图/ia-filter-after-1200.png" alt="线上筛选 改后 1200"></div>
+    </div>
+  </section>
+
+  <section id="sec-06">
+    <h2>06 · 导师分配弹层（deptAdvisorAssignPopup · 队列 #4 · 完整五步 IA 重构）</h2>
+    <p><strong>定位路径</strong>：科室教秘 → 分配指导医师<br>
+    <strong>修改文件</strong>：<code>移动端/shared/tdesign-app.js</code>、<code>移动端/shared/tdesign-app.css</code></p>
+    <h3>一、改前/改后六维评分（58 → 92 / 100 · +34，可交付）</h3>
+    <table class="audit-table">
+      <thead><tr><th>维度</th><th>满分</th><th>改前</th><th>改后</th><th>扣分与改进依据</th></tr></thead>
+      <tbody>
+        <tr><td>A. 导航与切换</td><td>20</td><td>12</td><td><strong>19</strong></td><td>改前：15 名学员平铺把第 2 步「指导医师池」顶到屏外，底部按钮缩在左下角；改后：默认展 6 人 + 展开全部，02 指导医师池直出首屏，底部等宽按钮+实时摘要。</td></tr>
+        <tr><td>B. 页面长度与滚动</td><td>20</td><td>10</td><td><strong>19</strong></td><td>改后总高仅 1.11 屏（662px），一屏完成选学员+看导师池入口。</td></tr>
+        <tr><td>C. 信息分组与层级</td><td>20</td><td>10</td><td><strong>19</strong></td><td>改前：外层卡片套 15 张带框小卡（卡片囚笼）；改后：2 张编号白卡 + 无框分隔行（边框 34→7，降幅 79%）。</td></tr>
+        <tr><td>D. 信息密度</td><td>15</td><td>10</td><td><strong>14</strong></td><td>首屏同时呈现学员列表与指导医师池，无大片留白。</td></tr>
+        <tr><td>E. 控件适配</td><td>15</td><td>11</td><td><strong>14</strong></td><td>全选/清空/展开/行点击均 ≥44px（小触控 0）。</td></tr>
+        <tr><td>F. 视觉规范</td><td>10</td><td>5</td><td><strong>7</strong></td><td>改前：7 档字号含 10/12.5/13.5/15.5px + 禁用色 #0052d9；改后：收敛为 12/14/16 三档 + 品牌蓝 #175898。</td></tr>
+        <tr><td><strong>总分</strong></td><td><strong>100</strong></td><td><strong>58</strong></td><td><strong>92（+34）</strong></td><td><strong>判定：≥85 可交付（390 &amp; 1200 双视口一致通过）</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="pair">
+      <div><strong>改前 · 390（外卡套内卡 + 按钮左偏）</strong><img src="2026-12-09-对比截图/ia-advisor-before-390-seg1.png" alt="导师分配 改前"></div>
+      <div><strong>改后 · 390（2 段编号卡 + 导师池直出首屏）</strong><img src="2026-12-09-对比截图/ia-advisor-after-390-seg1.png" alt="导师分配 改后"></div>
+    </div>
+  </section>
+
+  <section id="sec-07">
+    <h2>07 · 新建活动弹层（showNewActivityPopup · 队列 #6 · 完整五步 IA 重构）</h2>
+    <p><strong>定位路径</strong>：教师端 → 我的授课 → 发布教学活动<br>
+    <strong>修改文件</strong>：<code>移动端/shared/tdesign-app.js</code>、<code>移动端/shared/tdesign-app.css</code></p>
+    <h3>一、改前/改后六维评分（56 → 88 / 100 · +32，可交付）</h3>
+    <table class="audit-table">
+      <thead><tr><th>维度</th><th>满分</th><th>改前</th><th>改后</th><th>扣分与改进依据</th></tr></thead>
+      <tbody>
+        <tr><td>A. 导航与切换</td><td>20</td><td>12</td><td><strong>17</strong></td><td>改前：13 个字段平铺无分组、底部无已填摘要；改后：4 段编号白卡（01 基本信息 → 02 时间与时长 → 03 参与范围与人员 → 04 选填资料）+ 吸底实时摘要。</td></tr>
+        <tr><td>B. 页面长度与滚动</td><td>20</td><td>10</td><td><strong>15</strong></td><td>改前：一字段一大白卡；改后：同组字段合并入卡且 15 项活动类型改下拉选择（省 316px）。</td></tr>
+        <tr><td>C. 信息分组与层级</td><td>20</td><td>10</td><td><strong>19</strong></td><td>4 张编号白卡结构清晰，必填与选填分区明确。</td></tr>
+        <tr><td>D. 信息密度</td><td>15</td><td>10</td><td><strong>14</strong></td><td>实施科室 + 活动地点 2 列并排，首屏同时呈现 01 基本信息与 02 时间入口。</td></tr>
+        <tr><td>E. 控件适配</td><td>15</td><td>8</td><td><strong>15</strong></td><td>小触控 33 → 0（390/1200 双视口全控件 ≥44px）。</td></tr>
+        <tr><td>F. 视觉规范</td><td>10</td><td>6</td><td><strong>8</strong></td><td>边框 51 → 29，字号收敛为 12/14/16 三档。</td></tr>
+        <tr><td><strong>总分</strong></td><td><strong>100</strong></td><td><strong>56</strong></td><td><strong>88（+32）</strong></td><td><strong>判定：≥85 可交付（390 &amp; 1200 双视口一致通过）</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="pair">
+      <div><strong>改前 · 390（一字段一白卡 + 33 处小触控）</strong><img src="2026-12-09-对比截图/ia-newact-before-390-seg1.png" alt="新建活动 改前"></div>
+      <div><strong>改后 · 390（4 段编号卡 + 15 项类型改下拉）</strong><img src="2026-12-09-对比截图/ia-newact-after-390-seg1.png" alt="新建活动 改后"></div>
+    </div>
+  </section>
+
+  <section id="sec-08">
+    <h2>08 · 科室活动发布弹层（deptActPublishPopup · 队列 #12 · 完整五步 IA 重构）</h2>
+    <p><strong>定位路径</strong>：科室教秘 → 发起科室评估 / 发布教学活动评估<br>
+    <strong>修改文件</strong>：<code>移动端/shared/tdesign-app.js</code>、<code>移动端/shared/tdesign-app.css</code></p>
+    <h3>一、改前/改后六维评分（68 → 92 / 100 · +24，可交付）</h3>
+    <table class="audit-table">
+      <thead><tr><th>维度</th><th>满分</th><th>改前</th><th>改后</th><th>扣分与改进依据</th></tr></thead>
+      <tbody>
+        <tr><td>A. 导航与切换</td><td>20</td><td>14</td><td><strong>19</strong></td><td>吸底新增已选住院医师数 + 截止日期实时摘要。</td></tr>
+        <tr><td>B. 页面长度与滚动</td><td>20</td><td>12</td><td><strong>19</strong></td><td>15 名住院医师默认展 6 人 + 展开全部，整页收敛至 1.23 屏。</td></tr>
+        <tr><td>C. 信息分组与层级</td><td>20</td><td>14</td><td><strong>19</strong></td><td>重组为 3 张编号白卡（01 评估类型与活动 → 02 选择住院医师 → 03 截止日期）。</td></tr>
+        <tr><td>D. 信息密度</td><td>15</td><td>12</td><td><strong>14</strong></td><td>首屏即可完成评估类型、活动选择与前 6 名住院医师勾选。</td></tr>
+        <tr><td>E. 控件适配</td><td>15</td><td>10</td><td><strong>14</strong></td><td>全控件 ≥44px（小触控 0）。</td></tr>
+        <tr><td>F. 视觉规范</td><td>10</td><td>6</td><td><strong>7</strong></td><td>消除 15.5px 非标字号，边框 28 → 15。</td></tr>
+        <tr><td><strong>总分</strong></td><td><strong>100</strong></td><td><strong>68</strong></td><td><strong>92（+24）</strong></td><td><strong>判定：≥85 可交付（390 &amp; 1200 双视口一致通过）</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="pair">
+      <div><strong>改前 · 390（15 名住院医师全平铺）</strong><img src="2026-12-09-对比截图/ia-deptact-before-390-seg1.png" alt="科室活动发布 改前"></div>
+      <div><strong>改后 · 390（3 段编号卡 + 住院医师渐进展开）</strong><img src="2026-12-09-对比截图/ia-deptact-after-390-seg1.png" alt="科室活动发布 改后"></div>
+    </div>
+  </section>
+
+  <section id="sec-09">
+    <h2>09 · 教学开发创建弹层（teaDevCreatePopup · 队列 #9 · 完整五步 IA 重构）</h2>
+    <p><strong>定位路径</strong>：教师端 → 评估/表单开发 → 新建表单开发任务（自主申报）<br>
+    <strong>修改文件</strong>：<code>移动端/shared/tdesign-app.js</code>、<code>移动端/shared/tdesign-app.css</code></p>
+    <h3>一、改前/改后六维评分（62 → 90 / 100 · +28，可交付）</h3>
+    <table class="audit-table">
+      <thead><tr><th>维度</th><th>满分</th><th>改前</th><th>改后</th><th>扣分与改进依据</th></tr></thead>
+      <tbody>
+        <tr><td>A. 导航与切换</td><td>20</td><td>14</td><td><strong>18</strong></td><td>吸底新增实时摘要条（评估对象 + 已选方法数 + 模板/空白状态）。</td></tr>
+        <tr><td>B. 页面长度与滚动</td><td>20</td><td>12</td><td><strong>17</strong></td><td>2.13 → 1.87 屏，推荐模板改为默认展 4 条可展开全部。</td></tr>
+        <tr><td>C. 信息分组与层级</td><td>20</td><td>11</td><td><strong>19</strong></td><td>7 个字段从 1 张巨型单卡重组为 3 段编号白卡（01 表单定位 → 02 目的与场景 → 03 起始模板）。</td></tr>
+        <tr><td>D. 信息密度</td><td>15</td><td>11</td><td><strong>14</strong></td><td>首屏完整呈现 01 表单定位并露出 02 目的与场景入口。</td></tr>
+        <tr><td>E. 控件适配</td><td>15</td><td>9</td><td><strong>14</strong></td><td>输入框与胶囊全 ≥44px（小触控 3→0）。</td></tr>
+        <tr><td>F. 视觉规范</td><td>10</td><td>5</td><td><strong>8</strong></td><td>消除 15.5px 非标字号，padding 14→16px，边框 34→22。</td></tr>
+        <tr><td><strong>总分</strong></td><td><strong>100</strong></td><td><strong>62</strong></td><td><strong>90（+28）</strong></td><td><strong>判定：≥85 可交付（390 &amp; 1200 双视口一致通过）</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="pair">
+      <div><strong>改前 · 390（单卡塞 7 字段 + 15.5px）</strong><img src="2026-12-09-对比截图/ia-teadev-before-390-seg1.png" alt="教学开发创建 改前"></div>
+      <div><strong>改后 · 390（3 段编号白卡 + 吸底摘要）</strong><img src="2026-12-09-对比截图/ia-teadev-after-390-seg1.png" alt="教学开发创建 改后"></div>
+    </div>
+  </section>
+
+  <section id="sec-10">
+    <h2>10 · 课程包编辑弹层（showPackageEditorPopup · 队列 #10 · 完整五步 IA 重构）</h2>
+    <p><strong>定位路径</strong>：教师端 → 我的授课 → 线上课程 → 新建 / 编辑专项课程<br>
+    <strong>修改文件</strong>：<code>移动端/shared/tdesign-app.js</code>、<code>移动端/shared/tdesign-app.css</code></p>
+    <h3>一、改前/改后六维评分（35 → 92 / 100 · +57，严重崩坏修复）</h3>
+    <table class="audit-table">
+      <thead><tr><th>维度</th><th>满分</th><th>改前</th><th>改后</th><th>扣分与改进依据</th></tr></thead>
+      <tbody>
+        <tr><td>A. 导航与切换</td><td>20</td><td>8</td><td><strong>19</strong></td><td>改前：无搜索无取消按钮；改后：内置课程搜索框 + 吸底已选门数摘要 + 取消/保存等宽按钮。</td></tr>
+        <tr><td>B. 页面长度与滚动</td><td>20</td><td>0</td><td><strong>19</strong></td><td>改前：checkbox 被 width:100% 撑爆导致整页 11,990px（20.5 屏！）；改后：修复布局并默认展 6 门可展开全部，降至 793px（1.4 屏，-93%）。</td></tr>
+        <tr><td>C. 信息分组与层级</td><td>20</td><td>8</td><td><strong>19</strong></td><td>2 段编号白卡（01 基本信息 → 02 选择线上单次课程）+ 无框清晰列表行。</td></tr>
+        <tr><td>D. 信息密度</td><td>15</td><td>6</td><td><strong>14</strong></td><td>首屏完整呈现基本信息 + 搜索框 + 4 门可选课程。</td></tr>
+        <tr><td>E. 控件适配</td><td>15</td><td>7</td><td><strong>14</strong></td><td>限定 .td-onl-form-group input 排除 checkbox/radio，彻底根治同类拉伸 bug。</td></tr>
+        <tr><td>F. 视觉规范</td><td>10</td><td>6</td><td><strong>7</strong></td><td>消除 10.4px/12.5px/15px，收敛为 12/14/16 三档，边框 22→10。</td></tr>
+        <tr><td><strong>总分</strong></td><td><strong>100</strong></td><td><strong>35</strong></td><td><strong>92（+57）</strong></td><td><strong>判定：≥85 可交付（390 &amp; 1200 双视口一致通过）</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="pair">
+      <div><strong>改前 · 390（checkbox 撑宽导致 1 字竖排、20.5 屏！）</strong><img src="2026-12-09-对比截图/ia-pkg-before-390-seg1.png" alt="课程包编辑 改前"></div>
+      <div><strong>改后 · 390（1.4 屏 · 2 段编号卡 + 内置搜索）</strong><img src="2026-12-09-对比截图/ia-pkg-after-390-seg1.png" alt="课程包编辑 改后"></div>
+    </div>
+  </section>
+
+  <section id="sec-11">
+    <h2>11 · 轮转切换弹层（deptSwitchVisible · 队列 #11 · 完整五步 IA 重构）</h2>
+    <p><strong>定位路径</strong>：学员端 → 轮转 Tab → 历史轮转科室<br>
+    <strong>修改文件</strong>：<code>移动端/shared/tdesign-app.js</code>、<code>移动端/shared/tdesign-app.css</code></p>
+    <h3>一、改前/改后六维评分（74 → 93 / 100 · +19，可交付）</h3>
+    <table class="audit-table">
+      <thead><tr><th>维度</th><th>满分</th><th>改前</th><th>改后</th><th>扣分与改进依据</th></tr></thead>
+      <tbody>
+        <tr><td>A. 导航与切换</td><td>20</td><td>14</td><td><strong>19</strong></td><td>标题与年/月双筛选吸顶固定，列表中部独立滚动，切筛选不丢上下文。</td></tr>
+        <tr><td>B. 页面长度与滚动</td><td>20</td><td>16</td><td><strong>19</strong></td><td>紧凑白卡列表，单屏展示 4 个历史科室。</td></tr>
+        <tr><td>C. 信息分组与层级</td><td>20</td><td>16</td><td><strong>19</strong></td><td>科室名+查看手册、周期+带教、提交/评语状态、成绩胶囊四层分明。</td></tr>
+        <tr><td>D. 信息密度</td><td>15</td><td>13</td><td><strong>14</strong></td><td>有效信息密度高，无冗余留白。</td></tr>
+        <tr><td>E. 控件适配</td><td>15</td><td>10</td><td><strong>15</strong></td><td>年/月下拉框补齐 44px 触控（小触控 2→0），整卡可点。</td></tr>
+        <tr><td>F. 视觉规范</td><td>10</td><td>5</td><td><strong>7</strong></td><td>替换禁用色 #165dff 为品牌蓝 #175898，消除 11.5px 非标字号，边框 11→8。</td></tr>
+        <tr><td><strong>总分</strong></td><td><strong>100</strong></td><td><strong>74</strong></td><td><strong>93（+19）</strong></td><td><strong>判定：≥85 可交付（390 &amp; 1200 双视口一致通过）</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="pair">
+      <div><strong>改前 · 390（筛选不吸顶 + #165dff + 11.5px）</strong><img src="2026-12-09-对比截图/ia-deptsw-before-390-seg1.png" alt="轮转切换 改前"></div>
+      <div><strong>改后 · 390（吸顶 44px 双筛选 + 品牌蓝收敛）</strong><img src="2026-12-09-对比截图/ia-deptsw-after-390-seg1.png" alt="轮转切换 改后"></div>
+    </div>
+  </section>
+
+  <section id="sec-12">
+    <h2>12 · 空间预约审批：移除「有冲突」状态与「待协调」筛选项，统一归口为「待处理」</h2>
+    <p><strong>定位路径</strong>：PC 端 → 空间管理 → 空间预约审批<br>
+    <strong>修改文件</strong>：<code>pages/空间预约审批/page.js</code>、<code>pages/空间预约审批/page.css</code>、<code>shared/js/status-dictionary.js</code>、<code>pages/空间工作台/page.js</code></p>
+    <ul>
+      <li><strong>修改前问题</strong>：① 列表「审批状态」列将带冲突标记的记录直接覆盖为「有冲突」，混淆了“冲突风险提示”与“审批状态”；② 顶部状态筛选项存在「待协调」胶囊，且待处理筛选项写作「待我审批」，与列表状态列「待处理」口径不一致；③ 操作按钮写作「审批/协调」。</li>
+      <li><strong>修改后落地</strong>：① 审批状态列不再受 <code>row.conflict</code> 覆写，冲突记录仍显示「待处理」，第一列主题旁的「时段冲突」风险标签予以保留；② 移除「待协调」筛选项并将原协调态归入 <code>pending</code>，待审批筛选项统一更名为「待处理」（最终 4 项：全部申请 / 待处理 / 已通过 / 已驳回）；③ 操作按钮精简为「审批」，同步清理状态字典 <code>spaceApproval.coordinating</code> 与空间工作台副文案。</li>
+    </ul>
+    <div class="pair">
+      <div><strong>改前 · 1440×900（状态列显示「有冲突」+ 筛选含「待我审批 / 待协调」）</strong><img src="2026-12-09-对比截图/空间预约审批-状态与筛选-修改前.png" alt="空间预约审批 改前" style="max-width:100%"></div>
+      <div><strong>改后 · 1440×900（状态统一为「待处理」+ 筛选去「待协调」+ 保留「时段冲突」提示）</strong><img src="2026-12-09-对比截图/空间预约审批-状态与筛选-修改后.png" alt="空间预约审批 改后" style="max-width:100%"></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
