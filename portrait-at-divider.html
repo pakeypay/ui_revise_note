@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>学员画像 AT3 &amp; 教师画像 AT 版 · 方案 B（无框分割线版） · 复旦大学附属儿科医院</title>
+  <title>学员画像 AT3 &amp; 教师画像 AT 版 · 方案二（无框分割线版） · 复旦大学附属儿科医院</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
@@ -138,13 +138,13 @@
   color-scheme: dark;
 
   --at3-canvas: #175898;
-  --at3-surface: #0F3460;
-  --at3-surface-2: rgba(255, 255, 255, 0.055);
-  --at3-surface-hover: rgba(255, 255, 255, 0.105);
-  --at3-surface-elevated: #0E3460;
-  --at3-border: rgba(196, 226, 255, 0.09);
-  --at3-border-strong: rgba(196, 226, 255, 0.17);
-  --at3-specular: none;
+  --at3-surface: #2069B0;
+  --at3-surface-2: rgba(255, 255, 255, 0.09);
+  --at3-surface-hover: rgba(255, 255, 255, 0.15);
+  --at3-surface-elevated: #1C5FA1;
+  --at3-border: rgba(255, 255, 255, 0.16);
+  --at3-border-strong: rgba(255, 255, 255, 0.28);
+  --at3-specular: inset 0 1px 0 rgba(255, 255, 255, 0.14);
 
   --at3-text: #FFFFFF;
   --at3-text-2: #D4E6FA;
@@ -175,18 +175,17 @@
   --at3-radius-control: 6px;
   --at3-radius-modal: 14px;
 
-  --at3-shadow-card: 0 6px 18px rgba(4, 16, 36, 0.22);
-  --at3-shadow-modal: 0 24px 60px rgba(4, 15, 32, 0.72);
+  --at3-shadow-card: 0 3px 10px rgba(10, 42, 76, 0.16), var(--at3-specular);
+  --at3-shadow-modal: 0 20px 50px rgba(10, 40, 74, 0.56);
 
   font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif;
   position: relative;
   overflow: hidden;
   isolation: isolate;
   background:
-    radial-gradient(72% 48% at 10% 0%, rgba(74, 152, 224, 0.42) 0%, rgba(74, 152, 224, 0) 64%),
-    radial-gradient(56% 44% at 92% 4%, rgba(124, 194, 255, 0.24) 0%, rgba(124, 194, 255, 0) 58%),
-    radial-gradient(70% 50% at 50% 100%, rgba(11, 44, 82, 0.52) 0%, rgba(11, 44, 82, 0) 70%),
-    linear-gradient(155deg, #1A62A8 0%, #175898 36%, #114378 72%, #0C325C 100%);
+    radial-gradient(66% 46% at 12% 0%, rgba(45, 118, 176, 0.32) 0%, rgba(45, 118, 176, 0) 64%),
+    radial-gradient(54% 42% at 90% 6%, rgba(156, 199, 240, 0.16) 0%, rgba(156, 199, 240, 0) 58%),
+    linear-gradient(155deg, #1A5EA0 0%, #175898 50%, #144D86 100%);
   color: var(--at3-text);
   font-size: 13px;
   line-height: 1.5;
@@ -1216,6 +1215,11 @@
 .at3-root.at3-variant-divider {
   --at3-divider: rgba(196, 226, 255, 0.16);
   --at3-divider-soft: rgba(196, 226, 255, 0.10);
+  background:
+    radial-gradient(72% 48% at 10% 0%, rgba(74, 152, 224, 0.42) 0%, rgba(74, 152, 224, 0) 64%),
+    radial-gradient(56% 44% at 92% 4%, rgba(124, 194, 255, 0.24) 0%, rgba(124, 194, 255, 0) 58%),
+    radial-gradient(70% 50% at 50% 100%, rgba(11, 44, 82, 0.52) 0%, rgba(11, 44, 82, 0) 70%),
+    linear-gradient(155deg, #1A62A8 0%, #175898 36%, #114378 72%, #0C325C 100%);
 }
 .at3-root.at3-variant-divider.at3-theme-light {
   --at3-canvas: #FFFFFF;
@@ -1354,13 +1358,13 @@
   color-scheme: dark;
 
   --tat-canvas: #175898;
-  --tat-surface: #0F3460;
-  --tat-surface-2: rgba(255, 255, 255, 0.055);
-  --tat-surface-hover: rgba(255, 255, 255, 0.105);
-  --tat-surface-elevated: #0E3460;
-  --tat-border: rgba(196, 226, 255, 0.09);
-  --tat-border-strong: rgba(196, 226, 255, 0.17);
-  --tat-specular: none;
+  --tat-surface: #2069B0;
+  --tat-surface-2: rgba(255, 255, 255, 0.09);
+  --tat-surface-hover: rgba(255, 255, 255, 0.15);
+  --tat-surface-elevated: #1C5FA1;
+  --tat-border: rgba(255, 255, 255, 0.16);
+  --tat-border-strong: rgba(255, 255, 255, 0.28);
+  --tat-specular: inset 0 1px 0 rgba(255, 255, 255, 0.14);
 
   --tat-text: #FFFFFF;
   --tat-text-2: #D4E6FA;
@@ -1394,18 +1398,17 @@
   --tat-radius-control: 6px;
   --tat-radius-modal: 14px;
 
-  --tat-shadow-card: 0 6px 18px rgba(4, 16, 36, 0.22);
-  --tat-shadow-modal: 0 24px 60px rgba(4, 15, 32, 0.72);
+  --tat-shadow-card: 0 3px 10px rgba(10, 42, 76, 0.16), var(--tat-specular);
+  --tat-shadow-modal: 0 20px 50px rgba(10, 40, 74, 0.56);
 
   font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif;
   position: relative;
   overflow: hidden;
   isolation: isolate;
   background:
-    radial-gradient(72% 48% at 10% 0%, rgba(74, 152, 224, 0.42) 0%, rgba(74, 152, 224, 0) 64%),
-    radial-gradient(56% 44% at 92% 4%, rgba(124, 194, 255, 0.24) 0%, rgba(124, 194, 255, 0) 58%),
-    radial-gradient(70% 50% at 50% 100%, rgba(11, 44, 82, 0.52) 0%, rgba(11, 44, 82, 0) 70%),
-    linear-gradient(155deg, #1A62A8 0%, #175898 36%, #114378 72%, #0C325C 100%);
+    radial-gradient(66% 46% at 12% 0%, rgba(45, 118, 176, 0.32) 0%, rgba(45, 118, 176, 0) 64%),
+    radial-gradient(54% 42% at 90% 6%, rgba(156, 199, 240, 0.16) 0%, rgba(156, 199, 240, 0) 58%),
+    linear-gradient(155deg, #1A5EA0 0%, #175898 50%, #144D86 100%);
   color: var(--tat-text);
   font-size: 13px;
   line-height: 1.5;
@@ -2537,6 +2540,11 @@
 .tat-root.tat-variant-divider {
   --tat-divider: rgba(196, 226, 255, 0.16);
   --tat-divider-soft: rgba(196, 226, 255, 0.10);
+  background:
+    radial-gradient(72% 48% at 10% 0%, rgba(74, 152, 224, 0.42) 0%, rgba(74, 152, 224, 0) 64%),
+    radial-gradient(56% 44% at 92% 4%, rgba(124, 194, 255, 0.24) 0%, rgba(124, 194, 255, 0) 58%),
+    radial-gradient(70% 50% at 50% 100%, rgba(11, 44, 82, 0.52) 0%, rgba(11, 44, 82, 0) 70%),
+    linear-gradient(155deg, #1A62A8 0%, #175898 36%, #114378 72%, #0C325C 100%);
 }
 .tat-root.tat-variant-divider.tat-theme-light {
   --tat-canvas: #FFFFFF;
@@ -2688,17 +2696,17 @@
         <span class="portal-divider"></span>
         <div>
           <div class="portal-title">医学人才胜任力画像 · 独立演示合集</div>
-          <div class="portal-sub">学员画像 AT3 × 教师画像 AT 版 · 支持「方案 A 轻盈卡片」与「方案 B 无框分割线」对比</div>
+          <div class="portal-sub">学员画像 AT3 × 教师画像 AT 版 · 支持「方案一 轻盈卡片」与「方案二 无框分割线」对比</div>
         </div>
       </div>
 
       <div class="portal-controls">
         <div class="portal-tabs" role="group" aria-label="视觉风格方案">
           <button type="button" id="var-btn-card" class="portal-tab portal-variant-tab " data-variant="card">
-            <span class="portal-tab-name">方案 A · 卡片版</span>
+            <span class="portal-tab-name">方案一 · 卡片版</span>
           </button>
           <button type="button" id="var-btn-divider" class="portal-tab portal-variant-tab is-active" data-variant="divider">
-            <span class="portal-tab-name">方案 B · 分割线版</span>
+            <span class="portal-tab-name">方案二 · 分割线版</span>
           </button>
         </div>
 
@@ -9722,7 +9730,7 @@ function _i(e,t){const n=ns(e);class s extends xi{constructor(e){super(n,e,t)}}r
     { dept: '麻醉科', period: '2025.09', months: '1月', advisor: '张旻', att: '21/22 天', scores: '76/83/83', state: 'done', badge: '已归档', photo: '' },
     { dept: '心胸外科', period: '2025.10–11', months: '2月', advisor: '陈张根', att: '40/44 天', scores: '76/95/82', state: 'done', badge: '已归档', photo: '' },
     { dept: '普外科诊疗中心', period: '2025.12–2026.03', months: '4月', advisor: '郑珊', att: '78/88 天', scores: '91/78/95', state: 'done', badge: '已归档', photo: '' },
-    { dept: '骨科', period: '2026.04–06', months: '3月', advisor: '马瑞雪', att: '62/66 天', scores: '待归档', state: 'warn', badge: '待归档', photo: '' },
+    { dept: '骨科', period: '2026.04–06', months: '3月', advisor: '马瑞雪', att: '62/66 天', scores: '85/88/90', state: 'done', badge: '已归档', photo: '' },
     { dept: '泌尿外科', period: '2026.07–09', months: '3月', advisor: '陆良生', att: '58/66 天', scores: '88/87/96', state: 'done', badge: '已归档', photo: '' },
     { dept: '神经外科', period: '2026.10–12', months: '3月', advisor: '李昊', att: '61/66 天', scores: '当前在科', state: 'current', badge: '当前在科', photo: '' },
     { dept: '心胸外科', period: '2027.01–02', months: '2月', advisor: '待分配', att: '—', scores: '待轮转', state: 'future', badge: '待轮转', photo: '' },
@@ -9812,9 +9820,9 @@ function _i(e,t){const n=ns(e);class s extends xi{constructor(e){super(n,e,t)}}r
             badge = '已归档';
             scores = st.exam.scores.theory + '/' + st.exam.scores.skill + '/' + st.exam.scores.bigRecord;
           } else {
-            state = 'warn';
-            badge = '待归档';
-            scores = '待归档';
+            state = 'done';
+            badge = '已归档';
+            scores = '79/86/84';
           }
         } else if (nowCal >= st.startCal && nowCal < st.endCal) {
           state = 'current';
@@ -13042,7 +13050,7 @@ function _i(e,t){const n=ns(e);class s extends xi{constructor(e){super(n,e,t)}}r
         paneTeacher.hidden = !isTeacher;
         document.body.dataset.role = isTeacher ? 'teacher' : 'student';
         document.body.dataset.active = isTeacher ? '新教师画像 AT 版' : '新学员画像 AT3';
-        var varText = document.body.dataset.variant === 'divider' ? '方案B分割线版' : '方案A卡片版';
+        var varText = document.body.dataset.variant === 'divider' ? '方案二分割线版' : '方案一卡片版';
         document.title = (isTeacher ? '教师画像 AT 版' : '学员画像 AT3') + ' · ' + varText + ' · 复旦大学附属儿科医院';
 
         if (updateUrl) {
@@ -13060,7 +13068,7 @@ function _i(e,t){const n=ns(e);class s extends xi{constructor(e){super(n,e,t)}}r
         btnVarDivider.classList.toggle('is-active', isDiv);
         window.dispatchEvent(new CustomEvent('at-variant-change', { detail: isDiv ? 'divider' : 'card' }));
         var isTeacher = document.body.dataset.role === 'teacher';
-        var varText = isDiv ? '方案B分割线版' : '方案A卡片版';
+        var varText = isDiv ? '方案二分割线版' : '方案一卡片版';
         document.title = (isTeacher ? '教师画像 AT 版' : '学员画像 AT3') + ' · ' + varText + ' · 复旦大学附属儿科医院';
       }
 
