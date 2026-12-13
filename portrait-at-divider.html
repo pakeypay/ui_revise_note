@@ -10160,7 +10160,7 @@ function _i(e,t){const n=ns(e);class s extends xi{constructor(e){super(n,e,t)}}r
       }
     ],
     trendPoints: [
-      { label: '入基地', stu: 1.0, peer: 1.0 },
+      { label: '入基地', stu: 0, peer: 0 },
       { label: '一年级（中期）', stu: 1.5, peer: 1.5 },
       { label: '一年级（年度）', stu: 2.0, peer: 1.5 },
       { label: '二年级（中期）', stu: 2.5, peer: 2.0 },
@@ -10698,9 +10698,10 @@ function _i(e,t){const n=ns(e);class s extends xi{constructor(e){super(n,e,t)}}r
           },
           buildTrendGeometry: function (w, h, x0, x1, yTop, yBot) {
             var mapY = function (lv) {
-              var ratio = (lv - 1) / 2;
+              var ratio = Math.min(3, Math.max(0, lv)) / 3;
               return yBot - ratio * (yBot - yTop);
             };
+            var fmtLv = function (lv) { return lv === 0 ? 'L0' : ('L' + lv.toFixed(1)); };
             var pts = this.d.trendPoints;
             var startX = x0 + 44;
             var endX = x1 - 44;
@@ -10718,6 +10719,8 @@ function _i(e,t){const n=ns(e);class s extends xi{constructor(e){super(n,e,t)}}r
                 isCurrent: i === lastActiveIdx,
                 stu: p.stu,
                 peer: p.peer,
+                stuText: hasData ? fmtLv(p.stu) : '',
+                peerText: p.peer != null ? fmtLv(p.peer) : '',
                 y: hasData ? mapY(p.stu) : yBot,
                 py: p.peer != null ? mapY(p.peer) : yBot
               };
@@ -10732,7 +10735,7 @@ function _i(e,t){const n=ns(e);class s extends xi{constructor(e){super(n,e,t)}}r
             var areaPath = stuCoords.length
               ? stuPath + ' L ' + last[0].toFixed(1) + ' ' + yBot + ' L ' + first[0].toFixed(1) + ' ' + yBot + ' Z'
               : '';
-            var yLevels = [3, 2, 1].map(function (lv) {
+            var yLevels = [3, 2, 1, 0].map(function (lv) {
               return { lv: lv, y: mapY(lv).toFixed(1), isTarget: lv === 3 };
             });
             return { w: w, h: h, x0: x0, x1: x1, yBot: yBot, yLevels: yLevels, stuPath: stuPath, peerPath: peerPath, areaPath: areaPath, ticks: ticks, nodes: activeTicks };
@@ -10921,7 +10924,7 @@ function _i(e,t){const n=ns(e);class s extends xi{constructor(e){super(n,e,t)}}r
               });
             });
             d.trendPoints.forEach(function (pt) {
-              rows.push(['胜任力成长趋势', pt.label, pt.stu != null ? 'L' + pt.stu.toFixed(1) : '待评', pt.peer != null ? '同年级均值 L' + pt.peer.toFixed(1) : '未到考核节点', '']);
+              rows.push(['胜任力成长趋势', pt.label, pt.stu != null ? (pt.stu === 0 ? 'L0' : 'L' + pt.stu.toFixed(1)) : '待评', pt.peer != null ? '同年级均值 ' + (pt.peer === 0 ? 'L0' : 'L' + pt.peer.toFixed(1)) : '未到考核节点', '']);
             });
             d.annualExamTrend.forEach(function (ae) {
               rows.push(['年度考核成绩趋势', ae.label, ae.score.toFixed(1) + ' 分', '同年级均分 ' + ae.gradeAvg.toFixed(1) + ' 分 · 第 ' + ae.rank + '/' + ae.total + ' 名', ae.note]);
@@ -11389,7 +11392,7 @@ function _i(e,t){const n=ns(e);class s extends xi{constructor(e){super(n,e,t)}}r
                           fill="var(--at3-accent-mid)" stroke="var(--at3-surface)" stroke-width="2" />
                         <circle v-else :cx="t.x" :cy="trendLandscape.yBot" r="2.4" fill="var(--at3-surface)" stroke="var(--at3-text-3)" stroke-width="1.2" opacity="0.5" />
                         <text v-if="t.hasData" :x="t.x" :y="t.y - 11" text-anchor="middle" :font-size="t.isCurrent ? 12 : 11" font-weight="700"
-                          :fill="hoveredTrendIdx === t.idx || t.isCurrent ? 'var(--at3-accent-soft)' : 'var(--at3-text)'">L{{ t.stu.toFixed(1) }}</text>
+                          :fill="hoveredTrendIdx === t.idx || t.isCurrent ? 'var(--at3-accent-soft)' : 'var(--at3-text)'">{{ t.stuText }}</text>
                         <text :x="t.x" :y="trendLandscape.h - 6" text-anchor="middle" font-size="10.5"
                           :font-weight="t.isCurrent || hoveredTrendIdx === t.idx ? 700 : 400"
                           :fill="t.isCurrent || hoveredTrendIdx === t.idx ? 'var(--at3-text)' : 'var(--at3-text-3)'"
@@ -11398,8 +11401,8 @@ function _i(e,t){const n=ns(e);class s extends xi{constructor(e){super(n,e,t)}}r
                     </svg>
                     <div v-if="hoveredTrendIdx != null && trendLandscape.ticks[hoveredTrendIdx] && trendLandscape.ticks[hoveredTrendIdx].hasData" class="at3-trend-hover-strip at3-tabular">
                       <span class="at3-strong">{{ trendLandscape.ticks[hoveredTrendIdx].label }}</span>
-                      <span>个人：<span class="at3-strong" style="color:var(--at3-accent-soft);">L{{ trendLandscape.ticks[hoveredTrendIdx].stu.toFixed(1) }}</span></span>
-                      <span>同级均值：<span class="at3-strong">L{{ trendLandscape.ticks[hoveredTrendIdx].peer.toFixed(1) }}</span></span>
+                      <span>个人：<span class="at3-strong" style="color:var(--at3-accent-soft);">{{ trendLandscape.ticks[hoveredTrendIdx].stuText }}</span></span>
+                      <span>同级均值：<span class="at3-strong">{{ trendLandscape.ticks[hoveredTrendIdx].peerText }}</span></span>
                     </div>
                   </section>
 
@@ -11761,7 +11764,7 @@ function _i(e,t){const n=ns(e);class s extends xi{constructor(e){super(n,e,t)}}r
                       <circle v-if="t.isCurrent" :cx="t.x" :cy="t.y" r="9" fill="var(--at3-accent)" opacity="0.22" />
                       <circle v-if="t.hasData" :cx="t.x" :cy="t.y" :r="t.isCurrent ? 4.8 : 3.6" fill="var(--at3-accent-mid)" stroke="var(--at3-surface)" stroke-width="1.6" />
                       <text v-if="t.hasData" :x="t.x" :y="t.y - 10" text-anchor="middle" font-size="10.5" font-weight="700"
-                        :fill="t.isCurrent ? 'var(--at3-accent-soft)' : 'var(--at3-text)'">L{{ t.stu.toFixed(1) }}</text>
+                        :fill="t.isCurrent ? 'var(--at3-accent-soft)' : 'var(--at3-text)'">{{ t.stuText }}</text>
                       <text :x="t.x" :y="trendPortrait.h - 4" text-anchor="middle" font-size="10"
                         :font-weight="t.isCurrent ? 700 : 400"
                         :fill="t.isCurrent ? 'var(--at3-text)' : 'var(--at3-text-3)'"
