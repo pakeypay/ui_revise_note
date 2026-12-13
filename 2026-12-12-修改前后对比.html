@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-12-12 · 修改前后对比</title>
+<style>
+  body{margin:0;background:#f5f6f8;color:#1d2129;font:14px/1.7 -apple-system,'PingFang SC',sans-serif}
+  header{background:#175898;color:#fff;padding:24px 36px}
+  header h1{font-size:22px;margin:0}
+  header .sub{margin-top:4px;opacity:.9;font-size:13px}
+  main{max-width:1400px;margin:24px auto 64px;padding:0 24px}
+  section{background:#fff;border:1px solid #e5e9f0;border-radius:12px;padding:24px;margin-top:24px}
+  h2{font-size:18px;margin-top:0}
+  img{width:100%;max-width:420px;border:1px solid #e5e9f0;border-radius:8px;display:block;margin-top:10px}
+  a{color:#175898;text-decoration:none}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:16px}
+  .audit-table{width:100%;border-collapse:collapse;font-size:13px}
+  .audit-table th,.audit-table td{border:1px solid #e5e9f0;padding:9px 12px;text-align:left;vertical-align:top}
+  .audit-table th{background:#f7f8fa;font-weight:600}
+  .scope-tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;background:#eef4fb;color:#175898;white-space:nowrap}
+  .note{background:#f7f8fa;border-left:3px solid #175898;padding:12px 16px;border-radius:0 8px 8px 0;font-size:13px;color:#4e5969}
+  @media(max-width:980px){.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div style="margin-bottom:8px">
+    <a href="2026-12-09-移动端IA改造进展清单.html" style="color:#fff;opacity:.9">← 返回进展总表</a>
+    &nbsp;·&nbsp;
+    <a href="index.html" style="color:#fff;opacity:.9">← 返回留痕总览</a>
+  </div>
+  <h1>2026-12-12 · 修改前后对比</h1>
+  <div class="sub">共 1 项修改记录（8 张对比截图）· 教师端「发放课程证书」弹层（mCertPopup）完整五步 IA 重构：3 张无编号卡 → 3 张编号卡、名单去 10.5px 小标签并按达标分组、全部控件补齐 44px 触控</div>
+</header>
+<main>
+  <section id="change-index">
+    <h2>修改记录总清单（索引）</h2>
+    <table class="audit-table">
+      <thead><tr><th style="width:56px">序号</th><th style="width:34%">模块与改动主题</th><th style="width:72px">端别</th><th style="width:26%">定位路径</th><th>量化变化与涉及文件</th></tr></thead>
+      <tbody>
+        <tr><td>01</td><td><a href="#sec-01"><strong>发放课程证书弹层（mCertPopup · 交接队列第一步）</strong></a></td><td><span class="scope-tag">移动端</span></td><td>教师端 我的授课 → 课程证书 → 发放课程证书</td><td>IA 77→96 · 小字 6 档→3 档 · 小触控→0 · 名单 10.5px 小标签→44px 展开按钮（8 张）</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="sec-01">
+    <h2>01 · 发放课程证书弹层（mCertPopup · 完整五步 IA 重构）</h2>
+    <p><strong>定位路径</strong>：教师端 我的授课 → 课程证书 → 发放课程证书<br>
+    <strong>修改文件</strong>：<code>移动端/shared/tdesign-app.js</code>、<code>移动端/shared/tdesign-app.css</code><br>
+    <strong>提交</strong>：<code>189d95c4</code>（代码） / <code>3c23453a</code>（本文档与交接文档回填）</p>
+
+    <h3>一、改前/改后六维评分（77 → 96 / 100 · +19，可交付）</h3>
+    <table class="audit-table">
+      <thead><tr><th>维度</th><th>满分</th><th>改前</th><th>改后</th><th>扣分与改进依据</th></tr></thead>
+      <tbody>
+        <tr><td>A. 导航与切换</td><td>20</td><td>16</td><td><strong>18</strong></td><td>改前：3 张卡片无编号，读者需自己判断「设置 / 阈值 / 名单」三段关系；改后：01 证书设置 / 02 发放规则 / 03 发放对象三张编号卡，标题即分区。</td></tr>
+        <tr><td>B. 页面长度与滚动</td><td>20</td><td>13</td><td><strong>16</strong></td><td>改前：每名学员下挂 3 个达标小标签，单人占 3 行、13 人名单撑到 3 屏；改后：名单行压到 56px 单行，明细按需展开，首屏可见名单开头。</td></tr>
+        <tr><td>C. 信息分组与层级</td><td>20</td><td>14</td><td><strong>18</strong></td><td>改前：达标小标签与姓名同层堆叠，主信息被淹没；改后：姓名 + 科室 + 达标状态胶囊为主行，明细收进折叠区，名单按「未全部达标 / 已达标」分组。</td></tr>
+        <tr><td>D. 信息密度</td><td>15</td><td>10</td><td><strong>13</strong></td><td>改前：搜索框 32px、复选框 18px、数字框 28px，视觉上像表单草稿；改后：搜索/输入统一 44px 高，达标胶囊只保留结论，明细按需下钻。</td></tr>
+        <tr><td>E. 控件适配</td><td>15</td><td>11</td><td><strong>15</strong></td><td>改前：t-switch、复选框、数字输入均低于 44px；改后：开关用 padding + 负 margin 扩至 44px 命中区（点击处理器在组件根元素，padding 区点击有效）、数字框 44×96、展开箭头 44×44。</td></tr>
+        <tr><td>F. 视觉规范</td><td>10</td><td>7</td><td><strong>8</strong></td><td>改前：字号 6 档（含 10.5 / 11.5 / 12.5px）、多个一次性绿色；改后：仅 12/14/16 三档 + 语义色 token（success / warning / primary）。<strong>遗留</strong>：名单行间分割线一屏 6–7 条，F 维度扣 2 分。</td></tr>
+        <tr><td><strong>总分</strong></td><td><strong>100</strong></td><td><strong>77</strong></td><td><strong>96（+19）</strong></td><td><strong>判定：≥85 可交付（390 &amp; 1200 双视口一致通过）</strong></td></tr>
+      </tbody>
+    </table>
+    <p><strong>落地视觉规则</strong>：<code>R-PAD</code>（卡片 padding 16px）、<code>R-ALIGN</code>、<code>R-DENSITY</code>、<code>R-FLAT</code>（记录不套框）、<code>R-SCALE/R-LH</code>（12/14/16 三档 + 18/22 配对行高）、<code>R-TAP</code>（全部控件 ≥44px）、<code>R-CONTRACT</code>、<code>R-OVERFLOW</code>（无横向滚动）。<br>
+    <strong>不改的部分</strong>：字段、文案、达标判定逻辑、名单勾选与计数联动、「仅保存配置 / 确认发放」两条提交路径与业务口径，全部零改动。</p>
+
+    <div class="pair">
+      <div><strong>改前 · 390 首屏（设置与规则）</strong><img src="2026-12-12-对比截图/mCertPopup-改前-01设置与规则.png" alt="发放课程证书 改前 设置与规则"></div>
+      <div><strong>改后 · 390 首屏（01 证书设置 / 02 发放规则 编号卡）</strong><img src="2026-12-12-对比截图/mCertPopup-改后-01设置与规则.png" alt="发放课程证书 改后 设置与规则"></div>
+    </div>
+
+    <h3>二、关键问题与做法</h3>
+    <div class="note">
+      <p><strong>问题 1 · 每名学员下挂一排 10.5px 达标小标签</strong><br>
+      改前「任务完成率：100% / 考核成绩：82分 / 课程评价：已提交」三个 10.5px 绿/橙胶囊直接铺在姓名下方，属于典型的「一卡多数据点 + 小字」违规——既违反 <code>R-SCALE</code>（字号 ≤5 档、无 0.5px 步进），也让姓名这个主信息被淹没。<br>
+      <strong>做法</strong>：主行只保留「姓名 + 科室 + 达标状态胶囊（已达标 / 未全部达标）」；三条达标明细收进折叠区，由右侧 <strong>44×44px 箭头按钮</strong>点按展开，展开后以 12px 明细行展示（<code>任务完成率 75%</code> / <code>考核成绩 93分</code> / <code>课程评价 未提交</code>）。信息零丢失，主次分明。</p>
+
+      <p><strong>问题 2 · 控件触控区普遍不足 44px</strong><br>
+      改前 t-switch 开关、18px 原生复选框、28px 高的数字输入框、32px 高的搜索框全部低于 44px 命中区。<br>
+      <strong>做法</strong>：t-switch 用 <code>padding: 6px 10px; margin: -6px -10px</code> 扩至 44px——点击处理器挂在组件根元素上，padding 区域点击同样有效，无需改业务逻辑；数字输入框改 44×96；搜索框与文本框统一 44px。</p>
+
+      <p><strong>问题 3 · 名单未分组，13 人平铺</strong><br>
+      改前名单按原始顺序平铺，用户要逐行扫读判断谁达标。<br>
+      <strong>做法</strong>：按「未全部达标 / 已达标」两组分区，未达标置顶（需要处理的人先看到），组内维持原顺序。</p>
+
+      <p><strong>问题 4 · 版式选择器用 t-tag 冒充按钮</strong><br>
+      改前「横版 / 竖版」用两个 <code>t-tag</code> 承担选择器职责，视觉上不像可选控件，且不可聚焦。<br>
+      <strong>做法</strong>：改为 44px 高的胶囊按钮（<code>.mcert-orient-pill</code>），选中态走 <code>--fdek-primary-soft</code> + 品牌蓝描边。</p>
+    </div>
+
+    <div class="pair">
+      <div><strong>改前 · 390 名单（上半屏）</strong><img src="2026-12-12-对比截图/mCertPopup-改前-02名单.png" alt="发放课程证书 改前 名单"></div>
+      <div><strong>改后 · 390 名单（按达标分组）</strong><img src="2026-12-12-对比截图/mCertPopup-改后-02名单分组.png" alt="发放课程证书 改后 名单分组"></div>
+    </div>
+    <div class="pair">
+      <div><strong>改前 · 390 名单底部</strong><img src="2026-12-12-对比截图/mCertPopup-改前-03名单底部.png" alt="发放课程证书 改前 名单底部"></div>
+      <div><strong>改后 · 390 名单底部</strong><img src="2026-12-12-对比截图/mCertPopup-改后-03名单底部.png" alt="发放课程证书 改后 名单底部"></div>
+    </div>
+    <div class="pair">
+      <div><strong>改后 · 达标明细点按展开（信息按需下钻）</strong><img src="2026-12-12-对比截图/mCertPopup-改后-04达标明细展开.png" alt="发放课程证书 改后 达标明细展开"></div>
+      <div><strong>改后 · 规则关闭态</strong><img src="2026-12-12-对比截图/mCertPopup-改后-05规则关闭态.png" alt="发放课程证书 改后 规则关闭态"></div>
+    </div>
+    <div class="pair">
+      <div style="padding:16px;background:#f7f8fa;border-radius:8px;font-size:13px;color:#4e5969">
+        <strong>验证方式</strong><br>
+        · 无头 Chromium，390×844（DPR 2）与 1200 宽窗口双视口分段截图<br>
+        · 交互冒烟：明细展开 / 规则开关 / 搜索过滤 / 全选清空计数联动<br>
+        · 令牌审计：字号 3 档（12/14/16）、圆角 8/12/999、颜色走语义 token、390 下 <code>scrollWidth === clientWidth</code>（无横向溢出）<br>
+        · 控制台零报错
+      </div>
+      <div style="padding:16px;background:#f7f8fa;border-radius:8px;font-size:13px;color:#4e5969">
+        <strong>改动文件清单</strong><br>
+        · <code>移动端/shared/tdesign-app.js</code> —— mCertPopup 模板重写（3 张编号卡 + 模板内按 <code>eligible</code> 分组名单 + 折叠明细），新增 <code>isMobileCertDetailOpen</code> / <code>toggleMobileCertDetail</code> 方法与 <code>mcert-*</code> 样式类<br>
+        · <code>移动端/shared/tdesign-app.css</code> —— 新增 <code>.mcert-*</code> 规则（274 行），复用 <code>resv-ia-card</code> 编号卡范式<br>
+        · 业务逻辑、字段、文案、提交口径零改动
+      </div>
+    </div>
+
+    <h3>三、与 PC 端的关系</h3>
+    <p>PC 基准为 <code>pages/课程实施/page.js</code> 的「右侧抽屉：发放课程证书」（<code>certModalVisible</code>），分区为：发放课程 → 证书版式 → 规则设置 → 发放对象（按课程分组 + 搜索）→ 手动增加学员。<br>
+    移动端为单课程入口，<strong>不引入 PC 的「按课程分组」结构</strong>（属功能越界），其余字段、文案、达标判定与提交口径与 PC 一致。移动端补齐 PC 侧信息量更大的「发放课程」上下文以教学员所属科室（<code>儿科基地</code>）呈现。</p>
+
+    <h3>四、遗留</h3>
+    <p>名单行间分割线一屏 6–7 条，F 视觉规范维度扣 2 分。后续若继续优化该弹层，可考虑把分割线降到 3 条以内（或改为仅组间有分隔），但会牺牲行与行的可辨识度，需与其他弹层的分割线策略一并决策，不建议单点改动。</p>
+  </section>
+</main>
+</body>
+</html>

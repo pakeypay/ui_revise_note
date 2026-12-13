@@ -26,7 +26,7 @@
 <header>
   <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px">← 返回留痕总览（所有日期清单）</a></div>
   <h1>2026-12-08 · 修改前后对比</h1>
-  <div class="sub">共 2 组修改记录（10 张截图）· 移动端评估表单库导入弹层（mEvalImportVisible）&amp; 底部 Tab / 入口索引 IA 改造</div>
+  <div class="sub">共 5 组修改记录（20 张截图）· 评估导入弹层 + 移动端入口导航 + 技能预约 + 导师分配 + 教室预约 IA 改造</div>
 </header>
 <main>
   <section id="change-index">
@@ -35,7 +35,10 @@
       <thead><tr><th style="width:56px">序号</th><th style="width:36%">模块与改动主题</th><th style="width:72px">端别</th><th style="width:26%">定位路径</th><th>涉及文件与截图</th></tr></thead>
       <tbody>
         <tr><td>01</td><td><a href="#sec-01"><strong>移动端评估 · 从表单库导入弹层（mEvalImportVisible）触控/边框/预览 IA 改造</strong></a></td><td><span class="scope-tag">移动端</span></td><td>评估发起 → 表单来源「表单库」→ 从表单库选择（教师/院级/科室教秘等 4 角色壳共用）</td><td>移动端/shared/tdesign-app.js、移动端/shared/tdesign-app.css · IA 评分 59 → 84（6 张）</td></tr>
-        <tr><td>02</td><td><a href="#sec-02"><strong>移动端入口索引（m-nav）&amp; 全壳底部导航（.bottom-nav）触控/字号/对齐 IA 改造</strong></a></td><td><span class="scope-tag">移动端</span></td><td>移动端入口导航（m-nav.html）+ 全角色壳底部导航（.bottom-nav）及全局 --m-tap-compact</td><td>移动端/m-nav.html、移动端/shared/mobile-ui-normalize.css · IA 评分 61 → 89（4 张）</td></tr>
+        <tr><td>02</td><td><a href="#sec-02"><strong>移动端入口导航（m-nav.html · 走查队列「底部 Tab」）Tab 切换/触控/字号体系 IA 改造</strong></a></td><td><span class="scope-tag">移动端</span></td><td>移动端/index.html → 移动端/m-nav.html（移动端角色入口导航）</td><td>移动端/m-nav.html · IA 评分 58 → 98（3 张）</td></tr>
+        <tr><td>03</td><td><a href="#sec-03"><strong>学员端 · 技能预约弹窗（showTrainingBookingPopup）表单网格/无框列表/触控 IA 改造</strong></a></td><td><span class="scope-tag">移动端</span></td><td>学员端（张明轩/王同学）→ 预约训练 → 预约训练弹窗</td><td>移动端/shared/tdesign-app.js、移动端/shared/tdesign-app.css · IA 评分 72 → 94（4 张）</td></tr>
+        <tr><td>04</td><td><a href="#sec-04"><strong>科室端 · 导师分配弹窗（deptAdvisorAssignPopup）两步分段/去框/急诊科映射修复</strong></a></td><td><span class="scope-tag">移动端</span></td><td>科室管理端（程主任/小翠老师）→ 轮转/导师 → 分配指导医师</td><td>移动端/shared/tdesign-app.js、移动端/shared/tdesign-app.css · IA 评分 71 → 96（3 张）</td></tr>
+        <tr><td>05</td><td><a href="#sec-05"><strong>教师端 · 教室预约弹窗（showRoomBookingPopup）身份摘要/无框场地列表/44px 触控改造</strong></a></td><td><span class="scope-tag">移动端</span></td><td>教师端（王老师）→ 预约 → 空间与物资配套预约</td><td>移动端/shared/tdesign-app.js、移动端/shared/tdesign-app.css · IA 评分 71 → 93（4 张）</td></tr>
       </tbody>
     </table>
   </section>
@@ -62,20 +65,71 @@
     <p><strong>剩余问题（下一轮）</strong>：meta 信息（标签+量表+项数+时机）两行展示，行高可再压；--m-tap-compact 36px 是全局 normalize 档位，本弹层已局部覆盖 44px，全局提升留给「底部 Tab」队列项统一决策。</p>
   </section>
   <section id="sec-02">
-    <h2>02 · 移动端入口索引（m-nav）&amp; 全壳底部导航（.bottom-nav）IA 改造</h2>
-    <p><strong>定位路径</strong>：移动端入口索引（<code>移动端/m-nav.html</code>）+ 全角色壳底部导航（<code>.bottom-nav</code>）<br>
-    <strong>修改文件</strong>：<code>移动端/m-nav.html</code>（字号/触控/分区导航/头部分层）、<code>移动端/shared/mobile-ui-normalize.css</code>（<code>--m-tap-compact</code> 全局 44px + 底部导航契约）</p>
+    <h2>02 · 移动端入口导航（m-nav.html · 走查队列「底部 Tab」）IA 改造</h2>
+    <p><strong>定位路径</strong>：<code>移动端/index.html</code> → <code>移动端/m-nav.html</code>（提交：<code>b7f8567d</code>）<br>
+    <strong>修改文件</strong>：<code>移动端/m-nav.html</code></p>
     <div class="pair">
-      <div><h3>修改前（IA 61/100）</h3><p>1) <code>m-nav.html</code> 实测小字 ×40（11/11.5/12.5/13.5/15/17/23px 混用）、小触控 ×25（导航胶囊 32px、打开按钮 34px、搜索框 38px）、顶部横向溢出 ×3 且无右边缘渐隐提示；2) <code>.port-head</code> 标题/计数/说明三者并排，导致「4 个角色」竖排折成 4 行；3) 全壳 <code>.bottom-nav</code> 行高 1.2（14.4px），缺单行省略契约，全局 <code>--m-tap-compact</code> 仍为 36px。</p></div>
-      <div><h3>修改后（IA 89/100）</h3><p>1) <code>m-nav.html</code> 字号收口为 4 档（12/18、14/22、16/24、20/28），小字 40 → 0；导航胶囊/搜索框/打开按钮全部 ≥ 44px，<code>.portbar</code> 补右边缘渐隐 + 点击自动居中；2) <code>.port-head</code> 改为标题+计数上行、说明文字独立下行，消除竖排折行；3) 全壳 <code>.bottom-nav</code> 高 60px、按钮 ≥ 52px、12/18 行高 + 单行省略、角标 999px 圆角，全局 <code>--m-tap-compact</code> 提升至 44px。入口链接与文案零改动。</p></div>
+      <div><h3>修改前（IA 58/100）</h3><p>1) 顶部 6 个锚点滚动胶囊（高度 34px），右侧截断无渐隐，「人员演示」跳向空 section；2) 25 处触控区 &lt;44px（Tab 34px、搜索框 24px、打开按钮 34px）；3) 9 档字号混用（11/11.5/12/12.5/13.5/15/17/17.55/23），40 处小于 12px；4) <code>.port-head</code> 说明文字与标题并排把「4个角色」挤成竖排；5) 卡片 padding 14px，<code>.file</code> 外卡套内框，总高 3738px（4.4 屏）。</p></div>
+      <div><h3>修改后（IA 98/100）</h3><p>1) 改造成 5 个内容切换 Tab（全部/管理端/教师端/学员端/待建与口径），加右侧渐隐与居中滚动；2) 全部触控区 ≥44px（小触控 25→0）；3) 字号严格收敛为 12/14/16/20 四档（小字 40→0），圆角统一 8/12/999；4) <code>.port-head</code> 上下两行分离，图例默认 44px 折叠，归档/待建/口径收进独立 Tab；5) 卡片 padding 16px、<code>.file</code> 去边框，总高 3031px（单端 1–2 屏）。字段、文案、入口链接零改动。</p></div>
     </div>
     <div class="pair">
-      <div><strong>改前 · 入口索引（390×844）</strong><img src="2026-12-08-对比截图/bottomtab-m-nav-改前.png" alt="m-nav 改前"></div>
-      <div><strong>改后 · 入口索引（390×844）</strong><img src="2026-12-08-对比截图/bottomtab-m-nav-改后.png" alt="m-nav 改后"></div>
+      <div><strong>改前 · 首屏（竖排挤压+小字+小触控）</strong><img src="2026-12-08-对比截图/移动端入口导航-修改前.png" alt="改前 首屏"></div>
+      <div><strong>改后 · 首屏（内容切换Tab+44px触控+四档字号）</strong><img src="2026-12-08-对比截图/移动端入口导航-修改后.png" alt="改后 首屏"></div>
     </div>
     <div class="pair">
-      <div><strong>改前 · 教师壳底部导航（390×844）</strong><img src="2026-12-08-对比截图/bottomtab-teacher-改前.png" alt="底部导航 改前"></div>
-      <div><strong>改后 · 教师壳底部导航（390×844）</strong><img src="2026-12-08-对比截图/bottomtab-teacher-改后.png" alt="底部导航 改后"></div>
+      <div><strong>改后 · 「待建与口径」Tab 独立视图</strong><img src="2026-12-08-对比截图/移动端入口导航-口径Tab-修改后.png" alt="改后 口径Tab"></div>
+      <div></div>
+    </div>
+  </section>
+  <section id="sec-03">
+    <h2>03 · 学员端 · 技能预约弹窗（showTrainingBookingPopup）IA 改造</h2>
+    <p><strong>定位路径</strong>：学员端 → 预约训练 → 预约训练弹窗（提交：<code>caa6afc5</code>）<br>
+    <strong>修改文件</strong>：<code>移动端/shared/tdesign-app.js</code>、<code>移动端/shared/tdesign-app.css</code></p>
+    <div class="pair">
+      <div><h3>修改前（IA 72/100）</h3><p>1) 「基本信息」两段 2 列网格各留 1 处单列空洞，2 个只读禁用框占高度；2) 10 处触控区 &lt;44px（输入框 37–39px、训练项目芯片 31px）；3) 同伴学员用虚线大框套居中小按钮；4) 6 个场地卡片外框 + 18 个 outline 小标签共 24 个边框，且标签字号仅 10px（22 处小字）；5) 默认选中「有冲突」的 501 技能室。</p></div>
+      <div><h3>修改后（IA 94/100）</h3><p>1) 申请人与学员身份收为顶部一行摘要条，日期/电话/开始/结束组成紧凑 2×2 网格（零空洞）；2) 输入框与训练项目芯片全部提至 ≥44px 触控（小触控 10→0）；3) 同伴学员改为无框列表行 + 44px 按钮；4) 场地改为分组列表行（左侧 3px 蓝条选中态），可训项目改纯文本副行（24 边框与 22 处 10px 小字归零）；5) 打开时自动避开冲突房间选中首个空闲房间，可滚高度 1072→893px。字段、文案、PC 基线能力零丢失。</p></div>
+    </div>
+    <div class="pair">
+      <div><strong>改前 · 顶部（空洞网格+31px芯片+虚线大框）</strong><img src="2026-12-08-对比截图/技能预约-修改前-顶部.png" alt="技能预约 改前 顶部"></div>
+      <div><strong>改后 · 顶部（身份摘要条+2×2网格+44px芯片）</strong><img src="2026-12-08-对比截图/技能预约-修改后-顶部.png" alt="技能预约 改后 顶部"></div>
+    </div>
+    <div class="pair">
+      <div><strong>改前 · 底部（24个边框+10px小字+冲突房间选中）</strong><img src="2026-12-08-对比截图/技能预约-修改前-底部.png" alt="技能预约 改前 底部"></div>
+      <div><strong>改后 · 底部（无框列表行+自动选中空闲502）</strong><img src="2026-12-08-对比截图/技能预约-修改后-底部.png" alt="技能预约 改后 底部"></div>
+    </div>
+  </section>
+  <section id="sec-04">
+    <h2>04 · 科室端 · 导师分配弹窗（deptAdvisorAssignPopup）IA 改造</h2>
+    <p><strong>定位路径</strong>：科室管理端 → 轮转/导师管理 → 分配指导医师（提交：<code>7b327c6b</code>）<br>
+    <strong>修改文件</strong>：<code>移动端/shared/tdesign-app.js</code>、<code>移动端/shared/tdesign-app.css</code></p>
+    <div class="pair">
+      <div><h3>修改前（IA 71/100）</h3><p>1) 外卡套内卡（外层 <code>.card</code> 套 7 个带框学员卡 + 指导医师卡）；2) 指导医师池被挤在首屏最底端，必须下滑才可见；3) 7 处原生 13px 复选框触控过小；4) 7 档字号混用（含 10/13.5/15.5px），选中态硬编码禁用蓝 <code>#0052d9</code>；5) 「急诊科」未映射至 <code>rotations.js</code> 的「门急诊」，导致导师池为空。</p></div>
+      <div><h3>修改后（IA 96/100）</h3><p>1) 改造成两步分段切换（<code>1. 选学员</code> / <code>2. 选指导医师</code>），每步聚焦单屏操作；2) 消除全部外卡套内卡，改无边框列表行（左侧 3px <code>#175898</code> 蓝条选中态 + 20×20 自定义复选框）；3) 全部触控区 ≥44px（小触控 7→0），消除 10px 小字；4) 修复 <code>急诊科→门急诊</code> 映射，4 位指导医师正常显示。</p></div>
+    </div>
+    <div class="pair">
+      <div><strong>改前（外卡套内卡+指导医师池被挤出首屏）</strong><img src="2026-12-08-对比截图/导师分配-修改前.png" alt="导师分配 改前"></div>
+      <div><strong>改后 · 第 1 步选学员（去框列表+44px触控）</strong><img src="2026-12-08-对比截图/导师分配-修改后-选学员.png" alt="导师分配 改后 选学员"></div>
+    </div>
+    <div class="pair">
+      <div><strong>改后 · 第 2 步选指导医师（修复急诊科映射，4位导师正常展示）</strong><img src="2026-12-08-对比截图/导师分配-修改后-选导师.png" alt="导师分配 改后 选导师"></div>
+      <div></div>
+    </div>
+  </section>
+  <section id="sec-05">
+    <h2>05 · 教师端 · 教室预约弹窗（showRoomBookingPopup）IA 改造</h2>
+    <p><strong>定位路径</strong>：教师端 → 预约 → 空间与物资配套预约（提交：<code>777a53c1</code>）<br>
+    <strong>修改文件</strong>：<code>移动端/shared/tdesign-app.js</code>、<code>移动端/shared/tdesign-app.css</code></p>
+    <div class="pair">
+      <div><h3>修改前（IA 71/100）</h3><p>1) 申请人/所属科室只读禁用框 + 联系电话单列留空洞；2) 楼层筛选胶囊 30px、多媒体芯片 31px、原生 checkbox 16px，触控不达标；3) 场地卡片 1.5px 外框 + 若干 10px outline 设备胶囊（13 处小字 + 密集边框）；4) 弹层可滚 1407px。</p></div>
+      <div><h3>修改后（IA 93/100）</h3><p>1) 申请人与所属科室收为顶部一行摘要条，联系电话全宽对齐；2) 楼层/物资筛选胶囊与多媒体芯片全部提至 ≥44px 触控，checkbox 提至 20×20；3) 场地改无边框分组列表行（左侧 3px 蓝条选中态），设备改纯文本副行（10px 小字与嵌套边框归零）；4) 可滚高度降至 1333px。字段、文案与配套物资借用逻辑零改动。</p></div>
+    </div>
+    <div class="pair">
+      <div><strong>改前 · 顶部（禁用框+单列空洞）</strong><img src="2026-12-08-对比截图/教室预约-修改前-顶部.png" alt="教室预约 改前 顶部"></div>
+      <div><strong>改后 · 顶部（身份摘要条+全宽输入+44px芯片）</strong><img src="2026-12-08-对比截图/教室预约-修改后-顶部.png" alt="教室预约 改后 顶部"></div>
+    </div>
+    <div class="pair">
+      <div><strong>改前 · 中部（30px楼层胶囊+嵌套边框+10px标签）</strong><img src="2026-12-08-对比截图/教室预约-修改前-中部.png" alt="教室预约 改前 中部"></div>
+      <div><strong>改后 · 中部（44px楼层胶囊+无框场地列表行）</strong><img src="2026-12-08-对比截图/教室预约-修改后-中部.png" alt="教室预约 改后 中部"></div>
     </div>
   </section>
 </main>

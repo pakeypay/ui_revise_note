@@ -288,7 +288,7 @@
       <a href="2026-12-06-移动端UI走查/index.html" target="_blank">🔍 12-06 移动端 UI 走查全量报告 ↗</a>
     </div>
     <h1>移动端 IA 与视觉改造进展总表（按角色 · 功能 Tab · 功能模块）</h1>
-    <div class="sub">统计基线：2026-12-09 · 覆盖学员端 / 教师端 / 管理端及跨角色共用模块；状态区分「已完成」「基础归一化覆盖/待专项核验」「待改造（12-06 重点队列）」</div>
+    <div class="sub">统计基线：2026-12-12 · 覆盖学员端 / 教师端 / 管理端及跨角色共用模块；状态区分「已完成」「基础归一化覆盖/待专项核验」「待改造（12-06 重点队列）」</div>
   </div>
 </header>
 
@@ -337,7 +337,7 @@
     <strong>状态口径说明：</strong><br>
     • <strong>✅ 已完成</strong>：以 PC 端为基线实现功能、数据、文案一致，并已完成移动端 IA 结构与视觉规范（4 档字号 / 44px 触控 / 去卡片囚笼 / 无横向溢出）重构与实测验收。<br>
     • <strong>🟡 待专项核验</strong>：已与 PC 端保持数据/功能一致并被全局归一化样式（<code>mobile-ui-normalize.css</code>）覆盖，当前无严重阻断，但尚未逐屏做专项 IA 打分与改前后留痕。<br>
-    • <strong>⬜ 待改造（重点队列）</strong>：列入 12-06 量化走查 Top-12 优先队列（目前已完成 #1、#2，剩余 #3–#12 共 10 项；全站弹层总池 101 个）。
+    • <strong>⬜ 待改造（重点队列）</strong>：12-06 量化走查 Top-12 已 12/12 全部清零；全站弹层总池 101 个，剩余 83 个待改造。
   </section>
 </main>
 
@@ -463,6 +463,17 @@ const ROWS = [
     detail: "已完成 IA 和视觉重构（评分 4/10 → 8.5/10）；改为 5 段式卡片表单 + 活动池选择层，并接入临床教学活动场次与考勤 SSOT 新域。",
     ref: "df668846 / 752e043b",
     links: [{ label: "打开教师端(王老师)", href: "../../移动端/teacher-tdesign.html?role=teacher" }]
+  },
+  {
+    role: "teacher", roleLabel: "教师端", tab: "我的授课 Tab",
+    module: "发放课程证书弹层", code: "mCertPopup",
+    status: "done", statusText: "已完成(5步法 · 96分)",
+    detail: "已严格按 5 步法重做 IA（77→96 分，390/1200 双视口通过）：3 张无编号卡重组为 01 证书设置 / 02 发放规则 / 03 发放对象编号卡；名单去掉每人下方一排 10.5px 达标小标签，改为主行达标胶囊 + 44px 箭头按钮点按展开 12px 明细（信息零丢失）；名单按「未全部达标 / 已达标」分组且未达标置顶；t-switch / 复选框 / 数字框 / 搜索框全部补齐 44px 触控；字号收敛为 12/14/16 三档。",
+    ref: "189d95c4 · 5步法完成",
+    links: [
+      { label: "查看前后对比", href: "2026-12-12-修改前后对比.html#sec-01" },
+      { label: "打开教师端(王老师)", href: "../../移动端/teacher-tdesign.html?role=teacher" }
+    ]
   },
   {
     role: "teacher", roleLabel: "教师端", tab: "我的授课 Tab",
@@ -704,7 +715,7 @@ function renderMetrics() {
     <div class="metric-card">
       <div class="metric-label">⬜ 待改造（重点队列剩余）</div>
       <div class="metric-val todo">${todo}</div>
-      <div class="metric-note">12-06 量化 Top-12 剩余 #3–#12 共 10 项</div>
+      <div class="metric-note">12-06 量化 Top-12 已 12/12 清零 · 剩余 83 弹层待改造</div>
     </div>
   `;
 }
