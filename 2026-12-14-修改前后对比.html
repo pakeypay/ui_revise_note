@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-12-14 · 修改前后对比</title>
+<style>
+  body{margin:0;background:#f5f6f8;color:#1d2129;font:14px/1.7 -apple-system,'PingFang SC',sans-serif}
+  header{background:#175898;color:#fff;padding:24px 36px}
+  header h1{font-size:22px;margin:0}
+  header .sub{margin-top:4px;opacity:.9;font-size:13px}
+  main{max-width:1400px;margin:24px auto 64px;padding:0 24px}
+  section{background:#fff;border:1px solid #e5e9f0;border-radius:12px;padding:24px;margin-top:24px}
+  h2{font-size:18px;margin-top:0}
+  img{width:100%;max-width:620px;border:1px solid #e5e9f0;border-radius:8px;display:block;margin-top:10px}
+  a{color:#175898;text-decoration:none}
+  .pair{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;margin-top:16px;align-items:start}
+  .audit-table{width:100%;border-collapse:collapse;font-size:13px}
+  .audit-table th,.audit-table td{border:1px solid #e5e9f0;padding:9px 12px;text-align:left;vertical-align:top}
+  .audit-table th{background:#f7f8fa;font-weight:600}
+  .scope-tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;background:#eef4fb;color:#175898;white-space:nowrap}
+  .before-box{background:#fff7f5;border:1px solid #ffd6cc;border-left:4px solid #cf1322;border-radius:8px;padding:16px 18px;font-size:13.5px;color:#2c2f36}
+  .before-box .tag-b{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600;background:#fff2f0;color:#cf1322;border:1px solid #ffa39e;margin-bottom:10px}
+  .before-box ul{margin:8px 0 0 18px;padding:0}
+  .before-box li{margin-bottom:6px;line-height:1.6}
+  .after-box{background:#f9fcff;border:1px solid #dce8f5;border-left:4px solid #175898;border-radius:8px;padding:16px 18px;font-size:13.5px;color:#2c2f36}
+  .after-box .tag-a{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600;background:#f6ffed;color:#389e0d;border:1px solid #b7eb8f;margin-bottom:10px}
+  .after-box ul{margin:8px 0 12px 18px;padding:0}
+  .after-box li{margin-bottom:5px;line-height:1.6}
+  .note{background:#f7f8fa;border-left:3px solid #175898;padding:12px 16px;border-radius:0 8px 8px 0;font-size:13px;color:#4e5969;margin-bottom:16px}
+  @media(max-width:980px){.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div style="margin-bottom:8px">
+    <a href="index.html" style="color:#fff;opacity:.9">← 返回留痕总览</a>
+  </div>
+  <h1>2026-12-14 · 修改前后对比</h1>
+  <div class="sub">共 7 项日常改造记录（7 张修改后实测截图）· 少宁待办批次回顾：轮转工作台配置收口与可编辑数据导出、柴老师工作台、教学活动详情视频/资源库、资源库上传入口、排课可授课时间点选及刻度对齐、自定义筛选（注：未回溯截取改前旧图，改前问题以结构化文字详述）</div>
+</header>
+<main>
+  <div class="note">
+    <strong>本批待办全貌（共 14 项）</strong>：已完成并留痕 <strong>7 项</strong>（#1、#2、#3、#5、#6、#10、#13）；#12（学员画像改造）已在独立留痕页（<code>portrait-at*</code>）完成；#4（教学活动补签改签到）已明确不做；#14（教案生成）尚在完善中未纳入本批；剩余 4 项（#7、#8、#9、#11）待后续开启。
+  </div>
+
+  <section id="change-index">
+    <h2>修改记录总清单（索引）</h2>
+    <table class="audit-table">
+      <thead><tr><th style="width:56px">序号</th><th style="width:32%">模块与改动主题（对应待办号）</th><th style="width:88px">端别</th><th style="width:24%">定位路径</th><th>核心改动与涉及文件</th></tr></thead>
+      <tbody>
+        <tr><td>01</td><td><a href="#sec-01"><strong>轮转工作台 · 配置入口收口（#1）</strong></a></td><td><span class="scope-tag">PC端</span></td><td>住培管理员 → 轮转管理 → 轮转工作台</td><td>右上角与折叠基础配置区新增「轮转配置」直达入口，收口轮转任务与考核配置（<code>pages/轮转工作台/page.js</code>）</td></tr>
+        <tr><td>02</td><td><a href="#sec-02"><strong>轮转管理 · 可编辑数据导出（#2）</strong></a></td><td><span class="scope-tag">PC端</span></td><td>住培管理员 → 轮转管理 → 轮转工作台 → 数据导出</td><td>新增「数据导出」独立页签与 A–E 五包筛选列配置框架，支持可编辑表格导出（<code>pages/轮转工作台/export-tab.js</code>）</td></tr>
+        <tr><td>03</td><td><a href="#sec-03"><strong>柴老师工作台优化（#3）</strong></a></td><td><span class="scope-tag">PC端</span></td><td>住培管理员 → 柴老师工作台</td><td>恢复干净白底外层容器，常用功能卡片按所属业务模块统一着色，与全部功能抽屉 1:1 对齐（<code>pages/柴老师工作台/page.js/.css</code>）</td></tr>
+        <tr><td>04</td><td><a href="#sec-04"><strong>教学活动详情 · 视频资料与资源库（#5）</strong></a></td><td><span class="scope-tag">双端协同</span></td><td>轮转管理 → 教学活动 → 活动详情</td><td>详情页单独展示「教学资料与视频资料」区，支持引用资源库批量挂载与页内视频播放（<code>pages/教学活动实施/page.js</code>）</td></tr>
+        <tr><td>05</td><td><a href="#sec-05"><strong>教学资源库 · 新增上传按钮（#6）</strong></a></td><td><span class="scope-tag">PC端</span></td><td>住培管理员 / 教师 → 教学资源库</td><td>右上角主工具栏在全部有权目录（含「最近访问」）稳定显示「上传文件」主按钮（<code>shared/js/cloud-renderer.js</code>）</td></tr>
+        <tr><td>06</td><td><a href="#sec-06"><strong>可视化排课 · 教师可授课时间点选与刻度对齐（#10）</strong></a></td><td><span class="scope-tag">PC端</span></td><td>技能中心管理员 → 排课管理 → 收集全部教师可授课时间</td><td>取消文本手写，改为左键点星期 + 28 格 30 分钟拖选并自动汇总；刻度改为 08–22 整点等距定位，精确对齐竖线（<code>shared/js/prefill-teacher-time.js</code>）</td></tr>
+        <tr><td>07</td><td><a href="#sec-07"><strong>自定义筛选组件统一接入（#13）</strong></a></td><td><span class="scope-tag">双端协同</span></td><td>教学活动 / 资产与物资管理等筛选区</td><td>抽离统一 <code>&lt;app-period-filter /&gt;</code>（年/月下拉 + 自定义日期范围），各端筛选行为一致（<code>shared/js/global-components.js</code>）</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="sec-01">
+    <h2>01 · 轮转工作台 · 配置入口收口（待办 #1）</h2>
+    <p><strong>定位路径</strong>：住培管理员（柴毅明） → 轮转管理 → 轮转工作台<br>
+    <strong>修改文件</strong>：<code>pages/轮转工作台/page.js</code>、<code>pages/轮转工作台/page.css</code>、<code>shared/js/nav-data.js</code></p>
+    <div class="pair">
+      <div class="before-box">
+        <span class="tag-b">修改前（问题与原状说明）</span>
+        <ul>
+          <li>「轮转任务与考核」与轮转配置入口分散在侧栏二级菜单或深层页签中，工作台内部缺少直达配置的触发按钮。</li>
+          <li>管理员在轮转工作台查看概览、发现配置问题时，需要退出当前页面再从左侧菜单重新寻找「轮转配置」。</li>
+        </ul>
+      </div>
+      <div class="after-box">
+        <span class="tag-a">修改后（改造要点与实测截图）</span>
+        <ul>
+          <li>在轮转工作台顶部工具栏右上角新增「轮转配置」快捷按钮（<code>.rw-config-trigger</code>），并在「基础配置」折叠区内置「前往轮转配置 →」链接。</li>
+          <li>将原「轮转任务与考核」相关配置收口至「轮转配置」入口，科室教秘端按角色权限自动隐藏该配置按钮。</li>
+        </ul>
+        <img src="2026-12-14-对比截图/01-轮转工作台-配置入口-修改后.png" alt="轮转工作台配置入口 修改后">
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-02">
+    <h2>02 · 轮转管理 · 可编辑数据导出（待办 #2）</h2>
+    <p><strong>定位路径</strong>：住培管理员 → 轮转管理 → 轮转工作台 → 数据导出<br>
+    <strong>修改文件</strong>：<code>pages/轮转工作台/export-tab.js</code>（新增）、<code>pages/轮转工作台/page.js</code>、<code>pages/轮转工作台/page.css</code></p>
+    <div class="pair">
+      <div class="before-box">
+        <span class="tag-b">修改前（问题与原状说明）</span>
+        <ul>
+          <li>轮转工作台仅有「轮转数据概览」与「出科考核成绩」两个页签，缺少面向方案 10（A–E 五包）的可编辑数据导出入口。</li>
+          <li>管理员需要导出月报、绩效、成绩、导师或过程总览时，无统一筛选范围与列勾选界面。</li>
+        </ul>
+      </div>
+      <div class="after-box">
+        <span class="tag-a">修改后（改造要点与实测截图）</span>
+        <ul>
+          <li>新增顶部第三页签「数据导出」及独立组件 <code>rotation-data-export</code>，提供「1. 选择包与导出范围 → 2. 导出数据预览 → 3. 完成导出」三步流程。</li>
+          <li>预置 A–E 五包（Excel / Word / PDF 可编辑通道）、月份/基地/科室/人员筛选及标准上报列勾选，支持周三继续补齐完整口径。</li>
+        </ul>
+        <img src="2026-12-14-对比截图/02-轮转工作台-数据导出-修改后.png" alt="轮转工作台数据导出 修改后">
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-03">
+    <h2>03 · 柴老师工作台优化（待办 #3）</h2>
+    <p><strong>定位路径</strong>：住培管理员（柴毅明） → 柴老师工作台<br>
+    <strong>修改文件</strong>：<code>pages/柴老师工作台/page.js</code>、<code>pages/柴老师工作台/page.css</code></p>
+    <div class="pair">
+      <div class="before-box">
+        <span class="tag-b">修改前（问题与原状说明）</span>
+        <ul>
+          <li>外层功能区容器带有额外底色，卡片视觉层级与「全部功能」抽屉的模块分色不一致。</li>
+          <li>常用功能快捷卡缺少统一的模块色区分，高频待办与审批入口辨识度不足。</li>
+        </ul>
+      </div>
+      <div class="after-box">
+        <span class="tag-a">修改后（改造要点与实测截图）</span>
+        <ul>
+          <li>外层大容器恢复干净白底，改为按所属业务模块给「常用功能」里的每个小卡上底色，与「全部功能」抽屉的模块分色保持 1:1 一致。</li>
+          <li>顶部 4 张关键KPI 卡与右侧「待办与通知」分栏对齐，支持快捷跳转审批与预警处理。</li>
+        </ul>
+        <img src="2026-12-14-对比截图/03-柴老师工作台-修改后.png" alt="柴老师工作台 修改后">
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-04">
+    <h2>04 · 教学活动详情 · 视频资料与资源库（待办 #5）</h2>
+    <p><strong>定位路径</strong>：轮转管理 → 教学活动 → 点击任一活动进入详情<br>
+    <strong>修改文件</strong>：<code>pages/教学活动实施/page.js</code>、<code>pages/教学活动实施/page.css</code>、<code>shared/js/cta-store.js</code></p>
+    <div class="pair">
+      <div class="before-box">
+        <span class="tag-b">修改前（问题与原状说明）</span>
+        <ul>
+          <li>教学活动详情页仅展示基础附件列表，视频资料未与普通文档区隔，也无法直接在页内播放预览。</li>
+          <li>发起/编辑活动时从教学资源库引用资料缺少批量选择与按视频格式过滤能力。</li>
+        </ul>
+      </div>
+      <div class="after-box">
+        <span class="tag-a">修改后（改造要点与实测截图）</span>
+        <ul>
+          <li>详情页新增独立「教学资料与视频资料」卡片，清晰区分视频资料（支持页内直接播放或大屏弹窗）与教学课件。</li>
+          <li>支持从教学资源库批量引用文件并回写至活动资料区，学员端与管理端共享统一状态。</li>
+        </ul>
+        <img src="2026-12-14-对比截图/04-教学活动详情-视频与资源库-修改后.png" alt="教学活动详情视频与资源库 修改后">
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-05">
+    <h2>05 · 教学资源库 · 新增上传按钮（待办 #6）</h2>
+    <p><strong>定位路径</strong>：住培管理员 / 教师 → 教学资源库<br>
+    <strong>修改文件</strong>：<code>shared/js/cloud-renderer.js</code></p>
+    <div class="pair">
+      <div class="before-box">
+        <span class="tag-b">修改前（问题与原状说明）</span>
+        <ul>
+          <li>原判断仅依赖当前视图 <code>canUploadCurrent</code>，在「最近访问」等聚合视图下右上角「上传文件」按钮会被隐藏，用户必须先切换到具体子库才能上传。</li>
+        </ul>
+      </div>
+      <div class="after-box">
+        <span class="tag-a">修改后（改造要点与实测截图）</span>
+        <ul>
+          <li>改为按 <code>canUploadAny</code> 控制右上角「上传文件」主按钮可见性，在「最近访问」等默认入口也可一键触发上传。</li>
+          <li>保留「新建文件夹」等目录级操作权限校验，不越权开放只读库写操作。</li>
+        </ul>
+        <img src="2026-12-14-对比截图/05-教学资源库-上传按钮-修改后.png" alt="教学资源库上传按钮 修改后">
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-06">
+    <h2>06 · 可视化排课 · 教师可授课时间点选与刻度对齐（待办 #10）</h2>
+    <p><strong>定位路径</strong>：技能中心管理员（谭老师） → 课程管理 → 排课与报名 → 收集全部教师可授课时间<br>
+    <strong>修改文件</strong>：<code>shared/js/prefill-teacher-time.js</code>、<code>pages/排课与报名/page.js</code>、<code>pages/排课与报名/page.css</code></p>
+    <div class="pair">
+      <div class="before-box">
+        <span class="tag-b">修改前（问题与原状说明）</span>
+        <ul>
+          <li>原「可授课时间 / 不可授课时间」采用文本框/标签手输，格式容易出错且无法直接对接可视化排课空闲判定。</li>
+          <li>初版时间条顶部采用 <code>flex: space-between</code> 均分 <code>08:00 / 11:00 / 14:00 / 17:00 / 20:00 / 22:00</code> 6 个不等距刻度，导致 <code>16:00-16:30</code> 色块落在 <code>17:00</code> 下方、<code>18:30-19:00</code> 落在 <code>20:00</code> 下方，视觉与格子不对应。</li>
+        </ul>
+      </div>
+      <div class="after-box">
+        <span class="tag-a">修改后（改造要点与实测截图）</span>
+        <ul>
+          <li>替换为「左键点星期（含周日）+ 28 格 30 分钟粒度时间条拖选 + 自动中文摘要」，直接写入结构化 <code>timeSlots</code> 供可视化排课判定。</li>
+          <li>将时间条格子容器改为 28 列等分 CSS Grid，刻度改为与每 2 小时加粗竖线一一对应的 <code>08 / 10 / 12 / 14 / 16 / 18 / 20 / 22</code> 绝对定位，色块起止与刻度线严丝合缝。</li>
+        </ul>
+        <img src="2026-12-14-对比截图/06-可视化排课-可授课时间点选-修改后.png" alt="可视化排课可授课时间点选与刻度对齐 修改后">
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-07">
+    <h2>07 · 自定义筛选组件统一接入（待办 #13）</h2>
+    <p><strong>定位路径</strong>：教学活动实施、资产/物资管理（使用/归还/盘点/维修/物资台账）等统计周期筛选区<br>
+    <strong>修改文件</strong>：<code>shared/js/global-components.js</code>、<code>pages/教学活动实施/page.js</code>、<code>pages/使用管理/page.js</code> 等</p>
+    <div class="pair">
+      <div class="before-box">
+        <span class="tag-b">修改前（问题与原状说明）</span>
+        <ul>
+          <li>各业务页筛选栏各自手写年份/月份下拉与「自定义」日期区间逻辑，样式、交互与默认值不统一，且部分页面缺少自定义范围筛选。</li>
+        </ul>
+      </div>
+      <div class="after-box">
+        <span class="tag-a">修改后（改造要点与实测截图）</span>
+        <ul>
+          <li>抽离通用组件 <code>&lt;app-period-filter /&gt;</code>，统一提供「年份下拉 + 月份下拉（含全年）+ 自定义（展开起止日期选择器）」交互，并保持各模块过滤口径一致。</li>
+          <li>与 <code>origin/main</code> 新增的「基地一键提醒未达标科室」条并存无冲突。</li>
+        </ul>
+        <img src="2026-12-14-对比截图/07-自定义筛选-修改后.png" alt="自定义筛选 修改后">
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
