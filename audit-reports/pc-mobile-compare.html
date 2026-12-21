@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PC端与移动端功能确认清单（客户版）</title>
+  <link rel="stylesheet" href="linear-theme.css">
+</head>
+<body class="page-compare">
+  <header class="linear-topnav">
+    <div class="linear-topnav-inner">
+      <a class="linear-brand" href="index.html">
+        <span class="linear-brand-mark" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M2 8.5L7.5 14L14 7.5L8.5 2L2 8.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5 11.5L11.5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </span>
+        <span>复旦儿科 · 功能确认清单</span>
+      </a>
+      <nav class="linear-nav-links" aria-label="主导航">
+        <a class="linear-nav-link" href="index.html">← 返回组织架构总览</a>
+      </nav>
+      <div class="linear-nav-meta">
+        <span class="env-pill is-client">客户版</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="linear-shell">
+    <div class="page-header">
+      <div class="page-eyebrow"><span class="page-eyebrow-dot"></span><span>交付物 ② · 双端功能范围确认</span></div>
+      <h1 id="pageTitle">PC端与移动端功能确认清单（客户版）</h1>
+      <p id="summaryText">加载中...</p>
+    </div>
+
+    <!-- 只要用户修改过 Checkbox 且未导出，持续显示提醒 -->
+    <div id="dirtyBanner" class="dirty-banner" role="alert">
+      <strong id="dirtyMsg">您已修改移动端功能保留状态，请及时导出清单发给设计师进行调整！</strong>
+      <span class="dirty-banner-actions">
+        <button type="button" id="btnBannerExportCsv" class="btn-primary">立即导出 CSV（发给设计师）</button>
+        <button type="button" id="btnBannerExportJson">立即导出 JSON</button>
+      </span>
+    </div>
+
+    <!-- 全部角色总表模式下显示单图组织架构；进入单角色 ?role=xxx 二级页时自动隐藏 -->
+    <div id="orgSelector"></div>
+
+    <div class="toolbar-panel">
+      <div class="filter-bar">
+        <label id="wrapGroupFilter">对比分组
+          <select id="fGroup">
+            <option value="">全部</option>
+            <option value="full">第一部分：完全功能角色（学员/教师）</option>
+            <option value="partial">第二部分：不完全功能角色（管理端）</option>
+          </select>
+        </label>
+        <label id="wrapRoleFilter">角色
+          <select id="fRole"><option value="">全部角色</option></select>
+        </label>
+        <label>模块类型
+          <select id="fType"><option value="">全部类型</option></select>
+        </label>
+        <label>双端对齐状态
+          <select id="fAlign">
+            <option value="">全部状态</option>
+            <option value="双端都有">双端都有</option>
+            <option value="仅PC有">仅PC有</option>
+            <option value="仅移动端有">仅移动端有</option>
+          </select>
+        </label>
+        <label>双端建议
+          <select id="fRec">
+            <option value="">全部</option>
+            <option value="建议双端">建议双端</option>
+            <option value="仅PC即可">仅PC即可</option>
+            <option value="PC全量+移动端轻量">PC全量+移动端轻量</option>
+            <option value="移动端专属">移动端专属</option>
+            <option value="不建议">不建议</option>
+          </select>
+        </label>
+        <label>移动端保留勾选
+          <select id="fKeep">
+            <option value="">全部</option>
+            <option value="keep">已勾选保留</option>
+            <option value="drop">未勾选（不保留）</option>
+            <option value="modified">仅看我修改过的项</option>
+          </select>
+        </label>
+        <label>关键词
+          <input id="fKeyword" type="search" placeholder="搜索模块、子页、弹窗、字段...">
+        </label>
+        <label>截图来源
+          <select id="fImgSource">
+            <option value="local">本地留痕仓库 (../../留痕仓库/audit-screenshots/)</option>
+            <option value="remote">线上 GitHub Pages (ui_revise_note)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="filter-bar">
+        <button type="button" id="btnExportCsv" class="btn-primary">导出保留决策清单 (CSV / Excel)</button>
+        <button type="button" id="btnExportJson">导出决策备份 (JSON)</button>
+        <button type="button" id="btnImportJson">导入决策 (JSON)</button>
+        <input type="file" id="fileImportJson" accept=".json" style="display:none">
+        <button type="button" id="btnReset" class="btn-subtle">恢复默认勾选</button>
+      </div>
+
+      <div id="treeControls" class="filter-bar"></div>
+    </div>
+
+    <div class="list-frame">
+      <div class="list-group-head">
+        <div class="list-group-head-left">
+          <span>功能对比清单</span>
+          <span class="child-count-tag" id="listCountBadge">0 行</span>
+          <span style="font-size:11.5px;color:var(--ink-tertiary);">点击任意行在右侧抽屉查看完整字段、子页面与双端多图对比</span>
+        </div>
+        <div class="list-group-head-right">
+          <span style="width:102px;">PC / H5</span>
+          <span style="width:118px;">对齐状态</span>
+          <span style="width:108px;">双端建议</span>
+          <span style="width:86px;">移动端保留</span>
+          <span style="width:24px;"></span>
+        </div>
+      </div>
+      <table class="issue-table">
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <div id="drawerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h2 id="drawerTitle">对齐详情</h2>
+        <button type="button" id="drawerClose" class="btn-sm">关闭 (ESC)</button>
+      </div>
+      <div id="drawerBody"></div>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-bar">
+      <span id="lightboxCaption"></span>
+      <button type="button" id="lightboxClose">关闭 (ESC)</button>
+    </div>
+    <img id="lightboxImg" src="" alt="放大截图">
+  </div>
+
+  <script>window.COMPARE_MODE = 'client';</script>
+  <script src="org-selector.js"></script>
+  <script src="data/manifest.js"></script>
+  <script src="data/zhangmingxuan.js"></script>
+  <script src="data/admin-chaiyiming.js"></script>
+  <script src="data/wangtongxue.js"></script>
+  <script src="data/wanglaoshi-teacher.js"></script>
+  <script src="data/skill-mgr-tan.js"></script>
+  <script src="data/dept-mgr-xue.js"></script>
+  <script src="data/base-mgr-ped.js"></script>
+  <script src="data/dept-leader-lu.js"></script>
+  <script src="data/base-td-surg.js"></script>
+  <script src="data/base-td-ped.js"></script>
+  <script src="data/base-leader-ped.js"></script>
+  <script src="data/base-leader-surg.js"></script>
+  <script src="data/base-mgr-surg.js"></script>
+  <script src="data/wanglaoshi-supervisor.js"></script>
+  <script src="data/liyisheng.js"></script>
+  <script src="data/training-mgr-wang.js"></script>
+  <script src="data/tr-mgr.js"></script>
+  <script src="data/skill-mgr-shen.js"></script>
+  <script src="data/backend-zhao.js"></script>
+  <script src="compare-app.js"></script>
+</body>
+</html>

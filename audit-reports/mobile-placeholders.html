@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>交付物①：PC端 &amp; 移动端非真实功能 / 占位页面清单</title>
+  <link rel="stylesheet" href="linear-theme.css">
+</head>
+<body class="page-placeholders">
+  <header class="linear-topnav">
+    <div class="linear-topnav-inner">
+      <a class="linear-brand" href="index.html">
+        <span class="linear-brand-mark" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M2 8.5L7.5 14L14 7.5L8.5 2L2 8.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5 11.5L11.5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </span>
+        <span>复旦儿科 · 双端走查审计</span>
+      </a>
+      <nav class="linear-nav-links" aria-label="主导航">
+        <a class="linear-nav-link" href="index.html">组织架构总览</a>
+        <a class="linear-nav-link is-active" href="mobile-placeholders.html">占位/问题清单</a>
+        <a class="linear-nav-link" href="pc-mobile-compare.html">功能确认清单（客户版）</a>
+        <a class="linear-nav-link" href="pc-mobile-compare-internal.html">竞品研判（内部版）</a>
+        <a class="linear-nav-link" href="../nav.html">原型导航 ↗</a>
+      </nav>
+      <div class="linear-nav-meta">
+        <span class="env-pill">交付物 ①</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="linear-shell">
+    <div class="page-header">
+      <div class="page-eyebrow"><span class="page-eyebrow-dot"></span><span>PC 端 &amp; 移动端质量盘点</span></div>
+      <h1 id="pageTitle">PC 端 &amp; 移动端非真实功能 / 占位页面详细清单</h1>
+      <p id="summaryText">加载中...</p>
+    </div>
+
+    <!-- 落地页：全部 + 单张精简组织架构角色切换 -->
+    <div id="orgSelector"></div>
+
+    <div class="toolbar-panel">
+      <div class="filter-bar">
+        <label>端别
+          <select id="fPlatform">
+            <option value="">全部端别</option>
+            <option value="移动端">移动端</option>
+            <option value="PC端">PC端</option>
+          </select>
+        </label>
+        <label>角色
+          <select id="fRole"><option value="">全部角色</option></select>
+        </label>
+        <label>入口 / Tab
+          <select id="fTab"><option value="">全部入口</option></select>
+        </label>
+        <label>层级类型
+          <select id="fLevel"><option value="">全部类型</option></select>
+        </label>
+        <label>状态
+          <select id="fStatus"><option value="">全部状态</option></select>
+        </label>
+        <label>人工验收
+          <select id="fManual">
+            <option value="">全部验收状态</option>
+            <option value="unchecked">待我验收</option>
+            <option value="checked">我已验收</option>
+          </select>
+        </label>
+        <label>关键词
+          <input id="fKeyword" type="search" placeholder="搜索功能、说明、代码定位...">
+        </label>
+        <label>截图来源
+          <select id="fImgSource">
+            <option value="local">本地留痕仓库 (../../留痕仓库/audit-screenshots/)</option>
+            <option value="remote">线上 GitHub Pages (ui_revise_note)</option>
+          </select>
+        </label>
+        <button type="button" id="btnExportCsv" class="btn-primary">导出清单 (CSV)</button>
+      </div>
+    </div>
+
+    <div class="list-frame">
+      <div class="list-group-head">
+        <div class="list-group-head-left">
+          <span>问题清单</span>
+          <span class="child-count-tag" id="listCountBadge">0 条</span>
+        </div>
+        <div class="list-group-head-right">
+          <span style="width:74px;text-align:center;">人工验收</span>
+          <span style="width:118px;">状态</span>
+          <span style="width:52px;text-align:center;">截图</span>
+          <span style="width:94px;">操作</span>
+        </div>
+      </div>
+      <table class="issue-table">
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <div id="drawerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h2 id="drawerTitle">问题详情</h2>
+        <button type="button" id="drawerClose" class="btn-sm">关闭 (ESC)</button>
+      </div>
+      <div id="drawerBody"></div>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-bar">
+      <span id="lightboxCaption"></span>
+      <button type="button" id="lightboxClose">关闭 (ESC)</button>
+    </div>
+    <img id="lightboxImg" src="" alt="放大截图">
+  </div>
+
+  <!-- 数据源与单图组织架构选择器 -->
+  <script src="org-selector.js"></script>
+  <script src="data/manifest.js"></script>
+  <script src="data/zhangmingxuan.js"></script>
+  <script src="data/admin-chaiyiming.js"></script>
+  <script src="data/wangtongxue.js"></script>
+  <script src="data/wanglaoshi-teacher.js"></script>
+  <script src="data/skill-mgr-tan.js"></script>
+  <script src="data/dept-mgr-xue.js"></script>
+  <script src="data/base-mgr-ped.js"></script>
+  <script src="data/dept-leader-lu.js"></script>
+  <script src="data/base-td-surg.js"></script>
+  <script src="data/base-td-ped.js"></script>
+  <script src="data/base-leader-ped.js"></script>
+  <script src="data/base-leader-surg.js"></script>
+  <script src="data/base-mgr-surg.js"></script>
+  <script src="data/wanglaoshi-supervisor.js"></script>
+  <script src="data/liyisheng.js"></script>
+  <script src="data/training-mgr-wang.js"></script>
+  <script src="data/tr-mgr.js"></script>
+  <script src="data/skill-mgr-shen.js"></script>
+  <script src="data/backend-zhao.js"></script>
+
+  <script>
+    (function () {
+      let urlRoleKey = '';
+      try { urlRoleKey = (new URLSearchParams(window.location.search).get('role') || '').trim(); } catch (e) {}
+
+      const manifest = window.AUDIT_MANIFEST || { roles: [] };
+      const store = window.AUDIT_ROLE_DATA || {};
+      const lockedRoleData = urlRoleKey && store[urlRoleKey] ? store[urlRoleKey] : null;
+      const IS_SINGLE_ROLE = !!lockedRoleData;
+      const targetRoleKeys = IS_SINGLE_ROLE ? [urlRoleKey] : (manifest.roles || []);
+
+      if (IS_SINGLE_ROLE) {
+        const t = `【${lockedRoleData.roleName}】PC 端 & 移动端非真实功能 / 占位清单`;
+        document.title = t;
+        const h1 = document.getElementById('pageTitle');
+        if (h1) h1.textContent = t;
+        const orgWrap = document.getElementById('orgSelector');
+        if (orgWrap) orgWrap.style.display = 'none';
+      }
+
+      const allRows = [];
+      targetRoleKeys.forEach((rk) => {
+        const rd = store[rk];
+        if (!rd || !Array.isArray(rd.placeholders)) return;
+        rd.placeholders.forEach((item) => {
+          allRows.push(Object.assign({
+            roleKey: rk,
+            roleName: rd.roleName,
+            platform: item.platform || '移动端'
+          }, item));
+        });
+      });
+
+      const elPlatform = document.getElementById('fPlatform');
+      const elRole = document.getElementById('fRole');
+      const elTab = document.getElementById('fTab');
+      const elLevel = document.getElementById('fLevel');
+      const elStatus = document.getElementById('fStatus');
+      const elKw = document.getElementById('fKeyword');
+      const elImgSource = document.getElementById('fImgSource');
+      const tbody = document.getElementById('tbody');
+      const summaryText = document.getElementById('summaryText');
+
+      function fillSelect(sel, values) {
+        Array.from(new Set(values.filter(Boolean))).forEach((v) => {
+          const opt = document.createElement('option');
+          opt.value = v;
+          opt.textContent = v;
+          sel.appendChild(opt);
+        });
+      }
+      fillSelect(elRole, allRows.map((r) => r.role));
+      fillSelect(elTab, allRows.map((r) => r.tab));
+      fillSelect(elLevel, allRows.map((r) => r.level));
+      fillSelect(elStatus, allRows.map((r) => r.status));
+      if (elImgSource && location.protocol === 'https:') elImgSource.value = 'remote';
+
+      function imgUrl(rel) {
+        if (!rel) return '';
+        if (/^https?:\/\//.test(rel)) return rel;
+        const base = elImgSource.value === 'remote'
+          ? (manifest.defaultRemoteScreenshotBase || '')
+          : (manifest.defaultLocalScreenshotBase || '../../留痕仓库/audit-screenshots/');
+        return base + rel;
+      }
+
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function getFiltered() {
+        const platform = elPlatform.value;
+        const role = elRole.value;
+        const tab = elTab.value;
+        const level = elLevel.value;
+        const status = elStatus.value;
+        const kw = (elKw.value || '').trim().toLowerCase();
+        return allRows.filter((r) => {
+          if (platform && r.platform !== platform) return false;
+          if (role && r.role !== role) return false;
+          if (tab && r.tab !== tab) return false;
+          if (level && r.level !== level) return false;
+          if (status && r.status !== status) return false;
+          if (kw) {
+            const hay = [r.platform, r.role, r.tab, r.level, r.feature, r.detail, r.status, r.codeRef].join(' ').toLowerCase();
+            if (!hay.includes(kw)) return false;
+          }
+          return true;
+        });
+      }
+
+      const MANUAL_STORE_KEY = 'fdek_placeholder_manual_verify_v1';
+      function loadManualChecks() {
+        try { return JSON.parse(localStorage.getItem(MANUAL_STORE_KEY) || '{}') || {}; } catch (_) { return {}; }
+      }
+      function saveManualChecks(map) {
+        try { localStorage.setItem(MANUAL_STORE_KEY, JSON.stringify(map)); } catch (_) {}
+      }
+      const manualChecks = loadManualChecks();
+      const elManual = document.getElementById('fManual');
+      if (elManual) elManual.addEventListener('change', () => render());
+
+      function render() {
+        if (window.renderOrgSelector) {
+          window.renderOrgSelector(document.getElementById('orgSelector'), {
+            rows: allRows,
+            activeRole: elRole.value,
+            onSelect: (roleName) => {
+              elRole.value = roleName;
+              render();
+            }
+          });
+        }
+        const rows = getFiltered().filter((r) => {
+          const mv = elManual ? elManual.value : '';
+          const ck = Boolean(manualChecks[r.id]);
+          if (mv === 'checked') return ck;
+          if (mv === 'unchecked') return !ck;
+          return true;
+        });
+        const pcCount = allRows.filter((r) => r.platform === 'PC端').length;
+        const mCount = allRows.filter((r) => r.platform === '移动端').length;
+        const verifiedCount = allRows.filter((r) => Boolean(manualChecks[r.id])).length;
+        summaryText.textContent = `已加载 ${(manifest.roles || []).length} 个角色，共 ${allRows.length} 条非真实功能/占位记录（PC端 ${pcCount} 条 / 移动端 ${mCount} 条）；已人工验收 ${verifiedCount}/${allRows.length} 条；当前筛选显示 ${rows.length} 条。`;
+        const badge = document.getElementById('listCountBadge');
+        if (badge) badge.textContent = `${rows.length} 条`;
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td class="empty-cell">无匹配记录，请尝试调整筛选条件</td></tr>';
+          return;
+        }
+        function statusPillClass(s) {
+          const t = String(s || '');
+          if (/已修复/.test(t)) return 'pill pill-ok';
+          if (/缺失|占位页面|未生效/.test(t)) return 'pill pill-danger';
+          if (/Toast|引导|冲突|遗留|未收敛/.test(t)) return 'pill pill-warn';
+          return 'pill pill-info';
+        }
+        tbody.innerHTML = rows.map((r, idx) => {
+          const src = imgUrl(r.screenshot);
+          const imgHtml = src
+            ? `<img class="mini-thumb" src="${esc(src)}" alt="${esc(r.feature)}" data-caption="[${esc(r.platform)}] ${esc(r.role)} · ${esc(r.tab)} · ${esc(r.feature)}">`
+            : '<div class="mini-thumb-empty">无图</div>';
+          const jumpHtml = r.jumpUrl
+            ? `<a href="${esc(r.jumpUrl)}" target="_blank" rel="noopener"><button type="button" class="btn-sm">跳转 ↗</button></a>`
+            : '';
+          const platCls = r.platform === 'PC端' ? 'pill pill-info' : 'pill';
+          const origIdx = allRows.indexOf(r);
+          return `<tr data-idx="${origIdx}">
+            <td>
+              <div class="issue-row">
+                <div class="issue-main">
+                  <div class="issue-platform-slot"><span class="${platCls}">${esc(r.platform)}</span></div>
+                  <div class="issue-content">
+                    <div class="issue-title-line">
+                      <span class="cell-code">#${String(idx + 1).padStart(2, '0')}</span>
+                      <span class="issue-title" title="${esc(r.feature)}">${esc(r.feature)}</span>
+                      <span class="issue-type-tag">${esc(r.level)}</span>
+                    </div>
+                    <div class="issue-subline">
+                      <span class="issue-sub-role">${esc(r.role)}</span>
+                      <span class="issue-sub-sep">·</span>
+                      <span>${esc(r.tab)}</span>
+                      ${r.detail ? `<span class="issue-sub-sep">·</span><span class="issue-sub-desc" title="${esc(r.detail)}">${esc(r.detail)}</span>` : ''}
+                    </div>
+                  </div>
+                </div>
+                <div class="issue-meta">
+                  <div style="width:74px;display:flex;justify-content:center;align-items:center;" title="勾选标记我已人工验收">
+                    <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-size:12px;">
+                      <input type="checkbox" class="manual-verify-cb" data-id="${esc(r.id)}" ${manualChecks[r.id] ? 'checked' : ''} style="width:15px;height:15px;cursor:pointer;">
+                    </label>
+                  </div>
+                  <div class="issue-status-slot"><span class="${statusPillClass(r.status)}" title="${esc(r.status)}">${esc(r.status)}</span></div>
+                  <div style="width:52px;display:flex;justify-content:center;">${imgHtml}</div>
+                  <div class="issue-actions-slot">
+                    ${jumpHtml}
+                    <span class="issue-chevron" aria-hidden="true">›</span>
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>`;
+        }).join('');
+      }
+
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const drawerTitle = document.getElementById('drawerTitle');
+      const drawerBody = document.getElementById('drawerBody');
+      function openDetailDrawer(r) {
+        if (!r) return;
+        const src = imgUrl(r.screenshot);
+        const platCls = r.platform === 'PC端' ? 'pill pill-info' : 'pill';
+        const stCls = /已修复/.test(r.status || '') ? 'pill pill-ok' : (/缺失|占位页面|未生效/.test(r.status || '') ? 'pill pill-danger' : (/Toast|引导|冲突|遗留|未收敛/.test(r.status || '') ? 'pill pill-warn' : 'pill pill-info'));
+        drawerTitle.textContent = r.feature || '问题详情';
+        drawerBody.innerHTML = `
+          <div class="drawer-meta-bar">
+            <span class="${platCls}">${esc(r.platform)}</span>
+            <span class="${stCls}">${esc(r.status)}</span>
+            <span class="pill">${esc(r.level)}</span>
+          </div>
+          <ul class="drawer-list">
+            <li><strong>所属角色：</strong>${esc(r.role)}</li>
+            <li><strong>入口 / Tab：</strong>${esc(r.tab)}</li>
+            <li><strong>问题说明：</strong>${esc(r.detail || '—')}</li>
+            ${r.codeRef ? `<li><strong>代码定位：</strong><span class="code-ref">${esc(r.codeRef)}</span></li>` : ''}
+          </ul>
+          ${r.jumpUrl ? `<div class="drawer-links"><a href="${esc(r.jumpUrl)}" target="_blank" rel="noopener">跳转至对应页面 ↗</a></div>` : ''}
+          ${src ? `<div class="shot-card"><div class="shot-card-title">当前页面截图（点击放大）</div><img class="drawer-img" src="${esc(src)}" alt="${esc(r.feature)}" data-caption="[${esc(r.platform)}] ${esc(r.role)} · ${esc(r.feature)}"></div>` : '<p style="color:var(--ink-tertiary);">暂无截图</p>'}
+        `;
+        drawerBackdrop.classList.add('open');
+      }
+
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightboxImg');
+      const lbCap = document.getElementById('lightboxCaption');
+      tbody.addEventListener('click', (e) => {
+        if (e.target && e.target.classList.contains('mini-thumb')) {
+          e.stopPropagation();
+          lbImg.src = e.target.src;
+          lbCap.textContent = e.target.getAttribute('data-caption') || '';
+          lb.classList.add('open');
+          return;
+        }
+        if (e.target && e.target.classList.contains('manual-verify-cb')) {
+          e.stopPropagation();
+          const id = e.target.getAttribute('data-id');
+          if (id) {
+            manualChecks[id] = e.target.checked;
+            saveManualChecks(manualChecks);
+            const verifiedCount = allRows.filter((r) => Boolean(manualChecks[r.id])).length;
+            const pcCount = allRows.filter((r) => r.platform === 'PC端').length;
+            const mCount = allRows.filter((r) => r.platform === '移动端').length;
+            summaryText.textContent = `已加载 ${(manifest.roles || []).length} 个角色，共 ${allRows.length} 条非真实功能/占位记录（PC端 ${pcCount} 条 / 移动端 ${mCount} 条）；已人工验收 ${verifiedCount}/${allRows.length} 条。`;
+          }
+          return;
+        }
+        if (e.target && e.target.closest('a, button, label, input')) return;
+        const tr = e.target.closest('tr[data-idx]');
+        if (tr) {
+          const item = allRows[Number(tr.getAttribute('data-idx'))];
+          openDetailDrawer(item);
+        }
+      });
+      drawerBody.addEventListener('click', (e) => {
+        if (e.target && e.target.classList.contains('drawer-img')) {
+          lbImg.src = e.target.src;
+          lbCap.textContent = e.target.getAttribute('data-caption') || '';
+          lb.classList.add('open');
+        }
+      });
+      document.getElementById('drawerClose').addEventListener('click', () => drawerBackdrop.classList.remove('open'));
+      drawerBackdrop.addEventListener('click', (e) => { if (e.target === drawerBackdrop) drawerBackdrop.classList.remove('open'); });
+      document.getElementById('lightboxClose').addEventListener('click', () => lb.classList.remove('open'));
+      lb.addEventListener('click', (e) => { if (e.target === lb) lb.classList.remove('open'); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (lb.classList.contains('open')) lb.classList.remove('open');
+          else drawerBackdrop.classList.remove('open');
+        }
+      });
+
+      document.getElementById('btnExportCsv').addEventListener('click', () => {
+        const rows = getFiltered();
+        const header = ['序号', '端别', '角色', '入口/Tab', '页面/弹窗层级', '具体功能', '问题说明', '代码定位', '状态', '截图路径', '跳转链接'];
+        const lines = [header.map((c) => '"' + c + '"').join(',')];
+        rows.forEach((r, i) => {
+          const cols = [i + 1, r.platform, r.role, r.tab, r.level, r.feature, r.detail || '', r.codeRef || '', r.status, r.screenshot || '', r.jumpUrl || ''];
+          lines.push(cols.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(','));
+        });
+        const blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'PC与移动端非真实功能占位清单.csv';
+        a.click();
+      });
+
+      [elPlatform, elRole, elTab, elLevel, elStatus, elImgSource].forEach((el) => el.addEventListener('change', render));
+      elKw.addEventListener('input', render);
+      render();
+    })();
+  </script>
+</body>
+</html>

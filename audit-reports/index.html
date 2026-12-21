@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>双端功能走查与确认清单 · 组织架构总览</title>
+  <link rel="stylesheet" href="linear-theme.css">
+</head>
+<body>
+  <header class="linear-topnav">
+    <div class="linear-topnav-inner">
+      <a class="linear-brand" href="index.html">
+        <span class="linear-brand-mark" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M2 8.5L7.5 14L14 7.5L8.5 2L2 8.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5 11.5L11.5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </span>
+        <span>复旦儿科 · 双端走查审计</span>
+      </a>
+      <nav class="linear-nav-links" aria-label="主导航">
+        <a class="linear-nav-link is-active" href="index.html">组织架构总览</a>
+        <a class="linear-nav-link" href="mobile-placeholders.html">占位/问题清单</a>
+        <a class="linear-nav-link" href="pc-mobile-compare.html">客户洁净版</a>
+        <a class="linear-nav-link" href="pc-mobile-compare-internal.html">竞品研判（内部版）</a>
+        <a class="linear-nav-link" href="../nav.html">原型导航 ↗</a>
+        <a class="linear-nav-link" href="PROGRESS.md" target="_blank">进度手册 ↗</a>
+      </nav>
+      <div class="linear-nav-meta">
+        <span class="env-pill">19 角色总览</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="linear-shell">
+    <div class="page-header">
+      <div class="page-eyebrow"><span class="page-eyebrow-dot"></span><span>全院角色双端功能走查与范围确认</span></div>
+      <h1 id="pageTitle">组织架构总览</h1>
+      <p id="summaryText">加载中...</p>
+    </div>
+
+    <section class="metric-strip" aria-label="核心统计">
+      <div class="metric-card is-accent">
+        <div class="metric-label">已完成具名角色</div>
+        <div class="metric-value" id="mRoles">—</div>
+        <div class="metric-note">覆盖学员 / 教师 / 督导 / 管理端</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">对外客户版功能项</div>
+        <div class="metric-value" id="mClient">—</div>
+        <div class="metric-note">洁净版，可直接发给对应老师</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">内部研判版全量项</div>
+        <div class="metric-value" id="mInternal">—</div>
+        <div class="metric-note">含竞品对标与独有功能研判</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">双端占位 / 问题记录</div>
+        <div class="metric-value" id="mPh">—</div>
+        <div class="metric-note">含假 Toast、死链与权限未收敛</div>
+      </div>
+    </section>
+
+    <section class="quick-entry-grid" aria-label="全部角色总表入口">
+      <a class="quick-entry-card is-primary" href="pc-mobile-compare.html">
+        <div class="quick-entry-title">
+          <span>交付物② · 客户确认清单</span>
+          <span class="env-pill is-client">客户版</span>
+        </div>
+        <div class="quick-entry-desc">全部角色双端功能对比与移动端保留勾选清单，已彻底剔除内部竞品信息，支持按角色导出 CSV / JSON。</div>
+      </a>
+      <a class="quick-entry-card" href="pc-mobile-compare-internal.html">
+        <div class="quick-entry-title">
+          <span>交付物② · 内部研判清单</span>
+          <span class="env-pill is-internal">仅供内部</span>
+        </div>
+        <div class="quick-entry-desc">保留 CCMTV V1.1 竞品对比与独有功能项，支持跨角色筛选、树形展开与双端截图抽屉对比。</div>
+      </a>
+      <a class="quick-entry-card" href="mobile-placeholders.html">
+        <div class="quick-entry-title">
+          <span>交付物① · 占位 / 问题清单</span>
+          <span class="env-pill">全量盘点</span>
+        </div>
+        <div class="quick-entry-desc">按问题列表视图汇总 PC 与移动端的占位页、假弹窗、死链与配置冲突，点击条目查看完整说明与截图。</div>
+      </a>
+    </section>
+
+    <h2 class="section-heading">
+      <span>按组织架构进入角色专属清单</span>
+      <span style="font-size:12px;font-weight:400;color:var(--ink-tertiary);">可直接复制对应二级页链接发给老师确认</span>
+    </h2>
+    <div id="orgStack" class="tier-stack"></div>
+  </main>
+
+  <!-- 数据源 -->
+  <script src="data/manifest.js"></script>
+  <script src="data/zhangmingxuan.js"></script>
+  <script src="data/admin-chaiyiming.js"></script>
+  <script src="data/wangtongxue.js"></script>
+  <script src="data/wanglaoshi-teacher.js"></script>
+  <script src="data/skill-mgr-tan.js"></script>
+  <script src="data/dept-mgr-xue.js"></script>
+  <script src="data/base-mgr-ped.js"></script>
+  <script src="data/dept-leader-lu.js"></script>
+  <script src="data/base-td-surg.js"></script>
+  <script src="data/base-td-ped.js"></script>
+  <script src="data/base-leader-ped.js"></script>
+  <script src="data/base-leader-surg.js"></script>
+  <script src="data/base-mgr-surg.js"></script>
+  <script src="data/wanglaoshi-supervisor.js"></script>
+  <script src="data/liyisheng.js"></script>
+  <script src="data/training-mgr-wang.js"></script>
+  <script src="data/tr-mgr.js"></script>
+  <script src="data/skill-mgr-shen.js"></script>
+  <script src="data/backend-zhao.js"></script>
+
+  <script>
+    (function () {
+      const store = window.AUDIT_ROLE_DATA || {};
+      const ORG_TREE = [
+        {
+          tier: '院级与横向职能',
+          groups: [
+            {
+              name: '院级统筹 / 系统',
+              roles: [
+                { key: 'admin-chaiyiming', name: '住培管理员（柴毅明）', groupLabel: '不完全功能角色' },
+                { key: 'backend-zhao', name: '后台管理员（赵老师）', groupLabel: '不完全功能角色' }
+              ]
+            },
+            {
+              name: '横向职能',
+              roles: [
+                { key: 'skill-mgr-tan', name: '技能中心管理员 · 排课（谭老师）', groupLabel: '不完全功能角色' },
+                { key: 'skill-mgr-shen', name: '技能中心管理员 · 空间物资（沈老师）', groupLabel: '不完全功能角色' },
+                { key: 'tr-mgr', name: '教研室管理员（通用示例）', groupLabel: '不完全功能角色' }
+              ]
+            }
+          ]
+        },
+        {
+          tier: '住培线 · 专业基地层',
+          groups: [
+            {
+              name: '儿科专业基地',
+              roles: [
+                { key: 'base-leader-ped', name: '基地负责人 · 儿科（王艺）', groupLabel: '不完全功能角色' },
+                { key: 'base-td-ped', name: '基地教学主任 · 儿科（曹云）', groupLabel: '不完全功能角色' },
+                { key: 'base-mgr-ped', name: '基地教秘 · 儿科（储晨）', groupLabel: '不完全功能角色' }
+              ]
+            },
+            {
+              name: '儿外科专业基地',
+              roles: [
+                { key: 'base-leader-surg', name: '基地负责人 · 儿外科（沈淳）', groupLabel: '不完全功能角色' },
+                { key: 'base-td-surg', name: '基地教学主任 · 儿外科（郑继翠）', groupLabel: '不完全功能角色' },
+                { key: 'base-mgr-surg', name: '基地教秘 · 儿外科（孙松）', groupLabel: '不完全功能角色' }
+              ]
+            }
+          ]
+        },
+        {
+          tier: '临床科室层（住培 / 进修公共复用）',
+          groups: [
+            {
+              name: '临床轮转 / 进修科室',
+              roles: [
+                { key: 'dept-leader-lu', name: '学科主任 · 重症医学科（陆主任）', groupLabel: '不完全功能角色' },
+                { key: 'dept-mgr-xue', name: '科室教秘 · 重症医学科（薛老师）', groupLabel: '不完全功能角色' }
+              ]
+            }
+          ]
+        },
+        {
+          tier: '一线人员层（完全功能角色）',
+          groups: [
+            {
+              name: '住培一线（师资 / 督导 / 住院医师）',
+              roles: [
+                { key: 'wanglaoshi-teacher', name: '教师（王老师）', groupLabel: '完全功能角色' },
+                { key: 'wanglaoshi-supervisor', name: '督导专家（王老师·督导视角）', groupLabel: '完全功能角色' },
+                { key: 'zhangmingxuan', name: '住培学员 · 儿科（张明轩）', groupLabel: '完全功能角色' },
+                { key: 'wangtongxue', name: '住培学员 · 儿外科（王同学）', groupLabel: '完全功能角色' }
+              ]
+            },
+            {
+              name: '进修线（院级 + 学员）',
+              roles: [
+                { key: 'training-mgr-wang', name: '进修管理员（王颖雯老师）', groupLabel: '不完全功能角色' },
+                { key: 'liyisheng', name: '进修学员（李医生）', groupLabel: '完全功能角色' }
+              ]
+            }
+          ]
+        }
+      ];
+
+      const esc = (s) => String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+      let doneRoles = 0, totalRoles = 0, totalClientCmp = 0, totalInternalCmp = 0, totalPh = 0;
+
+      const panelsHtml = ORG_TREE.map((tier) => {
+        let tierCount = 0;
+        const groupsHtml = tier.groups.map((g) => {
+          tierCount += g.roles.length;
+          const cards = g.roles.map((r) => {
+            totalRoles++;
+            const data = store[r.key];
+            if (data) {
+              doneRoles++;
+              const allCmp = (data.comparisons || []).length;
+              const clientCmp = (data.comparisons || []).filter((x) => x.alignStatus !== '双端均无（竞品独有）').length;
+              const phCnt = (data.placeholders || []).length;
+              totalClientCmp += clientCmp;
+              totalInternalCmp += allCmp;
+              totalPh += phCnt;
+              return `
+                <article class="role-card">
+                  <div class="role-card-top">
+                    <div class="role-card-name">${esc(r.name)}</div>
+                    <span class="pill pill-ok">已走查</span>
+                  </div>
+                  <div class="role-card-stats">${esc(r.groupLabel)} · 客户 ${clientCmp} / 内部 ${allCmp} / 占位 ${phCnt}</div>
+                  <div class="role-card-actions">
+                    <a href="pc-mobile-compare.html?role=${encodeURIComponent(r.key)}"><button type="button">客户版 ↗</button></a>
+                    <a href="pc-mobile-compare-internal.html?role=${encodeURIComponent(r.key)}"><button type="button">内部版 ↗</button></a>
+                    <a href="mobile-placeholders.html?role=${encodeURIComponent(r.key)}"><button type="button">占位 ↗</button></a>
+                  </div>
+                </article>
+              `;
+            }
+            return `
+              <article class="role-card pending">
+                <div class="role-card-top">
+                  <div class="role-card-name">${esc(r.name)}</div>
+                  <span class="pill">待走查</span>
+                </div>
+                <div class="role-card-stats">${esc(r.groupLabel)}</div>
+              </article>
+            `;
+          }).join('');
+          return `
+            <div class="tier-group">
+              <div class="tier-group-name">${esc(g.name)}</div>
+              <div class="role-card-grid">${cards}</div>
+            </div>
+          `;
+        }).join('');
+        return `
+          <section class="tier-panel">
+            <div class="tier-head">
+              <div class="tier-title">${esc(tier.tier)}</div>
+              <span class="child-count-tag">${tierCount} 角色</span>
+            </div>
+            ${groupsHtml}
+          </section>
+        `;
+      }).join('');
+
+      document.getElementById('orgStack').innerHTML = panelsHtml;
+      document.getElementById('mRoles').textContent = `${doneRoles}/${totalRoles}`;
+      document.getElementById('mClient').textContent = String(totalClientCmp);
+      document.getElementById('mInternal').textContent = String(totalInternalCmp);
+      document.getElementById('mPh').textContent = String(totalPh);
+      document.getElementById('summaryText').textContent =
+        `共 ${totalRoles} 个具名角色，已完成深度走查 ${doneRoles} 个（对外客户版共 ${totalClientCmp} 项，对内含竞品版共 ${totalInternalCmp} 项，双端占位/问题共 ${totalPh} 条）。点击下方任意已完成角色即可进入该老师的独立二级清单页面。`;
+    })();
+  </script>
+</body>
+</html>
