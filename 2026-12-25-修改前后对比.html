@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-12-25 · 修改前后对比（第1批 · 技能中心建课重构）</title>
+<style>
+  body{margin:0;background:#f5f6f8;color:#1d2129;font:14px/1.7 -apple-system,'PingFang SC',sans-serif}
+  header{background:#1d5b97;color:#fff;padding:24px 36px}
+  header h1{font-size:22px;margin:0}
+  header .sub{margin-top:4px;opacity:.9;font-size:13px}
+  main{max-width:1400px;margin:24px auto 64px;padding:0 24px}
+  section{background:#fff;border:1px solid #e5e9f0;border-radius:12px;padding:24px;margin-top:24px}
+  h2{font-size:18px;margin-top:0}
+  img{width:100%;border:1px solid #e5e9f0;border-radius:6px;display:block}
+  a{color:#1d5b97;text-decoration:none}
+  .pair-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .img-wrap{margin-top:10px}
+  .img-caption{font-size:12px;color:#64748b;margin-top:4px}
+  .tag-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:#eef4fb;color:#1d5b97}
+  .badge-date,.badge-scope,.badge-num{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;background:#eef4fb;color:#1d5b97;margin-right:6px}
+  @media(max-width:850px){.pair-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px">← 返回留痕总览</a></div>
+  <h1>2026-12-25 · 修改前后对比（第1批 · 技能中心建课重构）</h1>
+  <div class="sub">共 3 项修改记录 · 7 张对比截图 · <a href="2026-12-25-第2批-修改前后对比.html" style="color:#fff;text-decoration:underline">查看同日第 2 批（移动端裁剪与委员会对齐 + PC 课程详情重构）→</a></div>
+</header>
+<main>
+<section id="sec-01"><article class="item-card" id="2026-12-25-sec-01" data-date="2026-12-25" data-scope="PC端" data-search="新建课程 AI建课 按钮层级 快速建课 常规建课 双模式分流">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="badge-row">
+        <span class="badge-date">2026-12-25</span>
+        <span class="badge-scope">PC端</span>
+        <span class="badge-num">01</span>
+      </div>
+      <h2 class="item-title">Step 2 · AI 建课按钮层级反转与双模式分流</h2>
+      <div class="item-meta">路径：课程管理 → 技能中心课程 → 新建课程 ｜ 修改文件：<code>pages/新建课程优化/page.js</code>、<code>page.css</code></div>
+    </div>
+  </div>
+  <div class="item-body">
+    <div class="pair-grid">
+      <div class="pair-col">
+        <div class="col-header"><span class="tag-badge before">修改前</span></div>
+        <ul class="desc-list">
+          <li>「跳过 AI，直接编辑」为醒目蓝色实心主按钮，导致教师高频误跳过 AI；「开始生成教案」仅为输入区右下角小圆点。</li>
+          <li>缺少快速模板建课与常规建课的模式分流。</li>
+        </ul>
+        <div class="img-wrap"><img src="2026-12-25-对比截图/01-AI建课启动页-修改前.jpg" alt="AI建课启动页 修改前"><div class="img-caption"><span>修改前：跳过 AI 占主按钮位</span></div></div>
+        <div class="img-wrap"><img src="2026-12-25-对比截图/02-AI建课启动页输入态-修改前.jpg" alt="AI建课启动页输入态 修改前"><div class="img-caption"><span>修改前：输入后主按钮仍极小</span></div></div>
+      </div>
+      <div class="pair-col">
+        <div class="col-header"><span class="tag-badge after">修改后</span></div>
+        <ul class="desc-list">
+          <li>「开始生成教案 / 开始 AI 建课」升格为右下角唯一实心主按钮，「跳过 AI，直接编辑」降级为左侧描边次按钮。</li>
+          <li>顶部新增 Qianwen 药丸分段器，支持「教案生成（快速模板）」与「常规建课」切换。</li>
+        </ul>
+        <div class="img-wrap"><img src="2026-12-25-对比截图/01-AI建课启动页-修改后.png" alt="AI建课启动页 修改后"><div class="img-caption"><span>修改后：左次右主按钮层级与双模式分流</span></div></div>
+      </div>
+    </div>
+  </div>
+</article></section><section id="sec-02"><article class="item-card" id="2026-12-25-sec-02" data-date="2026-12-25" data-scope="PC端" data-search="多骨架 课程结构 门控确认 Qianwen 模板">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="badge-row">
+        <span class="badge-date">2026-12-25</span>
+        <span class="badge-scope">PC端</span>
+        <span class="badge-num">02</span>
+      </div>
+      <h2 class="item-title">Step 2.5 · 多骨架课程结构门控确认（Qianwen 设计规范）</h2>
+      <div class="item-meta">路径：新建课程 → 确认课程结构弹窗 ｜ 修改文件：<code>pages/新建课程优化/page.js</code>、<code>docs/course-creation-p1-p2-prototype.html</code></div>
+    </div>
+  </div>
+  <div class="item-body">
+    <div class="pair-grid">
+      <div class="pair-col">
+        <div class="col-header"><span class="tag-badge before">修改前</span></div>
+        <ul class="desc-list">
+          <li>点击生成后直接全量吐出所有内容，缺乏结构预览与不同教学骨架切换能力。</li>
+        </ul>
+      </div>
+      <div class="pair-col">
+        <div class="col-header"><span class="tag-badge after">修改后</span></div>
+        <ul class="desc-list">
+          <li>新增分步门控确认弹窗，严格遵循 Qianwen Design System（零 Emoji、零渐变、18px 圆角、发丝线边框）。</li>
+          <li>支持切换 <strong>PBL 探究 / 技能实操 / CBL 病例讨论 / 综合情境模拟</strong> 4 套骨架后再进入编辑。</li>
+        </ul>
+        <div class="img-wrap"><img src="2026-12-25-对比截图/02-AI建课多骨架确认弹窗-修改后.png" alt="AI建课多骨架确认弹窗 修改后"><div class="img-caption"><span>修改后：多骨架确认弹窗（Qianwen 规范）</span></div></div>
+      </div>
+    </div>
+  </div>
+</article></section><section id="sec-03"><article class="item-card" id="2026-12-25-sec-03" data-date="2026-12-25" data-scope="PC端" data-search="课程编辑 框套框 课程资料包 Qianwen">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="badge-row">
+        <span class="badge-date">2026-12-25</span>
+        <span class="badge-scope">PC端</span>
+        <span class="badge-num">03</span>
+      </div>
+      <h2 class="item-title">Step 3 · 课程编辑去“框套框”与右侧课程资料包</h2>
+      <div class="item-meta">路径：新建课程 → 课程编辑工作台 ｜ 修改文件：<code>shared/js/course-dev-renderer.js</code>、<code>shared/styles/course-dev.css</code></div>
+    </div>
+  </div>
+  <div class="item-body">
+    <div class="pair-grid">
+      <div class="pair-col">
+        <div class="col-header"><span class="tag-badge before">修改前</span></div>
+        <ul class="desc-list">
+          <li>外层白卡内嵌套多个带边框子卡（框套框），每块重复放置编辑与 AI 按钮；右侧栏仅为静态锚点与管理入口。</li>
+        </ul>
+        <div class="img-wrap"><img src="2026-12-25-对比截图/03-课程编辑页-修改前.jpg" alt="课程编辑页 修改前"><div class="img-caption"><span>修改前：框套框与重复操作按钮</span></div></div>
+      </div>
+      <div class="pair-col">
+        <div class="col-header"><span class="tag-badge after">修改后</span></div>
+        <ul class="desc-list">
+          <li>消除内层边框与阴影，改用扁平细分割线与留白层级；右侧栏升级为模块化「课程资料包」，支持按需预览、生成与插入教学进程。</li>
+        </ul>
+        <div class="img-wrap"><img src="2026-12-25-对比截图/03-课程编辑页-修改后.png" alt="课程编辑页 修改后"><div class="img-caption"><span>修改后：真实页面去除框套框</span></div></div>
+        <div class="img-wrap"><img src="2026-12-25-对比截图/04-独立原型-极简画布与资料包-修改后.png" alt="独立原型极简画布与资料包 修改后"><div class="img-caption"><span>修改后：独立原型极简画布与右侧资料包</span></div></div>
+      </div>
+    </div>
+  </div>
+</article></section>
+</main>
+</body>
+</html>

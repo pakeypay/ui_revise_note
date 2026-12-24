@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-12-25（第2批）· 移动端裁剪与委员会对齐 + PC课程详情统一重构</title>
+<style>
+  body{margin:0;background:#f5f6f8;color:#1d2129;font:14px/1.7 -apple-system,'PingFang SC',sans-serif}
+  header{background:#1d5b97;color:#fff;padding:24px 36px}
+  header h1{font-size:22px;margin:0}
+  header .sub{margin-top:4px;opacity:.9;font-size:13px}
+  main{max-width:1400px;margin:24px auto 64px;padding:0 24px}
+  section{background:#fff;border:1px solid #e5e9f0;border-radius:12px;padding:24px;margin-top:24px}
+  section[id]{scroll-margin-top:20px}
+  #change-index{margin-top:0}
+  h2{font-size:18px;margin-top:0}
+  img{width:100%;border:1px solid #e5e9f0;border-radius:6px;display:block}
+  a{color:#1d5b97;text-decoration:none}
+  a:hover{text-decoration:underline}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .index-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:12px 0 14px}
+  .index-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .index-chip{border:1px solid #d9dfe7;border-radius:999px;background:#fff;padding:4px 12px;font-size:12px;color:#4e5969;cursor:pointer}
+  .index-chip.active{background:#1d5b97;border-color:#1d5b97;color:#fff}
+  .index-search{border:1px solid #d9dfe7;border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;min-width:240px}
+  .summary-row{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 16px}
+  .summary-badge{background:#f2f6fb;border:1px solid #d6e4f5;border-radius:8px;padding:6px 12px;font-size:13px;color:#1d5b97}
+  .audit-table{width:100%;border-collapse:collapse;font-size:13px}
+  .audit-table th,.audit-table td{border:1px solid #e5e9f0;padding:9px 12px;text-align:left;vertical-align:top}
+  .audit-table th{background:#f7f8fa;font-weight:600}
+  .audit-table tbody tr:hover{background:#f9fbff}
+  .scope-tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;background:#eef4fb;color:#1d5b97;white-space:nowrap}
+  .back-to-index{position:fixed;right:24px;bottom:24px;z-index:50;background:#1d5b97;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;box-shadow:0 6px 18px rgba(29,91,151,.28)}
+  .back-to-index:hover{text-decoration:none;background:#164a7c}
+  @media(max-width:850px){.pair{grid-template-columns:1fr}.index-search{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:4px">← 返回留痕总览（所有日期清单）</a></div>
+  <h1>2026-12-25（第2批）· 移动端裁剪与委员会对齐 + PC课程详情统一重构</h1>
+  <div class="sub">共 <span id="index-total-count">7</span> 项修改记录 · 基线 5ff7a6f2 → aa459cb6 + 实测修复（opts 未定义 / 闭合标签 / 脑图 min-height:320px）</div>
+</header>
+<main>
+  <section id="change-index">
+    <h2>修改记录总清单（索引）</h2>
+    <div class="summary-row">
+      <div class="summary-badge"><strong>记录总数</strong>：<span id="index-visible-count">7</span> 项</div>
+      <div class="summary-badge"><strong>对比截图</strong>：14 张（真实 Edge 无头浏览器前后双采）</div>
+      <div class="summary-badge"><strong>控制台 JS 报错</strong>：0 个</div>
+    </div>
+    <div class="index-toolbar">
+      <div class="index-chips" id="index-scope-chips">
+        <button type="button" class="index-chip active" data-scope="all">全部</button>
+        <button type="button" class="index-chip" data-scope="PC端">PC端</button>
+        <button type="button" class="index-chip" data-scope="移动端">移动端</button>
+      </div>
+      <input type="search" id="index-search" class="index-search" placeholder="筛选模块、文件或关键词…">
+    </div>
+    <table class="audit-table">
+      <thead>
+        <tr>
+          <th style="width:56px">序号</th>
+          <th style="width:32%">模块与改动主题（点击跳转）</th>
+          <th style="width:88px">端别</th>
+          <th style="width:26%">定位 / 触发路径</th>
+          <th>涉及文件与留痕形式</th>
+        </tr>
+      </thead>
+      <tbody id="change-index-body">
+        <tr data-scope="移动端">
+          <td>01</td>
+          <td><a href="#sec-01"><strong>住培管理员（柴老师）· 移除发证/题库/表单开发/轮转看板入口</strong></a></td>
+          <td><span class="scope-tag">移动端</span></td>
+          <td>admin-tdesign.html → 全部功能</td>
+          <td>移动端/shared/tdesign-app.js · 图文对比（2 张）</td>
+        </tr>
+        <tr data-scope="移动端">
+          <td>02</td>
+          <td><a href="#sec-02"><strong>学科主任 · 移除表单开发审核/题库并对齐 G6/G7 分组</strong></a></td>
+          <td><span class="scope-tag">移动端</span></td>
+          <td>department-manager-tdesign.html?role=dept-leader → 全部功能</td>
+          <td>移动端/shared/tdesign-app.js · 图文对比（2 张）</td>
+        </tr>
+        <tr data-scope="移动端">
+          <td>03</td>
+          <td><a href="#sec-03"><strong>委员会工作 · 100% 与 PC 同源 + 胜任力手风琴展开原始证据</strong></a></td>
+          <td><span class="scope-tag">移动端</span></td>
+          <td>teacher-tdesign.html → 全部功能 → 委员会工作 → 评审弹窗</td>
+          <td>移动端/shared/tdesign-app.js, tdesign-app.css, milestone-workflow.js · 图文对比（2 张）</td>
+        </tr>
+        <tr data-scope="移动端">
+          <td>04</td>
+          <td><a href="#sec-04"><strong>委员会工作 · 置信级别标准 Tab 对齐 PC EPA 1–3 年级表</strong></a></td>
+          <td><span class="scope-tag">移动端</span></td>
+          <td>teacher-tdesign.html → 委员会工作 → 置信级别标准</td>
+          <td>移动端/shared/tdesign-app.js, tdesign-app.css · 图文对比（2 张）</td>
+        </tr>
+        <tr data-scope="PC端">
+          <td>05</td>
+          <td><a href="#sec-05"><strong>技能中心课程（开发编辑态）· 版本号双处同源 + 去右侧栏改顶部吸顶锚点条</strong></a></td>
+          <td><span class="scope-tag">PC端</span></td>
+          <td>manager.html → 技能中心课程 → 课程开发 → 编辑</td>
+          <td>pages/技能中心课程/views/development.{js,css}, shared/js/course-dev-renderer.js, shared/styles/course-dev.css · 图文对比（2 张）</td>
+        </tr>
+        <tr data-scope="PC端">
+          <td>06</td>
+          <td><a href="#sec-06"><strong>技能中心课程（大纲区）· 消除脑图下方 103px 空白 + 内嵌配套资料与考评</strong></a></td>
+          <td><span class="scope-tag">PC端</span></td>
+          <td>manager.html → 技能中心课程 → 课程开发 → 教学进程与内容</td>
+          <td>pages/技能中心课程/views/development.{js,css}, shared/styles/course-dev.css · 图文对比（2 张）</td>
+        </tr>
+        <tr data-scope="PC端">
+          <td>07</td>
+          <td><a href="#sec-07"><strong>技能中心课程（审核态）· 保留右侧审核工作台 + 顶栏版本号 + 只读配套资料</strong></a></td>
+          <td><span class="scope-tag">PC端</span></td>
+          <td>manager.html → 技能中心课程 → 课程审核 → 查看</td>
+          <td>pages/技能中心课程/views/audit.js, implementation.js, pool.js · 图文对比（2 张）</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="sec-01">
+    <h2>01 · 住培管理员（柴老师）· 移除发证管理 / 题库管理 / 表单开发 / 轮转看板与预警</h2>
+    <p>定位：<code>移动端/admin-tdesign.html?role=admin</code> → 全部功能。涉及文件：<code>移动端/shared/tdesign-app.js</code>。</p>
+    <div class="pair">
+      <div>
+        <h3>修改前 · 存在问题</h3>
+        <ul><li>移动端柴老师端保留了「发证管理」「题库管理」「表单开发任务」「轮转看板与预警」等重配置或非 PC 同源看板入口。</li></ul>
+        <a href="2026-12-25-对比截图/20261225-mob-admin-apps-修改前.png" target="_blank"><img alt="修改前" src="2026-12-25-对比截图/20261225-mob-admin-apps-修改前.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 改动说明</h3>
+        <ul><li>全移动端角色统一移除上述入口及对应待办/快捷按钮；分组「菜单」更名「工作台」；旧跳转由 <code>openFeature</code> 统一拦截并提示前往 PC 端管理（含选试卷/发布试卷）。</li></ul>
+        <a href="2026-12-25-对比截图/20261225-mob-admin-apps-修改后.png" target="_blank"><img alt="修改后" src="2026-12-25-对比截图/20261225-mob-admin-apps-修改后.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-02">
+    <h2>02 · 学科主任 · 移除表单开发审核/题库并对齐 PC 清单 G6/G7 分组</h2>
+    <p>定位：<code>移动端/department-manager-tdesign.html?role=dept-leader</code> → 全部功能。涉及文件：<code>移动端/shared/tdesign-app.js</code>。</p>
+    <div class="pair">
+      <div>
+        <h3>修改前 · 存在问题</h3>
+        <ul><li>原「科室评估」组同时包含科室近况、出科考核、里程碑审核、表单开发审核、督导反馈；另保留题库管理入口，与 12-22 PC 菜单重组口径不一致。</li></ul>
+        <a href="2026-12-25-对比截图/20261225-mob-dept-leader-apps-修改前.png" target="_blank"><img alt="修改前" src="2026-12-25-对比截图/20261225-mob-dept-leader-apps-修改前.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 改动说明</h3>
+        <ul><li>删除「科室评估」组；将「出科考核 / 科室近况 / 科室评估」并入「轮转管理」；「督导反馈」「里程碑审核」「成果审批」独立成组；移除「表单开发审核」「题库管理」。</li></ul>
+        <a href="2026-12-25-对比截图/20261225-mob-dept-leader-apps-修改后.png" target="_blank"><img alt="修改后" src="2026-12-25-对比截图/20261225-mob-dept-leader-apps-修改后.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-03">
+    <h2>03 · 委员会工作 · 100% 与 PC 同源 + 胜任力手风琴展开原始证据</h2>
+    <p>定位：<code>移动端/teacher-tdesign.html</code> → 全部功能 → 委员会工作 → 评审弹窗。涉及文件：<code>移动端/shared/tdesign-app.js</code>、<code>tdesign-app.css</code>、<code>milestone-workflow.js</code>。</p>
+    <div class="pair">
+      <div>
+        <h3>修改前 · 存在问题</h3>
+        <ul><li>判定等级列表与原始证据上下分离，无法按条目查阅依据；混用 <code>EvalSummative</code> 合成证据 <code>synEv</code>（非 PC 同源且缺 <code>coreId</code>）；缺少「当前里程碑」字段及原始记录详情下钻。</li></ul>
+        <a href="2026-12-25-对比截图/20261225-mob-teacher-committee-修改前.png" target="_blank"><img alt="修改前" src="2026-12-25-对比截图/20261225-mob-teacher-committee-修改前.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 改动说明</h3>
+        <ul><li>彻底移除 <code>synEv</code>，只读 PC <code>MilestoneWorkflow</code>；每项胜任力改造为手风琴展示对应原始证据（含证据条数徽标、待采纳徽标、采纳/排除、点击打开原始记录详情弹窗）；补齐「当前里程碑」「委员意见对照与分歧高亮」及「主审汇总」；同步修复 <code>fmtEvidence</code> 的 <code>opts</code> 参数遗漏。</li></ul>
+        <a href="2026-12-25-对比截图/20261225-mob-teacher-committee-修改后.png" target="_blank"><img alt="修改后" src="2026-12-25-对比截图/20261225-mob-teacher-committee-修改后.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-04">
+    <h2>04 · 委员会工作 · 置信级别标准 Tab 对齐 PC EPA 1–3 年级表</h2>
+    <p>定位：<code>移动端/teacher-tdesign.html</code> → 委员会工作 → 置信级别标准。涉及文件：<code>移动端/shared/tdesign-app.js</code>、<code>tdesign-app.css</code>。</p>
+    <div class="pair">
+      <div>
+        <h3>修改前 · 存在问题</h3>
+        <ul><li>仅展示硬编码的静态 L1–L5 文本说明，未读取 PC 真实 EPA 配置与修订表决数据。</li></ul>
+        <a href="2026-12-25-对比截图/20261225-mob-teacher-committee-std-修改前.png" target="_blank"><img alt="修改前" src="2026-12-25-对比截图/20261225-mob-teacher-committee-std-修改前.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 改动说明</h3>
+        <ul><li>改为直接读取 <code>EvalSummative.standards()</code> 与 <code>proposals()</code>，渲染 EPA 1–3 年级信任级别卡片，支持点击年级发起修订提议与同意/反对表决。</li></ul>
+        <a href="2026-12-25-对比截图/20261225-mob-teacher-committee-std-修改后.png" target="_blank"><img alt="修改后" src="2026-12-25-对比截图/20261225-mob-teacher-committee-std-修改后.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-05">
+    <h2>05 · 技能中心课程（开发编辑态）· 版本号双处同源 + 去右侧栏改顶部吸顶锚点条</h2>
+    <p>定位：<code>manager.html?page=技能中心课程&amp;item=dev</code> → 编辑。涉及文件：<code>pages/技能中心课程/views/development.{js,css}</code>、<code>shared/js/course-dev-renderer.js</code>、<code>shared/styles/course-dev.css</code>。</p>
+    <div class="pair">
+      <div>
+        <h3>修改前 · 存在问题</h3>
+        <ul><li>右侧「课程概览」常驻栏占用 320px+ 宽度且与顶栏重复「保存草稿 / 提交审核」按钮；版本号藏在右侧栏标题旁，滚走后不可见。</li></ul>
+        <a href="2026-12-25-对比截图/20261225-pc-course-dev-editor-修改前.png" target="_blank"><img alt="修改前" src="2026-12-25-对比截图/20261225-pc-course-dev-editor-修改前.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 改动说明</h3>
+        <ul><li>移除编辑态右侧「课程概览」栏，主区居中释放宽度；原「完成进度」收敛为顶部极简吸顶锚点进度条；版本号改为「顶栏状态旁文字按钮 + 基本信息只读字段」双处同源可点击打开版本抽屉；同步修复模板闭合 <code>&lt;/div&gt;</code>（解决 Vue compiler-30）。</li></ul>
+        <a href="2026-12-25-对比截图/20261225-pc-course-dev-editor-修改后.png" target="_blank"><img alt="修改后" src="2026-12-25-对比截图/20261225-pc-course-dev-editor-修改后.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-06">
+    <h2>06 · 技能中心课程（大纲区）· 消除脑图下方 103px 空白 + 内嵌配套资料与考评</h2>
+    <p>定位：<code>manager.html?page=技能中心课程&amp;item=dev</code> → 教学进程与内容。涉及文件：<code>pages/技能中心课程/views/development.{js,css}</code>、<code>shared/styles/course-dev.css</code>。</p>
+    <div class="pair">
+      <div>
+        <h3>修改前 · 存在问题</h3>
+        <ul><li><code>.cd-outline-mindmap-view</code> 写死 <code>min-height: 320px</code>，导致「总时长 0 分钟 单元 0」下方出现大块无意义空白；且常规课程模式把「教学资料 / 作业与考评 / 课程反馈」分散在右侧栏，与教案模式结构不一致。</li></ul>
+        <a href="2026-12-25-对比截图/20261225-pc-course-dev-outline-修改前.png" target="_blank"><img alt="修改前" src="2026-12-25-对比截图/20261225-pc-course-dev-outline-修改前.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 改动说明</h3>
+        <ul><li>添加 <code>.cd-outline-mindmap-view { min-height: 0 !important; }</code>，脑图区高度由 <code>320px</code> 收紧至 <code>217px</code>（消除 103px 空白）；紧接其下统一内嵌三列轻卡「配套资料与考评」（教学资料 6 项 / 作业与考评 3 项 / 课程反馈 1 项），教案与常规课程完全一致。</li></ul>
+        <a href="2026-12-25-对比截图/20261225-pc-course-dev-outline-修改后.png" target="_blank"><img alt="修改后" src="2026-12-25-对比截图/20261225-pc-course-dev-outline-修改后.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-07">
+    <h2>07 · 技能中心课程（审核态）· 保留右侧审核工作台 + 顶栏版本号 + 只读配套资料</h2>
+    <p>定位：<code>manager.html?page=技能中心课程&amp;item=audit</code> → 查看。涉及文件：<code>pages/技能中心课程/views/audit.js</code>、<code>implementation.js</code>、<code>pool.js</code>。</p>
+    <div class="pair">
+      <div>
+        <h3>修改前 · 存在问题</h3>
+        <ul><li>课程审核、实施、课程池视图的顶栏版本号与配套资料展示口径与课程开发不一致。</li></ul>
+        <a href="2026-12-25-对比截图/20261225-pc-course-audit-修改前.png" target="_blank"><img alt="修改前" src="2026-12-25-对比截图/20261225-pc-course-audit-修改前.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 改动说明</h3>
+        <ul><li>按确认方案完整保留审核右侧「审核工作台」与实施侧边结构；顶栏状态旁补充版本号（<code>v1.1</code>）；在审核「课程大纲」及实施「课程内容」底部统一嵌入只读版「配套资料与考评」三列卡；课程池「当前版本」支持点击打开版本记录。</li></ul>
+        <a href="2026-12-25-对比截图/20261225-pc-course-audit-修改后.png" target="_blank"><img alt="修改后" src="2026-12-25-对比截图/20261225-pc-course-audit-修改后.png"></a>
+      </div>
+    </div>
+  </section>
+</main>
+<a class="back-to-index" href="#change-index">↑ 返回总清单</a>
+<script>
+(function(){
+  const body = document.getElementById('change-index-body');
+  const search = document.getElementById('index-search');
+  const chips = document.querySelectorAll('#index-scope-chips .index-chip');
+  const visibleEl = document.getElementById('index-visible-count');
+  let activeScope = 'all';
+  function applyFilter(){
+    const q = (search.value || '').trim().toLowerCase();
+    let shown = 0;
+    body.querySelectorAll('tr').forEach(tr => {
+      const scope = tr.dataset.scope || '';
+      const scopeOk = activeScope === 'all' || scope === activeScope;
+      const textOk = !q || tr.textContent.toLowerCase().includes(q);
+      const show = scopeOk && textOk;
+      tr.hidden = !show;
+      if (show) shown++;
+    });
+    if (visibleEl) visibleEl.textContent = String(shown);
+  }
+  chips.forEach(btn => btn.addEventListener('click', () => {
+    chips.forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    activeScope = btn.dataset.scope;
+    applyFilter();
+  }));
+  search.addEventListener('input', applyFilter);
+})();
+</script>
+</body>
+</html>

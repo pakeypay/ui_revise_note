@@ -160,19 +160,19 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
     <div class="metrics">
       <div class="m-card">
         <div class="m-label">归档总天数</div>
-        <div class="m-val">20<span class="m-unit">个工作日</span></div>
+        <div class="m-val">21<span class="m-unit">个工作日</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">全量修改与对比项</div>
-        <div class="m-val">139<span class="m-unit">项</span></div>
+        <div class="m-val">149<span class="m-unit">项</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">对比留痕截图总数</div>
-        <div class="m-val">470<span class="m-unit">张</span></div>
+        <div class="m-val">491<span class="m-unit">张</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">最新更新日期</div>
-        <div class="m-val" style="font-size:19px">2026-12-14</div>
+        <div class="m-val" style="font-size:19px">2026-12-25</div>
       </div>
     </div>
   </div>
@@ -182,8 +182,9 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
   <div class="toolbar-inner">
     <div class="filter-group" id="dateFilters">
       <span class="filter-label">日期：</span>
-      <button class="chip active" data-date="all">全部日期 (139)</button>
-      <button class="chip" data-date="2026-12-14">2026-12-14 (最新 · 7项)</button>
+      <button class="chip active" data-date="all">全部日期 (149)</button>
+      <button class="chip" data-date="2026-12-25">2026-12-25 (最新 · 10项)</button>
+      <button class="chip" data-date="2026-12-14">2026-12-14 (7项)</button>
       <button class="chip" data-date="2026-12-12">2026-12-12 (1项)</button>
       <button class="chip" data-date="2026-12-09">2026-12-09 (1项)</button>
       <button class="chip" data-date="2026-12-07" style="border-color:#d3adf7;color:#722ed1">🗣️ 客户反馈 · 2026-12-07 (5项)</button>
@@ -219,13 +220,232 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
         <button class="view-btn active" id="btnSideBySide" title="左右并排对比">并排对比</button>
         <button class="view-btn" id="btnStacked" title="上下堆叠展示">单栏聚焦</button>
       </div>
-      <div class="stat-pill" id="counterPill">显示 139 / 139 项</div>
+      <div class="stat-pill" id="counterPill">显示 149 / 149 项</div>
     </div>
   </div>
 </div>
 
 <main id="mainContainer">
 
+<article class="item-card" id="2026-12-25-sec-04" data-date="2026-12-25" data-scope="移动端" data-search="移动端 柴老师 全部功能 发证管理 题库管理 表单开发 轮转看板与预警">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-25</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>住培管理员（柴老师）· 移除发证管理 / 题库管理 / 表单开发 / 轮转看板与预警</h2>
+      <div class="item-meta">定位：住培管理员 → 全部功能 · 修改文件：<code>移动端/shared/tdesign-app.js</code></div>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="pane before"><h3>修改前</h3><p>移动端柴老师端保留了发证管理、题库管理、表单开发任务、轮转看板与预警等重配置或非 PC 同源看板入口。</p><div class="shot-block"><div class="shot-cap">修改前实测截图</div><img src="2026-12-25-对比截图/20261225-mob-admin-apps-修改前.png" alt="住培管理员（柴老师）· 移除发证管理 / 题库管理 / 表单开发 / 轮转看板与预警 修改前" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>全移动端角色统一移除上述入口及待办；分组「菜单」更名「工作台」；旧跳转统一拦截并提示前往 PC 端管理。</p><div class="shot-block"><div class="shot-cap">修改后实测截图</div><img src="2026-12-25-对比截图/20261225-mob-admin-apps-修改后.png" alt="住培管理员（柴老师）· 移除发证管理 / 题库管理 / 表单开发 / 轮转看板与预警 修改后" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-25-sec-05" data-date="2026-12-25" data-scope="移动端" data-search="移动端 学科主任 G6 G7 科室评估 表单开发审核 题库管理">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-25</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>学科主任 · 移除表单开发审核/题库并对齐 G6/G7 分组</h2>
+      <div class="item-meta">定位：学科主任 → 全部功能 · 修改文件：<code>移动端/shared/tdesign-app.js</code></div>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="pane before"><h3>修改前</h3><p>原「科室评估」组杂糅多项职能并保留表单开发审核与题库管理入口，与 12-22 PC 菜单重组口径不一致。</p><div class="shot-block"><div class="shot-cap">修改前实测截图</div><img src="2026-12-25-对比截图/20261225-mob-dept-leader-apps-修改前.png" alt="学科主任 · 移除表单开发审核/题库并对齐 G6/G7 分组 修改前" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>删除「科室评估」组；出科考核等并入「轮转管理」；「督导反馈」「里程碑审核」「成果审批」独立成组；移除表单开发审核与题库管理。</p><div class="shot-block"><div class="shot-cap">修改后实测截图</div><img src="2026-12-25-对比截图/20261225-mob-dept-leader-apps-修改后.png" alt="学科主任 · 移除表单开发审核/题库并对齐 G6/G7 分组 修改后" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-25-sec-06" data-date="2026-12-25" data-scope="移动端" data-search="移动端 委员会工作 手风琴 原始证据 MilestoneWorkflow synEv 当前里程碑">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-25</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>委员会工作 · 100% 与 PC 同源 + 胜任力手风琴展开原始证据</h2>
+      <div class="item-meta">定位：教师 → 全部功能 → 委员会工作 → 评审弹窗 · 修改文件：<code>移动端/shared/tdesign-app.js, tdesign-app.css, milestone-workflow.js</code></div>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="pane before"><h3>修改前</h3><p>判定等级与原始证据上下分离；混用 EvalSummative 合成证据 synEv；缺少当前里程碑与原始记录详情下钻。</p><div class="shot-block"><div class="shot-cap">修改前实测截图</div><img src="2026-12-25-对比截图/20261225-mob-teacher-committee-修改前.png" alt="委员会工作 · 100% 与 PC 同源 + 胜任力手风琴展开原始证据 修改前" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>移除 synEv，只读 PC MilestoneWorkflow；每个胜任力条目改为手风琴展开对应原始证据、待采纳标记、采纳/排除及详情弹窗；补齐当前里程碑与委员意见对照；修复 opts 参数漏声明。</p><div class="shot-block"><div class="shot-cap">修改后实测截图</div><img src="2026-12-25-对比截图/20261225-mob-teacher-committee-修改后.png" alt="委员会工作 · 100% 与 PC 同源 + 胜任力手风琴展开原始证据 修改后" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-25-sec-07" data-date="2026-12-25" data-scope="移动端" data-search="移动端 委员会工作 置信级别标准 EPA EvalSummative">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-25</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>委员会工作 · 置信级别标准 Tab 对齐 PC EPA 1–3 年级表</h2>
+      <div class="item-meta">定位：教师 → 委员会工作 → 置信级别标准 · 修改文件：<code>移动端/shared/tdesign-app.js, tdesign-app.css</code></div>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="pane before"><h3>修改前</h3><p>仅展示硬编码的静态 L1–L5 说明文本，未读取 PC 真实 EPA 配置与修订表决。</p><div class="shot-block"><div class="shot-cap">修改前实测截图</div><img src="2026-12-25-对比截图/20261225-mob-teacher-committee-std-修改前.png" alt="委员会工作 · 置信级别标准 Tab 对齐 PC EPA 1–3 年级表 修改前" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>改为读取 EvalSummative.standards() 与 proposals()，展示 EPA 1–3 年级卡片，支持发起修订提议与同意/反对表决。</p><div class="shot-block"><div class="shot-cap">修改后实测截图</div><img src="2026-12-25-对比截图/20261225-mob-teacher-committee-std-修改后.png" alt="委员会工作 · 置信级别标准 Tab 对齐 PC EPA 1–3 年级表 修改后" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-25-sec-08" data-date="2026-12-25" data-scope="PC端" data-search="PC端 技能中心课程 课程开发 右侧栏 版本号 吸顶锚点条">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-25</span>
+        <span class="badge-scope">PC端</span>
+      </div>
+      <h2>技能中心课程（开发编辑态）· 版本号双处同源 + 去右侧栏改顶部吸顶锚点条</h2>
+      <div class="item-meta">定位：住培管理员 → 技能中心课程 → 课程开发 → 编辑 · 修改文件：<code>pages/技能中心课程/views/development.{js,css}, shared/js/course-dev-renderer.js, shared/styles/course-dev.css</code></div>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="pane before"><h3>修改前</h3><p>右侧「课程概览」常驻栏占用 320px+ 宽度且按钮与顶栏重复；版本号滚走后不可见。</p><div class="shot-block"><div class="shot-cap">修改前实测截图</div><img src="2026-12-25-对比截图/20261225-pc-course-dev-editor-修改前.png" alt="技能中心课程（开发编辑态）· 版本号双处同源 + 去右侧栏改顶部吸顶锚点条 修改前" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>移除编辑态右侧「课程概览」栏，主区居中释放宽度；顶部新增吸顶锚点进度条；版本号在顶栏状态旁与基本信息中双处同源可点击；修复 Vue compiler-30 闭合 div 缺失。</p><div class="shot-block"><div class="shot-cap">修改后实测截图</div><img src="2026-12-25-对比截图/20261225-pc-course-dev-editor-修改后.png" alt="技能中心课程（开发编辑态）· 版本号双处同源 + 去右侧栏改顶部吸顶锚点条 修改后" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-25-sec-09" data-date="2026-12-25" data-scope="PC端" data-search="PC端 课程大纲 脑图 空白 min-height 配套资料与考评">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-25</span>
+        <span class="badge-scope">PC端</span>
+      </div>
+      <h2>技能中心课程（大纲区）· 消除脑图下方 103px 空白 + 内嵌配套资料与考评</h2>
+      <div class="item-meta">定位：住培管理员 → 技能中心课程 → 课程开发 → 教学进程与内容 · 修改文件：<code>pages/技能中心课程/views/development.{js,css}, shared/styles/course-dev.css</code></div>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="pane before"><h3>修改前</h3><p>.cd-outline-mindmap-view 写死 min-height:320px 造成总时长下方大块空白；常规课程与教案模式的配套资料位置不统一。</p><div class="shot-block"><div class="shot-cap">修改前实测截图</div><img src="2026-12-25-对比截图/20261225-pc-course-dev-outline-修改前.png" alt="技能中心课程（大纲区）· 消除脑图下方 103px 空白 + 内嵌配套资料与考评 修改前" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>覆盖 min-height:0 !important 将脑图高度从 320px 收紧至 217px（消除 103px 空白），并紧接其下统一内嵌三列「配套资料与考评」轻卡。</p><div class="shot-block"><div class="shot-cap">修改后实测截图</div><img src="2026-12-25-对比截图/20261225-pc-course-dev-outline-修改后.png" alt="技能中心课程（大纲区）· 消除脑图下方 103px 空白 + 内嵌配套资料与考评 修改后" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-25-sec-10" data-date="2026-12-25" data-scope="PC端" data-search="PC端 课程审核 审核工作台 课程实施 课程池 配套资料与考评">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-25</span>
+        <span class="badge-scope">PC端</span>
+      </div>
+      <h2>技能中心课程（审核/实施/池）· 保留审核右栏 + 顶栏版本号 + 只读配套资料</h2>
+      <div class="item-meta">定位：住培管理员 → 技能中心课程 → 课程审核 / 实施 / 课程池 · 修改文件：<code>pages/技能中心课程/views/audit.js, implementation.js, pool.js</code></div>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="pane before"><h3>修改前</h3><p>审核、实施、课程池视图的顶栏版本号与配套资料展示口径与课程开发不一致。</p><div class="shot-block"><div class="shot-cap">修改前实测截图</div><img src="2026-12-25-对比截图/20261225-pc-course-audit-修改前.png" alt="技能中心课程（审核/实施/池）· 保留审核右栏 + 顶栏版本号 + 只读配套资料 修改前" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>按确认方案完整保留审核右侧「审核工作台」与实施侧边结构；审核顶栏补齐版本号；审核与实施底部嵌入只读「配套资料与考评」三列卡；课程池当前版本可点击。</p><div class="shot-block"><div class="shot-cap">修改后实测截图</div><img src="2026-12-25-对比截图/20261225-pc-course-audit-修改后.png" alt="技能中心课程（审核/实施/池）· 保留审核右栏 + 顶栏版本号 + 只读配套资料 修改后" loading="lazy"></div></div>
+  </div>
+</article>
+
+
+<article class="item-card" id="2026-12-25-sec-01" data-date="2026-12-25" data-scope="PC端" data-search="新建课程 AI建课 按钮层级 快速建课 常规建课 双模式分流">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="badge-row">
+        <span class="badge-date">2026-12-25</span>
+        <span class="badge-scope">PC端</span>
+        <span class="badge-num">01</span>
+      </div>
+      <h2 class="item-title">Step 2 · AI 建课按钮层级反转与双模式分流</h2>
+      <div class="item-meta">路径：课程管理 → 技能中心课程 → 新建课程 ｜ 修改文件：<code>pages/新建课程优化/page.js</code>、<code>page.css</code></div>
+    </div>
+  </div>
+  <div class="item-body">
+    <div class="pair-grid">
+      <div class="pair-col">
+        <div class="col-header"><span class="tag-badge before">修改前</span></div>
+        <ul class="desc-list">
+          <li>「跳过 AI，直接编辑」为醒目蓝色实心主按钮，导致教师高频误跳过 AI；「开始生成教案」仅为输入区右下角小圆点。</li>
+          <li>缺少快速模板建课与常规建课的模式分流。</li>
+        </ul>
+        <div class="img-wrap"><img src="2026-12-25-对比截图/01-AI建课启动页-修改前.jpg" alt="AI建课启动页 修改前"><div class="img-caption"><span>修改前：跳过 AI 占主按钮位</span></div></div>
+        <div class="img-wrap"><img src="2026-12-25-对比截图/02-AI建课启动页输入态-修改前.jpg" alt="AI建课启动页输入态 修改前"><div class="img-caption"><span>修改前：输入后主按钮仍极小</span></div></div>
+      </div>
+      <div class="pair-col">
+        <div class="col-header"><span class="tag-badge after">修改后</span></div>
+        <ul class="desc-list">
+          <li>「开始生成教案 / 开始 AI 建课」升格为右下角唯一实心主按钮，「跳过 AI，直接编辑」降级为左侧描边次按钮。</li>
+          <li>顶部新增 Qianwen 药丸分段器，支持「教案生成（快速模板）」与「常规建课」切换。</li>
+        </ul>
+        <div class="img-wrap"><img src="2026-12-25-对比截图/01-AI建课启动页-修改后.png" alt="AI建课启动页 修改后"><div class="img-caption"><span>修改后：左次右主按钮层级与双模式分流</span></div></div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-25-sec-02" data-date="2026-12-25" data-scope="PC端" data-search="多骨架 课程结构 门控确认 Qianwen 模板">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="badge-row">
+        <span class="badge-date">2026-12-25</span>
+        <span class="badge-scope">PC端</span>
+        <span class="badge-num">02</span>
+      </div>
+      <h2 class="item-title">Step 2.5 · 多骨架课程结构门控确认（Qianwen 设计规范）</h2>
+      <div class="item-meta">路径：新建课程 → 确认课程结构弹窗 ｜ 修改文件：<code>pages/新建课程优化/page.js</code>、<code>docs/course-creation-p1-p2-prototype.html</code></div>
+    </div>
+  </div>
+  <div class="item-body">
+    <div class="pair-grid">
+      <div class="pair-col">
+        <div class="col-header"><span class="tag-badge before">修改前</span></div>
+        <ul class="desc-list">
+          <li>点击生成后直接全量吐出所有内容，缺乏结构预览与不同教学骨架切换能力。</li>
+        </ul>
+      </div>
+      <div class="pair-col">
+        <div class="col-header"><span class="tag-badge after">修改后</span></div>
+        <ul class="desc-list">
+          <li>新增分步门控确认弹窗，严格遵循 Qianwen Design System（零 Emoji、零渐变、18px 圆角、发丝线边框）。</li>
+          <li>支持切换 <strong>PBL 探究 / 技能实操 / CBL 病例讨论 / 综合情境模拟</strong> 4 套骨架后再进入编辑。</li>
+        </ul>
+        <div class="img-wrap"><img src="2026-12-25-对比截图/02-AI建课多骨架确认弹窗-修改后.png" alt="AI建课多骨架确认弹窗 修改后"><div class="img-caption"><span>修改后：多骨架确认弹窗（Qianwen 规范）</span></div></div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-25-sec-03" data-date="2026-12-25" data-scope="PC端" data-search="课程编辑 框套框 课程资料包 Qianwen">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="badge-row">
+        <span class="badge-date">2026-12-25</span>
+        <span class="badge-scope">PC端</span>
+        <span class="badge-num">03</span>
+      </div>
+      <h2 class="item-title">Step 3 · 课程编辑去“框套框”与右侧课程资料包</h2>
+      <div class="item-meta">路径：新建课程 → 课程编辑工作台 ｜ 修改文件：<code>shared/js/course-dev-renderer.js</code>、<code>shared/styles/course-dev.css</code></div>
+    </div>
+  </div>
+  <div class="item-body">
+    <div class="pair-grid">
+      <div class="pair-col">
+        <div class="col-header"><span class="tag-badge before">修改前</span></div>
+        <ul class="desc-list">
+          <li>外层白卡内嵌套多个带边框子卡（框套框），每块重复放置编辑与 AI 按钮；右侧栏仅为静态锚点与管理入口。</li>
+        </ul>
+        <div class="img-wrap"><img src="2026-12-25-对比截图/03-课程编辑页-修改前.jpg" alt="课程编辑页 修改前"><div class="img-caption"><span>修改前：框套框与重复操作按钮</span></div></div>
+      </div>
+      <div class="pair-col">
+        <div class="col-header"><span class="tag-badge after">修改后</span></div>
+        <ul class="desc-list">
+          <li>消除内层边框与阴影，改用扁平细分割线与留白层级；右侧栏升级为模块化「课程资料包」，支持按需预览、生成与插入教学进程。</li>
+        </ul>
+        <div class="img-wrap"><img src="2026-12-25-对比截图/03-课程编辑页-修改后.png" alt="课程编辑页 修改后"><div class="img-caption"><span>修改后：真实页面去除框套框</span></div></div>
+        <div class="img-wrap"><img src="2026-12-25-对比截图/04-独立原型-极简画布与资料包-修改后.png" alt="独立原型极简画布与资料包 修改后"><div class="img-caption"><span>修改后：独立原型极简画布与右侧资料包</span></div></div>
+      </div>
+    </div>
+  </div>
+</article>
 
 <article class="item-card" id="2026-12-14-sec-01" data-date="2026-12-14" data-scope="PC端" data-search="轮转工作台 轮转配置 轮转任务与考核 配置入口 #1">
   <div class="item-header">
