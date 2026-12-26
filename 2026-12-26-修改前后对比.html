@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-12-26 · 修改前后对比（字体排版与移动端专项）</title>
+<style>
+  body{margin:0;background:#f5f6f8;color:#1d2129;font:14px/1.7 -apple-system,'PingFang SC',sans-serif}
+  header{background:#1d5b97;color:#fff;padding:24px 36px}
+  header h1{font-size:22px;margin:0}
+  header .sub{margin-top:4px;opacity:.9;font-size:13px}
+  main{max-width:1400px;margin:24px auto 64px;padding:0 24px}
+  section{background:#fff;border:1px solid #e5e9f0;border-radius:12px;padding:24px;margin-top:24px}
+  section[id]{scroll-margin-top:20px}
+  #change-index{margin-top:0}
+  h2{font-size:18px;margin-top:0}
+  h3{font-size:15px;margin:0 0 8px}
+  img{width:100%;border:1px solid #e5e9f0;border-radius:6px;display:block}
+  a{color:#1d5b97;text-decoration:none}
+  a:hover{text-decoration:underline}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .pair.mobile img{max-width:390px;margin:0 auto}
+  .index-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:12px 0 14px}
+  .index-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .index-chip{border:1px solid #d9dfe7;border-radius:999px;background:#fff;padding:4px 12px;font-size:12px;color:#4e5969;cursor:pointer}
+  .index-chip.active{background:#1d5b97;border-color:#1d5b97;color:#fff}
+  .index-search{border:1px solid #d9dfe7;border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;min-width:240px}
+  .summary-row{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 16px}
+  .summary-badge{background:#f2f6fb;border:1px solid #d6e4f5;border-radius:8px;padding:6px 12px;font-size:13px;color:#1d5b97}
+  .audit-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+  .audit-table th,.audit-table td{border:1px solid #e5e9f0;padding:9px 12px;text-align:left;vertical-align:top}
+  .audit-table th{background:#f7f8fa;font-weight:600}
+  .audit-table tbody tr:hover{background:#f9fbff}
+  .scope-tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;background:#eef4fb;color:#1d5b97;white-space:nowrap}
+  .num{font-variant-numeric:tabular-nums}
+  .gain{color:#00873a;font-weight:600}
+  .back-to-index{position:fixed;right:24px;bottom:24px;z-index:50;background:#1d5b97;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;box-shadow:0 6px 18px rgba(29,91,151,.28)}
+  .back-to-index:hover{text-decoration:none;background:#164a7c}
+  @media(max-width:850px){.pair{grid-template-columns:1fr}.index-search{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:4px">← 返回留痕总览（所有日期清单）</a></div>
+  <h1>2026-12-26 · 修改前后对比（字体排版与移动端专项）</h1>
+  <div class="sub">共 <span id="index-total-count">5</span> 项对比留痕 · 10 张真实无头浏览器（Microsoft Edge）实测截图 · 普惠体 3.0 woff2 分片单页流量最高下降 98.1%</div>
+</header>
+<main>
+  <section id="change-index">
+    <h2>修改记录总清单（索引）</h2>
+    <div class="summary-row">
+      <div class="summary-badge"><strong>记录总数</strong>：<span id="index-visible-count">5</span> 项</div>
+      <div class="summary-badge"><strong>对比截图</strong>：10 张（改前 HEAD <code>47b46ac6</code> / 改后当前工作区）</div>
+      <div class="summary-badge"><strong>JS 运行时报错</strong>：0</div>
+      <div class="summary-badge"><strong>横向溢出</strong>：0</div>
+    </div>
+    <table class="audit-table">
+      <thead>
+        <tr>
+          <th style="width:56px">序号</th>
+          <th style="width:30%">模块与改动主题（点击跳转）</th>
+          <th style="width:80px">端别</th>
+          <th style="width:20%">改前字体流量</th>
+          <th style="width:20%">改后字体流量</th>
+          <th>关键变化</th>
+        </tr>
+      </thead>
+      <tbody id="change-index-body">
+        <tr data-scope="PC端">
+          <td>01</td>
+          <td><a href="#sec-01"><strong>空间预约审批 · 千问体系字体统一与普惠体分片</strong></a></td>
+          <td><span class="scope-tag">PC端</span></td>
+          <td class="num">2 req / 16,564.7 KB</td>
+          <td class="num"><span class="gain">11 req / 496.2 KB (-97.0%)</span></td>
+          <td>移除 <code>Inter !important</code>，切入普惠体分片 + <code>PuHuiTi Fallback</code> + <code>text-autospace</code></td>
+        </tr>
+        <tr data-scope="PC端">
+          <td>02</td>
+          <td><a href="#sec-02"><strong>课程草稿 · 全量 TTF 切 woff2 + unicode-range 分片</strong></a></td>
+          <td><span class="scope-tag">PC端</span></td>
+          <td class="num">3 req / 24,743.5 KB</td>
+          <td class="num"><span class="gain">10 req / 458.3 KB (-98.1%)</span></td>
+          <td>24.7 MB TTF → 458.3 KB 分片 woff2；补齐 <code>--font-mono</code> / <code>40ic</code> / <code>balance</code></td>
+        </tr>
+        <tr data-scope="移动端">
+          <td>03</td>
+          <td><a href="#sec-03"><strong>学员端 · 移动端唯一排版 Token 与普惠体同源</strong></a></td>
+          <td><span class="scope-tag">移动端</span></td>
+          <td class="num">0 req（回退系统字体）</td>
+          <td class="num">14 req / 604.7 KB（分片）</td>
+          <td>移除 <code>Outfit</code> / <code>Noto Sans SC</code>；清零 0.5px 与常规 &lt;12px；输入框锁 16px</td>
+        </tr>
+        <tr data-scope="移动端">
+          <td>04</td>
+          <td><a href="#sec-04"><strong>只读服务端 · 移除 Noto Sans SC 并清零 0.5px 步进</strong></a></td>
+          <td><span class="scope-tag">移动端</span></td>
+          <td class="num">0 req（回退系统字体）</td>
+          <td class="num">26 req / 1,382.4 KB（分片）</td>
+          <td>统一接入 <code>mobile-type-tokens.css</code>，6 处 0.5px 字号收敛至 5 档基准</td>
+        </tr>
+        <tr data-scope="移动端">
+          <td>05</td>
+          <td><a href="#sec-05"><strong>科室管理端 · 补全缺失行高与字体同源</strong></a></td>
+          <td><span class="scope-tag">移动端</span></td>
+          <td class="num">0 req（回退系统字体）</td>
+          <td class="num">14 req / 583.4 KB（分片）</td>
+          <td><code>department-eval-mobile.css</code> 行高 0 → 完整映射 <code>--m-lh-*</code></td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="margin:12px 0 0;font-size:12.5px;color:#646a73">注：截图复查同时记录两处待下轮移动端 IA 优化的文案断行细节——学员端首页「成绩与评估记录」末字单行孤字、「待评价」窄列折行；建议下轮配合缩短标签或 <code>white-space: nowrap</code> 收敛。</p>
+  </section>
+
+  <section id="sec-01">
+    <h2>01 · PC 端 · 空间预约审批（qianwen-design-system 字体统一与分片）</h2>
+    <p>入口：<code>pages/空间预约审批/index.html</code>（1440×900）。修改文件：<code>shared/styles/qianwen-design-system.css</code>、<code>shared/styles/design-tokens.css</code>、<code>shared/styles/fonts-puhuiti.css</code>。</p>
+    <div class="pair">
+      <div>
+        <h3>修改前 · Inter 硬覆盖 + 全量 TTF（16,564.7 KB）</h3>
+        <ul><li><code>qianwen-design-system.css:78</code> 用 <code>!important</code> 强行覆盖为 <code>Inter</code>，与其余 182 页字体割裂。</li><li>同时触发 16.56 MB 原始 <code>.ttf</code> 下载。</li></ul>
+        <a href="2026-12-26-对比截图/pc-qianwen-space-修改前.png" target="_blank"><img alt="修改前" src="2026-12-26-对比截图/pc-qianwen-space-修改前.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 普惠体 3.0 分片（496.2 KB，-97.0%）</h3>
+        <ul><li>改用 <code>var(--font-family)</code> + <code>PuHuiTi Fallback</code> 度量校准 + <code>text-autospace: normal</code>。</li><li>首屏仅加载命中的 11 个 <code>woff2</code> 分片（496.2 KB），0 错误 0 溢出。</li></ul>
+        <a href="2026-12-26-对比截图/pc-qianwen-space-修改后.png" target="_blank"><img alt="修改后" src="2026-12-26-对比截图/pc-qianwen-space-修改后.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-02">
+    <h2>02 · PC 端 · 课程草稿（全量 TTF 切 woff2 + unicode-range 分片）</h2>
+    <p>入口：<code>pages/课程草稿/index.html</code>（1440×900）。修改文件：<code>shared/styles/design-tokens.css</code>、<code>shared/styles/fonts-puhuiti.css</code>、<code>shared/styles/components.css</code>、<code>shared/styles/arco-overrides.css</code>、<code>scripts/split-puhuiti-fonts.sh</code>。</p>
+    <div class="pair">
+      <div>
+        <h3>修改前 · 全量 TTF（24,743.5 KB）</h3>
+        <ul><li>3 个字重全量 <code>.ttf</code> 合计下载 24.74 MB；缺少 <code>--font-mono</code>、<code>--measure-zh</code> 与 <code>text-wrap</code>。</li></ul>
+        <a href="2026-12-26-对比截图/pc-course-draft-修改前.png" target="_blank"><img alt="修改前" src="2026-12-26-对比截图/pc-course-draft-修改前.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 分片 woff2（458.3 KB，-98.1%）</h3>
+        <ul><li>10 个分片按需加载仅 458.3 KB；补齐 <code>--font-mono</code>、行内 <code>code</code> 0.9em 缩放、<code>balance</code>/<code>pretty</code> 与 <code>40ic</code> 长文限宽。</li></ul>
+        <a href="2026-12-26-对比截图/pc-course-draft-修改后.png" target="_blank"><img alt="修改后" src="2026-12-26-对比截图/pc-course-draft-修改后.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-03">
+    <h2>03 · 移动端 · 学员端（mobile-type-tokens 与普惠体同源）</h2>
+    <p>入口：<code>移动端/student-tdesign.html</code>（390×844，DPR 2）。修改文件：<code>移动端/shared/styles/mobile-type-tokens.css</code>、<code>移动端/shared/tdesign-app.css</code>、<code>移动端/shared/mobile-ui-normalize.css</code>。</p>
+    <div class="pair mobile">
+      <div>
+        <h3>修改前 · 未托管 Outfit + 25 档字号</h3>
+        <ul><li>未接入全站 <code>fonts-puhuiti.css</code>；含 48 处 0.5px 步进与常规 &lt;12px 小字；双套 <code>--m-fs-*</code> 冲突。</li></ul>
+        <a href="2026-12-26-对比截图/m-student-修改前.png" target="_blank"><img alt="修改前" src="2026-12-26-对比截图/m-student-修改前.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 5 档 Token + 普惠体分片（604.7 KB）</h3>
+        <ul><li>全端统一 20/26、18/24、16/24、14/20、12/18；清零 0.5px 与常规 &lt;12px；输入框锁 16px 防 iOS 放大；启用 <code>text-autospace: normal</code>。</li></ul>
+        <a href="2026-12-26-对比截图/m-student-修改后.png" target="_blank"><img alt="修改后" src="2026-12-26-对比截图/m-student-修改后.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-04">
+    <h2>04 · 移动端 · 只读服务端（移除 Noto Sans SC + 清零 0.5px）</h2>
+    <p>入口：<code>移动端/service-readonly.html</code>（390×844，DPR 2）。修改文件：<code>移动端/service-readonly.html</code>、<code>移动端/shared/service-readonly.css</code>。</p>
+    <div class="pair mobile">
+      <div>
+        <h3>修改前 · Noto Sans SC 回退 + 6 处 0.5px 字号</h3>
+        <ul><li>硬写未本地托管的 <code>Noto Sans SC</code>；返回/Tab 等按钮使用 <code>12.5px</code>。</li></ul>
+        <a href="2026-12-26-对比截图/m-service-修改前.png" target="_blank"><img alt="修改前" src="2026-12-26-对比截图/m-service-修改前.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 普惠体分片同源 + 零 0.5px</h3>
+        <ul><li>字体栈改用 <code>var(--m-font-family)</code>，6 处 0.5px 字号全部收敛至标准档位，0 报错 0 溢出。</li></ul>
+        <a href="2026-12-26-对比截图/m-service-修改后.png" target="_blank"><img alt="修改后" src="2026-12-26-对比截图/m-service-修改后.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-05">
+    <h2>05 · 移动端 · 科室管理端（补全缺失行高与字体同源）</h2>
+    <p>入口：<code>移动端/department-manager-tdesign.html</code>（390×844，DPR 2）。修改文件：<code>移动端/department-manager-tdesign.html</code>、<code>移动端/shared/styles/department-eval-mobile.css</code>。</p>
+    <div class="pair mobile">
+      <div>
+        <h3>修改前 · 0 处 line-height + 系统回退字体</h3>
+        <ul><li><code>department-eval-mobile.css</code> 含 9 处 <code>font-size</code> 但 <code>line-height</code> 为 0，且依赖未托管 <code>Outfit</code>。</li></ul>
+        <a href="2026-12-26-对比截图/m-dept-修改前.png" target="_blank"><img alt="修改前" src="2026-12-26-对比截图/m-dept-修改前.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 完整映射 --m-lh-* + 普惠体分片（583.4 KB）</h3>
+        <ul><li>统一补齐固定行高与 <code>--m-fs-*</code>；与学员/教师/管理员端完全同源。</li></ul>
+        <a href="2026-12-26-对比截图/m-dept-修改后.png" target="_blank"><img alt="修改后" src="2026-12-26-对比截图/m-dept-修改后.png"></a>
+      </div>
+    </div>
+  </section>
+</main>
+<a class="back-to-index" href="#change-index">↑ 返回总清单</a>
+</body>
+</html>

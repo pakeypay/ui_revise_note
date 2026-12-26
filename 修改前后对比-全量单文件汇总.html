@@ -160,19 +160,19 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
     <div class="metrics">
       <div class="m-card">
         <div class="m-label">归档总天数</div>
-        <div class="m-val">21<span class="m-unit">个工作日</span></div>
+        <div class="m-val">22<span class="m-unit">个工作日</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">全量修改与对比项</div>
-        <div class="m-val">149<span class="m-unit">项</span></div>
+        <div class="m-val">154<span class="m-unit">项</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">对比留痕截图总数</div>
-        <div class="m-val">491<span class="m-unit">张</span></div>
+        <div class="m-val">501<span class="m-unit">张</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">最新更新日期</div>
-        <div class="m-val" style="font-size:19px">2026-12-25</div>
+        <div class="m-val" style="font-size:19px">2026-12-26</div>
       </div>
     </div>
   </div>
@@ -182,8 +182,9 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
   <div class="toolbar-inner">
     <div class="filter-group" id="dateFilters">
       <span class="filter-label">日期：</span>
-      <button class="chip active" data-date="all">全部日期 (149)</button>
-      <button class="chip" data-date="2026-12-25">2026-12-25 (最新 · 10项)</button>
+      <button class="chip active" data-date="all">全部日期 (154)</button>
+      <button class="chip" data-date="2026-12-26">2026-12-26 (最新 · 5项)</button>
+      <button class="chip" data-date="2026-12-25">2026-12-25 (10项)</button>
       <button class="chip" data-date="2026-12-14">2026-12-14 (7项)</button>
       <button class="chip" data-date="2026-12-12">2026-12-12 (1项)</button>
       <button class="chip" data-date="2026-12-09">2026-12-09 (1项)</button>
@@ -220,12 +221,97 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
         <button class="view-btn active" id="btnSideBySide" title="左右并排对比">并排对比</button>
         <button class="view-btn" id="btnStacked" title="上下堆叠展示">单栏聚焦</button>
       </div>
-      <div class="stat-pill" id="counterPill">显示 149 / 149 项</div>
+      <div class="stat-pill" id="counterPill">显示 154 / 154 项</div>
     </div>
   </div>
 </div>
 
 <main id="mainContainer">
+
+<article class="item-card" id="2026-12-26-sec-01" data-date="2026-12-26" data-scope="PC端" data-search="2026-12-26 字体排版 普惠体 woff2 分片 空间预约审批 · 千问体系字体统一与普惠体分片（-97.0%）">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-26</span>
+        <span class="badge-scope">PC端</span>
+      </div>
+      <h2>空间预约审批 · 千问体系字体统一与普惠体分片（-97.0%）</h2>
+      <div class="item-meta">定位：PC 端 → 空间预约审批 · <code>shared/styles/qianwen-design-system.css</code>、<code>shared/styles/fonts-puhuiti.css</code></div>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="pane before"><h3>修改前</h3><p>原 <code>qianwen-design-system.css</code> 用 <code>!important</code> 强覆盖为 <code>Inter</code>，且加载 16,564.7 KB 全量 TTF。</p><div class="shot-block"><div class="shot-cap">修改前实测截图</div><img src="2026-12-26-对比截图/pc-qianwen-space-修改前.png" alt="空间预约审批 · 千问体系字体统一与普惠体分片（-97.0%） 修改前" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>改用 <code>var(--font-family)</code> + <code>PuHuiTi Fallback</code> + <code>text-autospace: normal</code>，首屏仅下载 11 个分片 / 496.2 KB（-97.0%）。</p><div class="shot-block"><div class="shot-cap">修改后实测截图</div><img src="2026-12-26-对比截图/pc-qianwen-space-修改后.png" alt="空间预约审批 · 千问体系字体统一与普惠体分片（-97.0%） 修改后" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-26-sec-02" data-date="2026-12-26" data-scope="PC端" data-search="2026-12-26 字体排版 普惠体 woff2 分片 课程草稿 · 全量 TTF 切 woff2 + unicode-range 分片（-98.1%）">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-26</span>
+        <span class="badge-scope">PC端</span>
+      </div>
+      <h2>课程草稿 · 全量 TTF 切 woff2 + unicode-range 分片（-98.1%）</h2>
+      <div class="item-meta">定位：PC 端 → 课程草稿 · <code>shared/styles/design-tokens.css</code>、<code>components.css</code>、<code>scripts/split-puhuiti-fonts.sh</code></div>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="pane before"><h3>修改前</h3><p>3 个字重全量 TTF 合计下载 24,743.5 KB；缺失 <code>--font-mono</code>、<code>--measure-zh</code> 与 <code>text-wrap</code>。</p><div class="shot-block"><div class="shot-cap">修改前实测截图</div><img src="2026-12-26-对比截图/pc-course-draft-修改前.png" alt="课程草稿 · 全量 TTF 切 woff2 + unicode-range 分片（-98.1%） 修改前" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>首屏仅下载 10 个分片 / 458.3 KB（-98.1%）；补齐 <code>--font-mono</code>、行内 <code>code</code> 0.9em、<code>balance</code>/<code>pretty</code> 与 <code>40ic</code>。</p><div class="shot-block"><div class="shot-cap">修改后实测截图</div><img src="2026-12-26-对比截图/pc-course-draft-修改后.png" alt="课程草稿 · 全量 TTF 切 woff2 + unicode-range 分片（-98.1%） 修改后" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-26-sec-03" data-date="2026-12-26" data-scope="移动端" data-search="2026-12-26 字体排版 普惠体 woff2 分片 学员端 · 移动端唯一排版 Token 与普惠体同源">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-26</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>学员端 · 移动端唯一排版 Token 与普惠体同源</h2>
+      <div class="item-meta">定位：移动端 → 学员端首页 · <code>移动端/shared/styles/mobile-type-tokens.css</code>、<code>tdesign-app.css</code></div>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="pane before"><h3>修改前</h3><p>未接入普惠体分片，存在 25 档字号、48 处 0.5px 步进与常规 &lt;12px 小字，依赖未托管 <code>Outfit</code>。</p><div class="shot-block"><div class="shot-cap">修改前实测截图</div><img src="2026-12-26-对比截图/m-student-修改前.png" alt="学员端 · 移动端唯一排版 Token 与普惠体同源 修改前" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>统一 5 档（20/18/16/14/12px）+ 固定行高，清零 0.5px 与常规 &lt;12px，输入框锁 16px，分片下载 604.7 KB。</p><div class="shot-block"><div class="shot-cap">修改后实测截图</div><img src="2026-12-26-对比截图/m-student-修改后.png" alt="学员端 · 移动端唯一排版 Token 与普惠体同源 修改后" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-26-sec-04" data-date="2026-12-26" data-scope="移动端" data-search="2026-12-26 字体排版 普惠体 woff2 分片 只读服务端 · 移除 Noto Sans SC 并清零 0.5px">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-26</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>只读服务端 · 移除 Noto Sans SC 并清零 0.5px</h2>
+      <div class="item-meta">定位：移动端 → 只读服务端 · <code>移动端/service-readonly.html</code>、<code>shared/service-readonly.css</code></div>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="pane before"><h3>修改前</h3><p>硬写未本地托管的 <code>Noto Sans SC</code>，存在 6 处 <code>12.5px</code> 步进字号。</p><div class="shot-block"><div class="shot-cap">修改前实测截图</div><img src="2026-12-26-对比截图/m-service-修改前.png" alt="只读服务端 · 移除 Noto Sans SC 并清零 0.5px 修改前" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>统一接入 <code>var(--m-font-family)</code> 普惠体分片，0.5px 步进归零，0 报错 0 溢出。</p><div class="shot-block"><div class="shot-cap">修改后实测截图</div><img src="2026-12-26-对比截图/m-service-修改后.png" alt="只读服务端 · 移除 Noto Sans SC 并清零 0.5px 修改后" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-26-sec-05" data-date="2026-12-26" data-scope="移动端" data-search="2026-12-26 字体排版 普惠体 woff2 分片 科室管理端 · 补全缺失行高与字体同源">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-26</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>科室管理端 · 补全缺失行高与字体同源</h2>
+      <div class="item-meta">定位：移动端 → 科室管理端 · <code>移动端/shared/styles/department-eval-mobile.css</code></div>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="pane before"><h3>修改前</h3><p><code>department-eval-mobile.css</code> 含 9 处字号但 <code>line-height</code> 为 0，且依赖未托管 <code>Outfit</code>。</p><div class="shot-block"><div class="shot-cap">修改前实测截图</div><img src="2026-12-26-对比截图/m-dept-修改前.png" alt="科室管理端 · 补全缺失行高与字体同源 修改前" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>补齐全部 <code>--m-lh-*</code> 行高并统一接入普惠体分片（583.4 KB），与其余移动端壳完全同源。</p><div class="shot-block"><div class="shot-cap">修改后实测截图</div><img src="2026-12-26-对比截图/m-dept-修改后.png" alt="科室管理端 · 补全缺失行高与字体同源 修改后" loading="lazy"></div></div>
+  </div>
+</article>
 
 <article class="item-card" id="2026-12-25-sec-04" data-date="2026-12-25" data-scope="移动端" data-search="移动端 柴老师 全部功能 发证管理 题库管理 表单开发 轮转看板与预警">
   <div class="item-header">
