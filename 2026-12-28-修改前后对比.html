@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-12-28 移动端改造全量对比留痕 · 复旦儿科技能中心</title>
+<style>
+  :root{--primary:#175898;--primary-soft:#edf4fb;--border:#e5e9f0;--text:#1d2129;--sub:#4e5969;--muted:#86909c;--bg:#f5f6f8;--ok:#00873a;--warn:#d97706}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:14px/1.65 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}
+  header{background:linear-gradient(135deg,#175898 0%,#1f6cb8 100%);color:#fff;padding:28px 24px 30px}
+  .wrap{max-width:1280px;margin:0 auto}
+  .back{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:999px;font-size:12px;margin-bottom:12px;border:1px solid rgba(255,255,255,.24)}
+  h1{margin:0;font-size:24px;font-weight:700}
+  header p{margin:8px 0 0;opacity:.92;font-size:13.5px;max-width:900px}
+  .meta-bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .meta-pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:5px 12px;border-radius:8px;font-size:12px}
+  main{max-width:1280px;margin:22px auto 64px;padding:0 20px}
+  .card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-bottom:20px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+  .idx-table{width:100%;border-collapse:collapse;font-size:13px}
+  .idx-table th,.idx-table td{padding:9px 10px;border-bottom:1px solid #eef1f5;text-align:left}
+  .idx-table th{color:var(--sub);font-weight:600;background:#f8fafc}
+  .idx-table a{color:var(--primary);text-decoration:none;font-weight:600}
+  .sec-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid #eef1f5;margin-bottom:14px}
+  .sec-title{display:flex;align-items:center;gap:10px;margin:0;font-size:18px}
+  .sec-num{background:var(--primary-soft);color:var(--primary);padding:2px 8px;border-radius:6px;font-size:12px;font-weight:700}
+  .badge{font-size:12px;padding:2px 9px;border-radius:999px;background:#eef4fb;color:var(--primary);font-weight:600}
+  .badge.ok{background:#e8f7f1;color:var(--ok)}
+  .note-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:14px}
+  .note-box{background:#f8fafc;border:1px solid #edf1f5;border-radius:10px;padding:12px 14px;font-size:13px}
+  .note-box strong{display:block;margin-bottom:4px;color:var(--text)}
+  .note-box.before{background:#fff8f6;border-color:#fae2dc}
+  .note-box.after{background:#f4fbf7;border-color:#d6efe1}
+  .shot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+  figure{margin:0;background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+  figure img{width:100%;height:auto;border-radius:8px;border:1px solid #e6ebf1;display:block;background:#fff}
+  figcaption{font-size:12px;color:var(--sub);line-height:1.45}
+  figcaption b{color:var(--text)}
+  .tag-before{color:#cf1322;font-weight:700}
+  .tag-after{color:var(--ok);font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="back" href="index.html">← 返回留痕总览门户</a>
+    <h1>2026-12-28 移动端改造全量对比留痕</h1>
+    <p>分支 <code>feat/mobile-redesign-20261227</code>（Commit <code>2645c6a8 → ccd60485</code>）：覆盖 Batch 1（预约训练 / 选课报名）、Batch 2A/2B/2C（双端 2×2 入口 + 4 个独立课程子系统 + 交我办双态编辑器 + 右侧单列章节目录抽屉）、Batch 3（教学资源库 / 理论考试 / 自适应学习去密集化）、Batch 4（成绩与评估记录 / 年度课程计划 + 自主添加选修）及 2 轮只读 QA 子 agent 对账修复、通用吸顶筛选组件修复。</p>
+    <div class="meta-bar">
+      <span class="meta-pill">改动模块：9 项专题</span>
+      <span class="meta-pill">实测截图：39 张（390×844 @DPR2）</span>
+      <span class="meta-pill">控制台报错：0</span>
+      <span class="meta-pill">横向溢出：false</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="change-index">
+    <h2 style="margin:0 0 10px;font-size:16px">本日改造索引（点击跳转）</h2>
+    <table class="idx-table">
+      <thead><tr><th>序号</th><th>专题模块</th><th>端别</th><th>核心改动</th><th>截图数</th></tr></thead>
+      <tbody>
+        <tr><td>01</td><td><a href="#sec-01">Batch 1 · 预约训练 &amp; 选课报名</a></td><td>学员端</td><td>合并我的训练、三级二级页、顶栏常驻购物车、清空暂存</td><td>6</td></tr>
+        <tr><td>02</td><td><a href="#sec-02">Batch 2A / 2A-Fix · 双端 2×2 入口与 4 子系统壳</a></td><td>双端</td><td>2×2 骨架、双栏级联授课对象、5 项 PC 取消原因对齐</td><td>6</td></tr>
+        <tr><td>03</td><td><a href="#sec-03">Batch 2B · 教师端线上/临床思维/教学活动</a></td><td>教师端</td><td>独立子系统壳、+ 新建录播/直播/专项、真实达标率透传</td><td>4</td></tr>
+        <tr><td>04</td><td><a href="#sec-04">Batch 2C · 技能中心课程 &amp; 交我办双态编辑器</a></td><td>教师端</td><td>课程开发/池/实施、红星无框 Cell、右侧单列章节目录、Switch</td><td>8</td></tr>
+        <tr><td>05</td><td><a href="#sec-05">Batch 3 · 教学资源库去密集化（前后对比）</a></td><td>学员端</td><td>4 排筛选收敛为单排+下拉、浅彩方标+单行 3 要素 meta</td><td>2</td></tr>
+        <tr><td>06</td><td><a href="#sec-06">Batch 3 · 理论考试（前后对比）</a></td><td>学员端</td><td>4 栏可点击概览条、消除双排裁切、单卡分组列表</td><td>2</td></tr>
+        <tr><td>07</td><td><a href="#sec-07">Batch 3 · 自适应学习（前后对比）</a></td><td>学员端</td><td>去重复标题、动态年级、单行横滑已轮转+历史标注</td><td>2</td></tr>
+        <tr><td>08</td><td><a href="#sec-08">Batch 4 · 成绩与评估记录 &amp; 年度课程计划（前后对比）</a></td><td>学员端</td><td>待开展项真实生效、学分/来源透传、自主添加选修弹窗</td><td>5</td></tr>
+        <tr><td>09</td><td><a href="#sec-09">通用吸顶筛选修复 &amp; 年度谈话双端走查</a></td><td>双端</td><td>.mf-sticky-filters 联合吸顶、.mf-p2-panel 浮层、r2c2 走查</td><td>4</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card" id="sec-01">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">01</span>Batch 1 · 预约训练 &amp; 选课报名</h2>
+      <span class="badge ok">已提交 7ef1dfa6 / 8ad10479</span>
+    </div>
+    <div class="note-grid">
+      <div class="note-box after"><strong>落地改动</strong>预约训练收敛为 2 Tab（场地预约 / 预约记录），并入我的训练增量字段与 3 个二级页（日历/表单/详情）；选课报名常驻搜索 + 顶栏购物车图标 + 禁用态置灰 + 清空暂存区 + 去除重复“已确认开课”文案。</div>
+    </div>
+    <div class="shot-grid">
+      <figure><img src="2026-12-28-对比截图/b1-1-train-rooms.png"><figcaption><span class="tag-after">[改后]</span> <b>预约训练 · 场地列表</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/b1-2-train-calendar.png"><figcaption><span class="tag-after">[改后]</span> <b>二级页 · 预约日历</b>（修复方法调用空栅格）</figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/b1-4-train-records.png"><figcaption><span class="tag-after">[改后]</span> <b>预约记录</b>（合并我的训练）</figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/b1-6-enroll-list.png"><figcaption><span class="tag-after">[改后]</span> <b>选课报名 · 顶栏常驻购物车</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/b1-7-enroll-cart.png"><figcaption><span class="tag-after">[改后]</span> <b>二级页 · 我的选课暂存区</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/b1-8-enroll-mine.png"><figcaption><span class="tag-after">[改后]</span> <b>我的报名</b>（去重状态文案）</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card" id="sec-02">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">02</span>Batch 2A / 2A-Fix · 双端 2×2 入口与 4 子系统壳</h2>
+      <span class="badge ok">已提交 11c9f779 / ee906e4d</span>
+    </div>
+    <div class="note-grid">
+      <div class="note-box after"><strong>落地改动</strong>学员「学习」与教师「我的授课」升级为 2×2 真实计数入口骨架；线上课程补齐 5 维筛选 + 可搜索双栏级联「授课对象」（直连 <code>AudienceDict.GROUPS</code>）；教学活动补齐参训进度与导出考勤；预约训练取消弹窗 5 项原因 100% 对齐 PC。</div>
+    </div>
+    <div class="shot-grid">
+      <figure><img src="2026-12-28-对比截图/b2a-1-student-hub.png"><figcaption><span class="tag-after">[改后]</span> <b>学员端 · 学习 2×2 入口</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/b2a-7-teacher-hub.png"><figcaption><span class="tag-after">[改后]</span> <b>教师端 · 我的授课 2×2 入口</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/b2af-1-online-root.png"><figcaption><span class="tag-after">[改后]</span> <b>线上课程 · 排序+筛选+视图切换</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/b2af-2-online-filter-cascade.png"><figcaption><span class="tag-after">[改后]</span> <b>可搜索双栏级联 · 授课对象</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/b2af-3-activity-root.png"><figcaption><span class="tag-after">[改后]</span> <b>学员教学活动 · 参训进度与导出</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/b2af-7-train-cancel-popup-v2.png"><figcaption><span class="tag-after">[改后]</span> <b>取消原因 5 项对齐 PC</b></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card" id="sec-03">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">03</span>Batch 2B · 教师端线上课程 / 临床思维 / 教学活动</h2>
+      <span class="badge ok">已提交 f6a09d40 / 88caa554</span>
+    </div>
+    <div class="note-grid">
+      <div class="note-box after"><strong>落地改动</strong>3 门教师端模块升级独立子系统壳；线上课程右上角「+」支持新建录播/直播/专项，QA 修复后补算透传真实 <code>passedCount/passRate</code>（如 1/3 达标 33%、3/3 达标 100%）；教学活动按 PC 权限口径保持 <code>CtaPolicy.isOwnActivity</code> 一致。</div>
+    </div>
+    <div class="shot-grid">
+      <figure><img src="2026-12-28-对比截图/qa-fix-1-tea-online.png"><figcaption><span class="tag-after">[改后]</span> <b>教师线上课程 · 真实达标率与进度条</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/b2b-2-tea-online-create.png"><figcaption><span class="tag-after">[改后]</span> <b>新建录播 / 直播 / 专项菜单</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/b2b-4-tea-clinical.png"><figcaption><span class="tag-after">[改后]</span> <b>教师临床思维课程</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/b2b-5-tea-activity.png"><figcaption><span class="tag-after">[改后]</span> <b>教师教学活动（活动列表/签到管理）</b></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card" id="sec-04">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">04</span>Batch 2C · 技能中心课程 &amp; 交我办双态编辑器 + 右侧章节目录</h2>
+      <span class="badge ok">已提交 72c2fb1e / 184322dd / e11aa8ce</span>
+    </div>
+    <div class="note-grid">
+      <div class="note-box after"><strong>落地改动</strong>引入 <code>course-dev-seed / course-dev-tasks / course-impl-demo / filter-dictionary</code>；底部 3 项胶囊（课程开发 / 课程池 / 课程实施）；课程详情默认只读折叠卡 + 底部编辑切无框 Cell 表单（红星必填、无拖拽目标、视频无弹题、Switch 开关、圆角计数徽标）；右滑边缘「≡」改为<strong>右侧滑出单列纵向抽屉（01→07）</strong>。课程开发拆出「返修中」、课程池统一「儿科/儿外科/两基地共用」、课程实施对齐 <code>implStatus</code>。</div>
+    </div>
+    <div class="shot-grid">
+      <figure><img src="2026-12-28-对比截图/b4-post-tea-dev.png"><figcaption><span class="tag-after">[改后]</span> <b>课程开发</b>（含返修中 + mine 蓝图任务）</figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/b2cp-1-readonly.png"><figcaption><span class="tag-after">[改后]</span> <b>默认只读态</b>（留白 + 编号 + 圆角徽标）</figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/b2cp-2-edit-top.png"><figcaption><span class="tag-after">[改后]</span> <b>编辑态</b>（吸顶锚点条 + ≡ + 空值一致）</figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/b2cp-3-anchor-sheet.png"><figcaption><span class="tag-after">[改后]</span> <b>右侧滑出章节目录抽屉（01→07）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/b2cp-4-edit-scrolled.png"><figcaption><span class="tag-after">[改后]</span> <b>锚点精准落点 + Switch + 分离操作</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/qa4-pool.png"><figcaption><span class="tag-after">[改后]</span> <b>课程池</b>（全部基地/结构 + 归一角标）</figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/b4-post-tea-impl.png"><figcaption><span class="tag-after">[改后]</span> <b>课程实施</b>（对齐 implStatus）</figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/b4-post-tea-clinical.png"><figcaption><span class="tag-after">[改后]</span> <b>临床思维</b>（补充人次与达标率）</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card" id="sec-05">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">05</span>Batch 3 · 教学资源库去密集化（前后对比）</h2>
+      <span class="badge ok">已提交 a2870ea4</span>
+    </div>
+    <div class="note-grid">
+      <div class="note-box before"><strong>修改前问题</strong>4 排筛选堆叠（“可下载”孤立换行）；每行 5–6 行高密图标汤，首屏仅放 3.5 条。</div>
+      <div class="note-box after"><strong>修改后效果</strong>统一为搜索 + P1 库切换 + P2（格式下拉 / 排序 / 计数）；浅彩语义圆角方标 + 单行标题 + 最多 1 徽标 + 单行 3 要素 meta，完整详情保留在「···」。</div>
+    </div>
+    <div class="shot-grid">
+      <figure><img src="2026-12-28-对比截图/b3-pre-res.png"><figcaption><span class="tag-before">[改前]</span> <b>高密度 5–6 行图标汤 + 孤立换行</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/b3-post-res.png"><figcaption><span class="tag-after">[改后]</span> <b>语义浅彩方标 + 单行精简列表</b></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card" id="sec-06">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">06</span>Batch 3 · 理论考试（前后对比）</h2>
+      <span class="badge ok">已提交 a2870ea4</span>
+    </div>
+    <div class="note-grid">
+      <div class="note-box before"><strong>修改前问题</strong>顶部 4 大卡与双排横滑胶囊重复打架且均右侧裁切；独立浮卡按钮过大。</div>
+      <div class="note-box after"><strong>修改后效果</strong>可点击 4 栏紧凑概览条 + 单排 P1 状态 + P2 来源下拉（带数量）+ 单卡分组列表与统一按钮。</div>
+    </div>
+    <div class="shot-grid">
+      <figure><img src="2026-12-28-对比截图/b3-pre-exam.png"><figcaption><span class="tag-before">[改前]</span> <b>双排横滑胶囊打架 + 巨型按钮</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/b3-post-exam.png"><figcaption><span class="tag-after">[改后]</span> <b>单排 P1 + 来源下拉 + 分组单卡</b></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card" id="sec-07">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">07</span>Batch 3 · 自适应学习（前后对比）</h2>
+      <span class="badge ok">已提交 a2870ea4 / 34f9dfe8</span>
+    </div>
+    <div class="note-grid">
+      <div class="note-box before"><strong>修改前问题</strong>正文重复大标题；已轮转 7 个标签折成 3 行；年级硬编码 2025 级。</div>
+      <div class="note-box after"><strong>修改后效果</strong>精简上下文卡 + 规则/复核按钮 + 双段切换 + 单行横滑已轮转（带历史状态标注）+ 读取真实 <code>currentAccount.grade</code>（2024级）。</div>
+    </div>
+    <div class="shot-grid">
+      <figure><img src="2026-12-28-对比截图/b3-pre-adaptive.png"><figcaption><span class="tag-before">[改前]</span> <b>重复标题 + 3 行标签堆叠</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/qa4-adaptive.png"><figcaption><span class="tag-after">[改后]</span> <b>动态年级 + 单行横滑已轮转 + 历史标注</b></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card" id="sec-08">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">08</span>Batch 4 · 成绩与评估记录 &amp; 年度课程计划（前后对比）</h2>
+      <span class="badge ok">已提交 289f0da0 / 34f9dfe8 / ccd60485</span>
+    </div>
+    <div class="note-grid">
+      <div class="note-box before"><strong>修改前问题</strong>成绩记录待开展项被过滤导致 KPI 恒为 0 且按钮偏大；年度课程计划两块换行筛选占半屏，缺少自主添加选修入口。</div>
+      <div class="note-box after"><strong>修改后效果</strong>成绩记录保留真实待开展项（12/11/1）并展示 <code>types/resultSub</code>；年度课程计划单排 P1 + P2 类型下拉 + 实写学分/来源 + 新增「＋ 自主添加选修课程」弹窗；清理旧 <code>myCertList</code> 死兜底分支。</div>
+    </div>
+    <div class="shot-grid">
+      <figure><img src="2026-12-28-对比截图/b4-pre-records.png"><figcaption><span class="tag-before">[改前]</span> <b>成绩与评估记录</b>（KPI 0 + 浮卡拥挤）</figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/qa4-records.png"><figcaption><span class="tag-after">[改后]</span> <b>成绩与评估记录</b>（真实 12/11/1 + resultSub）</figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/b4-pre-plan.png"><figcaption><span class="tag-before">[改前]</span> <b>年度课程计划</b>（双块换行筛选）</figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/qa4-plan.png"><figcaption><span class="tag-after">[改后]</span> <b>年度课程计划</b>（学分/来源透传）</figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/s1-plan-add-sheet.png"><figcaption><span class="tag-after">[改后]</span> <b>自主添加选修课程弹窗</b></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card" id="sec-09">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">09</span>通用吸顶筛选组件修复 &amp; 年度谈话双端走查</h2>
+      <span class="badge ok">已提交 05575ddf / ccd60485</span>
+    </div>
+    <div class="note-grid">
+      <div class="note-box after"><strong>落地改动</strong>修复 <code>.overlay-body</code> 顶部 16px 透缝与 P1/P2 吸顶 z-index 反转，补齐 <code>.mf-sticky-filters</code> 联合吸顶与 <code>.mf-p2-panel</code> 浮层下拉样式；完成双端「年度谈话」实景走查（保持 r2c2 数据契约无破坏）。</div>
+    </div>
+    <div class="shot-grid">
+      <figure><img src="2026-12-28-对比截图/s1-records-sticky.png"><figcaption><span class="tag-after">[改后]</span> <b>P1+P2 联合吸顶无缝贴合</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/qa-fix-2-pool-dropdown.png"><figcaption><span class="tag-after">[改后]</span> <b>.mf-p2-panel 浮层下拉恢复</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/s1-talk-student.png"><figcaption><span class="tag-after">[走查]</span> <b>学员端 · 年度谈话（r2c2）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/s1-talk-teacher.png"><figcaption><span class="tag-after">[走查]</span> <b>教师端 · 年度谈话（r2c2）</b></figcaption></figure>
+    </div>
+  </section>
+</main>
+</body>
+</html>
