@@ -45,10 +45,10 @@
   <div class="wrap">
     <a class="back" href="index.html">← 返回留痕总览门户</a>
     <h1>2026-12-28 移动端改造全量对比留痕</h1>
-    <p>分支 <code>feat/mobile-redesign-20261227</code>（Commit <code>2645c6a8 → b6f89a2c</code>）：覆盖 Batch 1（预约训练 / 选课报名）、Batch 2A/2B/2C（双端 2×2 入口 + 4 个独立课程子系统 + 交我办双态编辑器 + 右侧单列章节目录抽屉）、Batch 3（教学资源库 / 理论考试 / 自适应学习去密集化）、Batch 4（成绩与评估记录 / 年度课程计划 + 自主添加选修）、2 轮只读 QA 子 agent 对账修复、通用吸顶筛选组件修复，以及自适应学习/教学资源库子系统壳化、微信式右上角浮窗、<code>.mf-rec-btn</code> 官方副按钮全站修复与年度谈话双端规范化。</p>
+    <p>分支 <code>feat/mobile-redesign-20261227</code>（Commit <code>2645c6a8 → ad8863d0</code>）：覆盖 Batch 1–4、交我办双态编辑器与右侧章节目录、自适应学习/教学资源库子系统壳化、微信式右上角浮窗、<code>.mf-rec-btn</code> 官方副按钮修复、年度谈话双端三态胶囊，以及第一/二/三梯队收口（成果申报 P1/P2+单卡、理论考试去重复4卡+成绩单行、我的证书紧凑凭证卡去左竖条、全局修复 P1 首枚 Tab 错位、教师端 5 个 P0 重表单全屏二级页化 + 专项课程复用圆形 <code>+ / ✓</code> 选择钮、清理死弹窗 <code>showTrainingBookingPopup</code>）。</p>
     <div class="meta-bar">
-      <span class="meta-pill">改动模块：13 项专题</span>
-      <span class="meta-pill">实测截图：49 张（390×844 @DPR2）</span>
+      <span class="meta-pill">改动模块：16 项专题</span>
+      <span class="meta-pill">实测截图：56 张（390×844 @DPR2）</span>
       <span class="meta-pill">控制台报错：0</span>
       <span class="meta-pill">横向溢出：false</span>
     </div>
@@ -74,6 +74,9 @@
         <tr><td>11</td><td><a href="#sec-11">教学资源库子系统顶栏 &amp; 教师线上课程 + 浮窗</a></td><td>双端</td><td>资源库无底 Tab 顶栏、+ 改微信式浮窗（三角箭头精准对齐）</td><td>2</td></tr>
         <tr><td>12</td><td><a href="#sec-12">.mf-rec-btn 官方副按钮与禁用态全站修复</a></td><td>学员端</td><td>消除原生黑粗框，覆盖自适应学习 / 选课报名 / 理论考试</td><td>2</td></tr>
         <tr><td>13</td><td><a href="#sec-13">年度谈话双端规范化与三态胶囊按钮</a></td><td>双端</td><td>虚线上传区、单框多行输入、处理/查看/未开始三态胶囊</td><td>3</td></tr>
+        <tr><td>14</td><td><a href="#sec-14">第一梯队收口：成果申报 / 理论考试 / 我的证书 + P1 对齐修复</a></td><td>学员端</td><td>去重复4卡、全局修 P1 首枚错位、紧凑凭证卡去左竖条</td><td>3</td></tr>
+        <tr><td>15</td><td><a href="#sec-15">第二梯队：教师端 P0 重表单全屏二级页 + 专项课程 +/✓ 选择钮</a></td><td>教师端</td><td>100dvh 方角二级页、01/02/03 编号卡化、复用圆形 +/✓ 钮</td><td>3</td></tr>
+        <tr><td>16</td><td><a href="#sec-16">第三梯队：死弹窗清理 &amp; 管理端规范化复核</a></td><td>管理端</td><td>移除零引用 showTrainingBookingPopup、管理端备用壳二级页化</td><td>1</td></tr>
       </tbody>
     </table>
   </section>
@@ -288,6 +291,51 @@
       <figure><img src="2026-12-28-对比截图/u5-5-talk-student.png"><figcaption><span class="tag-after">[改后]</span> <b>学员端 · 虚线上传区 + 单边框输入框</b></figcaption></figure>
       <figure><img src="2026-12-28-对比截图/u5-6-talk-teacher.png"><figcaption><span class="tag-after">[过程]</span> <b>教师端 · 胶囊筛选规整（文字按钮）</b></figcaption></figure>
       <figure><img src="2026-12-28-对比截图/u6-3-talk-teacher-btns.png"><figcaption><span class="tag-after">[改后]</span> <b>教师端 · 三态胶囊按钮（处理/查看/未开始）</b></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card" id="sec-14">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">14</span>第一梯队收口 · 成果申报 / 理论考试 / 我的证书 + P1 对齐修复</h2>
+      <span class="badge ok">已提交 9f047a45 / 09b76950 / ad8863d0</span>
+    </div>
+    <div class="note-grid">
+      <div class="note-box before"><strong>修改前问题</strong>成果申报 2×2 四格大卡占位高且用原生 select；理论考试 4 栏数字概览与下方 Tab 完全重复且 <code>成绩 0 分</code> 竖排折行；我的证书卡片松散、二维码偏大、首枚 P1 Tab 下沉 <code>6px</code>，中间态左竖线 AI 味重。</div>
+      <div class="note-box after"><strong>修改后效果</strong>成果申报收敛为单排 P1 Tab + P2 下拉 + 单卡分组；理论考试删重复 4 卡并修 <code>成绩 0 分</code> 单行；全局修复 <code>.mf-p1-chip { margin: 0 !important; }</code>；我的证书改紧凑中性细边凭证卡（去掉左竖线，一屏展示 5 张）；另同步将「我的导师」面谈/更换导师升为全屏二级表单页 <code>.mf-mm-subpage</code>。</div>
+    </div>
+    <div class="shot-grid">
+      <figure><img src="2026-12-28-对比截图/pol-1-achievements.png"><figcaption><span class="tag-after">[改后]</span> <b>成果申报 · 对齐 Tab + P2 下拉 + 单卡</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/pol-2-exam.png"><figcaption><span class="tag-after">[改后]</span> <b>理论考试 · 去重复 4 卡 + 成绩单行</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/pol-3-certificates-clean.png"><figcaption><span class="tag-after">[改后]</span> <b>我的证书 · 紧凑凭证卡（无左竖线）</b></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card" id="sec-15">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">15</span>第二梯队 · 教师端 P0 重表单全屏二级页化 + 专项课程 +/✓ 选择钮</h2>
+      <span class="badge ok">已提交 8e46d8cb / 09b76950</span>
+    </div>
+    <div class="note-grid">
+      <div class="note-box before"><strong>修改前问题</strong>5 个高频 P0 重表单仍是 85–92dvh 圆角半屏弹窗；新建录播课程为平铺零散字段；新建专项课程使用原生左侧 checkbox 且初版竖向错位。</div>
+      <div class="note-box after"><strong>修改后效果</strong>统一升为 <code>100dvh</code> 方角全屏二级页（<code>.mf-p0-page-popup</code> + <code>‹</code> 返回箭头 + 44px 触控）；新建录播/直播课程重构为 <code>01/02/03</code> 编号白卡 + 虚线上传区；新建专项课程复用「物资借用」同款右置圆形 <code>+ / ✓</code> 选择钮。</div>
+    </div>
+    <div class="shot-grid">
+      <figure><img src="2026-12-28-对比截图/pol-4-online-course.png"><figcaption><span class="tag-after">[改后]</span> <b>新建录播课程 · 01/02/03 编号卡片化</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/pol-5-package-editor.png"><figcaption><span class="tag-after">[改后]</span> <b>新建专项课程 · 圆形 + / ✓ 选择钮</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/t2-3-new-activity-page.png"><figcaption><span class="tag-after">[改后]</span> <b>发布教学活动 · 全屏二级页</b></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card" id="sec-16">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">16</span>第三梯队 · 死弹窗清理与管理端规范化复核</h2>
+      <span class="badge ok">已提交 2ab66b78</span>
+    </div>
+    <div class="note-grid">
+      <div class="note-box after"><strong>落地改动</strong>核查全仓引用后安全移除 100% 零引用死弹窗 <code>showTrainingBookingPopup</code>（<code>-113</code> 行）；保留仍在 shell 外分支使用的回退弹窗；同步将独立备用管理端 <code>admin-tdesign-app.js</code> 内 6 个重弹窗升为 <code>100dvh</code> 全屏二级页，并复核 <code>admin-tdesign.html</code> 首页规范。</div>
+    </div>
+    <div class="shot-grid">
+      <figure><img src="2026-12-28-对比截图/t3-1-admin-space-page.png"><figcaption><span class="tag-after">[复核]</span> <b>管理端首页 · 52×52 圆角正方形与待办</b></figcaption></figure>
     </div>
   </section>
 </main>
