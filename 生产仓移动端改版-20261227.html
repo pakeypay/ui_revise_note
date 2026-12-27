@@ -162,14 +162,14 @@
     <div class="hdr-inner">
       <a class="back-link" href="index.html">← 返回留痕总览</a>
       <h1>生产仓移动端改版留痕（2026-12-27）</h1>
-      <p>目标生产仓库：<code>evaluation-system-main</code>（<code>main</code>） · 设计基线：<code>FudanErke_SkillCenter</code> <code>feat/mobile-redesign-20261227</code>（<code>81ab2b77</code>）</p>
-      <p>全部截图为 390×844 @2x 实机视口渲染，共 17 张（改版前基线 6 张 + 改版后 Batch 1/2/3 共 11 张）。</p>
+      <p>目标生产仓库：<code>evaluation-system-main</code>（<code>main</code>） · 设计基线：<code>FudanErke_SkillCenter</code> <code>feat/mobile-redesign-20261227</code>（<code>a23f5a6a</code>）</p>
+      <p>全部截图为 390×844 @2x 实机视口渲染，共 25 张（改版前基线 6 张 + 改版后 Batch 1–5 共 19 张）。</p>
       <div class="badges">
         <span class="badge">品牌主色 #175898</span>
-        <span class="badge">字体守卫 2242/2242 PASS</span>
+        <span class="badge">字体守卫 2270/2270 PASS</span>
         <span class="badge">零数据层改动</span>
         <span class="badge">零 @contextmenu.prevent</span>
-        <span class="badge">排序控件：TODO 暂缓</span>
+        <span class="badge">12-27 真实数据 0 报错</span>
       </div>
     </div>
   </header>
@@ -186,6 +186,8 @@
           <tr><td>Batch 1</td><td><code>39dc696b0</code></td><td><code>mobile-tokens.css</code>、<code>pages/index/index.vue</code></td><td>已推 <code>origin/main</code></td></tr>
           <tr><td>Batch 2</td><td><code>4dfe0d7de</code></td><td><code>pages/services/index.vue</code></td><td>已推 <code>origin/main</code></td></tr>
           <tr><td>Batch 3</td><td><code>dc1133134</code></td><td><code>pages.json</code>、<code>pages/reservation/{index,room-form,material-form,borrow-sign}.vue</code> 及 3 个双模式表单组件</td><td>已推 <code>origin/main</code></td></tr>
+          <tr><td>Batch 4</td><td><code>eb0c20656</code></td><td><code>api/reservation.ts</code>、<code>pages/reservation/{index,room-detail,record-detail}.vue</code>（<code>.mf-*</code> 吸顶筛选/排序、6 态记录卡、圆形 <code>+/✓</code>、场地/申请详情页）</td><td>已推 <code>origin/main</code></td></tr>
+          <tr><td>Batch 5</td><td><code>c877d4db7</code></td><td><code>pages.json</code>、<code>pages/search/index.vue</code>（飞书合并顶栏、P1 吸顶分类、保留「大家常搜」、复用场地/物资接口、安全高亮）</td><td>已推 <code>origin/main</code></td></tr>
         </tbody>
       </table>
     </section>
@@ -287,8 +289,59 @@
         </figure>
       </div>
       <div class="note">
-        <strong>说明 1（排序控件暂缓）</strong>：本轮按确认口径暂缓排序控件（已在 <code>pages/reservation/index.vue</code> 标记 <code>TODO(sorting)</code>），待设计仓库完成筛选/搜索/排序/锚点专项迭代后统一接入。<br />
-        <strong>说明 2（数据基线已更新）</strong>：本页 <code>batch3_*</code> 截图已于 2026-12-27 晚间使用更新后的 <code>amp_20261227_pgsql_data.sql.gz</code> 快照（并补齐 <code>ped_material.acceptance_status</code> 与 <code>cs_schedule_plan.teacher_monthly_max</code> 两列迁移）重新实测采集，<strong>Console 报错 0</strong>，真实渲染 60 间开放场地、合并大卡物资清单与 2 条进行中空间预约。
+        <strong>说明（数据基线已更新）</strong>：<code>batch3_*</code>、<code>batch4_*</code>、<code>batch5_*</code> 均使用 <code>amp_20261227_pgsql_data.sql.gz</code> 真实数据实测采集，<strong>Console 报错 0</strong>。
+      </div>
+    </section>
+
+    <section class="batch" id="batch-4">
+      <div class="batch-head">
+        <h2>Batch 4 · <code>.mf-*</code> 规范、圆形 <code>+/✓</code> 与场地 / 申请二级详情页</h2>
+        <span class="commit">commit eb0c20656</span>
+      </div>
+      <p class="batch-desc">对齐设计仓 <code>a23f5a6a</code>：空间/物资常驻 <code>.mf-search</code> + 吸顶 <code>top:0</code> P1/P2 单行下拉条件条（含 <code>最新优先/最早优先</code> 前端排序）；可借物资去 checkbox 改右侧 <code>44px</code> 圆形 <code>+/✓</code> + 行内标签 + 单行浮条 + 破损缩略图回退；待领/归还、空间/物资/我的申请统一 <code>.mf-group-card</code> 大卡与 6 态记录卡；新增与 PC 端同源字段的<strong>场地详情页</strong>（<code>room-detail</code>）与携带完整历史/审批数据的<strong>申请详情页</strong>（<code>record-detail</code>）。</p>
+      <div class="grid">
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/batch4_space.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/batch4_space.png" alt="空间列表 .mf-* 规范" /></a>
+          <figcaption><span>空间预约（常驻搜索 + 吸顶 P1 + 房号）</span><span class="tag after">Batch 4</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/batch4_room_detail.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/batch4_room_detail.png" alt="场地详情页" /></a>
+          <figcaption><span>场地详情页（PC 同源 · 开放对象中文）</span><span class="tag after">Batch 4</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/batch4_material.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/batch4_material.png" alt="可借物资圆形 +/✓ 与浮条" /></a>
+          <figcaption><span>可借物资（圆形 +/✓ + 单行浮条）</span><span class="tag after">Batch 4</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/batch4_mine.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/batch4_mine.png" alt="我的申请 P2 条件条" /></a>
+          <figcaption><span>我的申请（P2 单行条 + 6 态记录卡）</span><span class="tag after">Batch 4</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/batch4_mine_p2.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/batch4_mine_p2.png" alt="P2 下拉覆盖底栏" /></a>
+          <figcaption><span>P2 下拉面板覆盖底部胶囊导航</span><span class="tag after">Batch 4</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/batch4_record_detail.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/batch4_record_detail.png" alt="申请详情页真实历史数据" /></a>
+          <figcaption><span>申请详情页（真实审批/历史字段）</span><span class="tag after">Batch 4</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="batch" id="batch-5">
+      <div class="batch-head">
+        <h2>Batch 5 · 全局搜索重构（方案 A 零后端改动）</h2>
+        <span class="commit">commit c877d4db7</span>
+      </div>
+      <p class="batch-desc">飞书合并顶栏 + <code>取消</code> + 吸顶 P1 分类胶囊（课程 / 教学活动 / 考核 / 资源 / 场地 / 物资）；按确认口径<strong>保留「大家常搜」</strong>（接真实 <code>/search/hot</code>）+ 最近搜索 + 快捷直达；并行复用 <code>/reservation/rooms</code> 与 <code>/reservation/materials</code> 客户端合并「场地 / 物资」结果（零后端改动）；纯模板切片实现安全高亮（无 <code>v-html</code>）。</p>
+      <div class="grid">
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/batch5_search_home.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/batch5_search_home.png" alt="全局搜索默认态" /></a>
+          <figcaption><span>全局搜索默认态（大家常搜 + 快捷直达）</span><span class="tag after">Batch 5</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/batch5_search_results.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/batch5_search_results.png" alt="全局搜索 OSCE 结果高亮" /></a>
+          <figcaption><span>搜索「OSCE」→ 命中 10 间场地并高亮</span><span class="tag after">Batch 5</span></figcaption>
+        </figure>
       </div>
     </section>
   </main>
