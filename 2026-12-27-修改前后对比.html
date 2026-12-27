@@ -38,14 +38,14 @@
 <header>
   <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:4px">← 返回留痕总览（所有日期清单）</a></div>
   <h1>2026-12-27 · 修改前后对比（移动端首页精修、常用功能交互与独立子系统壳）</h1>
-  <div class="sub">共 <span id="index-total-count">5</span> 项对比留痕 · 11 张真实无头浏览器（Microsoft Edge @390×844 DPR2）实测截图 · JS 运行时报错 0</div>
+  <div class="sub">共 <span id="index-total-count">6</span> 项对比留痕 · 15 张真实无头浏览器（Microsoft Edge @390×844 DPR2）实测截图 · JS 运行时报错 0</div>
 </header>
 <main>
   <section id="change-index">
     <h2>修改记录总清单（索引）</h2>
     <div class="summary-row">
-      <div class="summary-badge"><strong>记录总数</strong>：<span id="index-visible-count">5</span> 项</div>
-      <div class="summary-badge"><strong>对比截图</strong>：11 张（改前 <code>main 8899</code> / 改后 <code>worktree 8900</code>）</div>
+      <div class="summary-badge"><strong>记录总数</strong>：<span id="index-visible-count">6</span> 项</div>
+      <div class="summary-badge"><strong>对比截图</strong>：15 张（改前 <code>main 8899</code> / 改后 <code>worktree 8900</code>）</div>
       <div class="summary-badge"><strong>JS 运行时报错</strong>：0</div>
       <div class="summary-badge"><strong>分支</strong>：<code>feat/mobile-redesign-20261227</code></div>
     </div>
@@ -94,6 +94,13 @@
           <td><span class="scope-tag">移动端</span></td>
           <td><code>物资借用</code></td>
           <td>彻底与空间预约拆分，底部悬浮胶囊带待领角标；可借物资合并为单张白卡 + 分隔线，单屏展示更多项</td>
+        </tr>
+        <tr>
+          <td>06</td>
+          <td><a href="#sec-06"><strong>全局搜索 · 通用组件重构（飞书顶栏 + P1 分类 + 全量场地/物资）</strong></a></td>
+          <td><span class="scope-tag">移动端</span></td>
+          <td><code>overlay === 'search'</code></td>
+          <td>合并顶栏省 52px，复用 <code>.mf-p1-strip</code> 6 分类，补全 17 间场地与可借物资，默认态加历史/热词/快捷直达，结果分组 + 安全高亮</td>
         </tr>
       </tbody>
     </table>
@@ -206,6 +213,34 @@
           <li>可借物资合并进单张大卡片 + <code>1px</code> 分隔线，缩减内边距与间距，单屏展示更多物资条目。</li>
         </ul>
         <a href="2026-12-27-对比截图/05-物资借用-修改后.png" target="_blank"><img alt="物资借用修改后" src="2026-12-27-对比截图/05-物资借用-修改后.png"></a>
+      </div>
+    </div>
+  </section>
+  <section id="sec-06">
+    <h2>06 · 移动端 · 全局搜索（通用组件：飞书顶栏 + P1 分类 + 交我办直达 + 全量场地/物资）</h2>
+    <p>入口：首页顶栏搜索框（6 角色共用 <code>overlay === 'search'</code>）。修改文件：<code>移动端/shared/tdesign-app.js</code>、<code>移动端/shared/tdesign-app.css</code>。</p>
+    <div class="pair mobile">
+      <div>
+        <h3>修改前 · 双顶栏重复占高 + 漏搜场地与物资 + 无分组</h3>
+        <ul><li>原 <code>catalog</code> 未接入 <code>reservationRooms</code> 与 <code>reservationMaterials</code>，搜 <code>OSCE / 模拟人</code> 无结果。</li></ul>
+        <a href="2026-12-27-对比截图/06-全局搜索-修改前.png" target="_blank"><img alt="全局搜索修改前" src="2026-12-27-对比截图/06-全局搜索-修改前.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 默认态（历史 + 热词 + 快捷直达）</h3>
+        <ul><li>顶栏直接放搜索框 + 取消；下方复用吸顶 <code>.mf-p1-strip</code>；本地持久化搜索历史。</li></ul>
+        <a href="2026-12-27-对比截图/06-全局搜索-默认态-修改后.png" target="_blank"><img alt="全局搜索默认态" src="2026-12-27-对比截图/06-全局搜索-默认态-修改后.png"></a>
+      </div>
+    </div>
+    <div class="pair mobile" style="margin-top:20px;">
+      <div>
+        <h3>修改后 · 「全部」分组高亮态（搜「模拟」）</h3>
+        <ul><li>同时命中场地（2）+ 物资（1），关键词安全高亮（零 <code>v-html</code>）。</li></ul>
+        <a href="2026-12-27-对比截图/06-全局搜索-分组高亮-修改后.png" target="_blank"><img alt="全局搜索分组高亮" src="2026-12-27-对比截图/06-全局搜索-分组高亮-修改后.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 「场地」单分类态（搜「OSCE」命中 13 间）</h3>
+        <ul><li>点击场地直达「空间预约 → 场地详情」，点击物资直达「物资借用」。</li></ul>
+        <a href="2026-12-27-对比截图/06-全局搜索-场地筛选-修改后.png" target="_blank"><img alt="全局搜索场地筛选" src="2026-12-27-对比截图/06-全局搜索-场地筛选-修改后.png"></a>
       </div>
     </div>
   </section>
