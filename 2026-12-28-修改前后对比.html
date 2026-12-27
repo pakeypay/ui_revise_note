@@ -45,10 +45,10 @@
   <div class="wrap">
     <a class="back" href="index.html">← 返回留痕总览门户</a>
     <h1>2026-12-28 移动端改造全量对比留痕</h1>
-    <p>分支 <code>feat/mobile-redesign-20261227</code>（Commit <code>2645c6a8 → ad8863d0</code>）：覆盖 Batch 1–4、交我办双态编辑器与右侧章节目录、自适应学习/教学资源库子系统壳化、微信式右上角浮窗、<code>.mf-rec-btn</code> 官方副按钮修复、年度谈话双端三态胶囊，以及第一/二/三梯队收口（成果申报 P1/P2+单卡、理论考试去重复4卡+成绩单行、我的证书紧凑凭证卡去左竖条、全局修复 P1 首枚 Tab 错位、教师端 5 个 P0 重表单全屏二级页化 + 专项课程复用圆形 <code>+ / ✓</code> 选择钮、清理死弹窗 <code>showTrainingBookingPopup</code>）。</p>
+    <p>分支 <code>feat/mobile-redesign-20261227</code>（Commit <code>2645c6a8 → dab3e882</code>，已无冲突合并至 <code>main</code> <code>41a72054</code>，合并前基线备份于 <code>backup/main-pre-mobile-merge-20261228</code>）：完整覆盖 Batch 1–4、双态编辑器与右侧章节目录、自适应学习/资源库子系统壳化、微信式右上角浮窗、副按钮与 P1 对齐修复、年度谈话三态胶囊、一/二/三梯队收口、16 个剩余 P1/P2 重表单全屏二级页化，以及「添加评估/反馈」飞书式新建抽屉 + 2 步直线流重构。</p>
     <div class="meta-bar">
-      <span class="meta-pill">改动模块：16 项专题</span>
-      <span class="meta-pill">实测截图：56 张（390×844 @DPR2）</span>
+      <span class="meta-pill">改动模块：18 项专题</span>
+      <span class="meta-pill">实测截图：62 张（390×844 @DPR2）</span>
       <span class="meta-pill">控制台报错：0</span>
       <span class="meta-pill">横向溢出：false</span>
     </div>
@@ -77,6 +77,8 @@
         <tr><td>14</td><td><a href="#sec-14">第一梯队收口：成果申报 / 理论考试 / 我的证书 + P1 对齐修复</a></td><td>学员端</td><td>去重复4卡、全局修 P1 首枚错位、紧凑凭证卡去左竖条</td><td>3</td></tr>
         <tr><td>15</td><td><a href="#sec-15">第二梯队：教师端 P0 重表单全屏二级页 + 专项课程 +/✓ 选择钮</a></td><td>教师端</td><td>100dvh 方角二级页、01/02/03 编号卡化、复用圆形 +/✓ 钮</td><td>3</td></tr>
         <tr><td>16</td><td><a href="#sec-16">第三梯队：死弹窗清理 &amp; 管理端规范化复核</a></td><td>管理端</td><td>移除零引用 showTrainingBookingPopup、管理端备用壳二级页化</td><td>1</td></tr>
+        <tr><td>17</td><td><a href="#sec-17">剩余 16 个 P1/P2 重表单全屏二级页化</a></td><td>双端</td><td>轮转手册×5、资源库×3、题库×3、活动与评估×5 统一 100dvh</td><td>2</td></tr>
+        <tr><td>18</td><td><a href="#sec-18">添加评估/反馈重构：飞书式抽屉 + 2 步直线流</a></td><td>教师端</td><td>4 项新建抽屉、顶栏 1/2 + 2px 进度线、01/02/03 卡片、+/✓</td><td>4</td></tr>
       </tbody>
     </table>
   </section>
@@ -336,6 +338,37 @@
     </div>
     <div class="shot-grid">
       <figure><img src="2026-12-28-对比截图/t3-1-admin-space-page.png"><figcaption><span class="tag-after">[复核]</span> <b>管理端首页 · 52×52 圆角正方形与待办</b></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card" id="sec-17">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">17</span>剩余 16 个 P1/P2 重表单全部升级 <code>100dvh</code> 全屏二级页</h2>
+      <span class="badge ok">已提交 8b27d124</span>
+    </div>
+    <div class="note-grid">
+      <div class="note-box after"><strong>落地改动</strong>将轮转手册记录 ×5（大病历/病种/技能/手术/抢救）、教学资源库 ×3（上传/编辑/导航管理）、题库与试卷 ×3（新建试题/AI 命题/智能组卷）、教学活动与评估 ×5（批量排期/活动编辑/添加评估/批改作业/量表打分）统一升级为 <code>100dvh</code> 方角全屏二级页（<code>.mf-p0-page-popup</code> + <code>‹</code> 返回箭头 + 44px 控件地板）。</div>
+    </div>
+    <div class="shot-grid">
+      <figure><img src="2026-12-28-对比截图/p12-2-upload-resource.png"><figcaption><span class="tag-after">[改后]</span> <b>上传教学资源 · 全屏二级页</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/p12-4-eval-composer.png"><figcaption><span class="tag-before">[重构前]</span> <b>添加评估 · 全屏二级页（旧 4 层切换）</b></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card" id="sec-18">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">18</span>添加评估 / 反馈流程重构：飞书式新建抽屉 + 2 步直线流</h2>
+      <span class="badge ok">已提交 dab3e882</span>
+    </div>
+    <div class="note-grid">
+      <div class="note-box before"><strong>修改前问题</strong>顶部 4 层切换堆叠吃掉近半首屏、默认停在「空白手工搭建」、7 颗评估方法胶囊折 3 行、底栏双大按钮竖叠、红星 <code>*</code> 跑偏且开发术语 <code>本课程副本</code> 前置。</div>
+      <div class="note-box after"><strong>修改后效果</strong>新增时先弹飞书式清爽 4 项底部抽屉（图标 + 单行标题 + 独立取消）；顶栏瘦身为 <code>‹ 添加评估 1/2</code> + <code>2px</code> 蓝进度线；Step 1 仅显示对应来源区块（内嵌表单库选择 + 底栏固定 <code>确认选择</code>、单行 <code>评估方法 ▾</code> 弹层、课程目标左对齐列表行 + 圆形 <code>+ / ✓</code>）；Step 2 收敛为 <code>01/02/03</code> 编号白卡 + 时间预设胶囊 + 单行底栏。</div>
+    </div>
+    <div class="shot-grid">
+      <figure><img src="2026-12-28-对比截图/ev2-1-feishu-sheet.png"><figcaption><span class="tag-after">[改后]</span> <b>飞书式底部新建操作抽屉（4 项清爽单行）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/ev2-2-step1-import.png"><figcaption><span class="tag-after">[改后]</span> <b>Step 1 内嵌表单库 + 圆形 +/✓ + 确认选择</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/ev2-3-step1-blank.png"><figcaption><span class="tag-after">[改后]</span> <b>Step 1 空白编辑（单行评估方法 ▾ + 红星贴字）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/ev2-4-step2-task.png"><figcaption><span class="tag-after">[改后]</span> <b>Step 2 任务设置（01/02/03 卡片 + 时间预设）</b></figcaption></figure>
     </div>
   </section>
 </main>
