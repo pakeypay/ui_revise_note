@@ -140,6 +140,20 @@
       </div>
     </div>
   </section>
+  <section id="sec-05">
+    <h2>05 · 滚动吸顶整体实测（搜索滚走 + P1/P2 `top: 0` 无缝吸顶 + 遮罩盖底栏）</h2>
+    <p>滚动容器 <code>.subapp-body</code> 改 <code>padding-top: 0</code>（杜绝负 <code>top</code> 在 iOS / 小程序闪缝）；实测 <code>STICKY_SPACE</code> 与 <code>STICKY_MAT</code> 均为 <strong><code>gap: 0px</code></strong>；P2 展开时抬升 <code>z-index: 45</code> 完整覆盖底部悬浮胶囊导航。</p>
+    <div class="pair mobile">
+      <div>
+        <h3>场地列表 · 下滑 220px（搜索已滚走，P1 贴齐顶栏下沿）</h3>
+        <a href="移动端筛选与卡片组件规范专项-20261227-对比截图/05-吸顶滚动态-场地列表.png" target="_blank"><img src="移动端筛选与卡片组件规范专项-20261227-对比截图/05-吸顶滚动态-场地列表.png" alt="场地列表吸顶滚动态"></a>
+      </div>
+      <div>
+        <h3>我的借用 · 下滑 160px + 下拉展开（遮罩覆盖底部胶囊）</h3>
+        <a href="移动端筛选与卡片组件规范专项-20261227-对比截图/06-吸顶与下拉覆盖底栏-我的借用.png" target="_blank"><img src="移动端筛选与卡片组件规范专项-20261227-对比截图/06-吸顶与下拉覆盖底栏-我的借用.png" alt="我的借用吸顶下拉态"></a>
+      </div>
+    </div>
+  </section>
 </main>
 </body>
 </html>
