@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>专项留痕 · 移动端筛选/搜索/排序/锚点与状态记录卡规范（2026-12-27）</title>
+<style>
+  body{margin:0;background:#f5f6f8;color:#1d2129;font:14px/1.7 -apple-system,'PingFang SC',sans-serif}
+  header{background:linear-gradient(135deg,#175898 0%,#226bb3 100%);color:#fff;padding:26px 36px}
+  header h1{font-size:22px;margin:0}
+  header .sub{margin-top:6px;opacity:.92;font-size:13px}
+  main{max-width:1400px;margin:24px auto 64px;padding:0 24px}
+  section{background:#fff;border:1px solid #e5e9f0;border-radius:12px;padding:24px;margin-top:22px}
+  h2{font-size:18px;margin-top:0}
+  h3{font-size:15px;margin:0 0 8px}
+  img{width:100%;border:1px solid #e5e9f0;border-radius:8px;display:block}
+  a{color:#175898;text-decoration:none}
+  a:hover{text-decoration:underline}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .pair.triple{grid-template-columns:repeat(3,1fr)}
+  .pair.mobile img{max-width:390px;margin:0 auto}
+  .badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;background:#edf4fb;color:#175898;font-weight:600;margin-right:8px}
+  .audit-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+  .audit-table th,.audit-table td{border:1px solid #e5e9f0;padding:9px 12px;text-align:left;vertical-align:top}
+  .audit-table th{background:#f7f8fa;font-weight:600}
+  @media(max-width:980px){.pair,.pair.triple{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px">← 返回留痕总览</a></div>
+  <h1>专项留痕 · 移动端筛选 / 搜索 / 排序 / 锚点与状态记录卡规范</h1>
+  <div class="sub">2026-12-27 · 设计仓基线 <code>feat/mobile-redesign-20261227</code> · 供生产仓（uni-app）直接对照对接 · 3 套标准件 + 搜索规则 + 6 态状态记录卡</div>
+</header>
+<main>
+  <section>
+    <h2>一、规范总表（直接对接生产仓）</h2>
+    <p><span class="badge">核心原则</span>全站 248 处、30+ 种散乱筛选收敛为 <strong>3 套同源标准件</strong>（P1 / P2 / P4），字号 100% 复用五档 <code>--m-fs-*</code> Token，零小数 px。先分清「Tab（换对象/视角）」与「筛选（收窄列表）」。</p>
+    <table class="audit-table">
+      <thead>
+        <tr>
+          <th style="width:90px">规范编号</th>
+          <th style="width:20%">标准件 / 类名</th>
+          <th style="width:24%">适用场景</th>
+          <th>视觉与交互口径</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>P1</strong></td>
+          <td>单维横滑分类胶囊<br><code>.mf-p1-strip / .mf-p1-chip</code></td>
+          <td>无排序的纯分类浏览（楼层、品类、功能分类）</td>
+          <td>首项固定 <code>全部</code>；视觉高 <code>32px</code>、圆角 <code>8px</code>、未选 <code>#eef1f5</code>、选中 <code>#edf4fb / #175898</code>；超过 5 项右侧固定 <code>≡</code>。</td>
+        </tr>
+        <tr>
+          <td><strong>P2</strong></td>
+          <td>单行下拉条件条<br><code>.mf-p2-bar / .mf-p2-dropdown</code></td>
+          <td>所有记录 / 审批 / 待办列表（<code>我的借用</code>、<code>我的预约</code>）</td>
+          <td>与 P1 <strong>完全同源样式</strong>，0 横滑永远单行：<code>全部状态▾</code> <code>最新优先▾</code> | <code>○ 仅进行中</code>；点击贴顶弹单选面板（遮罩 + ✓）。</td>
+        </tr>
+        <tr>
+          <td><strong>P4</strong></td>
+          <td>锚点定位抽屉<br><code>.hall-cat-drawer</code></td>
+          <td>分组 ≥ 6 的长列表</td>
+          <td>不占顶部高度，点击 <code>≡</code> 弹出 2–3 列分类定位格。</td>
+        </tr>
+        <tr>
+          <td><strong>搜索规则</strong></td>
+          <td>常驻搜索框 <code>.mf-search</code></td>
+          <td>跨分类实时筛选 vs 低频记录页</td>
+          <td><strong>边输边筛跨分类</strong>（如 <code>可借物资</code>、<code>场地列表</code>）：常驻在 P1 正上方，<strong>同时去掉顶栏重复 <code>🔍</code></strong>；低频记录页按需从顶栏展开。</td>
+        </tr>
+        <tr>
+          <td><strong>记录卡</strong></td>
+          <td>统一状态记录卡 <code>.mf-rec-*</code></td>
+          <td>我的借用 / 我的预约等所有申请记录</td>
+          <td>去冗余子系统标签、去 <code>查看详情</code> 大按钮（整卡点进二级详情页）；补齐 <code>待审批/待领取/使用中/已完成/已归还/已撤回</code> 6 态色；右下角仅留真实动作（无动作不占行）。</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:12.5px;color:#4e5969;margin-top:12px;">推广策略：只在已拆好壳的「空间预约 / 物资借用」打样定标准；其余未拆壳模块一律<strong>先拆子系统壳，再直接套用 <code>.mf-*</code></strong>，零返工。</p>
+  </section>
+
+  <section id="sec-01">
+    <h2>01 · 物资借用 → 可借物资（常驻搜索框在 P1 上方 + 去顶栏重复 🔍）</h2>
+    <div class="pair mobile">
+      <div>
+        <h3>修改前 · 搜索藏在顶栏图标里</h3>
+        <a href="移动端筛选与卡片组件规范专项-20261227-对比截图/01-可借物资-修改前.png" target="_blank"><img src="移动端筛选与卡片组件规范专项-20261227-对比截图/01-可借物资-修改前.png" alt="可借物资修改前"></a>
+      </div>
+      <div>
+        <h3>修改后 · 常驻搜索 + P1 胶囊（顶栏去重）</h3>
+        <a href="移动端筛选与卡片组件规范专项-20261227-对比截图/01-可借物资-修改后.png" target="_blank"><img src="移动端筛选与卡片组件规范专项-20261227-对比截图/01-可借物资-修改后.png" alt="可借物资修改后"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-02">
+    <h2>02 · 物资借用 → 我的借用（P2 单行下拉 + 新状态记录卡 + 6 态语义色）</h2>
+    <div class="pair triple mobile">
+      <div>
+        <h3>修改前 · 冗余标签 + 查看详情大按钮 + 裸黑字「已归还」</h3>
+        <a href="移动端筛选与卡片组件规范专项-20261227-对比截图/02-我的借用-修改前.png" target="_blank"><img src="移动端筛选与卡片组件规范专项-20261227-对比截图/02-我的借用-修改前.png" alt="我的借用修改前"></a>
+      </div>
+      <div>
+        <h3>修改后 · P2 条件条 + 紧凑状态记录卡</h3>
+        <a href="移动端筛选与卡片组件规范专项-20261227-对比截图/02-我的借用-修改后.png" target="_blank"><img src="移动端筛选与卡片组件规范专项-20261227-对比截图/02-我的借用-修改后.png" alt="我的借用修改后"></a>
+      </div>
+      <div>
+        <h3>修改后 · P2 下拉单选面板（图九式）</h3>
+        <a href="移动端筛选与卡片组件规范专项-20261227-对比截图/02-我的借用下拉态-修改后.png" target="_blank"><img src="移动端筛选与卡片组件规范专项-20261227-对比截图/02-我的借用下拉态-修改后.png" alt="我的借用下拉态"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-03">
+    <h2>03 · 空间预约 → 场地列表（常驻搜索 + P1 楼层胶囊，与物资借用对称）</h2>
+    <div class="pair mobile">
+      <div>
+        <h3>修改前</h3>
+        <a href="移动端筛选与卡片组件规范专项-20261227-对比截图/03-场地列表-修改前.png" target="_blank"><img src="移动端筛选与卡片组件规范专项-20261227-对比截图/03-场地列表-修改前.png" alt="场地列表修改前"></a>
+      </div>
+      <div>
+        <h3>修改后</h3>
+        <a href="移动端筛选与卡片组件规范专项-20261227-对比截图/03-场地列表-修改后.png" target="_blank"><img src="移动端筛选与卡片组件规范专项-20261227-对比截图/03-场地列表-修改后.png" alt="场地列表修改后"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-04">
+    <h2>04 · 空间预约 → 我的预约（完全同源 P2 条件条 + 新状态记录卡）</h2>
+    <div class="pair mobile">
+      <div>
+        <h3>修改前</h3>
+        <a href="移动端筛选与卡片组件规范专项-20261227-对比截图/04-我的预约-修改前.png" target="_blank"><img src="移动端筛选与卡片组件规范专项-20261227-对比截图/04-我的预约-修改前.png" alt="我的预约修改前"></a>
+      </div>
+      <div>
+        <h3>修改后</h3>
+        <a href="移动端筛选与卡片组件规范专项-20261227-对比截图/04-我的预约-修改后.png" target="_blank"><img src="移动端筛选与卡片组件规范专项-20261227-对比截图/04-我的预约-修改后.png" alt="我的预约修改后"></a>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
