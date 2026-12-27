@@ -45,10 +45,10 @@
   <div class="wrap">
     <a class="back" href="index.html">← 返回留痕总览门户</a>
     <h1>2026-12-28 移动端改造全量对比留痕</h1>
-    <p>分支 <code>feat/mobile-redesign-20261227</code>（Commit <code>2645c6a8 → ccd60485</code>）：覆盖 Batch 1（预约训练 / 选课报名）、Batch 2A/2B/2C（双端 2×2 入口 + 4 个独立课程子系统 + 交我办双态编辑器 + 右侧单列章节目录抽屉）、Batch 3（教学资源库 / 理论考试 / 自适应学习去密集化）、Batch 4（成绩与评估记录 / 年度课程计划 + 自主添加选修）及 2 轮只读 QA 子 agent 对账修复、通用吸顶筛选组件修复。</p>
+    <p>分支 <code>feat/mobile-redesign-20261227</code>（Commit <code>2645c6a8 → b6f89a2c</code>）：覆盖 Batch 1（预约训练 / 选课报名）、Batch 2A/2B/2C（双端 2×2 入口 + 4 个独立课程子系统 + 交我办双态编辑器 + 右侧单列章节目录抽屉）、Batch 3（教学资源库 / 理论考试 / 自适应学习去密集化）、Batch 4（成绩与评估记录 / 年度课程计划 + 自主添加选修）、2 轮只读 QA 子 agent 对账修复、通用吸顶筛选组件修复，以及自适应学习/教学资源库子系统壳化、微信式右上角浮窗、<code>.mf-rec-btn</code> 官方副按钮全站修复与年度谈话双端规范化。</p>
     <div class="meta-bar">
-      <span class="meta-pill">改动模块：9 项专题</span>
-      <span class="meta-pill">实测截图：39 张（390×844 @DPR2）</span>
+      <span class="meta-pill">改动模块：13 项专题</span>
+      <span class="meta-pill">实测截图：49 张（390×844 @DPR2）</span>
       <span class="meta-pill">控制台报错：0</span>
       <span class="meta-pill">横向溢出：false</span>
     </div>
@@ -70,6 +70,10 @@
         <tr><td>07</td><td><a href="#sec-07">Batch 3 · 自适应学习（前后对比）</a></td><td>学员端</td><td>去重复标题、动态年级、单行横滑已轮转+历史标注</td><td>2</td></tr>
         <tr><td>08</td><td><a href="#sec-08">Batch 4 · 成绩与评估记录 &amp; 年度课程计划（前后对比）</a></td><td>学员端</td><td>待开展项真实生效、学分/来源透传、自主添加选修弹窗</td><td>5</td></tr>
         <tr><td>09</td><td><a href="#sec-09">通用吸顶筛选修复 &amp; 年度谈话双端走查</a></td><td>双端</td><td>.mf-sticky-filters 联合吸顶、.mf-p2-panel 浮层、r2c2 走查</td><td>4</td></tr>
+        <tr><td>10</td><td><a href="#sec-10">自适应学习子系统壳 + ··· 浮窗 + 已轮转右侧抽屉</a></td><td>学员端</td><td>底部双 Tab 悬浮胶囊、判定规则/我的复核进浮窗、≡ 抽屉定位</td><td>3</td></tr>
+        <tr><td>11</td><td><a href="#sec-11">教学资源库子系统顶栏 &amp; 教师线上课程 + 浮窗</a></td><td>双端</td><td>资源库无底 Tab 顶栏、+ 改微信式浮窗（三角箭头精准对齐）</td><td>2</td></tr>
+        <tr><td>12</td><td><a href="#sec-12">.mf-rec-btn 官方副按钮与禁用态全站修复</a></td><td>学员端</td><td>消除原生黑粗框，覆盖自适应学习 / 选课报名 / 理论考试</td><td>2</td></tr>
+        <tr><td>13</td><td><a href="#sec-13">年度谈话双端规范化与三态胶囊按钮</a></td><td>双端</td><td>虚线上传区、单框多行输入、处理/查看/未开始三态胶囊</td><td>3</td></tr>
       </tbody>
     </table>
   </section>
@@ -222,6 +226,68 @@
       <figure><img src="2026-12-28-对比截图/qa-fix-2-pool-dropdown.png"><figcaption><span class="tag-after">[改后]</span> <b>.mf-p2-panel 浮层下拉恢复</b></figcaption></figure>
       <figure><img src="2026-12-28-对比截图/s1-talk-student.png"><figcaption><span class="tag-after">[走查]</span> <b>学员端 · 年度谈话（r2c2）</b></figcaption></figure>
       <figure><img src="2026-12-28-对比截图/s1-talk-teacher.png"><figcaption><span class="tag-after">[走查]</span> <b>教师端 · 年度谈话（r2c2）</b></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card" id="sec-10">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">10</span>自适应学习子系统壳化 · 微信式 <code>···</code> 浮窗 · 已轮转右侧抽屉</h2>
+      <span class="badge ok">已提交 86c8e14e / b6f89a2c</span>
+    </div>
+    <div class="note-grid">
+      <div class="note-box before"><strong>修改前问题</strong>自适应学习仍为普通返回页，正文双段切换与「规则/复核」按钮占用首屏高度；「已轮转」7 个科室横滑被裁切无法看全。</div>
+      <div class="note-box after"><strong>修改后效果</strong>升级为独立子系统壳（顶部 <code>自适应学习 ··· ×</code> + 底部悬浮双 Tab <code>科室自测 / 我的学习路径</code>）；<code>判定规则 / 我的复核 [1] / 取消常用</code> 收进右上角微信式浮窗（三角箭头精准对齐 <code>···</code>）；「已轮转」条右侧增加 <code>≡</code> 按钮弹出单列抽屉（共 7 个科室，有卡片定位高亮、无题库/操作为主置灰）。</div>
+    </div>
+    <div class="shot-grid">
+      <figure><img src="2026-12-28-对比截图/u5-1-adaptive-subapp.png"><figcaption><span class="tag-after">[改后]</span> <b>独立子系统壳 + 底部双 Tab</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/u5-2-adaptive-more-popover.png"><figcaption><span class="tag-after">[改后]</span> <b>微信式 ··· 浮窗（箭头居中对齐）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/u6-2-adaptive-past-drawer.png"><figcaption><span class="tag-after">[改后]</span> <b>已轮转科室右侧单列抽屉（共 7 项）</b></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card" id="sec-11">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">11</span>教学资源库子系统顶栏 &amp; 教师端线上课程 <code>+</code> 微信式浮窗</h2>
+      <span class="badge ok">已提交 86c8e14e</span>
+    </div>
+    <div class="note-grid">
+      <div class="note-box before"><strong>修改前问题</strong>教学资源库沿用返回箭头页头（无「添加到常用」）；教师端线上课程「+」弹出底部半屏抽屉，操作路径过重。</div>
+      <div class="note-box after"><strong>修改后效果</strong>教学资源库统一为子系统顶栏（<code>教学资源库 ··· ×</code>，无底部 Tab，支持常用收藏）；教师端线上课程「+」改为微信式右上角小浮窗（三角箭头精准对齐 <code>+</code>），直达新建录播/直播/专项课程。</div>
+    </div>
+    <div class="shot-grid">
+      <figure><img src="2026-12-28-对比截图/u5-3-resource-subapp.png"><figcaption><span class="tag-after">[改后]</span> <b>教学资源库 · 子系统顶栏（无底 Tab）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/u5-4-tea-online-plus-popover.png"><figcaption><span class="tag-after">[改后]</span> <b>教师线上课程 · + 浮窗（箭头对齐）</b></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card" id="sec-12">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">12</span><code>.mf-rec-btn</code> 官方副按钮与禁用态全站修复</h2>
+      <span class="badge ok">已提交 b6f89a2c</span>
+    </div>
+    <div class="note-grid">
+      <div class="note-box before"><strong>修改前问题</strong><code>.mf-rec-btn</code> 基础类漏写默认边框/背景/文字色与 <code>:disabled</code> 态，导致自适应学习「学习路径 / 重新自测」、选课报名「重新选择」、理论考试「查看解析 / 去课程」等副按钮全部回退为浏览器原生黑粗边框。</div>
+      <div class="note-box after"><strong>修改后效果</strong>沿用项目官方次按钮规范（白底 + <code>1px solid var(--fdek-border-light)</code> <code>#e8ecf3</code> + 主字色 <code>#1d2129</code>）并补齐 <code>:active</code> 与 <code>:disabled</code> 态；经禁用缓存计算样式复核无黑框残留，全站复用处一次修复。</div>
+    </div>
+    <div class="shot-grid">
+      <figure><img src="2026-12-28-对比截图/u6-1b-adaptive-btns-verify.png"><figcaption><span class="tag-after">[改后]</span> <b>自适应学习 · 副按钮浅灰细边 + 右侧 ≡</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/u6-4-exam-btns.png"><figcaption><span class="tag-after">[改后]</span> <b>理论考试 · 查看解析/查看作业同步生效</b></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card" id="sec-13">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">13</span>年度谈话双端规范化与三态胶囊按钮</h2>
+      <span class="badge ok">已提交 86c8e14e / b6f89a2c</span>
+    </div>
+    <div class="note-grid">
+      <div class="note-box before"><strong>修改前问题</strong>学员端原生 <code>Choose Files</code> 按钮与双边框 <code>textarea</code>；教师端筛选胶囊带全角括号、行尾仅为纯文字 <code>处理 / 查看 / 未开始</code>，缺乏操作主次。</div>
+      <div class="note-box after"><strong>修改后效果</strong>双端统一虚线上传区与简洁计数胶囊（<code>全部 5</code>）；去掉 <code>谈话共识</code> 外层双边框；教师端行尾升级为三态视觉胶囊（不嵌套 <code>&lt;button&gt;</code>）：<code>处理</code> 实心医院蓝、<code>查看</code> 官方白底浅灰边副按钮、<code>未开始</code> 浅灰弱化态。</div>
+    </div>
+    <div class="shot-grid">
+      <figure><img src="2026-12-28-对比截图/u5-5-talk-student.png"><figcaption><span class="tag-after">[改后]</span> <b>学员端 · 虚线上传区 + 单边框输入框</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/u5-6-talk-teacher.png"><figcaption><span class="tag-after">[过程]</span> <b>教师端 · 胶囊筛选规整（文字按钮）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/u6-3-talk-teacher-btns.png"><figcaption><span class="tag-after">[改后]</span> <b>教师端 · 三态胶囊按钮（处理/查看/未开始）</b></figcaption></figure>
     </div>
   </section>
 </main>
