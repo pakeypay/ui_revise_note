@@ -100,7 +100,7 @@
           <td><a href="#sec-06"><strong>全局搜索 · 通用组件重构（飞书顶栏 + P1 分类 + 全量场地/物资）</strong></a></td>
           <td><span class="scope-tag">移动端</span></td>
           <td><code>overlay === 'search'</code></td>
-          <td>合并顶栏省 52px，复用 <code>.mf-p1-strip</code> 6 分类，补全 17 间场地与可借物资，默认态加历史/热词/快捷直达，结果分组 + 安全高亮</td>
+          <td>合并顶栏省 52px，复用 <code>.mf-p1-strip</code> 6 分类，补全 17 间场地与可借物资，默认态保留最近搜索与快捷直达，结果分组 + 安全高亮</td>
         </tr>
       </tbody>
     </table>
@@ -226,7 +226,7 @@
         <a href="2026-12-27-对比截图/06-全局搜索-修改前.png" target="_blank"><img alt="全局搜索修改前" src="2026-12-27-对比截图/06-全局搜索-修改前.png"></a>
       </div>
       <div>
-        <h3>修改后 · 默认态（历史 + 热词 + 快捷直达）</h3>
+        <h3>修改后 · 默认态（最近搜索 + 快捷直达）</h3>
         <ul><li>顶栏直接放搜索框 + 取消；下方复用吸顶 <code>.mf-p1-strip</code>；本地持久化搜索历史。</li></ul>
         <a href="2026-12-27-对比截图/06-全局搜索-默认态-修改后.png" target="_blank"><img alt="全局搜索默认态" src="2026-12-27-对比截图/06-全局搜索-默认态-修改后.png"></a>
       </div>
