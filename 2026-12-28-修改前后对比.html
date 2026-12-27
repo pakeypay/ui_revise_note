@@ -371,6 +371,45 @@
       <figure><img src="2026-12-28-对比截图/ev2-4-step2-task.png"><figcaption><span class="tag-after">[改后]</span> <b>Step 2 任务设置（01/02/03 卡片 + 时间预设）</b></figcaption></figure>
     </div>
   </section>
+
+  <section class="card" id="sec-19">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">19</span>教师端新建课程重构：飞书式 3 项抽屉 + PC 对齐 2 步直线流（T-00）</h2>
+      <span class="badge ok">已提交 208fc03f5</span>
+    </div>
+    <div class="note-grid">
+      <div class="note-box before"><strong>修改前问题</strong>旧版 <code>showNewCourseDevModal</code> 为 8 字段传统草稿表单，与 PC <code>pages/新建课程优化/page.js</code> 完全脱节；且 <code>dept:'PICU'</code>、<code>type:'急救技能'</code>、<code>structure:undefined</code> 与字典不匹配导致前 3 项打开即空白，保存后停在列表页未进入编辑器。</div>
+      <div class="note-box after"><strong>修改后效果</strong>逐字对齐 PC 官方命名：飞书式 3 项抽屉（<code>常规建课</code> / <code>快速建课（模板生成）</code> / <code>跳过 AI，直接编辑</code>）；<code>常规建课</code> 支持设想输入 + 灵感建议 + <code>本地上传</code>/<code>从资源库选择</code> + <code>学员培训/师资培训</code>；<code>快速建课</code> 引入 PC 同源 <code>teaching-resources.js</code>（15 门示范课 + 分类 P1 + 圆形 <code>+/✓</code>）；Step 2 <code>确认课程结构</code> 支持 PC 4 套骨架切换，确认后自动落库并进入双态编辑器编辑态。</div>
+    </div>
+    <div class="shot-grid">
+      <figure><img src="2026-12-28-对比截图/nc-1-feishu-sheet.png"><figcaption><span class="tag-after">[改后]</span> <b>飞书式 3 项抽屉（常规建课/快速建课/跳过AI直接编辑）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/nc-2-ai-step1.png"><figcaption><span class="tag-after">[改后]</span> <b>常规建课 Step 1（本地上传/从资源库选择 + 课程定位）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/nc-3-tpl-step1.png"><figcaption><span class="tag-after">[改后]</span> <b>快速建课 Step 1（PC 同源 15 门示范课 + 分类 P1）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/nc-4-step2-skeleton.png"><figcaption><span class="tag-after">[改后]</span> <b>Step 2 确认课程结构（4 套骨架 + 单元资料包预览）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/nc-5-editor-entered.png"><figcaption><span class="tag-after">[改后]</span> <b>确认后自动写入草稿并进入双态编辑器编辑态</b></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card" id="sec-20">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">20</span>教师端 + 学员端 Batch P0-1 对齐与 Bug 清零（T-01 / T-02 / S-01 / S-05）</h2>
+      <span class="badge ok">已提交 d7ecb1109 ~ c91019600</span>
+    </div>
+    <div class="note-grid">
+      <div class="note-box before"><strong>修改前问题</strong>① 教师端授课时间表单所有卡片共用 <code>availForm.deadline</code> 导致严重输入串扰；② 教师端年度谈话缺少 PC 核心操作「退回重传」，且验收弹窗仍为 <code>84dvh</code>；③ 学员端大病历评分卡写死 <code>· 良好</code>、读错字段且无法点开评价表弹窗；④ 学员端年度课程计划存储键与 PC <code>fdek.annual-plan.v2</code> 不通、课程行不可点击、P2 下拉缺遮罩。</div>
+      <div class="note-box after"><strong>修改后效果</strong>① 授课时间表单改为 <code>teacherAvailDraftMap[af.id]</code> 逐任务隔离 + 周时段胶囊多选 + 独立备注；② 年度谈话教师端补齐「退回重传（必填退回原因）」并升验收弹窗为 <code>100dvh</code> 二级页；③ 大病历评分改读 <code>finalScore/finalLevel</code> 并绑定 <code>openEvalModal(r)</code>，同时清理死弹窗 <code>rotationRecordForm</code>；④ 年度课程计划同步读写 PC <code>fdek.annual-plan.v2</code>，补课程行点击直达与 P2 遮罩，并打通年度谈话 <code>@open-course</code>。</div>
+    </div>
+    <div class="shot-grid">
+      <figure><img src="2026-12-28-对比截图/t01-avail-before.png"><figcaption><span class="tag-before">[改前]</span> <b>T-01 授课时间表单（多卡片共用 deadline 串扰）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/t01-avail-after.png"><figcaption><span class="tag-after">[改后]</span> <b>T-01 授课时间表单（独立周时段胶囊多选）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/t02-r2c2-teacher-before.png"><figcaption><span class="tag-before">[改前]</span> <b>T-02 年度谈话教师端（缺退回重传）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/t02-r2c2-teacher-after.png"><figcaption><span class="tag-after">[改后]</span> <b>T-02 年度谈话教师端（补退回重传 + 100dvh 验收页）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/s01-handbook-eval-before.png"><figcaption><span class="tag-before">[改前]</span> <b>S-01 学员大病历评分（写死良好且不可点）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/s01-handbook-eval-after.png"><figcaption><span class="tag-after">[改后]</span> <b>S-01 学员大病历评分（真实分值 + 点击查看评价表 ›）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/s05-annual-plan-before.png"><figcaption><span class="tag-before">[改前]</span> <b>S-05 年度课程计划（行不可点、键不通）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/s05-annual-plan-after.png"><figcaption><span class="tag-after">[改后]</span> <b>S-05 年度课程计划（同步 PC 存储键 + 去修读 › 直达）</b></figcaption></figure>
+    </div>
+  </section>
 </main>
 </body>
 </html>
