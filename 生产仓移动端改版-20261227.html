@@ -288,7 +288,7 @@
       </div>
       <div class="note">
         <strong>说明 1（排序控件暂缓）</strong>：本轮按确认口径暂缓排序控件（已在 <code>pages/reservation/index.vue</code> 标记 <code>TODO(sorting)</code>），待设计仓库完成筛选/搜索/排序/锚点专项迭代后统一接入。<br />
-        <strong>说明 2（本地快照库差异）</strong>：本地 12 月 6 日 PostgreSQL 快照缺少 <code>ped_material.acceptance_status</code> 列（仓内已有迁移脚本 <code>doc/06-deployment/db/V20261208__ped_material_acceptance_status.sql</code>），因此改版前后（<code>before_*</code> 与 <code>batch3_*</code>）在列表接口处均出现「服务器内部错误」空态，非本次前端改版引入；在已执行该迁移的环境中可正常展示真实数据。
+        <strong>说明 2（数据基线已更新）</strong>：本页 <code>batch3_*</code> 截图已于 2026-12-27 晚间使用更新后的 <code>amp_20261227_pgsql_data.sql.gz</code> 快照（并补齐 <code>ped_material.acceptance_status</code> 与 <code>cs_schedule_plan.teacher_monthly_max</code> 两列迁移）重新实测采集，<strong>Console 报错 0</strong>，真实渲染 60 间开放场地、合并大卡物资清单与 2 条进行中空间预约。
       </div>
     </section>
   </main>
