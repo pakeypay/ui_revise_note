@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-12-27 · 修改前后对比（移动端首页精修、常用功能交互与独立子系统壳）</title>
+<style>
+  body{margin:0;background:#f5f6f8;color:#1d2129;font:14px/1.7 -apple-system,'PingFang SC',sans-serif}
+  header{background:#175898;color:#fff;padding:24px 36px}
+  header h1{font-size:22px;margin:0}
+  header .sub{margin-top:4px;opacity:.9;font-size:13px}
+  main{max-width:1400px;margin:24px auto 64px;padding:0 24px}
+  section{background:#fff;border:1px solid #e5e9f0;border-radius:12px;padding:24px;margin-top:24px}
+  section[id]{scroll-margin-top:20px}
+  #change-index{margin-top:0}
+  h2{font-size:18px;margin-top:0}
+  h3{font-size:15px;margin:0 0 8px}
+  img{width:100%;border:1px solid #e5e9f0;border-radius:8px;display:block}
+  a{color:#175898;text-decoration:none}
+  a:hover{text-decoration:underline}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .pair.triple{grid-template-columns:repeat(3,1fr)}
+  .pair.mobile img{max-width:390px;margin:0 auto}
+  .summary-row{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 16px}
+  .summary-badge{background:#f2f6fb;border:1px solid #d6e4f5;border-radius:8px;padding:6px 12px;font-size:13px;color:#175898}
+  .audit-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+  .audit-table th,.audit-table td{border:1px solid #e5e9f0;padding:9px 12px;text-align:left;vertical-align:top}
+  .audit-table th{background:#f7f8fa;font-weight:600}
+  .audit-table tbody tr:hover{background:#f9fbff}
+  .scope-tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;background:#eef4fb;color:#175898;white-space:nowrap}
+  .gain{color:#00873a;font-weight:600}
+  .back-to-index{position:fixed;right:24px;bottom:24px;z-index:50;background:#175898;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;box-shadow:0 6px 18px rgba(23,88,152,.28)}
+  .back-to-index:hover{text-decoration:none;background:#13477c}
+  @media(max-width:980px){.pair,.pair.triple{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:4px">← 返回留痕总览（所有日期清单）</a></div>
+  <h1>2026-12-27 · 修改前后对比（移动端首页精修、常用功能交互与独立子系统壳）</h1>
+  <div class="sub">共 <span id="index-total-count">5</span> 项对比留痕 · 11 张真实无头浏览器（Microsoft Edge @390×844 DPR2）实测截图 · JS 运行时报错 0</div>
+</header>
+<main>
+  <section id="change-index">
+    <h2>修改记录总清单（索引）</h2>
+    <div class="summary-row">
+      <div class="summary-badge"><strong>记录总数</strong>：<span id="index-visible-count">5</span> 项</div>
+      <div class="summary-badge"><strong>对比截图</strong>：11 张（改前 <code>main 8899</code> / 改后 <code>worktree 8900</code>）</div>
+      <div class="summary-badge"><strong>JS 运行时报错</strong>：0</div>
+      <div class="summary-badge"><strong>分支</strong>：<code>feat/mobile-redesign-20261227</code></div>
+    </div>
+    <table class="audit-table">
+      <thead>
+        <tr>
+          <th style="width:56px">序号</th>
+          <th style="width:32%">模块与改动主题（点击跳转）</th>
+          <th style="width:80px">端别</th>
+          <th style="width:22%">核心路径</th>
+          <th>关键变化</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>01</td>
+          <td><a href="#sec-01"><strong>首页头部、待办 B-06 与 52×52 圆角正方形 7+1 宫格</strong></a></td>
+          <td><span class="scope-tag">移动端</span></td>
+          <td><code>student-tdesign.html</code></td>
+          <td>铃铛去圆底、蓝卡底直角、顶栏 38px 齐平、待办单行截断不折行、修 <code>.t-grid-item__title</code> 与 <code>48×52→52×52</code> 1:1 圆角正方形、默认 7+1 取消 8 项上限</td>
+        </tr>
+        <tr>
+          <td>02</td>
+          <td><a href="#sec-02"><strong>首页与全部功能 · 飞书式长按上下文菜单</strong></a></td>
+          <td><span class="scope-tag">移动端</span></td>
+          <td><code>student-tdesign.html</code></td>
+          <td>首页长按/右键弹 <code>移至首位 / 移出常用</code>；全部功能长按弹 <code>添加到常用 / 移至首位 / 移出常用 / 打开功能</code></td>
+        </tr>
+        <tr>
+          <td>03</td>
+          <td><a href="#sec-03"><strong>全部功能 · 宫格浏览态 + 钉钉式列表管理态双视图</strong></a></td>
+          <td><span class="scope-tag">移动端</span></td>
+          <td><code>全部应用</code></td>
+          <td>顶栏一键切换 <code>宫格 / 列表</code>，共用搜索框；列表态支持横滑分类 Tab + <code>≡</code> 分类抽屉 + 行尾 <code>添加 / 已添加</code> 胶囊</td>
+        </tr>
+        <tr>
+          <td>04</td>
+          <td><a href="#sec-04"><strong>空间预约 · 独立子系统壳（飞书汇报式导航）</strong></a></td>
+          <td><span class="scope-tag">移动端</span></td>
+          <td><code>空间预约</code></td>
+          <td>彻底与物资借用拆分；根页顶栏无返回带 <code>×</code> + 底部悬浮胶囊导航（场地列表/发起预约/我的预约）；详情页切 <code>&lt; 🏠 标题 ⋯ ×</code> + 底部主按钮</td>
+        </tr>
+        <tr>
+          <td>05</td>
+          <td><a href="#sec-05"><strong>物资借用 · 独立子系统壳 + 合并大卡片紧凑列表</strong></a></td>
+          <td><span class="scope-tag">移动端</span></td>
+          <td><code>物资借用</code></td>
+          <td>彻底与空间预约拆分，底部悬浮胶囊带待领角标；可借物资合并为单张白卡 + 分隔线，单屏展示更多项</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="sec-01">
+    <h2>01 · 移动端 · 首页头部、待办 B-06 与 52×52 圆角正方形 7+1 宫格</h2>
+    <p>入口：<code>移动端/student-tdesign.html</code>（390×844 @DPR2）。修改文件：<code>移动端/shared/tdesign-app.js</code>、<code>移动端/shared/tdesign-app.css</code>。</p>
+    <div class="pair mobile">
+      <div>
+        <h3>修改前 · 圆底铃铛 + 「待评/价」折行 + 48×52 竖矩形</h3>
+        <ul>
+          <li>前序修改因未覆盖 <code>!important</code>，铃铛圆底、蓝卡底圆角与灰色「剩余 3 项」均未生效。</li>
+          <li>第 2 条待办「待评价」被压成竖排两行（B-06）；<code>.t-grid-item__text</code> 假类名导致标签换行。</li>
+          <li>TDesign <code>.t-grid-item__image</code> 默认 <code>48px</code> 把图标横向压成 <code>48×52</code> 竖圆角矩形。</li>
+        </ul>
+        <a href="2026-12-27-对比截图/01-首页-修改前.png" target="_blank"><img alt="首页修改前" src="2026-12-27-对比截图/01-首页-修改前.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 真 52×52 圆角正方形 + 默认 7+1 + 全部生效</h3>
+        <ul>
+          <li><span class="gain">DOM 实测 <code>iconBox: 52×52</code>、<code>imgWrap: 52×52</code></span>，严格 1:1 圆角正方形。</li>
+          <li>铃铛去圆底并微调红点 <code>7</code>，蓝卡底部直角，搜索框与 <code>王同学 ▾</code> 胶囊等高 <code>38px</code>。</li>
+          <li>「剩余 3 项 · 查看全部 ›」变医院蓝可点；待办 3 行单行截断对齐；默认 7 常用 + 第 8 格「全部功能」并移除 8 项硬上限。</li>
+        </ul>
+        <a href="2026-12-27-对比截图/01-首页-修改后.png" target="_blank"><img alt="首页修改后" src="2026-12-27-对比截图/01-首页-修改后.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-02">
+    <h2>02 · 移动端 · 首页与全部功能 · 飞书式长按上下文菜单</h2>
+    <p>入口：首页常用功能 / 全部功能页（触摸长按 420ms 或桌面右键）。修改文件：<code>移动端/shared/tdesign-app.js</code>、<code>移动端/shared/tdesign-app.css</code>。</p>
+    <div class="pair mobile">
+      <div>
+        <h3>修改前 · 无快捷长按交互</h3>
+        <ul>
+          <li>仅支持右上角切换管理态后逐个移除或添加，无法就地调整排序或快速取消。</li>
+        </ul>
+        <a href="2026-12-27-对比截图/01-首页-修改前.png" target="_blank"><img alt="长按菜单修改前" src="2026-12-27-对比截图/01-首页-修改前.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 两套独立上下文菜单</h3>
+        <ul>
+          <li>首页长按：毛玻璃遮罩 + 白色浮层菜单，提供 <code>移至首位</code> / <code>移出常用</code>。</li>
+          <li>全部功能长按：未添加时显示 <code>添加到常用</code> / <code>打开功能</code>；已添加时显示 <code>移至首位</code> / <code>移出常用</code> / <code>打开功能</code>。</li>
+        </ul>
+        <a href="2026-12-27-对比截图/02-首页长按菜单-修改后.png" target="_blank"><img alt="长按菜单修改后" src="2026-12-27-对比截图/02-首页长按菜单-修改后.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-03">
+    <h2>03 · 移动端 · 全部功能 · 宫格浏览态 + 钉钉式列表管理态双视图</h2>
+    <p>入口：首页 → 全部功能。修改文件：<code>移动端/shared/tdesign-app.js</code>、<code>移动端/shared/tdesign-app.css</code>（overlay 与 popup 双入口同步）。</p>
+    <div class="pair triple mobile">
+      <div>
+        <h3>修改前 · 单一宫格 + 角标管理</h3>
+        <ul><li>无搜索、无分类定位、管理态仅右上角小圆点 <code>+/−</code>。</li></ul>
+        <a href="2026-12-27-对比截图/03-全部功能-修改前.png" target="_blank"><img alt="全部功能修改前" src="2026-12-27-对比截图/03-全部功能-修改前.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 钉钉式列表管理态</h3>
+        <ul><li>搜索框 + 横滑分类 Tab + <code>≡</code> 分类抽屉 + 行尾 <code>添加 / 已添加</code> 胶囊，不设上限。</li></ul>
+        <a href="2026-12-27-对比截图/03-全部功能列表-修改后.png" target="_blank"><img alt="全部功能列表态修改后" src="2026-12-27-对比截图/03-全部功能列表-修改后.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 宫格浏览态</h3>
+        <ul><li>顶栏一键切回 4 列真圆角正方形宫格，支持长按添加到常用。</li></ul>
+        <a href="2026-12-27-对比截图/03-全部功能宫格-修改后.png" target="_blank"><img alt="全部功能宫格态修改后" src="2026-12-27-对比截图/03-全部功能宫格-修改后.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-04">
+    <h2>04 · 移动端 · 空间预约 · 独立子系统壳（飞书汇报式导航）</h2>
+    <p>入口：空间预约。修改文件：<code>移动端/shared/tdesign-app.js</code>、<code>移动端/shared/tdesign-app.css</code>。</p>
+    <div class="pair triple mobile">
+      <div>
+        <h3>修改前 · 与物资借用共用混杂单页</h3>
+        <ul><li>顶栏仅 <code>← 标题</code>，顶部堆积标题+按钮+筛选；无独立子系统底栏与深层出口。</li></ul>
+        <a href="2026-12-27-对比截图/04-空间预约-修改前.png" target="_blank"><img alt="空间预约修改前" src="2026-12-27-对比截图/04-空间预约-修改前.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 根页（悬浮胶囊底栏 + ×）</h3>
+        <ul><li>独立顶栏 <code>空间预约 + 🔍 ⋯ ×</code>，底部悬浮胶囊切换 <code>场地列表 / 发起预约 / 我的预约</code>。</li></ul>
+        <a href="2026-12-27-对比截图/04-空间预约根页-修改后.png" target="_blank"><img alt="空间预约根页修改后" src="2026-12-27-对比截图/04-空间预约根页-修改后.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 深层详情页（&lt; 🏠 × + 主按钮）</h3>
+        <ul><li>进入场地详情后顶栏切 <code>&lt; 🏠 场地详情 ⋯ ×</code>，底栏胶囊自动让位给全宽 <code>预约此场地</code>。</li></ul>
+        <a href="2026-12-27-对比截图/04-空间预约详情-修改后.png" target="_blank"><img alt="空间预约详情修改后" src="2026-12-27-对比截图/04-空间预约详情-修改后.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-05">
+    <h2>05 · 移动端 · 物资借用 · 独立子系统壳 + 合并大卡片紧凑列表</h2>
+    <p>入口：物资借用。修改文件：<code>移动端/shared/tdesign-app.js</code>、<code>移动端/shared/tdesign-app.css</code>。</p>
+    <div class="pair mobile">
+      <div>
+        <h3>修改前 · 分散卡片 + 多层顶栏</h3>
+        <ul><li>与空间预约混在同一组件分支；可借物资每条独立白卡留白偏大，单屏容纳较少。</li></ul>
+        <a href="2026-12-27-对比截图/05-物资借用-修改前.png" target="_blank"><img alt="物资借用修改前" src="2026-12-27-对比截图/05-物资借用-修改前.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 独立子系统 + 单张大卡紧凑列表</h3>
+        <ul>
+          <li>彻底独立于空间预约，底部悬浮胶囊导航 <code>可借物资 / 待领/归还 (5) / 我的借用</code>。</li>
+          <li>可借物资合并进单张大卡片 + <code>1px</code> 分隔线，缩减内边距与间距，单屏展示更多物资条目。</li>
+        </ul>
+        <a href="2026-12-27-对比截图/05-物资借用-修改后.png" target="_blank"><img alt="物资借用修改后" src="2026-12-27-对比截图/05-物资借用-修改后.png"></a>
+      </div>
+    </div>
+  </section>
+</main>
+<a href="#change-index" class="back-to-index">↑ 回到清单</a>
+</body>
+</html>

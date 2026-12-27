@@ -160,19 +160,19 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
     <div class="metrics">
       <div class="m-card">
         <div class="m-label">归档总天数</div>
-        <div class="m-val">22<span class="m-unit">个工作日</span></div>
+        <div class="m-val">23<span class="m-unit">个工作日</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">全量修改与对比项</div>
-        <div class="m-val">154<span class="m-unit">项</span></div>
+        <div class="m-val">159<span class="m-unit">项</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">对比留痕截图总数</div>
-        <div class="m-val">501<span class="m-unit">张</span></div>
+        <div class="m-val">512<span class="m-unit">张</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">最新更新日期</div>
-        <div class="m-val" style="font-size:19px">2026-12-26</div>
+        <div class="m-val" style="font-size:19px">2026-12-27</div>
       </div>
     </div>
   </div>
@@ -182,8 +182,9 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
   <div class="toolbar-inner">
     <div class="filter-group" id="dateFilters">
       <span class="filter-label">日期：</span>
-      <button class="chip active" data-date="all">全部日期 (154)</button>
-      <button class="chip" data-date="2026-12-26">2026-12-26 (最新 · 5项)</button>
+      <button class="chip active" data-date="all">全部日期 (159)</button>
+      <button class="chip" data-date="2026-12-27">2026-12-27 (最新 · 5项)</button>
+      <button class="chip" data-date="2026-12-26">2026-12-26 (5项)</button>
       <button class="chip" data-date="2026-12-25">2026-12-25 (10项)</button>
       <button class="chip" data-date="2026-12-14">2026-12-14 (7项)</button>
       <button class="chip" data-date="2026-12-12">2026-12-12 (1项)</button>
@@ -221,12 +222,97 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
         <button class="view-btn active" id="btnSideBySide" title="左右并排对比">并排对比</button>
         <button class="view-btn" id="btnStacked" title="上下堆叠展示">单栏聚焦</button>
       </div>
-      <div class="stat-pill" id="counterPill">显示 154 / 154 项</div>
+      <div class="stat-pill" id="counterPill">显示 159 / 159 项</div>
     </div>
   </div>
 </div>
 
 <main id="mainContainer">
+
+<article class="item-card" id="2026-12-27-sec-01" data-date="2026-12-27" data-scope="移动端" data-search="2026-12-27 移动端 首页精修 圆角正方形 52x52 7+1 B-06 铃铛去圆底 蓝卡直角">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-27</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>01 · 首页头部、待办 B-06 与 52×52 圆角正方形 7+1 宫格</h2>
+      <p class="item-path">入口：<code>移动端/student-tdesign.html</code> · 源文件：<code>移动端/shared/tdesign-app.js</code> / <code>tdesign-app.css</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>铃铛圆底、蓝卡圆角及蓝色「剩余 3 项」被原 <code>!important</code> 覆盖未生效；待办「待评价」折行（B-06）；<code>.t-grid-item__image</code> 48px 将图标压成 48×52 竖矩形。</p><div class="shot-block"><div class="shot-cap">修改前实测截图</div><img src="2026-12-27-对比截图/01-首页-修改前.png" alt="首页 修改前" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>全部 CSS 覆盖生效；待办 3 行单行截断；DOM 实测 <code>52×52</code> 1:1 圆角正方形；修 <code>.t-grid-item__title</code> 省略号；默认 7+1 且取消 8 项上限。</p><div class="shot-block"><div class="shot-cap">修改后实测截图</div><img src="2026-12-27-对比截图/01-首页-修改后.png" alt="首页 修改后" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-27-sec-02" data-date="2026-12-27" data-scope="移动端" data-search="2026-12-27 移动端 长按上下文菜单 飞书 移至首位 移出常用 添加到常用">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-27</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>02 · 首页与全部功能 · 飞书式长按上下文菜单</h2>
+      <p class="item-path">入口：首页常用功能 / 全部功能页（长按 420ms 或桌面右键）</p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>仅支持右上角进入管理态后增删，无就地长按菜单。</p><div class="shot-block"><div class="shot-cap">修改前实测截图</div><img src="2026-12-27-对比截图/01-首页-修改前.png" alt="长按菜单 修改前" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>首页长按弹 <code>移至首位 / 移出常用</code>；全部功能长按弹 <code>添加到常用 / 移至首位 / 移出常用 / 打开功能</code>。</p><div class="shot-block"><div class="shot-cap">修改后实测截图</div><img src="2026-12-27-对比截图/02-首页长按菜单-修改后.png" alt="长按菜单 修改后" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-27-sec-03" data-date="2026-12-27" data-scope="移动端" data-search="2026-12-27 移动端 全部功能 双视图 钉钉 列表管理 宫格 分类抽屉 添加 已添加">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-27</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>03 · 全部功能 · 宫格浏览态 + 钉钉式列表管理态双视图</h2>
+      <p class="item-path">入口：首页 → 全部功能（overlay / popup 双入口同步）</p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>单一宫格浏览，无搜索与分类快速定位。</p><div class="shot-block"><div class="shot-cap">修改前实测截图</div><img src="2026-12-27-对比截图/03-全部功能-修改前.png" alt="全部功能 修改前" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>顶栏一键切换 <code>宫格 / 列表</code>，共用搜索框；列表态带横滑分类 Tab + <code>≡</code> 分类抽屉 + 行尾 <code>添加 / 已添加</code> 胶囊。</p><div class="shot-block"><div class="shot-cap">修改后（钉钉式列表态）</div><img src="2026-12-27-对比截图/03-全部功能列表-修改后.png" alt="全部功能列表态 修改后" loading="lazy"></div><div class="shot-block" style="margin-top:10px"><div class="shot-cap">修改后（宫格浏览态）</div><img src="2026-12-27-对比截图/03-全部功能宫格-修改后.png" alt="全部功能宫格态 修改后" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-27-sec-04" data-date="2026-12-27" data-scope="移动端" data-search="2026-12-27 移动端 空间预约 独立子系统壳 飞书 悬浮胶囊导航 场地详情">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-27</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>04 · 空间预约 · 独立子系统壳（飞书汇报式导航）</h2>
+      <p class="item-path">入口：空间预约（独立于物资借用）</p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>与物资借用混杂在同一单页壳里，无独立底部导航与深层出口。</p><div class="shot-block"><div class="shot-cap">修改前实测截图</div><img src="2026-12-27-对比截图/04-空间预约-修改前.png" alt="空间预约 修改前" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>根页 <code>空间预约 + 🔍 ⋯ ×</code> + 底部悬浮胶囊（场地列表/发起预约/我的预约）；深层详情页切 <code>&lt; 🏠 场地详情 ⋯ ×</code> + 底部主按钮。</p><div class="shot-block"><div class="shot-cap">修改后（根页）</div><img src="2026-12-27-对比截图/04-空间预约根页-修改后.png" alt="空间预约根页 修改后" loading="lazy"></div><div class="shot-block" style="margin-top:10px"><div class="shot-cap">修改后（深层详情页）</div><img src="2026-12-27-对比截图/04-空间预约详情-修改后.png" alt="空间预约详情 修改后" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-27-sec-05" data-date="2026-12-27" data-scope="移动端" data-search="2026-12-27 移动端 物资借用 独立子系统壳 合并大卡片 紧凑列表">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-27</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>05 · 物资借用 · 独立子系统壳 + 合并大卡片紧凑列表</h2>
+      <p class="item-path">入口：物资借用（独立于空间预约）</p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>与空间预约混用且多层顶栏；可借物资每条独立白卡留白较大。</p><div class="shot-block"><div class="shot-cap">修改前实测截图</div><img src="2026-12-27-对比截图/05-物资借用-修改前.png" alt="物资借用 修改前" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>独立子系统壳 + 底部悬浮胶囊带待领角标；可借物资合并为单张白卡 + 1px 分隔线，单屏容纳更多项。</p><div class="shot-block"><div class="shot-cap">修改后实测截图</div><img src="2026-12-27-对比截图/05-物资借用-修改后.png" alt="物资借用 修改后" loading="lazy"></div></div>
+  </div>
+</article>
 
 <article class="item-card" id="2026-12-26-sec-01" data-date="2026-12-26" data-scope="PC端" data-search="2026-12-26 字体排版 普惠体 woff2 分片 空间预约审批 · 千问体系字体统一与普惠体分片（-97.0%）">
   <div class="item-header">
