@@ -188,6 +188,10 @@
           <tr><td>Batch 3</td><td><code>dc1133134</code></td><td><code>pages.json</code>、<code>pages/reservation/{index,room-form,material-form,borrow-sign}.vue</code> 及 3 个双模式表单组件</td><td>已推 <code>origin/main</code></td></tr>
           <tr><td>Batch 4</td><td><code>eb0c20656</code></td><td><code>api/reservation.ts</code>、<code>pages/reservation/{index,room-detail,record-detail}.vue</code>（<code>.mf-*</code> 吸顶筛选/排序、6 态记录卡、圆形 <code>+/✓</code>、场地/申请详情页）</td><td>已推 <code>origin/main</code></td></tr>
           <tr><td>Batch 5</td><td><code>c877d4db7</code></td><td><code>pages.json</code>、<code>pages/search/index.vue</code>（飞书合并顶栏、P1 吸顶分类、保留「大家常搜」、复用场地/物资接口、安全高亮）</td><td>已推 <code>origin/main</code></td></tr>
+          <tr><td>Batch 7</td><td><code>108167656</code></td><td><code>SubappMorePopover.vue</code>、<code>course/index.vue</code>、<code>teacher/teaching.vue</code></td><td>已推 <code>origin/main</code></td></tr>
+          <tr><td>Batch 9</td><td><code>a92f4a99d</code></td><td><code>resource/index.vue</code>、<code>exam/theory.vue</code>、<code>exam/adaptive.vue</code></td><td>已推 <code>origin/main</code></td></tr>
+          <tr><td>Batch 10</td><td><code>96fa0b362</code></td><td><code>assessment/grade-records.vue</code>、<code>plan/annual.vue</code></td><td>已推 <code>origin/main</code></td></tr>
+          <tr><td>Batch 8</td><td><code>7695290cd</code></td><td><code>teacher/course-dev.vue</code>、<code>teacher/annual-talks.vue</code>、<code>plan/feedback.vue</code></td><td>已推 <code>origin/main</code></td></tr>
         </tbody>
       </table>
     </section>
@@ -405,6 +409,126 @@
         <figure class="is-after">
           <a href="生产仓移动端改版-20261227-对比截图/batch6_training_mine.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/batch6_training_mine.png" alt="预约记录合并我的训练" /></a>
           <figcaption><span>预约记录（4 KPI + 吸顶 P2 + 详情）</span><span class="tag after">Batch 6</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="batch" id="batch-7">
+      <div class="batch-head">
+        <h2>Batch 7 · 学员学习中心 / 教师教学中心 Hub 与微信式右上角浮窗</h2>
+        <span class="commit">commit 108167656</span>
+      </div>
+      <p class="batch-desc">新增公共组件 <code>SubappMorePopover.vue</code>（同步首页常用 <code>fdek_mobile_custom_services_v1_&lt;role&gt;</code>）；重构学员端 <code>course/index.vue</code> 与教师端 <code>teacher/teaching.vue</code> 为 2×2 Hub + 真实计数（含破图 <code>@error</code> 兜底与筛选抽屉）。零后端改动，实测 0 报错。</p>
+      <div class="grid">
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b7_student_hub.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b7_student_hub.png" alt="学员端学习中心 2×2 Hub" /></a>
+          <figcaption><span>学员端学习中心 2×2 Hub</span><span class="tag after">Batch 7</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b7_student_skill.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b7_student_skill.png" alt="技能中心课程子视图" /></a>
+          <figcaption><span>技能中心课程子视图</span><span class="tag after">Batch 7</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b7_student_popover.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b7_student_popover.png" alt="微信式右上角浮窗" /></a>
+          <figcaption><span>微信式右上角浮窗</span><span class="tag after">Batch 7</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b7_student_online.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b7_student_online.png" alt="线上课程（含破图兜底）" /></a>
+          <figcaption><span>线上课程（含破图兜底）</span><span class="tag after">Batch 7</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b7_student_activity.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b7_student_activity.png" alt="教学活动子视图" /></a>
+          <figcaption><span>教学活动子视图</span><span class="tag after">Batch 7</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b7_teacher_hub.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b7_teacher_hub.png" alt="教师端教学中心 2×2 Hub" /></a>
+          <figcaption><span>教师端教学中心 2×2 Hub</span><span class="tag after">Batch 7</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="batch" id="batch-9">
+      <div class="batch-head">
+        <h2>Batch 9 · 教学资源库 / 理论考试 / 自适应学习子系统壳</h2>
+        <span class="commit">commit a92f4a99d</span>
+      </div>
+      <p class="batch-desc"><code>resource/index.vue</code> 升级吸顶搜索与 32px 胶囊格式条（保留管理员云盘与学员/教师双逻辑）；<code>exam/theory.vue</code> 升级 4 列可点 KPI + <code>.mf-sticky-filters</code>；<code>exam/adaptive.vue</code> 升级 2 Tab 悬浮胶囊 + 已轮转科室右侧抽屉 + 右上角浮窗（判定规则/我的复核）。零后端改动，实测 0 报错。</p>
+      <div class="grid">
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b9_resource.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b9_resource.png" alt="教学资源库子系统壳" /></a>
+          <figcaption><span>教学资源库子系统壳</span><span class="tag after">Batch 9</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b9_theory.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b9_theory.png" alt="理论考试 4 KPI + 吸顶筛选" /></a>
+          <figcaption><span>理论考试 4 KPI + 吸顶筛选</span><span class="tag after">Batch 9</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b9_adaptive.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b9_adaptive.png" alt="自适应学习双 Tab 壳" /></a>
+          <figcaption><span>自适应学习双 Tab 壳</span><span class="tag after">Batch 9</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b9_adaptive_popover.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b9_adaptive_popover.png" alt="自适应学习右上角浮窗" /></a>
+          <figcaption><span>自适应学习右上角浮窗</span><span class="tag after">Batch 9</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="batch" id="batch-10">
+      <div class="batch-head">
+        <h2>Batch 10 · 成绩与评估记录 / 年度课程计划（含自主添加选修 UI）</h2>
+        <span class="commit">commit 96fa0b362</span>
+      </div>
+      <p class="batch-desc"><code>assessment/grade-records.vue</code> 升级 3 列 KPI + 吸顶 P1/P2 + 保留待开展项；<code>plan/annual.vue</code> 升级住培三年规划 Hero（<code>32px</code> 胶囊按钮配 <code>44px</code> 触控区）+ 学年/类型吸顶筛选 + <strong>自主添加选修 Bottom Sheet</strong>（显式提示保存接口待后端接入，不伪造落库）。另抽检 <code>profile/certificate.vue</code> 已对齐 <code>#175898</code>。实测 0 报错。</p>
+      <div class="grid">
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b10_grade_records.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b10_grade_records.png" alt="成绩与评估记录 3 KPI" /></a>
+          <figcaption><span>成绩与评估记录 3 KPI</span><span class="tag after">Batch 10</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b10_grade_records_popover.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b10_grade_records_popover.png" alt="成绩记录右上角浮窗" /></a>
+          <figcaption><span>成绩记录右上角浮窗</span><span class="tag after">Batch 10</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b10_annual_plan.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b10_annual_plan.png" alt="年度课程计划三年规划" /></a>
+          <figcaption><span>年度课程计划三年规划</span><span class="tag after">Batch 10</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b10_annual_add_sheet.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b10_annual_add_sheet.png" alt="自主添加选修 Bottom Sheet" /></a>
+          <figcaption><span>自主添加选修 Bottom Sheet</span><span class="tag after">Batch 10</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b10_certificate.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b10_certificate.png" alt="我的证书（#175898）" /></a>
+          <figcaption><span>我的证书（#175898）</span><span class="tag after">Batch 10</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="batch" id="batch-8">
+      <div class="batch-head">
+        <h2>Batch 8 · 技能中心课程三 Tab 壳与年度谈话双端 UI 对齐</h2>
+        <span class="commit">commit 7695290cd</span>
+      </div>
+      <p class="batch-desc"><code>teacher/course-dev.vue</code> 升级为「课程开发 / 课程池 / 课程实施」三 Tab 独立子系统壳 + 01–07 可折叠详情页 + 右侧滑出章节目录抽屉（复用真实 <code>/teacher/course-dev</code> 与 <code>/teacher/teaching-stats</code>，缺失写接口弹窗诚实提示待后端接入）；<code>teacher/annual-talks.vue</code> 与 <code>plan/feedback.vue</code> 对齐医院蓝卡片、三态胶囊按钮与 <code>.mf-r2-upload-btn</code> 附件虚线入口。实测 0 报错。</p>
+      <div class="grid">
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b8_course_dev.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b8_course_dev.png" alt="课程开发 Tab + 3 Tab 胶囊" /></a>
+          <figcaption><span>课程开发 Tab + 3 Tab 胶囊</span><span class="tag after">Batch 8</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b8_course_pool.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b8_course_pool.png" alt="课程池 Tab（PC 接入提示）" /></a>
+          <figcaption><span>课程池 Tab（PC 接入提示）</span><span class="tag after">Batch 8</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b8_course_impl.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b8_course_impl.png" alt="课程实施 Tab（真实统计）" /></a>
+          <figcaption><span>课程实施 Tab（真实统计）</span><span class="tag after">Batch 8</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b8_teacher_annual_talks.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b8_teacher_annual_talks.png" alt="教师端年度谈话与上传入口" /></a>
+          <figcaption><span>教师端年度谈话与上传入口</span><span class="tag after">Annual Talks</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b8_student_feedback.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b8_student_feedback.png" alt="学员端反馈与年度谈话" /></a>
+          <figcaption><span>学员端反馈与年度谈话</span><span class="tag after">Annual Talks</span></figcaption>
         </figure>
       </div>
     </section>
