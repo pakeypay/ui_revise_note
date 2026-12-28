@@ -714,6 +714,22 @@
       <figure><img src="2026-12-28-对比截图/b6-tea-ach-backdrop.png"><figcaption><span class="tag-after">[改后]</span> <b>成果类型 P2 下拉遮罩</b></figcaption></figure>
     </div>
   </section>
+
+  <section class="card" id="sec-38">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">38</span>PC 口径与 SSOT 对齐补漏（eval-tool-dev v7 / 病例分析 / 督导详情 / 方法字典）</h2>
+      <span class="badge ok">ab576bd5 · 已推送 origin/main</span>
+    </div>
+    <div class="note-grid">
+      <div class="note-box before"><strong>核查发现</strong>① 移动端 <code>eval-tool-dev.js</code> 停在 <code>v6</code>（示例开发人仍为张老师，缺 <code>重症医学科: 陆主任</code> 及 <code>formKind/framework/devNote</code>）；② <code>department-eval-mobile.js</code> 4 处仍称「病案考」（PC 现为「病例分析」）；③ 轮转工作台兜底文案仍写旧版「5 页签」；④ 科室 <code>deptSupDetailPopup</code> 缺「考核按要求完成」与纸质评分表附件；⑤ <code>teaDevMethodDict['学员']</code> 多出 PC 已剔除的「理论考试」。</div>
+      <div class="note-box after"><strong>修复结果</strong>同步 PC <code>shared/data/eval-tool-dev.js</code>（<code>v7</code> md5 一致），修正 4 处「病例分析」、更新轮转工作台实际 2 视图/3 主题文案、督导详情补齐「考核按要求完成」与纸质附件提示、剔除多余「理论考试」方法（<code>ALL_SYNTAX_OK</code>、<code>ERRORS: 0</code>）。</div>
+    </div>
+    <div class="shot-grid">
+      <figure><img src="2026-12-28-对比截图/par-1-dept-exit-case.png"><figcaption><span class="tag-after">[复验]</span> <b>出科考核已清除「病案考」旧文案</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/par-2-dept-sup-detail.png"><figcaption><span class="tag-after">[改后]</span> <b>督导反馈详情补齐「考核按要求完成：是」</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/par-3-tea-dev-create.png"><figcaption><span class="tag-after">[改后]</span> <b>自主申报开发对齐 PC 7 项评估方法（去理论考试）</b></figcaption></figure>
+    </div>
+  </section>
 </main>
 </body>
 </html>
