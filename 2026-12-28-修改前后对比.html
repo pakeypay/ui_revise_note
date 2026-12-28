@@ -730,6 +730,35 @@
       <figure><img src="2026-12-28-对比截图/par-3-tea-dev-create.png"><figcaption><span class="tag-after">[改后]</span> <b>自主申报开发对齐 PC 7 项评估方法（去理论考试）</b></figcaption></figure>
     </div>
   </section>
+
+  <section class="card" id="sec-39">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">39</span>柴老师三大子系统 + Batch 1 Bug 解锁与沈老师角色修正 + Batch 2 高频现场闭环</h2>
+      <span class="badge ok">ab13eef5 · 已推送 origin/main</span>
+    </div>
+    <div class="note-grid">
+      <div class="note-box before"><strong>改造前问题</strong>① 住培管理员首页功能分散，缺 <code>技能中心课程 / 教学活动 / 师生管理</code> 统一子系统壳；② <code>openFeature</code> 早退遮蔽 <code>题库管理</code>（误写未绑定变量 <code>showOverlay</code>）、<code>表单开发审核</code>、<code>课程开发</code>、<code>发证管理</code>、<code>轮转看板与预警</code>；③ <code>沈老师</code> 角色错配为 <code>department-manager</code>；④ <code>物资档案</code> 徽标显示英文 <code>confirm</code>、<code>报名名单提醒</code> 显示英文 <code>enrolled/pending-teacher</code>；⑤ 缺 <code>结业办理</code>、<code>日历发通知</code>、<code>拍照报修/保养记录</code>、<code>报名4Tab与催办/代确认/改期</code>。</div>
+      <div class="note-box after"><strong>改造结果</strong>① 上线柴老师三大独立子系统（<strong>技能中心课程</strong> 4 Tab 不含课程工作台、<strong>教学活动</strong> 4 Tab、<strong>师生管理</strong> 4 Tab 不含师生工作台），首页合并收敛为 <code>7+1</code> 宫格并兼容全部旧别名；② <code>Batch 1</code> 全部解锁并修复 <code>沈老师</code> 为 <code>skill-center-manager</code>，徽标全中文化；③ <code>Batch 2</code> 补齐 <code>结业办理</code>（单人核验/退回/准予结业）、<code>教学日历发通知</code>、<code>维保拍照报修+保养记录</code>、<code>盘点刷新结果</code>、<code>报名4Tab+催办教师/代确认/改期取消</code>。实测 <code>SYNTAX_OK</code>、<code>ERRORS: 0</code>、全部 <code>390/390</code> 零横滑。</div>
+    </div>
+    <div class="shot-grid">
+      <figure><img src="2026-12-28-对比截图/adm-sub-01-home.png"><figcaption><span class="tag-after">[改后]</span> <b>住培管理员首页（三大子系统合并 7+1）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/adm-sub-02-skill-dev.png"><figcaption><span class="tag-after">[改后]</span> <b>技能中心课程 · 课程开发 6 态（7 门真实数据）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/adm-sub-03-skill-review.png"><figcaption><span class="tag-after">[改后]</span> <b>技能中心课程 · 课程审核</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/adm-sub-04-skill-pool.png"><figcaption><span class="tag-after">[改后]</span> <b>技能中心课程 · 课程池（13 门真实课程）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/adm-sub-05-skill-impl.png"><figcaption><span class="tag-after">[改后]</span> <b>技能中心课程 · 课程实施（11 场真实课次）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/adm-sub-06-act-list.png"><figcaption><span class="tag-after">[改后]</span> <b>教学活动 · 4-Tab 子系统（活动列表）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/adm-sub-07-act-rank.png"><figcaption><span class="tag-after">[改后]</span> <b>教学活动 · 科室开展排行</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/adm-sub-08-people-faculty.png"><figcaption><span class="tag-after">[改后]</span> <b>师生管理 · 师资管理（准入审批/名册档案）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/adm-sub-09-people-students.png"><figcaption><span class="tag-after">[改后]</span> <b>师生管理 · 学员管理（检索与个人档案）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/adm-sub-10-people-certs.png"><figcaption><span class="tag-after">[改后]</span> <b>师生管理 · 发证管理</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/adm-sub-11-qbank-fixed.png"><figcaption><span class="tag-after">[修复]</span> <b>题库管理解锁（修复 showOverlay 误写）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/adm-sub-12-graduation.png"><figcaption><span class="tag-after">[新增]</span> <b>结业办理（单人核验与终审签批）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/adm-sub-13-cal-notice-btn.png"><figcaption><span class="tag-after">[新增]</span> <b>教学日历顶栏「发通知」入口</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/adm-sub-14-mat-archive-zh.png"><figcaption><span class="tag-after">[修复]</span> <b>物资档案「confirm」中文化为「待确认」</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/adm-sub-15-mat-repair.png"><figcaption><span class="tag-after">[新增]</span> <b>维保管理（维修队列/保养记录/+拍照报修）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/adm-sub-16-enroll-actions.png"><figcaption><span class="tag-after">[新增]</span> <b>报名名单管理（4Tab+催办/代确认/改期取消+中文徽标）</b></figcaption></figure>
+    </div>
+  </section>
 </main>
 </body>
 </html>
