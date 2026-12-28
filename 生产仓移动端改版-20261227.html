@@ -162,11 +162,11 @@
     <div class="hdr-inner">
       <a class="back-link" href="index.html">← 返回留痕总览</a>
       <h1>生产仓移动端改版留痕（2026-12-27 / 12-28）</h1>
-      <p>目标生产仓库：<code>evaluation-system-main</code>（<code>main</code> @ <code>2bc0287c8</code>） · 设计基线：<code>FudanErke_SkillCenter</code> <code>ab576bd5</code></p>
-      <p>全部截图为 390×844 @2x 实机视口渲染，共 <strong>92 张</strong>（改版前基线 6 张 + Batch 1–16 全量覆盖）。</p>
+      <p>目标生产仓库：<code>evaluation-system-main</code>（<code>main</code> @ <code>7215a0f6c</code>） · 设计基线：<code>FudanErke_SkillCenter</code> <code>ab576bd5</code></p>
+      <p>全部截图为 390×844 @2x 实机视口渲染，共 <strong>92 张</strong>（改版前基线 6 张 + Batch 1–17 全量覆盖，已刷新最新柴老师首页/待办、教师/学员首页及师资申请截图）。</p>
       <div class="badges">
         <span class="badge">品牌主色 #175898</span>
-        <span class="badge">字体守卫 2461/2461 PASS</span>
+        <span class="badge">字体守卫 2468/2468 PASS</span>
         <span class="badge">移动端守卫 35/35 PASS</span>
         <span class="badge">零 @contextmenu.prevent</span>
         <span class="badge">共 92 张 · 0 报错</span>
@@ -198,7 +198,8 @@
           <tr><td>Batch 14</td><td><code>9be73af0f</code></td><td><code>faculty-apply</code>、<code>grade-records</code>、<code>course-dev</code>、<code>grades</code>、<code>exit-summary</code>、<code>certificate</code>、<code>basic</code></td><td>已推 <code>origin/main</code></td></tr>
           <tr><td>Batch 14B</td><td><code>78ba8f6e1</code></td><td><code>resource/index.vue</code>、<code>message/index.vue</code>、<code>exam/theory.vue</code>、<code>calendar/index.vue</code>、<code>teacher/course-dev.vue</code>、<code>pages.json</code>、<code>p1a/p1b</code> 守卫</td><td>已推 <code>origin/main</code></td></tr>
           <tr><td>Batch 15</td><td><code>338d3e430</code></td><td><code>supervision/index.vue</code>（对齐设计仓 <code>ab576bd5</code>：督导详情补 <code>photoUrl</code> 纸质评分表附件展示；另 2 项仅设计仓 mock 文案 / 1 字段后端未建）</td><td>已推 <code>origin/main</code></td></tr>
-          <tr><td>Batch 16</td><td><code>2bc0287c8</code></td><td><code>admin/index.vue</code>、<code>teacher/index.vue</code>（三角色首页统一对齐设计仓 v3 通用 Hero / 双态待办按钮 / 52×52 常用功能 / 管理员 7+1）</td><td>已推 <code>origin/main</code></td></tr>
+          <tr><td>Batch 16</td><td><code>2bc0287c8</code> + <code>b5c958bdc</code></td><td><code>admin/index.vue</code>、<code>teacher/index.vue</code>、<code>admin-data.ts</code>（三角色首页统一对齐 v3 通用 Hero / 双态待办钮 / 52×52 / 首页待办 2 行紧凑 / 管理编辑态）</td><td>已推 <code>origin/main</code></td></tr>
+          <tr><td>Batch 17</td><td><code>7215a0f6c</code></td><td><code>admin/index.vue</code>（待办页 ADM-03 状态 P1 胶囊在上 + 紧凑类型条 + 单行标题省略 + 去「申请人：」+ 时间地点同行 + 空字段隐藏图标）、<code>faculty-apply/index.vue</code>（搜索占位垂直居中）</td><td>已推 <code>origin/main</code></td></tr>
         </tbody>
       </table>
     </section>
@@ -703,7 +704,7 @@
         </figure>
       </div>
       <div class="note">
-        <strong>走查记录</strong>：<code>b14_faculty_apply.png</code> 中搜索框占位文字「搜索申请身份 / 编号」略偏上，待后续小步样式精修；其余页面控制台 <strong>0 报错</strong>。
+        <strong>已修复</strong>：原 <code>b14_faculty_apply.png</code> 中搜索框占位文字略偏上问题已在 <strong>Batch 17（<code>7215a0f6c</code>）</strong>修复并刷新截图；其余页面控制台 <strong>0 报错</strong>。
       </div>
     </section>
 
@@ -752,6 +753,27 @@
         <figure class="is-after">
           <a href="生产仓移动端改版-20261227-对比截图/b16_student_home.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b16_student_home.png" alt="学员首页三角色一致对照" /></a>
           <figcaption><span>学员首页（与前两角色完全一致）</span><span class="tag after">Batch 16</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="batch" id="batch-17">
+      <div class="batch-head">
+        <h2>Batch 17 · 管理员待办页 ADM-03 重构与卡片排版精修（覆盖旧图）</h2>
+        <span class="commit">commits b5c958bdc + 7215a0f6c</span>
+      </div>
+      <p class="batch-desc">融合远端 <code>b5c958bdc</code>（首页 1:1 还原与管理编辑态）并落地待办页与师资申请视觉修复：顶部改为 <strong>ADM-03 状态 P1 胶囊在上</strong>（<code>全部 1097 / 待处理 8 / 进行中 719 / 待签收 7</code>），第二行改为紧凑类型筛选条（<code>全部 / 物资 / 空间 / 课程 / 评估</code> + 右侧 <code>共 N 项</code>）；卡片标题强制<strong>单行省略</strong>（标签同行不折行）、去掉「申请人：」前缀、<strong>时间与地点合并同行</strong>、空值隐藏孤立图标；修复师资申请搜索框占位文字垂直居中。同时覆盖刷新 <code>b12_admin_home_fixed.png</code>、<code>b14_faculty_apply.png</code> 及三角色首页截图。</p>
+      <div class="grid">
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b16_admin_home.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b16_admin_home.png" alt="柴老师首页最新截图" /></a>
+          <figcaption><span>柴老师首页（2 行紧凑待办 + v3 Hero）</span><span class="tag after">Batch 17</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b16_admin_todos.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b16_admin_todos.png" alt="柴老师待办页 ADM-03 重构" /></a>
+          <figcaption><span>待办页 ADM-03（P1 在上 + 单行省略 + 时间地点同行）</span><span class="tag after">Batch 17</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b14_faculty_apply.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b14_faculty_apply.png" alt="师资申请搜索框垂直居中修复" /></a>
+          <figcaption><span>师资申请（搜索占位垂直居中）</span><span class="tag after">Batch 17</span></figcaption>
         </figure>
       </div>
     </section>
