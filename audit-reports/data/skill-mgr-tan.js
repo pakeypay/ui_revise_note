@@ -1,4 +1,4 @@
-// 角色原子级树形走查数据：技能中心管理员 · 排课（谭老师）
+// 角色原子级树形走查数据：技能中心管理员 · 排课（谭老师）（2026-12-28 复核更新 @ ab576bd5）
 window.AUDIT_ROLE_DATA = window.AUDIT_ROLE_DATA || {};
 window.AUDIT_ROLE_DATA["skill-mgr-tan"] = {
   "roleKey": "skill-mgr-tan",
@@ -6,7 +6,7 @@ window.AUDIT_ROLE_DATA["skill-mgr-tan"] = {
   "group": "partial",
   "pcEntry": "谭老师.html",
   "mobileEntry": "移动端/谭老师.html",
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-28",
   "placeholders": [
     {
       "id": "tan-ph-01",
@@ -85,7 +85,19 @@ window.AUDIT_ROLE_DATA["skill-mgr-tan"] = {
         "needFeature": "必须有",
         "dualEnd": "建议双端",
         "reason": "技能中心管理员高频在实训室现场审批空间与签收物资，移动端 3-Tab 价值极高"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "技能中心工作台",
+          "src": "skill-mgr-tan/pc/01-home.jpg"
+        }
+      ],
+      "mobileScreenshotsToday": [
+        {
+          "label": "技能中心工作台",
+          "src": "skill-mgr-tan/mobile/01-home.jpg"
+        }
+      ]
     },
     {
       "id": "tan-tree-2",
@@ -114,9 +126,9 @@ window.AUDIT_ROLE_DATA["skill-mgr-tan"] = {
           "src": "admin-chaiyiming/mobile/14-info-course-enroll.png"
         }
       ],
-      "alignStatus": "双端都有（移动端全假Toast）",
+      "alignStatus": "部分有",
       "defaultKeepMobile": false,
-      "alignSummary": "PC 含排课管理（3步工作流+20+抽屉弹窗）与报名管理（8个抽屉弹窗）；移动端两面板按钮全为假 Toast",
+      "alignSummary": "旧假Toast(admin-tdesign-app.js)已下线；现移动端实装「收集教师可授课时间」与「报名名单提醒（开课提醒设置）」，完整3步排课与报名名单管理仅PC有。",
       "alignDetail": {
         "detailChecklist": "大模块整体偏 PC 重交互，但展开下方原子项可精准勾选「教师可授课时间表单发放」「催办教师确认」「查看报名名单」等需要在移动端落地的小功能！",
         "subPageStatus": "排课管理（3步L2工作流） / 报名管理",
@@ -157,9 +169,9 @@ window.AUDIT_ROLE_DATA["skill-mgr-tan"] = {
           "src": "admin-chaiyiming/mobile/15-info-course-schedule.png"
         }
       ],
-      "alignStatus": "双端都有（移动端全假Toast）",
+      "alignStatus": "部分有",
       "defaultKeepMobile": false,
-      "alignSummary": "包含新建/编辑/归档计划、两套教师可授课时间收集、3 步排课（准备→可视化排课→审核确认）",
+      "alignSummary": "仅「收集教师可授课时间」已双端打通(openDispatchCenter)；排课计划/准备/可视化排课/审核确认/报名设置仅PC有。",
       "alignDetail": {
         "detailChecklist": "包含新建/编辑/归档计划、两套教师可授课时间收集、3 步排课（准备→可视化排课→审核确认）",
         "subPageStatus": "L1计划首页 → L2三步工作流",
@@ -265,7 +277,13 @@ window.AUDIT_ROLE_DATA["skill-mgr-tan"] = {
         "funcDiff": "【已双端对齐】拆为「收集教师可授课时间」（确认发送通知 / 再次向全部教师发送）与「报名名单提醒」（开课提醒设置）两个独立全屏入口",
         "fieldDiff": "0 跨模块 Tab，按钮 100% 对齐 PC pages/排课与报名/page.js",
         "mockDiff": "直连 CoursesData.schedulingCourses(24) & schedulingTeachers(12)"
-      }
+      },
+      "mobileScreenshotsToday": [
+        {
+          "label": "收集教师可授课时间",
+          "src": "skill-mgr-tan/mobile/11-availability.jpg"
+        }
+      ]
     },
     {
       "id": "tan-tree-2-1-3",
@@ -458,9 +476,9 @@ window.AUDIT_ROLE_DATA["skill-mgr-tan"] = {
           "src": "admin-chaiyiming/mobile/15-info-course-schedule.png"
         }
       ],
-      "alignStatus": "双端都有（移动端仅假Toast）",
+      "alignStatus": "仅PC有",
       "defaultKeepMobile": true,
-      "alignSummary": "PC 支持课次流转详情、批量推进、催办教师确认、代确认、修改/取消场次及导出课表分享；移动端「提醒教师」仅假 Toast",
+      "alignSummary": "tdesign-app.js已无「提醒教师」假Toast或步骤3审核确认UI。",
       "alignDetail": {
         "detailChecklist": "PC 支持课次流转详情、批量推进、催办教师确认、代确认、修改/取消场次及导出课表分享；移动端「提醒教师」仅假 Toast",
         "subPageStatus": "—",
@@ -539,9 +557,9 @@ window.AUDIT_ROLE_DATA["skill-mgr-tan"] = {
           "src": "admin-chaiyiming/mobile/14-info-course-enroll.png"
         }
       ],
-      "alignStatus": "双端都有（移动端全假Toast）",
+      "alignStatus": "部分有",
       "defaultKeepMobile": false,
-      "alignSummary": "PC 含报名列表、名单详情与导入、调教师/场地、取消统计、变动记录、开课提醒设置；移动端「查看名单」「提醒」全假 Toast",
+      "alignSummary": "现仅实装「报名名单提醒（开课提醒设置）」；无查看名单/导入/移除/取消统计/变动记录。",
       "alignDetail": {
         "detailChecklist": "PC 含报名列表、名单详情与导入、调教师/场地、取消统计、变动记录、开课提醒设置；移动端「查看名单」「提醒」全假 Toast",
         "subPageStatus": "报名管理主列表",
@@ -561,7 +579,19 @@ window.AUDIT_ROLE_DATA["skill-mgr-tan"] = {
         "needFeature": "必须有",
         "dualEnd": "PC全量+移动端轻量",
         "reason": "移动端保留「查看报名名单」「发送提醒」真功能，导入/统计留PC"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "报名管理/开课提醒",
+          "src": "skill-mgr-tan/pc/07-enroll-mgmt.jpg"
+        }
+      ],
+      "mobileScreenshotsToday": [
+        {
+          "label": "报名管理/开课提醒",
+          "src": "skill-mgr-tan/mobile/12-enroll-remind.jpg"
+        }
+      ]
     },
     {
       "id": "tan-tree-2-2-1",
@@ -582,9 +612,9 @@ window.AUDIT_ROLE_DATA["skill-mgr-tan"] = {
           "src": "admin-chaiyiming/mobile/14-info-course-enroll.png"
         }
       ],
-      "alignStatus": "双端都有（移动端仅假Toast）",
+      "alignStatus": "仅PC有",
       "defaultKeepMobile": true,
-      "alignSummary": "PC 点「查看名单」打开报名详情抽屉（可编辑授课教师/场地、Excel或文本导入名单、带理由移除学员并发送变更通知）；移动端点击「查看名单」仅弹假 Toast",
+      "alignSummary": "tdesign-app.js已无「查看名单」按钮或详情抽屉。",
       "alignDetail": {
         "detailChecklist": "PC 点「查看名单」打开报名详情抽屉（可编辑授课教师/场地、Excel或文本导入名单、带理由移除学员并发送变更通知）；移动端点击「查看名单」仅弹假 Toast",
         "subPageStatus": "—",
@@ -620,9 +650,9 @@ window.AUDIT_ROLE_DATA["skill-mgr-tan"] = {
         }
       ],
       "mobileScreenshots": [],
-      "alignStatus": "仅PC有",
+      "alignStatus": "部分有",
       "defaultKeepMobile": false,
-      "alignSummary": "统计开课取消与学员主动取消原因汇总、追溯报名变动日志、配置定时开课提醒规则",
+      "alignSummary": "报名名单提醒已提供真实「开课提醒设置」(L23063-23078)；仅缺取消统计、报名变动记录2个抽屉。",
       "alignDetail": {
         "detailChecklist": "统计开课取消与学员主动取消原因汇总、追溯报名变动日志、配置定时开课提醒规则",
         "subPageStatus": "—",
@@ -748,7 +778,19 @@ window.AUDIT_ROLE_DATA["skill-mgr-tan"] = {
         "funcDiff": "【已双端对齐】100% 对齐 PC SpaceData.ROOMS（14 间真实教室）与 pages/空间预约审批（审批/查看详情→空间审批详情），并新增双端实时互通「远程开门」（PC 空间工作台右上角 + 移动端独立全屏入口）",
         "fieldDiff": "空间工作台/空间预约审批/空间资产管理/班牌管理/远程开门 5 个独立全屏入口，0 业务 Tab，按钮与 PC 一字不差",
         "mockDiff": "共用 shared/data/space-data.js + fdek_space_ops_v2 + fdek_remote_door_logs_v1"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "空间工作台",
+          "src": "skill-mgr-tan/pc/02-space-workbench.jpg"
+        }
+      ],
+      "mobileScreenshotsToday": [
+        {
+          "label": "空间工作台",
+          "src": "skill-mgr-tan/mobile/02-space-workbench.jpg"
+        }
+      ]
     },
     {
       "id": "tan-tree-3-2",
@@ -805,7 +847,19 @@ window.AUDIT_ROLE_DATA["skill-mgr-tan"] = {
         "funcDiff": "【已双端对齐】100% 对齐 PC SpaceData.ROOMS（14 间真实教室）与 pages/空间预约审批（审批/查看详情→空间审批详情），并新增双端实时互通「远程开门」（PC 空间工作台右上角 + 移动端独立全屏入口）",
         "fieldDiff": "空间工作台/空间预约审批/空间资产管理/班牌管理/远程开门 5 个独立全屏入口，0 业务 Tab，按钮与 PC 一字不差",
         "mockDiff": "共用 shared/data/space-data.js + fdek_space_ops_v2 + fdek_remote_door_logs_v1"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "空间预约审批",
+          "src": "skill-mgr-tan/pc/03-space-approval.jpg"
+        }
+      ],
+      "mobileScreenshotsToday": [
+        {
+          "label": "空间预约审批",
+          "src": "skill-mgr-tan/mobile/04-space-approval.jpg"
+        }
+      ]
     },
     {
       "id": "tan-tree-3-3",
@@ -829,9 +883,9 @@ window.AUDIT_ROLE_DATA["skill-mgr-tan"] = {
         }
       ],
       "mobileScreenshots": [],
-      "alignStatus": "双端都有",
+      "alignStatus": "部分有",
       "defaultKeepMobile": false,
-      "alignSummary": "【已双端对齐】100% 对齐 PC SpaceData.ROOMS（14 间真实教室）与 pages/空间预约审批（审批/查看详情→空间审批详情），并新增双端实时互通「远程开门」（PC 空间工作台右上角 + 移动端独立全屏入口）",
+      "alignSummary": "空间资产列表/暂停开放/远程开门已实装；缺批量新增空间/新建空间/编辑档案。",
       "alignDetail": {
         "detailChecklist": "维护楼层房间资产台账、批量新增房间、编辑空间档案与启停开放状态",
         "subPageStatus": "—",
@@ -857,7 +911,19 @@ window.AUDIT_ROLE_DATA["skill-mgr-tan"] = {
         "funcDiff": "【已双端对齐】100% 对齐 PC SpaceData.ROOMS（14 间真实教室）与 pages/空间预约审批（审批/查看详情→空间审批详情），并新增双端实时互通「远程开门」（PC 空间工作台右上角 + 移动端独立全屏入口）",
         "fieldDiff": "空间工作台/空间预约审批/空间资产管理/班牌管理/远程开门 5 个独立全屏入口，0 业务 Tab，按钮与 PC 一字不差",
         "mockDiff": "共用 shared/data/space-data.js + fdek_space_ops_v2 + fdek_remote_door_logs_v1"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "空间资产管理",
+          "src": "skill-mgr-tan/pc/04-rooms.jpg"
+        }
+      ],
+      "mobileScreenshotsToday": [
+        {
+          "label": "空间资产管理",
+          "src": "skill-mgr-tan/mobile/05-rooms.jpg"
+        }
+      ]
     },
     {
       "id": "tan-tree-3-4",
@@ -878,9 +944,9 @@ window.AUDIT_ROLE_DATA["skill-mgr-tan"] = {
           "src": "admin-chaiyiming/mobile/11-popup-door-panel.png"
         }
       ],
-      "alignStatus": "双端都有",
+      "alignStatus": "部分有",
       "defaultKeepMobile": false,
-      "alignSummary": "【已双端对齐】100% 对齐 PC SpaceData.ROOMS（14 间真实教室）与 pages/空间预约审批（审批/查看详情→空间审批详情），并新增双端实时互通「远程开门」（PC 空间工作台右上角 + 移动端独立全屏入口）",
+      "alignSummary": "班牌启用/停用已实装；缺新建班牌/编辑配置。",
       "alignDetail": {
         "detailChecklist": "PC 管理各楼层电子班牌终端配置；移动端提供远程门禁开门面板",
         "subPageStatus": "—",
@@ -906,7 +972,13 @@ window.AUDIT_ROLE_DATA["skill-mgr-tan"] = {
         "funcDiff": "【已双端对齐】100% 对齐 PC SpaceData.ROOMS（14 间真实教室）与 pages/空间预约审批（审批/查看详情→空间审批详情），并新增双端实时互通「远程开门」（PC 空间工作台右上角 + 移动端独立全屏入口）",
         "fieldDiff": "空间工作台/空间预约审批/空间资产管理/班牌管理/远程开门 5 个独立全屏入口，0 业务 Tab，按钮与 PC 一字不差",
         "mockDiff": "共用 shared/data/space-data.js + fdek_space_ops_v2 + fdek_remote_door_logs_v1"
-      }
+      },
+      "mobileScreenshotsToday": [
+        {
+          "label": "班牌管理",
+          "src": "skill-mgr-tan/mobile/06-signboard.jpg"
+        }
+      ]
     },
     {
       "id": "tan-tree-4",
@@ -999,7 +1071,19 @@ window.AUDIT_ROLE_DATA["skill-mgr-tan"] = {
         "funcDiff": "【已双端对齐】100% 一字不差对齐 PC pages/使用管理 & pages/物资档案：教学使用与借用与归还拆为独立全屏入口（去准备/去核对/查看/准备/驳回/签收/提醒 + 全屏二级页）；物资档案统一保留 PC 6 分类胶囊（全部/模型/医疗设备/耗材/多媒体设备/其他设备）；维保（建单/详情/完成）与盘点（详情）全量对齐",
         "fieldDiff": "全部字段、状态、按钮文案及二级操作页 100% 源自 PC 源码，0 自造词",
         "mockDiff": "共用 SpaceData.MATERIALS(16) + MaterialDomainState(86) + fdek_material_ops_v3"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "物资工作台",
+          "src": "skill-mgr-tan/pc/05-material-ops.jpg"
+        }
+      ],
+      "mobileScreenshotsToday": [
+        {
+          "label": "物资工作台",
+          "src": "skill-mgr-tan/mobile/07-mat-workbench.jpg"
+        }
+      ]
     },
     {
       "id": "tan-tree-4-2",
@@ -1052,7 +1136,19 @@ window.AUDIT_ROLE_DATA["skill-mgr-tan"] = {
         "funcDiff": "【已双端对齐】100% 一字不差对齐 PC pages/使用管理 & pages/物资档案：教学使用与借用与归还拆为独立全屏入口（去准备/去核对/查看/准备/驳回/签收/提醒 + 全屏二级页）；物资档案统一保留 PC 6 分类胶囊（全部/模型/医疗设备/耗材/多媒体设备/其他设备）；维保（建单/详情/完成）与盘点（详情）全量对齐",
         "fieldDiff": "全部字段、状态、按钮文案及二级操作页 100% 源自 PC 源码，0 自造词",
         "mockDiff": "共用 SpaceData.MATERIALS(16) + MaterialDomainState(86) + fdek_material_ops_v3"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "教学使用/借用归还",
+          "src": "skill-mgr-tan/pc/05-material-ops.jpg"
+        }
+      ],
+      "mobileScreenshotsToday": [
+        {
+          "label": "教学使用/借用归还",
+          "src": "skill-mgr-tan/mobile/08-mat-teaching.jpg"
+        }
+      ]
     },
     {
       "id": "tan-tree-4-3",
@@ -1072,9 +1168,9 @@ window.AUDIT_ROLE_DATA["skill-mgr-tan"] = {
         }
       ],
       "mobileScreenshots": [],
-      "alignStatus": "双端都有",
+      "alignStatus": "部分有",
       "defaultKeepMobile": false,
-      "alignSummary": "【已双端对齐】100% 一字不差对齐 PC pages/使用管理 & pages/物资档案：教学使用与借用与归还拆为独立全屏入口（去准备/去核对/查看/准备/驳回/签收/提醒 + 全屏二级页）；物资档案统一保留 PC 6 分类胶囊（全部/模型/医疗设备/耗材/多媒体设备/其他设备）；维保（建单/详情/完成）与盘点（详情）全量对齐",
+      "alignSummary": "物资档案浏览/筛选/搜索已实装；缺入库与导出RFID标签。",
       "alignDetail": {
         "detailChecklist": "管理模型/医疗设备/耗材/多媒体/其他设备全量档案、入库登记与 RFID 标签导出",
         "subPageStatus": "—",
@@ -1100,7 +1196,19 @@ window.AUDIT_ROLE_DATA["skill-mgr-tan"] = {
         "funcDiff": "【已双端对齐】100% 一字不差对齐 PC pages/使用管理 & pages/物资档案：教学使用与借用与归还拆为独立全屏入口（去准备/去核对/查看/准备/驳回/签收/提醒 + 全屏二级页）；物资档案统一保留 PC 6 分类胶囊（全部/模型/医疗设备/耗材/多媒体设备/其他设备）；维保（建单/详情/完成）与盘点（详情）全量对齐",
         "fieldDiff": "全部字段、状态、按钮文案及二级操作页 100% 源自 PC 源码，0 自造词",
         "mockDiff": "共用 SpaceData.MATERIALS(16) + MaterialDomainState(86) + fdek_material_ops_v3"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "物资档案",
+          "src": "skill-mgr-tan/pc/06-mat-archive.jpg"
+        }
+      ],
+      "mobileScreenshotsToday": [
+        {
+          "label": "物资档案",
+          "src": "skill-mgr-tan/mobile/10-mat-archive.jpg"
+        }
+      ]
     },
     {
       "id": "tan-tree-4-4",
@@ -1120,9 +1228,9 @@ window.AUDIT_ROLE_DATA["skill-mgr-tan"] = {
         }
       ],
       "mobileScreenshots": [],
-      "alignStatus": "双端都有",
+      "alignStatus": "部分有",
       "defaultKeepMobile": false,
-      "alignSummary": "【已双端对齐】100% 一字不差对齐 PC pages/使用管理 & pages/物资档案：教学使用与借用与归还拆为独立全屏入口（去准备/去核对/查看/准备/驳回/签收/提醒 + 全屏二级页）；物资档案统一保留 PC 6 分类胶囊（全部/模型/医疗设备/耗材/多媒体设备/其他设备）；维保（建单/详情/完成）与盘点（详情）全量对齐",
+      "alignSummary": "维保队列建单/详情/完成已实装；缺新建维修单与保养管理Tab。",
       "alignDetail": {
         "detailChecklist": "跟踪待报修/维修中/已维修状态及定期保养计划",
         "subPageStatus": "维修管理 / 保养管理",
@@ -1168,9 +1276,9 @@ window.AUDIT_ROLE_DATA["skill-mgr-tan"] = {
         }
       ],
       "mobileScreenshots": [],
-      "alignStatus": "双端都有",
+      "alignStatus": "部分有",
       "defaultKeepMobile": false,
-      "alignSummary": "【已双端对齐】100% 一字不差对齐 PC pages/使用管理 & pages/物资档案：教学使用与借用与归还拆为独立全屏入口（去准备/去核对/查看/准备/驳回/签收/提醒 + 全屏二级页）；物资档案统一保留 PC 6 分类胶囊（全部/模型/医疗设备/耗材/多媒体设备/其他设备）；维保（建单/详情/完成）与盘点（详情）全量对齐",
+      "alignSummary": "盘点历史/已盘到-未盘到/详情已实装；缺刷新结果与导出盘点结果。",
       "alignDetail": {
         "detailChecklist": "与 RFID 手持终端联动查看盘点差异与导出盘点报告",
         "subPageStatus": "—",

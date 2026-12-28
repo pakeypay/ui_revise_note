@@ -24,7 +24,7 @@
         <a class="linear-nav-link" href="PROGRESS.md" target="_blank">进度手册 ↗</a>
       </nav>
       <div class="linear-nav-meta">
-        <span class="env-pill">19 角色总览</span>
+        <span class="env-pill">6 核心角色 · 12-28</span>
       </div>
     </div>
   </header>
@@ -90,27 +90,14 @@
     <div id="orgStack" class="tier-stack"></div>
   </main>
 
-  <!-- 数据源 -->
+  <!-- 数据源（2026-12-28 仅保留 6 个核心角色） -->
   <script src="data/manifest.js"></script>
   <script src="data/zhangmingxuan.js"></script>
-  <script src="data/admin-chaiyiming.js"></script>
   <script src="data/wangtongxue.js"></script>
   <script src="data/wanglaoshi-teacher.js"></script>
+  <script src="data/admin-chaiyiming.js"></script>
   <script src="data/skill-mgr-tan.js"></script>
-  <script src="data/dept-mgr-xue.js"></script>
-  <script src="data/base-mgr-ped.js"></script>
-  <script src="data/dept-leader-lu.js"></script>
-  <script src="data/base-td-surg.js"></script>
-  <script src="data/base-td-ped.js"></script>
-  <script src="data/base-leader-ped.js"></script>
-  <script src="data/base-leader-surg.js"></script>
-  <script src="data/base-mgr-surg.js"></script>
-  <script src="data/wanglaoshi-supervisor.js"></script>
-  <script src="data/liyisheng.js"></script>
-  <script src="data/training-mgr-wang.js"></script>
-  <script src="data/tr-mgr.js"></script>
   <script src="data/skill-mgr-shen.js"></script>
-  <script src="data/backend-zhao.js"></script>
 
   <script>
     (function () {
@@ -120,51 +107,16 @@
           tier: '院级与横向职能',
           groups: [
             {
-              name: '院级统筹 / 系统',
+              name: '院级统筹',
               roles: [
-                { key: 'admin-chaiyiming', name: '住培管理员（柴毅明）', groupLabel: '不完全功能角色' },
-                { key: 'backend-zhao', name: '后台管理员（赵老师）', groupLabel: '不完全功能角色' }
+                { key: 'admin-chaiyiming', name: '住培管理员（柴毅明）', groupLabel: '不完全功能角色' }
               ]
             },
             {
-              name: '横向职能',
+              name: '技能中心',
               roles: [
                 { key: 'skill-mgr-tan', name: '技能中心管理员 · 排课（谭老师）', groupLabel: '不完全功能角色' },
-                { key: 'skill-mgr-shen', name: '技能中心管理员 · 空间物资（沈老师）', groupLabel: '不完全功能角色' },
-                { key: 'tr-mgr', name: '教研室管理员（通用示例）', groupLabel: '不完全功能角色' }
-              ]
-            }
-          ]
-        },
-        {
-          tier: '住培线 · 专业基地层',
-          groups: [
-            {
-              name: '儿科专业基地',
-              roles: [
-                { key: 'base-leader-ped', name: '基地负责人 · 儿科（王艺）', groupLabel: '不完全功能角色' },
-                { key: 'base-td-ped', name: '基地教学主任 · 儿科（曹云）', groupLabel: '不完全功能角色' },
-                { key: 'base-mgr-ped', name: '基地教秘 · 儿科（储晨）', groupLabel: '不完全功能角色' }
-              ]
-            },
-            {
-              name: '儿外科专业基地',
-              roles: [
-                { key: 'base-leader-surg', name: '基地负责人 · 儿外科（沈淳）', groupLabel: '不完全功能角色' },
-                { key: 'base-td-surg', name: '基地教学主任 · 儿外科（郑继翠）', groupLabel: '不完全功能角色' },
-                { key: 'base-mgr-surg', name: '基地教秘 · 儿外科（孙松）', groupLabel: '不完全功能角色' }
-              ]
-            }
-          ]
-        },
-        {
-          tier: '临床科室层（住培 / 进修公共复用）',
-          groups: [
-            {
-              name: '临床轮转 / 进修科室',
-              roles: [
-                { key: 'dept-leader-lu', name: '学科主任 · 重症医学科（陆主任）', groupLabel: '不完全功能角色' },
-                { key: 'dept-mgr-xue', name: '科室教秘 · 重症医学科（薛老师）', groupLabel: '不完全功能角色' }
+                { key: 'skill-mgr-shen', name: '技能中心管理员 · 空间物资（沈老师）', groupLabel: '不完全功能角色' }
               ]
             }
           ]
@@ -173,19 +125,11 @@
           tier: '一线人员层（完全功能角色）',
           groups: [
             {
-              name: '住培一线（师资 / 督导 / 住院医师）',
+              name: '住培一线（师资 / 住院医师）',
               roles: [
                 { key: 'wanglaoshi-teacher', name: '教师（王老师）', groupLabel: '完全功能角色' },
-                { key: 'wanglaoshi-supervisor', name: '督导专家（王老师·督导视角）', groupLabel: '完全功能角色' },
                 { key: 'zhangmingxuan', name: '住培学员 · 儿科（张明轩）', groupLabel: '完全功能角色' },
                 { key: 'wangtongxue', name: '住培学员 · 儿外科（王同学）', groupLabel: '完全功能角色' }
-              ]
-            },
-            {
-              name: '进修线（院级 + 学员）',
-              roles: [
-                { key: 'training-mgr-wang', name: '进修管理员（王颖雯老师）', groupLabel: '不完全功能角色' },
-                { key: 'liyisheng', name: '进修学员（李医生）', groupLabel: '完全功能角色' }
               ]
             }
           ]

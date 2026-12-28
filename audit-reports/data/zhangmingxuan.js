@@ -1,4 +1,4 @@
-// 角色原子级树形走查数据：住培学员 · 儿科（张明轩）
+// 角色原子级树形走查数据：住培学员 · 儿科（张明轩）（2026-12-28 复核更新 @ ab576bd5）
 window.AUDIT_ROLE_DATA = window.AUDIT_ROLE_DATA || {};
 window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
   "roleKey": "zhangmingxuan",
@@ -6,7 +6,7 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
   "group": "full",
   "pcEntry": "张明轩.html",
   "mobileEntry": "移动端/学员-儿科示例.html",
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-28",
   "placeholders": [
     {
       "id": "zmx-pc-ph-01",
@@ -402,14 +402,14 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
       ],
       "alignStatus": "双端都有",
       "defaultKeepMobile": true,
-      "alignSummary": "功能不一致 + 字段不一致 + Mock数据不一致",
+      "alignSummary": "功能基本一致（PC死链与种子已修；移动端升级7+1/双视图服务大厅） + 字段不一致 + Mock数据部分不一致",
       "alignDetail": {
         "detailChecklist": "不一致：PC 含 KPI 条（4张错绑死链）+ 常用服务（「我的轮转」死链）+ 4组应用胶囊 + 自定义弹窗；移动端含 Hero 3快捷入口（含扫码签到）+ 今日待办 + 可编辑8宫格 + 20项服务大厅（多出空间/物资申请）。",
         "subPageStatus": "有差异：移动端有独立「全部功能服务大厅」二级页；PC 全量应用直接平铺在首页。",
         "subModalStatus": "有差异：PC 有自定义常用服务弹窗与快捷师资申请抽屉；移动端有切换身份弹窗与首页宫格内联编辑态。",
-        "funcDiff": "PC 首页「我的轮转」与 4 张 KPI 卡片存在严重路由死链；移动端服务大厅多出 PC 学员端已去掉的空间/物资申请。",
+        "funcDiff": "PC「我的轮转」卡片(shared/js/account-hub.js:330,338)已修复指向「轮转手册」；移动端configs.student.apps(tdesign-app.js:738-757)已移除师资申请并升级为18项服务大厅(7+1可编辑宫格/双视图)，仍保留空间预约/物资借用/我的申请。",
         "fieldDiff": "PC 展示 KPI 指标与统一收件箱；移动端多出扫码签到入口与可编辑宫格。",
-        "mockDiff": "PC 待办来自 AccountHub（未给张明轩配种子）；移动端待办为静态 3 条数组且消息角标硬编码 0。",
+        "mockDiff": "PC inboxSeed(account-hub.js:1216-1223)已绑定zhang_student；移动端configs.student.messageCount已修复为7(tdesign-app.js:712)，今日待办仍为静态3条。",
         "pcUrl": "../张明轩.html",
         "mobileUrl": "../移动端/学员-儿科示例.html"
       },
@@ -422,7 +422,19 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
         "needFeature": "必须有",
         "dualEnd": "建议双端",
         "reason": "学员日常待办与快捷入口核心页，需修复PC死链与移动端冗余项"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "工作台首页",
+          "src": "zhangmingxuan/pc/01-home.jpg"
+        }
+      ],
+      "mobileScreenshotsToday": [
+        {
+          "label": "工作台首页",
+          "src": "zhangmingxuan/mobile/01-home.jpg"
+        }
+      ]
     },
     {
       "id": "zmx-cmp-01b",
@@ -452,12 +464,12 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
       ],
       "alignStatus": "双端都有",
       "defaultKeepMobile": true,
-      "alignSummary": "功能不一致 + 字段不一致 + Mock数据不一致",
+      "alignSummary": "功能基本一致（移动端已补已读状态/全部已读与精准路由） + 字段基本一致 + Mock数据不一致",
       "alignDetail": {
-        "detailChecklist": "不一致：移动端分「通知/提醒/互动」3 Tab，但点击消息存在占位兜底页与教师文案串页；PC 为统一抽屉但张明轩无种子消息。",
+        "detailChecklist": "已大幅改善：移动端升级.mf-group-card/未读红点/localStorage已读持久化(fdek.mobile.readMessages.v1)与「本页全部已读」按钮；轮转变动改跳「轮转手册」，协调换场改跳「预约训练」，我的报名直达records Tab，变更确认改跳教学日历。",
         "subPageStatus": "移动端为独立全屏消息二级页；PC 为右侧抽屉。",
         "subModalStatus": "无额外子弹窗。",
-        "funcDiff": "移动端消息跳转链路存在多处断链/占位；PC 张明轩默认无初始消息。",
+        "funcDiff": "原占位兜底页与教师文案串页已修复；双端容器形态不同（移动端独立页 vs PC右侧抽屉）。",
         "fieldDiff": "移动端按 3 类消息分 Tab；PC 单列表。",
         "mockDiff": "双端消息池完全独立。",
         "pcUrl": "../张明轩.html",
@@ -472,7 +484,13 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
         "needFeature": "必须有",
         "dualEnd": "建议双端",
         "reason": "消息提醒是双端触达核心，需修复移动端跳转占位"
-      }
+      },
+      "mobileScreenshotsToday": [
+        {
+          "label": "消息中心",
+          "src": "zhangmingxuan/mobile/02-messages.jpg"
+        }
+      ]
     },
     {
       "id": "zmx-cmp-02",
@@ -498,14 +516,14 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
       ],
       "alignStatus": "双端都有",
       "defaultKeepMobile": true,
-      "alignSummary": "功能不一致 + 字段不一致 + Mock数据不一致",
+      "alignSummary": "功能基本一致（移动端已升100dvh独立子系统，补月/周/议程与PC同源3组筛选抽屉） + 字段一致 + Mock数据基本一致",
       "alignDetail": {
-        "detailChecklist": "不一致：PC 支持月/周/议程三视图 + 类型筛选胶囊 + 自定义日期区间；移动端仅为首页弹出的简化月历弹窗，点击日程跳旧版静态 Toast 页。",
-        "subPageStatus": "PC 为完整一级页面；移动端为首页弹窗，无独立日历页。",
+        "detailChecklist": "移动端由简化弹窗升级为100dvh独立学习日历子系统，顶部支持月/周/议程三视图切换，新增calFilterDrawerVisible(z-index:12000)对齐PC三大筛选分组(对象/个人-科室-全院图层/8科室范围)。",
+        "subPageStatus": "双端均为完整一级/全屏子系统视图（移动端100dvh mf-p0-page-popup）。",
         "subModalStatus": "移动端日历本身即弹窗（showCalendarPopup）；点击事件进入旧静态 Overlay。",
         "funcDiff": "移动端缺失周视图、议程表、类型胶囊筛选与真实课程详情联动。",
         "fieldDiff": "PC 展示完整日程类型与时间区间；移动端仅展示当日标题列表。",
-        "mockDiff": "PC 读 clinical-calendar.js（L2775 标签误写王同学）；移动端读本地日历数组。",
+        "mockDiff": "PC clinical-calendar.js:2778-2779已动态读取acc.name/dept，兜底改为「张明轩 · 儿科基地」。",
         "pcUrl": "../张明轩.html",
         "mobileUrl": "../移动端/学员-儿科示例.html"
       },
@@ -518,7 +536,19 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
         "needFeature": "建议有",
         "dualEnd": "建议双端",
         "reason": "日程聚合体验优于纯列表，移动端宜补周/日程视图"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "教学/学习日历",
+          "src": "zhangmingxuan/pc/02-calendar.jpg"
+        }
+      ],
+      "mobileScreenshotsToday": [
+        {
+          "label": "教学/学习日历",
+          "src": "zhangmingxuan/mobile/03-calendar.jpg"
+        }
+      ]
     },
     {
       "id": "zmx-cmp-03a",
@@ -568,7 +598,19 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
         "needFeature": "必须有",
         "dualEnd": "建议双端",
         "reason": "高频查资料场景，双端浏览刚需"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "教学资源库",
+          "src": "zhangmingxuan/pc/15-resources.jpg"
+        }
+      ],
+      "mobileScreenshotsToday": [
+        {
+          "label": "教学资源库",
+          "src": "zhangmingxuan/mobile/16-resources.jpg"
+        }
+      ]
     },
     {
       "id": "zmx-cmp-03b",
@@ -747,7 +789,19 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
         "needFeature": "必须有",
         "dualEnd": "建议双端",
         "reason": "复旦儿科技能中心核心特色，双端对齐度高"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "技能中心课程",
+          "src": "zhangmingxuan/pc/04-skill-course.jpg"
+        }
+      ],
+      "mobileScreenshotsToday": [
+        {
+          "label": "技能中心课程",
+          "src": "zhangmingxuan/mobile/05-skill-course.jpg"
+        }
+      ]
     },
     {
       "id": "zmx-cmp-04b",
@@ -839,7 +893,19 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
         "needFeature": "必须有",
         "dualEnd": "建议双端",
         "reason": "碎片化移动学习核心入口"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "线上课程",
+          "src": "zhangmingxuan/pc/05-online-course.jpg"
+        }
+      ],
+      "mobileScreenshotsToday": [
+        {
+          "label": "线上课程",
+          "src": "zhangmingxuan/mobile/06-online-course.jpg"
+        }
+      ]
     },
     {
       "id": "zmx-cmp-05b",
@@ -935,7 +1001,19 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
         "needFeature": "必须有",
         "dualEnd": "建议双端",
         "reason": "临床教学查房/病例讨论高频场景"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "教学活动",
+          "src": "zhangmingxuan/pc/06-activity.jpg"
+        }
+      ],
+      "mobileScreenshotsToday": [
+        {
+          "label": "教学活动",
+          "src": "zhangmingxuan/mobile/07-activity.jpg"
+        }
+      ]
     },
     {
       "id": "zmx-cmp-06b",
@@ -1011,12 +1089,12 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
       ],
       "alignStatus": "双端都有",
       "defaultKeepMobile": true,
-      "alignSummary": "功能基本一致（移动端旧退课仅Toast） + 字段一致 + Mock数据部分不一致",
+      "alignSummary": "功能一致（移动端选课跳转与退选持久化已修复） + 字段一致 + Mock数据基本一致",
       "alignDetail": {
         "detailChecklist": "基本一致：双端均有「选课报名 / 我的报名」双 Tab 与报名/退课；移动端多出大纲/课前信弹窗，但旧版 submitDropCourse 仅 Toast 无状态变更。",
         "subPageStatus": "双端均有双 Tab 视图。",
         "subModalStatus": "移动端有课程大纲弹窗与退课弹窗；PC 有必修课程目录抽屉（见下行）。",
-        "funcDiff": "移动端需清理遗留的 submitDropCourse 假退课逻辑。",
+        "funcDiff": "submitDropCourse(tdesign-app.js:42286-42301)已更新enrolled=false/status=\"退选审核中\"并写入localStorage(fdek_mobile_dropped_courses)；PC enroll-renderer-v2.js已无stu-demo-001硬编码。",
         "fieldDiff": "课程名、时间地点、名额、报名状态一致。",
         "mockDiff": "PC DEMO_STUDENT 硬编码 stu-demo-001。",
         "pcUrl": "../张明轩.html",
@@ -1031,7 +1109,19 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
         "needFeature": "必须有",
         "dualEnd": "建议双端",
         "reason": "选课抢课与退课手机端刚需，需修旧退课假Toast"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "选课报名",
+          "src": "zhangmingxuan/pc/07-enroll.jpg"
+        }
+      ],
+      "mobileScreenshotsToday": [
+        {
+          "label": "选课报名",
+          "src": "zhangmingxuan/mobile/08-enroll.jpg"
+        }
+      ]
     },
     {
       "id": "zmx-cmp-07b",
@@ -1094,9 +1184,9 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
       ],
       "alignStatus": "双端都有",
       "defaultKeepMobile": true,
-      "alignSummary": "功能基本一致 + 字段一致 + Mock数据基本一致",
+      "alignSummary": "功能基本一致（已升独立子系统并同步PC存储键fdek.annual-plan.v2） + 字段一致 + Mock数据一致",
       "alignDetail": {
-        "detailChecklist": "基本一致：双端均支持按学年阶段/课程分类筛选查看必修与选修计划及完成度；移动端有阶段细目与考核规范弹窗。",
+        "detailChecklist": "已升级为独立子系统（合并紧凑学时卡、去达标率与重复基地字样），支持课程行点击直达(openAnnualPlanCourse)并与PC端共享fdek.annual-plan.v2。",
         "subPageStatus": "无独立子页。",
         "subModalStatus": "移动端有只读规范弹窗（showYearPlanDetailPopup）；PC 的加课与 F1-F5 弹窗见下行。",
         "funcDiff": "浏览与筛选对齐。",
@@ -1114,7 +1204,19 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
         "needFeature": "必须有",
         "dualEnd": "建议双端",
         "reason": "查看年度必修学时进度双端刚需"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "年度课程计划",
+          "src": "zhangmingxuan/pc/03-annual-plan.jpg"
+        }
+      ],
+      "mobileScreenshotsToday": [
+        {
+          "label": "年度课程计划",
+          "src": "zhangmingxuan/mobile/04-annual-plan.jpg"
+        }
+      ]
     },
     {
       "id": "zmx-cmp-08b",
@@ -1129,11 +1231,11 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
         }
       ],
       "mobileScreenshots": [],
-      "alignStatus": "仅PC有",
-      "defaultKeepMobile": false,
-      "alignSummary": "仅PC有（移动端无法自主加选修课，无 F1微课/F2推演/F3巩固/F4排课/F5证明 5 弹窗）",
+      "alignStatus": "双端都有",
+      "defaultKeepMobile": true,
+      "alignSummary": "功能部分一致（移动端已补「自主添加选修课程」并同步PC；F1-F5弹窗待核） + 字段基本一致 + Mock数据一致",
       "alignDetail": {
-        "detailChecklist": "仅 PC 有：isStudentAdding 抽屉 + 5 个直接学习/实训/学分证明弹窗。",
+        "detailChecklist": "状态变更（仅PC有→双端都有）：移动端已在年度课程计划顶部工具栏新增「自主添加」入口(tdesign-app.js:4474)及选修添加弹窗(L20908-20940)，支持添加/移除并写入fdek.annual-plan.v2与PC同步。",
         "subPageStatus": "无独立子页。",
         "subModalStatus": "仅 PC 存在 1 抽屉 + 5 弹窗。",
         "funcDiff": "移动端为纯查看态。",
@@ -1151,7 +1253,19 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
         "needFeature": "可选",
         "dualEnd": "仅PC即可",
         "reason": "自主加选修与 F1-F5 重交互推演留在 PC 即可"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "自主添加选修",
+          "src": "zhangmingxuan/pc/03-annual-plan.jpg"
+        }
+      ],
+      "mobileScreenshotsToday": [
+        {
+          "label": "自主添加选修",
+          "src": "zhangmingxuan/mobile/04-annual-plan.jpg"
+        }
+      ]
     },
     {
       "id": "zmx-cmp-09",
@@ -1177,12 +1291,12 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
       ],
       "alignStatus": "双端都有",
       "defaultKeepMobile": true,
-      "alignSummary": "功能不一致（移动端跳转Bug） + 字段不一致 + Mock数据不一致",
+      "alignSummary": "功能不一致（移动端跳转Bug未修：caseId直传window.open） + 字段不一致 + Mock数据不一致",
       "alignDetail": {
         "detailChecklist": "不一致：PC 展示 2 张项目级 SSO 卡；移动端展示病例级卡片但点击传 caseId 给 window.open 导致 404，主按钮跳虚构域名。",
         "subPageStatus": "无内部子页（均为外跳）。",
         "subModalStatus": "无弹窗。",
-        "funcDiff": "移动端需修复病例卡 URL 传参 Bug 并对齐真实项目链接。",
+        "funcDiff": "Bug仍在：tdesign-app.js:7455调用openStudentClinicalExternal(ct.caseId)，L48068-48073将caseId当作URL传入window.open(url||\"https://ext-clinical-thinking.example.com/\")。",
         "fieldDiff": "PC 为项目级字段；移动端为病例级字段。",
         "mockDiff": "PC 读 ClinicalThinkingTraining.getStudentProjects()；移动端读本地 clinicalThinkingCases。",
         "pcUrl": "../张明轩.html",
@@ -1227,14 +1341,14 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
       ],
       "alignStatus": "双端都有",
       "defaultKeepMobile": true,
-      "alignSummary": "功能一致 + 字段一致 + Mock数据部分不一致（PC回退王同学）",
+      "alignSummary": "功能一致 + 字段一致 + Mock数据基本一致（PC已按T2503/张明轩隔离）",
       "alignDetail": {
         "detailChecklist": "一致：双端均完整具备「科室自测 / 我的学习路径」双 Tab、在线刷题、判定规则弹窗、题目疑义申诉与我的复核记录。",
         "subPageStatus": "双端均有双 Tab + 答题视图。",
         "subModalStatus": "双端均有规则弹窗、申诉弹窗、我的复核记录弹窗/抽屉。",
         "funcDiff": "功能完全对齐。",
         "fieldDiff": "病种掌握度、题量、正确率、申诉字段一致。",
-        "mockDiff": "PC demoStudent() 默认回退 T2548 王同学（儿外科），未按张明轩 T2503 隔离。",
+        "mockDiff": "PC pages/我的自适应学习/page.js:33-41已修复为按账号返回T2503张明轩或T2548王同学；移动端修复了疑问弹窗截断，但myExamMe(L30870)仍默认回退DEMO_STUDENT||T2548。",
         "pcUrl": "../张明轩.html",
         "mobileUrl": "../移动端/学员-儿科示例.html"
       },
@@ -1277,9 +1391,9 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
       ],
       "alignStatus": "双端都有",
       "defaultKeepMobile": true,
-      "alignSummary": "功能基本一致 + 字段一致 + Mock数据一致",
+      "alignSummary": "功能一致（已对齐PC schema：按月门急诊/多图/管床推算/手术角色/500字锁定/考官细项量表） + 字段一致 + Mock数据一致",
       "alignDetail": {
-        "detailChecklist": "基本一致：双端均按科室切换并覆盖大病历/病种/技能/抢救/教学活动/小结/科室评语/出科考；移动端多出「下一站预告」「历史切换」弹窗及大病历模拟拍照 OCR（随机假数据）。",
+        "detailChecklist": "已深度对齐PC schema并清理死弹窗rotationRecordForm：门急诊按月+dailyAvg+最多6张图上传；管床推算日均；手术角色胶囊单选；出科小结500字限制且提交锁定；考官评估展示逐项只读量表。",
         "subPageStatus": "双端均按科室动态切换手册内容。",
         "subModalStatus": "PC 为动态表单登记抽屉；移动端有 9 个细分录入/查看弹窗（大病历/病种/技能/手术/抢救/活动/小结/评语/出科成绩）。",
         "funcDiff": "移动端大病历 OCR 为随机假数据占位，需明确是否接入真 OCR 或改为纯手工录入。",
@@ -1297,7 +1411,19 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
         "needFeature": "必须有",
         "dualEnd": "建议双端",
         "reason": "住培核心主线，床旁随时登记病种/技能刚需"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "轮转手册",
+          "src": "zhangmingxuan/pc/08-rotation-handbook.jpg"
+        }
+      ],
+      "mobileScreenshotsToday": [
+        {
+          "label": "轮转手册",
+          "src": "zhangmingxuan/mobile/09-rotation-handbook.jpg"
+        }
+      ]
     },
     {
       "id": "zmx-cmp-12",
@@ -1327,9 +1453,9 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
       ],
       "alignStatus": "双端都有",
       "defaultKeepMobile": true,
-      "alignSummary": "功能一致 + 字段一致 + Mock数据一致",
+      "alignSummary": "功能一致（已补齐导师协议书A4预览/打印与志愿顺位进度） + 字段一致 + Mock数据一致",
       "alignDetail": {
-        "detailChecklist": "一致：双端均支持责任导师双选/转导师/面谈记录、当前及历史指导医师查看与导师履历详情。",
+        "detailChecklist": "mentor-mobile.js新增openAgreement/agreementClauses/printAgreement（可打印A4导师协议书）及第1~3志愿顺位展示。",
         "subPageStatus": "PC 为双 Tab（责任导师/指导医师）；移动端为轮转-导师子页 + 独立责任导师 Overlay（含我的导师/报名双 Tab）。",
         "subModalStatus": "双端均有导师详情、协议/提交预览、转导师、面谈记录等弹窗/抽屉。",
         "funcDiff": "完全对齐。",
@@ -1347,7 +1473,19 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
         "needFeature": "必须有",
         "dualEnd": "建议双端",
         "reason": "双选/面谈/转导师双端均需流畅支持"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "我的导师",
+          "src": "zhangmingxuan/pc/09-mentor.jpg"
+        }
+      ],
+      "mobileScreenshotsToday": [
+        {
+          "label": "我的导师",
+          "src": "zhangmingxuan/mobile/10-mentor.jpg"
+        }
+      ]
     },
     {
       "id": "zmx-cmp-13",
@@ -1519,9 +1657,9 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
       ],
       "alignStatus": "双端都有",
       "defaultKeepMobile": true,
-      "alignSummary": "功能一致 + 字段一致 + Mock数据一致",
+      "alignSummary": "功能一致（Tab文案对齐待我处理/他人评我，去硬编码，申诉已持久化） + 字段一致 + Mock数据一致",
       "alignDetail": {
-        "detailChecklist": "一致：双端均支持待我评估/待他人评估双 Tab、状态/科室筛选、填写评估量表及只读查看与申诉复核。",
+        "detailChecklist": "评估任务Tab对齐PC为「待我处理/他人评我」，筛选升.mf-p1-strip，打分弹窗升100dvh；mStudentEval去除硬编码(90/优秀/刘国强)；submitEvalAppeal已写入fdek_mobile_eval_appeals并更新状态。",
         "subPageStatus": "双端均有双 Tab 视图。",
         "subModalStatus": "PC 有大病历/DOPS/Mini-CEX/OSCE/出科技能抽屉与弹窗；移动端有表单填写弹窗、详情弹窗与复核弹窗。",
         "funcDiff": "移动端遗留旧版 submitEvalAppeal 仅 Toast，其余主流程对齐。",
@@ -1539,7 +1677,19 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
         "needFeature": "必须有",
         "dualEnd": "建议双端",
         "reason": "床旁互评与评价反馈是移动端高频场景"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "评估任务",
+          "src": "zhangmingxuan/pc/10-assessment.jpg"
+        }
+      ],
+      "mobileScreenshotsToday": [
+        {
+          "label": "评估任务",
+          "src": "zhangmingxuan/mobile/11-assessment.jpg"
+        }
+      ]
     },
     {
       "id": "zmx-cmp-15b",
@@ -1607,9 +1757,9 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
       ],
       "alignStatus": "双端都有",
       "defaultKeepMobile": true,
-      "alignSummary": "功能一致 + 字段一致 + Mock数据一致",
+      "alignSummary": "功能一致（已补3栏概览条、PC 3项筛选抽屉与范围下拉） + 字段一致 + Mock数据一致",
       "alignDetail": {
-        "detailChecklist": "一致：双端均按 5 阶段（全部/基线/形成性/终结性/里程碑）筛选，支持点击查看出科理论/技能/大病历与 OSCE 成绩单。",
+        "detailChecklist": "成绩与评估记录升级3栏KPI概览条、「含待开展/仅已出结果」范围下拉与stuRecordFilterDrawerOpen底部3项筛选抽屉。",
         "subPageStatus": "无独立子页。",
         "subModalStatus": "PC 为右侧详情抽屉（含出科 3 子 Tab）；移动端为详情弹窗。",
         "funcDiff": "对齐度高。",
@@ -1627,7 +1777,19 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
         "needFeature": "必须有",
         "dualEnd": "建议双端",
         "reason": "随时查成绩与阶段评估记录刚需"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "成绩与评估记录",
+          "src": "zhangmingxuan/pc/11-grade-records.jpg"
+        }
+      ],
+      "mobileScreenshotsToday": [
+        {
+          "label": "成绩与评估记录",
+          "src": "zhangmingxuan/mobile/12-grade-records.jpg"
+        }
+      ]
     },
     {
       "id": "zmx-cmp-17",
@@ -1649,9 +1811,9 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
       ],
       "alignStatus": "双端都有",
       "defaultKeepMobile": true,
-      "alignSummary": "功能一致 + 字段一致 + Mock数据一致",
+      "alignSummary": "功能一致（已升独立子系统，补历史学年完整详情与最多5附件证据上传） + 字段一致 + Mock数据一致",
       "alignDetail": {
-        "detailChecklist": "一致：双端均完整实现培训年度谈话纪要、反思与共识学习计划填写、证据弹窗及跳转我的画像。",
+        "detailChecklist": "升级独立子系统(顶部‹返回+紧凑头卡)；r2c2-mobile.js新增selectedArchiveKey历史学年完整详情查看与evFiles/onEvFiles证据文件上传(最多5份)。",
         "subPageStatus": "无独立子页。",
         "subModalStatus": "双端均有证据提交弹窗与等级标准说明；PC 额外挂接申诉弹窗。",
         "funcDiff": "核心业务完全对齐。",
@@ -1669,7 +1831,19 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
         "needFeature": "建议有",
         "dualEnd": "建议双端",
         "reason": "儿科住培胜任力特色，移动端组件已完备"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "年度谈话",
+          "src": "zhangmingxuan/pc/12-r2c2.jpg"
+        }
+      ],
+      "mobileScreenshotsToday": [
+        {
+          "label": "年度谈话",
+          "src": "zhangmingxuan/mobile/13-r2c2.jpg"
+        }
+      ]
     },
     {
       "id": "zmx-cmp-18",
@@ -1699,9 +1873,9 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
       ],
       "alignStatus": "双端都有",
       "defaultKeepMobile": true,
-      "alignSummary": "功能一致 + 字段一致 + Mock数据一致",
+      "alignSummary": "功能一致（新建表单升01/02/03白卡，详情收敛mf-form-card） + 字段一致 + Mock数据一致",
       "alignDetail": {
-        "detailChecklist": "一致：双端均支持按成果类型筛选、详情查看及新建申报弹窗；移动端上传附件带按文件名正则伪造的模拟 OCR。",
+        "detailChecklist": "新建成果申报表单重构为「01 证明材料 / 02 成果信息 / 03 时间与备注」三段白卡(.mf-form-card)，详情页收敛统一；OCR提取仍为模拟边界。",
         "subPageStatus": "移动端有独立成果详情 Overlay。",
         "subModalStatus": "双端均有新建申报弹窗；移动端多放弃编辑确认弹窗。",
         "funcDiff": "移动端模拟 OCR 需评估保留或替换。",
@@ -1719,7 +1893,19 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
         "needFeature": "建议有",
         "dualEnd": "建议双端",
         "reason": "手机拍照上传证书/论文方便，需明确模拟OCR替换策略"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "成果申报",
+          "src": "zhangmingxuan/pc/13-achievements.jpg"
+        }
+      ],
+      "mobileScreenshotsToday": [
+        {
+          "label": "成果申报",
+          "src": "zhangmingxuan/mobile/14-achievements.jpg"
+        }
+      ]
     },
     {
       "id": "zmx-cmp-19",
@@ -1743,14 +1929,14 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
           "src": "zhangmingxuan/mobile/32-ph-faculty-apply.png"
         }
       ],
-      "alignStatus": "双端都有",
+      "alignStatus": "双端均无（已按权限移除·仅教师端有）",
       "defaultKeepMobile": false,
-      "alignSummary": "双端均存在角色越权 + 字段占位 + Mock数据不一致",
+      "alignSummary": "已修复权限越权：PC与移动端学员端菜单/服务大厅均已移除「师资申请」（仅保留在教师端）",
       "alignDetail": {
         "detailChecklist": "不一致且均越权：住培学员不应具备师资申请权限；PC 申请抽屉硬编码王老师 EK1005；移动端自动判定符合要求且传材料仅 Toast。",
         "subPageStatus": "移动端有 list/form/detail 三态。",
         "subModalStatus": "PC 有申请抽屉与详情弹窗。",
-        "funcDiff": "建议双端统一对住培学员隐藏或确认业务规则。",
+        "funcDiff": "shared/js/nav-data.js:727-740(roles.student)与移动端configs.student.apps(tdesign-app.js:738-757)均已不再包含「师资申请」；仅在roles.teacher(nav-data.js:762)暴露。",
         "fieldDiff": "PC 申请人字段错误写死王老师。",
         "mockDiff": "双端数据独立。",
         "pcUrl": "../张明轩.html",
@@ -1791,9 +1977,9 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
       ],
       "alignStatus": "双端都有",
       "defaultKeepMobile": true,
-      "alignSummary": "功能基本一致（移动端双入口分裂） + 字段一致 + Mock数据部分不一致",
+      "alignSummary": "功能一致（移动端旧分裂列表已清理，证书预览弹窗统一改t-popup） + 字段一致 + Mock数据基本一致",
       "alignDetail": {
-        "detailChecklist": "部分不一致：移动端「我的」Tab 入口与 PC 完全对齐（SSOT + 打印弹窗）；但移动端「首页全部功能」入口仍指向旧静态写死版（含住培师资证、下载/复训仅 Toast）。",
+        "detailChecklist": "已清理旧myCertList分裂入口，PC pages/我的证书/page.js已去除stu-demo-001硬编码；移动端证书预览由原生<dialog>统一替换为t-popup(certDialogVisible)。注：遗留detailCopy[\"我的证书\"]静态文案(L1686)仍含\"住培师资证\"。",
         "subPageStatus": "移动端存在两套互不相通的证书子页。",
         "subModalStatus": "PC 与移动端「我的」Tab 均有证书预览打印弹窗。",
         "funcDiff": "必须将移动端首页宫格入口统一重定向到「我的」Tab SSOT 证书页。",
@@ -1811,7 +1997,19 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
         "needFeature": "建议有",
         "dualEnd": "建议双端",
         "reason": "电子证书随时出示刚需，需统一移动端双入口分裂"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "我的证书",
+          "src": "zhangmingxuan/pc/14-certificates.jpg"
+        }
+      ],
+      "mobileScreenshotsToday": [
+        {
+          "label": "我的证书",
+          "src": "zhangmingxuan/mobile/15-certificates.jpg"
+        }
+      ]
     },
     {
       "id": "zmx-cmp-21",
@@ -1887,14 +2085,14 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
       ],
       "alignStatus": "双端都有",
       "defaultKeepMobile": true,
-      "alignSummary": "功能一致 + 字段一致 + Mock数据不一致（移动端回退王建军）",
+      "alignSummary": "功能一致 + 字段一致 + Mock数据部分不一致（PC新画像已参数化；移动端T2503能力画像仍受ST202401限制）",
       "alignDetail": {
         "detailChecklist": "一致：双端均具备「胜任力画像 / 学习行为画像」双 Tab、证据下钻抽屉与里程碑等级标准弹窗。",
         "subPageStatus": "双端均有双 Tab 切换。",
         "subModalStatus": "PC 有行为下钻抽屉、证据弹窗、分数来源弹窗、等级说明；移动端有 evidenceSub / detail / rulesVisible 抽屉弹窗。",
         "funcDiff": "功能结构一致。",
         "fieldDiff": "六大核心胜任力与行为指标一致。",
-        "mockDiff": "移动端 portrait-mobile.js:1001 仅对 ST202401 读真实数据，张明轩回退为王建军 S_PROFILE。",
+        "mockDiff": "PC pages/我的画像新/page.js:20-24已动态传递studentId/accountId/base；移动端portrait-mobile.js:875-876已映射zhang_student→T2503，但L1001仍限定dp.id===\"ST202401\"才读能力数据；按指示#H1暂不动。",
         "pcUrl": "../张明轩.html",
         "mobileUrl": "../移动端/学员-儿科示例.html"
       },
@@ -1907,7 +2105,13 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
         "needFeature": "建议有",
         "dualEnd": "建议双端",
         "reason": "我方核心差异化亮点，需修复移动端 T2503 回退王建军 Bug"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "我的画像（新）",
+          "src": "zhangmingxuan/pc/16-portrait.jpg"
+        }
+      ]
     },
     {
       "id": "zmx-cmp-23",
@@ -2006,9 +2210,9 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
       ],
       "alignStatus": "仅移动端有",
       "defaultKeepMobile": false,
-      "alignSummary": "仅移动端有（PC 学员菜单已移除，移动端仍暴露且科室硬编码 PICU）",
+      "alignSummary": "仅移动端有（已拆分为空间预约/物资借用2个独立子系统与二级表单页，6态分组卡；PC学员端仍无入口）",
       "alignDetail": {
-        "detailChecklist": "仅移动端服务大厅「其他功能」暴露；含空间预约弹窗（科室写死 PICU）与自助归还模拟拍照弹窗。",
+        "detailChecklist": "移动端已重构为「空间预约」「物资借用」两个独立子系统壳，重表单升二级导航页并统一.mf-group-card六态记录卡；原房间预约硬编码dept:\"PICU\"已修复，但「点击模拟拍照归还」仍在L16416。PC学员端仍未开放。",
         "subPageStatus": "含空间预约/物资借用/我的申请 3 Tab。",
         "subModalStatus": "含空间预约表单弹窗、自助拍照归还模拟弹窗。",
         "funcDiff": "请客户决策住培学员移动端是否保留，默认建议不保留（与 PC 学员端一致）。",
@@ -2026,7 +2230,13 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
         "needFeature": "不建议",
         "dualEnd": "不建议",
         "reason": "PC学员端已移除，空间/物资借用非住培学员常规权限"
-      }
+      },
+      "mobileScreenshotsToday": [
+        {
+          "label": "空间预约子系统",
+          "src": "zhangmingxuan/mobile/17-space.jpg"
+        }
+      ]
     },
     {
       "id": "zmx-cmp-26",
@@ -2043,9 +2253,9 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
       ],
       "alignStatus": "仅移动端有",
       "defaultKeepMobile": true,
-      "alignSummary": "仅移动端有（检索应用/课程/活动/评估，但旧评估项硬编码王同学）",
+      "alignSummary": "仅移动端有（已重构为飞书顶栏+分类范围+历史+SSOT全覆盖；旧评估项仍残留王同学文案）",
       "alignDetail": {
-        "detailChecklist": "仅移动端首页顶栏提供聚合检索；检索旧评估项时评估人错写「王同学(本人)」。",
+        "detailChecklist": "已重构为gs-header飞书顶栏、gsScope分类筛选、gsHistory本地历史与gsGroupedResults分组结果，覆盖应用/Courses.all()/mobileAllResources/场地/物资。注：tdesign-app.js:2087仍残留Mini-CEX评估人「王同学(本人)」。",
         "subPageStatus": "独立搜索 Overlay。",
         "subModalStatus": "无。",
         "funcDiff": "适合移动端快速直达功能，建议保留并清理旧评估静态项。",
@@ -2063,7 +2273,13 @@ window.AUDIT_ROLE_DATA["zhangmingxuan"] = {
         "needFeature": "建议有",
         "dualEnd": "移动端专属",
         "reason": "手机端快速直达功能好用，需清理旧评估硬编码"
-      }
+      },
+      "mobileScreenshotsToday": [
+        {
+          "label": "全局搜索",
+          "src": "zhangmingxuan/mobile/19-search.jpg"
+        }
+      ]
     },
     {
       "id": "zmx-cmp-ccmtv-01",

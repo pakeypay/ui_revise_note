@@ -1,4 +1,4 @@
-// 角色原子级树形走查数据：住培管理员（柴毅明）
+// 角色原子级树形走查数据：住培管理员（柴毅明）（2026-12-28 复核更新 @ ab576bd5）
 window.AUDIT_ROLE_DATA = window.AUDIT_ROLE_DATA || {};
 window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
   "roleKey": "admin-chaiyiming",
@@ -6,7 +6,7 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
   "group": "partial",
   "pcEntry": "manager.html?role=admin",
   "mobileEntry": "移动端/admin-tdesign.html",
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-28",
   "placeholders": [
     {
       "id": "admin-pc-ph-01",
@@ -237,9 +237,9 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
           "src": "admin-chaiyiming/mobile/16-info-teaching-activity.png"
         }
       ],
-      "alignStatus": "部分有（仅教学活动移动端有假弹窗）",
+      "alignStatus": "部分有",
       "defaultKeepMobile": false,
-      "alignSummary": "PC 含 6 个菜单/50+ 原子子功能；移动端几乎空白（仅教学活动为假 Toast 弹窗）",
+      "alignSummary": "现已有真实教学活动列表/签到/请假登记/提醒未出科/提醒未达标；缺轮转安排(除请假)、考核管理、导师分配、结业办理、基地标准。",
       "alignDetail": {
         "detailChecklist": "展开下方 1.1~1.6 逐 Tab、逐按钮、逐弹窗决策移动端是否需要保留具体小功能（如催办提醒、请假登记、发起院级活动等）",
         "subPageStatus": "PC 6个菜单含9个子Tab",
@@ -275,9 +275,9 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
         }
       ],
       "mobileScreenshots": [],
-      "alignStatus": "双端都有",
+      "alignStatus": "仅PC有",
       "defaultKeepMobile": false,
-      "alignSummary": "【已双端对齐】拆为「轮转看板与预警」「提醒未出科学员」「提醒未达标科室」3 个独立全屏入口，实时计算 Rotations.STUDENTS（180 名住培生）",
+      "alignSummary": "Toast拦截：openFeature(\"轮转看板与预警\")(L43988)早退提示回PC，遮蔽L44254。",
       "alignDetail": {
         "detailChecklist": "PC 含轮转概览(3主题)+数据导出+轮转进度+轮转要求配置；移动端无",
         "subPageStatus": "轮转概览/数据导出/轮转进度/轮转要求配置",
@@ -319,9 +319,9 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
         }
       ],
       "mobileScreenshots": [],
-      "alignStatus": "双端都有",
+      "alignStatus": "仅PC有",
       "defaultKeepMobile": false,
-      "alignSummary": "【已双端对齐】拆为「轮转看板与预警」「提醒未出科学员」「提醒未达标科室」3 个独立全屏入口，实时计算 Rotations.STUDENTS（180 名住培生）",
+      "alignSummary": "admin端无独立入口（仅1-1-2提醒未出科与1-1-4提醒未达标已实装）。",
       "alignDetail": {
         "detailChecklist": "展示在培/在科/实出/待出科/待补考/合格率及多图表下钻（reasonDrawer/qualityDeptDrawer/passRateDrawer/studentDrawer）",
         "subPageStatus": "支持点击科室下钻 L3 单科视图",
@@ -407,9 +407,9 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
         }
       ],
       "mobileScreenshots": [],
-      "alignStatus": "双端都有",
+      "alignStatus": "仅PC有",
       "defaultKeepMobile": false,
-      "alignSummary": "【已双端对齐】拆为「轮转看板与预警」「提醒未出科学员」「提醒未达标科室」3 个独立全屏入口，实时计算 Rotations.STUDENTS（180 名住培生）",
+      "alignSummary": "admin端无独立入口（仅1-1-2提醒未出科与1-1-4提醒未达标已实装）。",
       "alignDetail": {
         "detailChecklist": "按月督导各科小讲课/查房/病例讨论/360达标情况，点击单元格下钻明细抽屉",
         "subPageStatus": "—",
@@ -495,9 +495,9 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
         }
       ],
       "mobileScreenshots": [],
-      "alignStatus": "双端都有",
+      "alignStatus": "仅PC有",
       "defaultKeepMobile": false,
-      "alignSummary": "【已双端对齐】拆为「轮转看板与预警」「提醒未出科学员」「提醒未达标科室」3 个独立全屏入口，实时计算 Rotations.STUDENTS（180 名住培生）",
+      "alignSummary": "admin端无独立入口（仅1-1-2提醒未出科与1-1-4提醒未达标已实装）。",
       "alignDetail": {
         "detailChecklist": "统计带教人数/责任导师人数/出科考官次数/教学活动次数，点击柱条看4Tab抽屉",
         "subPageStatus": "—",
@@ -539,9 +539,9 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
         }
       ],
       "mobileScreenshots": [],
-      "alignStatus": "双端都有",
+      "alignStatus": "仅PC有",
       "defaultKeepMobile": false,
-      "alignSummary": "【已双端对齐】拆为「轮转看板与预警」「提醒未出科学员」「提醒未达标科室」3 个独立全屏入口，实时计算 Rotations.STUDENTS（180 名住培生）",
+      "alignSummary": "admin端无独立入口（仅1-1-2提醒未出科与1-1-4提醒未达标已实装）。",
       "alignDetail": {
         "detailChecklist": "自定义勾选导出字段、批量导出个人成绩单PDF/Word与Excel",
         "subPageStatus": "—",
@@ -587,9 +587,9 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
         }
       ],
       "mobileScreenshots": [],
-      "alignStatus": "双端都有",
+      "alignStatus": "仅PC有",
       "defaultKeepMobile": false,
-      "alignSummary": "【已双端对齐】拆为「轮转看板与预警」「提醒未出科学员」「提醒未达标科室」3 个独立全屏入口，实时计算 Rotations.STUDENTS（180 名住培生）",
+      "alignSummary": "admin端无独立入口（仅1-1-2提醒未出科与1-1-4提醒未达标已实装）。",
       "alignDetail": {
         "detailChecklist": "按基地/招收年度/科室/状态检索学员轮转进度，点「详情」打开轮转手册抽屉",
         "subPageStatus": "—",
@@ -631,9 +631,9 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
         }
       ],
       "mobileScreenshots": [],
-      "alignStatus": "双端都有",
+      "alignStatus": "仅PC有",
       "defaultKeepMobile": false,
-      "alignSummary": "【已双端对齐】拆为「教学活动列表」（右上角「发起院级活动」）与「教学活动签到管理」（配置签到/调整时间/再次签到/关闭）两个独立全屏入口",
+      "alignSummary": "admin端无独立入口（仅1-1-2提醒未出科与1-1-4提醒未达标已实装）。",
       "alignDetail": {
         "detailChecklist": "维护全院教学活动类型字典，支持新增/删除与保存校验",
         "subPageStatus": "—",
@@ -675,9 +675,9 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
         }
       ],
       "mobileScreenshots": [],
-      "alignStatus": "双端都有",
+      "alignStatus": "仅PC有",
       "defaultKeepMobile": false,
-      "alignSummary": "【已双端对齐】拆为「教学活动列表」（右上角「发起院级活动」）与「教学活动签到管理」（配置签到/调整时间/再次签到/关闭）两个独立全屏入口",
+      "alignSummary": "admin端无独立入口（仅1-1-2提醒未出科与1-1-4提醒未达标已实装）。",
       "alignDetail": {
         "detailChecklist": "配置系统自动初筛预设与教学活动审核流规则",
         "subPageStatus": "—",
@@ -1191,7 +1191,19 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
         "needFeature": "必须有",
         "dualEnd": "建议双端",
         "reason": "领导/管理员随时手机查活动详情与考勤属高频刚需"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "教学活动列表",
+          "src": "admin-chaiyiming/pc/09-teaching-activity.jpg"
+        }
+      ],
+      "mobileScreenshotsToday": [
+        {
+          "label": "教学活动列表",
+          "src": "admin-chaiyiming/mobile/07-teaching-activity.jpg"
+        }
+      ]
     },
     {
       "id": "admin-tree-1-3-2",
@@ -1251,9 +1263,9 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
         }
       ],
       "mobileScreenshots": [],
-      "alignStatus": "双端都有",
+      "alignStatus": "仅PC有",
       "defaultKeepMobile": false,
-      "alignSummary": "【已双端对齐】拆为「教学活动列表」（右上角「发起院级活动」）与「教学活动签到管理」（配置签到/调整时间/再次签到/关闭）两个独立全屏入口",
+      "alignSummary": "showAdminActivityPopup无导出迎检台账功能。",
       "alignDetail": {
         "detailChecklist": "按住培迎检标准导出教学活动台账并支持 A4 横向打印预览",
         "subPageStatus": "—",
@@ -1295,9 +1307,9 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
         }
       ],
       "mobileScreenshots": [],
-      "alignStatus": "双端都有",
+      "alignStatus": "仅PC有",
       "defaultKeepMobile": false,
-      "alignSummary": "【已双端对齐】拆为「教学活动列表」（右上角「发起院级活动」）与「教学活动签到管理」（配置签到/调整时间/再次签到/关闭）两个独立全屏入口",
+      "alignSummary": "showAdminActivityPopup无热力图视图。",
       "alignDetail": {
         "detailChecklist": "按科室×活动类型热力图监控开展频次，支持点击下钻明细与查看达标规则",
         "subPageStatus": "—",
@@ -1918,9 +1930,9 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
           "src": "admin-chaiyiming/mobile/06-popup-transaction-detail.png"
         }
       ],
-      "alignStatus": "部分有（移动端课程审核可用，其余5面板全假Toast）",
+      "alignStatus": "部分有",
       "defaultKeepMobile": false,
-      "alignSummary": "PC 含 5 个菜单/50+ 原子子功能；移动端仅课程审核审批可用，课程开发/池/实施/排课/报名全为假 Toast 面板",
+      "alignSummary": "现课程审核、收集教师可授课时间、报名名单提醒（开课提醒设置）可用；其余均仅PC有或Toast拦截。",
       "alignDetail": {
         "detailChecklist": "展开下方 2.1~2.5 逐 Tab、逐按钮决策（重点看 2.5.1.2/2.5.1.3 教师可授课时间收集表单发放！）",
         "subPageStatus": "PC 5个菜单含10+子Tab与二级编辑页",
@@ -2130,9 +2142,9 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
           "src": "admin-chaiyiming/mobile/17-info-course-dev.png"
         }
       ],
-      "alignStatus": "双端都有",
+      "alignStatus": "仅PC有",
       "defaultKeepMobile": false,
-      "alignSummary": "PC 含完整单次/专项课程列表、AI 教案生成、全功能教案编辑器（6大分区+资料/作业/考评抽屉）、一键转为常规课；移动端仅假 Toast「提醒返修」「附件摘要」",
+      "alignSummary": "Toast拦截：openFeature(\"课程开发\")(L43947)早退提示前往PC端操作。",
       "alignDetail": {
         "detailChecklist": "PC 含完整单次/专项课程列表、AI 教案生成、全功能教案编辑器（6大分区+资料/作业/考评抽屉）、一键转为常规课；移动端仅假 Toast「提醒返修」「附件摘要」",
         "subPageStatus": "start建课引导页 / editor教案编辑器 / review提交审核页",
@@ -2201,7 +2213,19 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
         "funcDiff": "【已双端对齐】独立全屏「课程审核」页，PC 状态胶囊（全部/待审核/审核通过/已退回/已下架）+ 列表行按钮（初审/复审/查看/提醒/下架/撤销下架）→ 全屏「课程审核详情」（初审通过/初审不通过/复审通过/复审不通过）",
         "fieldDiff": "100% 对齐 PC pages/课程审核/page.js 原文按钮与二级详情页",
         "mockDiff": "直连 shared/data/courses.js（schedulingCourses & onlineCourseRuns）"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "课程审核",
+          "src": "admin-chaiyiming/pc/03-course-review.jpg"
+        }
+      ],
+      "mobileScreenshotsToday": [
+        {
+          "label": "课程审核",
+          "src": "admin-chaiyiming/mobile/04-course-review.jpg"
+        }
+      ]
     },
     {
       "id": "admin-tree-2-2-3",
@@ -2234,9 +2258,9 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
           "src": "admin-chaiyiming/mobile/18-info-course-pool.png"
         }
       ],
-      "alignStatus": "双端都有",
+      "alignStatus": "仅PC有",
       "defaultKeepMobile": false,
-      "alignSummary": "PC 支持双池筛选、Excel 批量导入导出、精品课标签运营、师资组维护与版本对比；移动端仅假 Toast「只读详情」「PC维护」",
+      "alignSummary": "不在admin.apps且无院级课程池入口。",
       "alignDetail": {
         "detailChecklist": "PC 支持双池筛选、Excel 批量导入导出、精品课标签运营、师资组维护与版本对比；移动端仅假 Toast「只读详情」「PC维护」",
         "subPageStatus": "—",
@@ -2293,9 +2317,9 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
           "src": "admin-chaiyiming/mobile/19-info-cert-issue.png"
         }
       ],
-      "alignStatus": "双端都有",
+      "alignStatus": "仅PC有",
       "defaultKeepMobile": false,
-      "alignSummary": "PC 含实施列表/课表视图、批量发证、归档，点入 L2 详情含课程信息/课程任务/学习进度/讨论区/评价反馈 5 Tab 及 15+ 抽屉弹窗；移动端两面板均纯 Toast",
+      "alignSummary": "不在admin.apps且无院级课程实施入口。",
       "alignDetail": {
         "detailChecklist": "PC 含实施列表/课表视图、批量发证、归档，点入 L2 详情含课程信息/课程任务/学习进度/讨论区/评价反馈 5 Tab 及 15+ 抽屉弹窗；移动端两面板均纯 Toast",
         "subPageStatus": "L2 课程实施详情（5子Tab）",
@@ -2556,9 +2580,9 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
           "src": "admin-chaiyiming/mobile/14-info-course-enroll.png"
         }
       ],
-      "alignStatus": "双端都有（移动端全假Toast）",
+      "alignStatus": "部分有",
       "defaultKeepMobile": false,
-      "alignSummary": "PC 含排课管理（3步工作流+20+抽屉弹窗）与报名管理（8个抽屉弹窗）；移动端两面板按钮全为假 Toast",
+      "alignSummary": "旧假Toast面板(admin-tdesign-app.js)已下线；现仅实装「收集教师可授课时间」与「报名名单提醒（开课提醒设置）」。",
       "alignDetail": {
         "detailChecklist": "大模块整体偏 PC 重交互，但展开下方原子项可精准勾选「教师可授课时间表单发放」「催办教师确认」「查看报名名单」等需要在移动端落地的小功能！",
         "subPageStatus": "排课管理（3步L2工作流） / 报名管理",
@@ -2599,9 +2623,9 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
           "src": "admin-chaiyiming/mobile/15-info-course-schedule.png"
         }
       ],
-      "alignStatus": "双端都有（移动端全假Toast）",
+      "alignStatus": "部分有",
       "defaultKeepMobile": false,
-      "alignSummary": "包含新建/编辑/归档计划、两套教师可授课时间收集、3 步排课（准备→可视化排课→审核确认）",
+      "alignSummary": "仅「收集教师可授课时间」已双端打通；排课计划/准备/可视化排课/审核确认/报名设置仅PC有。",
       "alignDetail": {
         "detailChecklist": "包含新建/编辑/归档计划、两套教师可授课时间收集、3 步排课（准备→可视化排课→审核确认）",
         "subPageStatus": "L1计划首页 → L2三步工作流",
@@ -2900,9 +2924,9 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
           "src": "admin-chaiyiming/mobile/15-info-course-schedule.png"
         }
       ],
-      "alignStatus": "双端都有（移动端仅假Toast）",
+      "alignStatus": "仅PC有",
       "defaultKeepMobile": true,
-      "alignSummary": "PC 支持课次流转详情、批量推进、催办教师确认、代确认、修改/取消场次及导出课表分享；移动端「提醒教师」仅假 Toast",
+      "alignSummary": "tdesign-app.js已无「提醒教师」假Toast或步骤3审核确认UI。",
       "alignDetail": {
         "detailChecklist": "PC 支持课次流转详情、批量推进、催办教师确认、代确认、修改/取消场次及导出课表分享；移动端「提醒教师」仅假 Toast",
         "subPageStatus": "—",
@@ -2981,9 +3005,9 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
           "src": "admin-chaiyiming/mobile/14-info-course-enroll.png"
         }
       ],
-      "alignStatus": "双端都有（移动端全假Toast）",
+      "alignStatus": "部分有",
       "defaultKeepMobile": false,
-      "alignSummary": "PC 含报名列表、名单详情与导入、调教师/场地、取消统计、变动记录、开课提醒设置；移动端「查看名单」「提醒」全假 Toast",
+      "alignSummary": "仅实装「报名名单提醒（开课提醒设置）」；无查看名单/导入/移除/取消统计/变动记录。",
       "alignDetail": {
         "detailChecklist": "PC 含报名列表、名单详情与导入、调教师/场地、取消统计、变动记录、开课提醒设置；移动端「查看名单」「提醒」全假 Toast",
         "subPageStatus": "报名管理主列表",
@@ -3003,7 +3027,13 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
         "needFeature": "必须有",
         "dualEnd": "PC全量+移动端轻量",
         "reason": "移动端保留「查看报名名单」「发送提醒」真功能，导入/统计留PC"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "报名管理(PC)",
+          "src": "admin-chaiyiming/pc/08-enroll-mgmt.jpg"
+        }
+      ]
     },
     {
       "id": "admin-tree-2-5-2-1",
@@ -3024,9 +3054,9 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
           "src": "admin-chaiyiming/mobile/14-info-course-enroll.png"
         }
       ],
-      "alignStatus": "双端都有（移动端仅假Toast）",
+      "alignStatus": "仅PC有",
       "defaultKeepMobile": true,
-      "alignSummary": "PC 点「查看名单」打开报名详情抽屉（可编辑授课教师/场地、Excel或文本导入名单、带理由移除学员并发送变更通知）；移动端点击「查看名单」仅弹假 Toast",
+      "alignSummary": "tdesign-app.js已无「查看名单」按钮或详情抽屉。",
       "alignDetail": {
         "detailChecklist": "PC 点「查看名单」打开报名详情抽屉（可编辑授课教师/场地、Excel或文本导入名单、带理由移除学员并发送变更通知）；移动端点击「查看名单」仅弹假 Toast",
         "subPageStatus": "—",
@@ -3062,9 +3092,9 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
         }
       ],
       "mobileScreenshots": [],
-      "alignStatus": "仅PC有",
+      "alignStatus": "部分有",
       "defaultKeepMobile": false,
-      "alignSummary": "统计开课取消与学员主动取消原因汇总、追溯报名变动日志、配置定时开课提醒规则",
+      "alignSummary": "报名名单提醒已提供真实开课提醒设置(L23063-23078)；仍缺取消统计与报名变动记录。",
       "alignDetail": {
         "detailChecklist": "统计开课取消与学员主动取消原因汇总、追溯报名变动日志、配置定时开课提醒规则",
         "subPageStatus": "—",
@@ -3188,7 +3218,19 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
         "needFeature": "必须有",
         "dualEnd": "建议双端",
         "reason": "统一待办与快捷入口双端核心刚需"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "住培管理员首页7+1",
+          "src": "admin-chaiyiming/pc/01-home.jpg"
+        }
+      ],
+      "mobileScreenshotsToday": [
+        {
+          "label": "住培管理员首页7+1",
+          "src": "admin-chaiyiming/mobile/01-home.jpg"
+        }
+      ]
     },
     {
       "id": "admin-tree-3-2",
@@ -3310,9 +3352,9 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
         }
       ],
       "mobileScreenshots": [],
-      "alignStatus": "仅PC有",
+      "alignStatus": "部分有",
       "defaultKeepMobile": false,
-      "alignSummary": "聚合全院课程/教学活动/考试评估，支持月/周/议程/科室矩阵 4 种视图、类型与对象筛选及「发布通知」",
+      "alignSummary": "状态变更（仅PC有→部分有）：移动端已升100dvh独立教学日历子系统（月/周/议程+3组筛选抽屉）；仅缺「科室矩阵」与「发布通知」。",
       "alignDetail": {
         "detailChecklist": "聚合全院课程/教学活动/考试评估，支持月/周/议程/科室矩阵 4 种视图、类型与对象筛选及「发布通知」",
         "subPageStatus": "教学日历 / 科室矩阵视角",
@@ -3332,7 +3374,19 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
         "needFeature": "必须有",
         "dualEnd": "仅PC即可",
         "reason": "全院多科室排期矩阵适合大屏PC"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "教学日历子系统",
+          "src": "admin-chaiyiming/pc/02-calendar.jpg"
+        }
+      ],
+      "mobileScreenshotsToday": [
+        {
+          "label": "教学日历子系统",
+          "src": "admin-chaiyiming/mobile/03-calendar.jpg"
+        }
+      ]
     },
     {
       "id": "admin-tree-3-5",
@@ -3460,9 +3514,9 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
           "src": "admin-chaiyiming/mobile/09-popup-space-form.png"
         }
       ],
-      "alignStatus": "双端都有",
+      "alignStatus": "仅PC有",
       "defaultKeepMobile": false,
-      "alignSummary": "【已双端对齐】100% 对齐 PC SpaceData.ROOMS（14 间真实教室）与 pages/空间预约审批（审批/查看详情→空间审批详情），并新增双端实时互通「远程开门」（PC 空间工作台右上角 + 移动端独立全屏入口）",
+      "alignSummary": "已按9474c817从住培管理员admin.apps移除独立「空间工作台」（仅留高频审批）。",
       "alignDetail": {
         "detailChecklist": "按 3/4/5 楼查看 43 间教室实时占用、只看空闲、空间使用分析报表、教学大屏与快速预约",
         "subPageStatus": "当前空间状态 / 空间使用分析",
@@ -3545,7 +3599,19 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
         "funcDiff": "【已双端对齐】100% 对齐 PC SpaceData.ROOMS（14 间真实教室）与 pages/空间预约审批（审批/查看详情→空间审批详情），并新增双端实时互通「远程开门」（PC 空间工作台右上角 + 移动端独立全屏入口）",
         "fieldDiff": "空间工作台/空间预约审批/空间资产管理/班牌管理/远程开门 5 个独立全屏入口，0 业务 Tab，按钮与 PC 一字不差",
         "mockDiff": "共用 shared/data/space-data.js + fdek_space_ops_v2 + fdek_remote_door_logs_v1"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "空间预约审批",
+          "src": "admin-chaiyiming/pc/05-space-approval.jpg"
+        }
+      ],
+      "mobileScreenshotsToday": [
+        {
+          "label": "空间预约审批",
+          "src": "admin-chaiyiming/mobile/06-space-approval.jpg"
+        }
+      ]
     },
     {
       "id": "admin-tree-4-3",
@@ -3711,9 +3777,9 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
         }
       ],
       "mobileScreenshots": [],
-      "alignStatus": "双端都有",
+      "alignStatus": "仅PC有",
       "defaultKeepMobile": false,
-      "alignSummary": "【已双端对齐】100% 一字不差对齐 PC pages/使用管理 & pages/物资档案：教学使用与借用与归还拆为独立全屏入口（去准备/去核对/查看/准备/驳回/签收/提醒 + 全屏二级页）；物资档案统一保留 PC 6 分类胶囊（全部/模型/医疗设备/耗材/多媒体设备/其他设备）；维保（建单/详情/完成）与盘点（详情）全量对齐",
+      "alignSummary": "已按9474c817从住培管理员admin.apps移除独立「物资工作台」。",
       "alignDetail": {
         "detailChecklist": "全院技能中心模型/设备/耗材运行态势、库存预警与快捷作业入口",
         "subPageStatus": "—",
@@ -4239,9 +4305,9 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
           "src": "admin-chaiyiming/mobile/19-info-cert-issue.png"
         }
       ],
-      "alignStatus": "双端都有",
+      "alignStatus": "仅PC有",
       "defaultKeepMobile": false,
-      "alignSummary": "【已双端对齐】独立全屏「发证管理」页，直连 FdekCertificates.list（FDCH-2026-008821 等），支持「撤销证书」",
+      "alignSummary": "Toast拦截：openFeature(\"发证管理\")(L43983)早退提示回PC，遮蔽L44258。",
       "alignDetail": {
         "detailChecklist": "PC 维护电子证书模板、批量发放与已发名册；移动端证书发放确认按钮仅假 Toast",
         "subPageStatus": "证书管理 / 证书模板管理",
@@ -4267,7 +4333,13 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
         "funcDiff": "【已双端对齐】独立全屏「发证管理」页，直连 FdekCertificates.list（FDCH-2026-008821 等），支持「撤销证书」",
         "fieldDiff": "字段与按钮对齐 PC pages/发证管理/page.js",
         "mockDiff": "共用 shared/data/certificates.js"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "发证管理(PC)",
+          "src": "admin-chaiyiming/pc/07-certificates.jpg"
+        }
+      ]
     },
     {
       "id": "admin-tree-8",
@@ -4343,9 +4415,9 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
           "src": "admin-chaiyiming/mobile/21-readonly-qbank.png"
         }
       ],
-      "alignStatus": "双端都有",
+      "alignStatus": "部分有",
       "defaultKeepMobile": true,
-      "alignSummary": "PC 支持按儿科/儿外科及各科查看 3006 题、进入题库终审/导入/AI审题；移动端仅看题量与待审摘要",
+      "alignSummary": "⚠️ 点击无响应Bug：admin.apps已含「题库管理」，但openFeature(L43952)误写未绑定变量this.showOverlay=true，遮蔽L44199。",
       "alignDetail": {
         "detailChecklist": "PC 支持按儿科/儿外科及各科查看 3006 题、进入题库终审/导入/AI审题；移动端仅看题量与待审摘要",
         "subPageStatus": "—",
@@ -4365,7 +4437,13 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
         "needFeature": "必须有",
         "dualEnd": "PC全量+移动端轻量",
         "reason": "保留移动端只读风控摘要，审题操作留PC"
-      }
+      },
+      "pcScreenshotsToday": [
+        {
+          "label": "题库管理(PC)",
+          "src": "admin-chaiyiming/pc/06-question-bank.jpg"
+        }
+      ]
     },
     {
       "id": "admin-tree-8-2",
@@ -4386,9 +4464,9 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
           "src": "admin-chaiyiming/mobile/22-readonly-papers.png"
         }
       ],
-      "alignStatus": "双端都有",
+      "alignStatus": "仅PC有",
       "defaultKeepMobile": true,
-      "alignSummary": "PC 支持智能组卷、导入试卷、定稿归档与派生平行卷；移动端仅看试卷风险等级与摘要",
+      "alignSummary": "Toast拦截：openFeature(\"试卷中心\")(L43978)早退提示回PC，遮蔽L44205。",
       "alignDetail": {
         "detailChecklist": "PC 支持智能组卷、导入试卷、定稿归档与派生平行卷；移动端仅看试卷风险等级与摘要",
         "subPageStatus": "—",
@@ -4475,9 +4553,9 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
           "src": "admin-chaiyiming/mobile/23-readonly-adaptive.png"
         }
       ],
-      "alignStatus": "双端都有",
+      "alignStatus": "仅PC有",
       "defaultKeepMobile": true,
-      "alignSummary": "PC 支持掌握度阈值规则设置、人工复核学员申诉与判定记录追溯；移动端仅只读概览",
+      "alignSummary": "admin端无自适应学习管理入口。",
       "alignDetail": {
         "detailChecklist": "PC 支持掌握度阈值规则设置、人工复核学员申诉与判定记录追溯；移动端仅只读概览",
         "subPageStatus": "规则设置 / 人工复核 / 判定记录",
@@ -4641,9 +4719,9 @@ window.AUDIT_ROLE_DATA["admin-chaiyiming"] = {
           "src": "admin-chaiyiming/mobile/07-popup-tool-dev.png"
         }
       ],
-      "alignStatus": "双端都有",
+      "alignStatus": "仅PC有",
       "defaultKeepMobile": true,
-      "alignSummary": "PC 管理工具库、开发任务与考官/SP库；移动端完整实现表单开发二级审核详情与审批弹窗",
+      "alignSummary": "Toast拦截：openFeature(\"表单开发审核\")(L43942)早退提示回PC，遮蔽L44271。",
       "alignDetail": {
         "detailChecklist": "PC 管理工具库、开发任务与考官/SP库；移动端完整实现表单开发二级审核详情与审批弹窗",
         "subPageStatus": "—",

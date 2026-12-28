@@ -1,0 +1,159 @@
+{
+  "zhangmingxuan": {
+    "pc": {
+      "01-home": "zhangmingxuan/pc/01-home.jpg",
+      "02-calendar": "zhangmingxuan/pc/02-calendar.jpg",
+      "03-annual-plan": "zhangmingxuan/pc/03-annual-plan.jpg",
+      "04-skill-course": "zhangmingxuan/pc/04-skill-course.jpg",
+      "05-online-course": "zhangmingxuan/pc/05-online-course.jpg",
+      "06-activity": "zhangmingxuan/pc/06-activity.jpg",
+      "07-enroll": "zhangmingxuan/pc/07-enroll.jpg",
+      "08-rotation-handbook": "zhangmingxuan/pc/08-rotation-handbook.jpg",
+      "09-mentor": "zhangmingxuan/pc/09-mentor.jpg",
+      "10-assessment": "zhangmingxuan/pc/10-assessment.jpg",
+      "11-grade-records": "zhangmingxuan/pc/11-grade-records.jpg",
+      "12-r2c2": "zhangmingxuan/pc/12-r2c2.jpg",
+      "13-achievements": "zhangmingxuan/pc/13-achievements.jpg",
+      "14-certificates": "zhangmingxuan/pc/14-certificates.jpg",
+      "15-resources": "zhangmingxuan/pc/15-resources.jpg",
+      "16-portrait": "zhangmingxuan/pc/16-portrait.jpg"
+    },
+    "mobile": {
+      "01-home": "zhangmingxuan/mobile/01-home.jpg",
+      "02-messages": "zhangmingxuan/mobile/02-messages.jpg",
+      "03-calendar": "zhangmingxuan/mobile/03-calendar.jpg",
+      "04-annual-plan": "zhangmingxuan/mobile/04-annual-plan.jpg",
+      "05-skill-course": "zhangmingxuan/mobile/05-skill-course.jpg",
+      "06-online-course": "zhangmingxuan/mobile/06-online-course.jpg",
+      "07-activity": "zhangmingxuan/mobile/07-activity.jpg",
+      "08-enroll": "zhangmingxuan/mobile/08-enroll.jpg",
+      "09-rotation-handbook": "zhangmingxuan/mobile/09-rotation-handbook.jpg",
+      "10-mentor": "zhangmingxuan/mobile/10-mentor.jpg",
+      "11-assessment": "zhangmingxuan/mobile/11-assessment.jpg",
+      "12-grade-records": "zhangmingxuan/mobile/12-grade-records.jpg",
+      "13-r2c2": "zhangmingxuan/mobile/13-r2c2.jpg",
+      "14-achievements": "zhangmingxuan/mobile/14-achievements.jpg",
+      "15-certificates": "zhangmingxuan/mobile/15-certificates.jpg",
+      "16-resources": "zhangmingxuan/mobile/16-resources.jpg",
+      "17-space": "zhangmingxuan/mobile/17-space.jpg",
+      "18-material": "zhangmingxuan/mobile/18-material.jpg",
+      "19-search": "zhangmingxuan/mobile/19-search.jpg"
+    }
+  },
+  "wangtongxue": {
+    "pc": {
+      "01-home": "wangtongxue/pc/01-home.jpg",
+      "02-calendar": "wangtongxue/pc/02-calendar.jpg",
+      "03-annual-plan": "wangtongxue/pc/03-annual-plan.jpg",
+      "04-rotation-handbook": "wangtongxue/pc/04-rotation-handbook.jpg",
+      "05-grade-records": "wangtongxue/pc/05-grade-records.jpg",
+      "06-r2c2": "wangtongxue/pc/06-r2c2.jpg",
+      "07-mentor": "wangtongxue/pc/07-mentor.jpg",
+      "08-achievements": "wangtongxue/pc/08-achievements.jpg"
+    },
+    "mobile": {
+      "01-home": "wangtongxue/mobile/01-home.jpg",
+      "02-calendar": "wangtongxue/mobile/02-calendar.jpg",
+      "03-annual-plan": "wangtongxue/mobile/03-annual-plan.jpg",
+      "04-rotation-handbook": "wangtongxue/mobile/04-rotation-handbook.jpg",
+      "05-grade-records": "wangtongxue/mobile/05-grade-records.jpg",
+      "06-r2c2": "wangtongxue/mobile/06-r2c2.jpg",
+      "07-mentor": "wangtongxue/mobile/07-mentor.jpg",
+      "08-achievements": "wangtongxue/mobile/08-achievements.jpg",
+      "09-search": "wangtongxue/mobile/09-search.jpg"
+    }
+  },
+  "wanglaoshi-teacher": {
+    "pc": {
+      "01-home": "wanglaoshi-teacher/pc/01-home.jpg",
+      "02-calendar": "wanglaoshi-teacher/pc/02-calendar.jpg",
+      "03-skill-course": "wanglaoshi-teacher/pc/03-skill-course.jpg",
+      "04-online-course": "wanglaoshi-teacher/pc/04-online-course.jpg",
+      "05-activity": "wanglaoshi-teacher/pc/05-activity.jpg",
+      "06-clinical-course": "wanglaoshi-teacher/pc/06-clinical-course.jpg",
+      "07-rotation-students": "wanglaoshi-teacher/pc/07-rotation-students.jpg",
+      "08-mentees": "wanglaoshi-teacher/pc/08-mentees.jpg",
+      "09-resources": "wanglaoshi-teacher/pc/09-resources.jpg",
+      "10-question-bank": "wanglaoshi-teacher/pc/10-question-bank.jpg",
+      "11-assessment": "wanglaoshi-teacher/pc/11-assessment.jpg",
+      "12-r2c2": "wanglaoshi-teacher/pc/12-r2c2.jpg",
+      "13-committee": "wanglaoshi-teacher/pc/13-committee.jpg",
+      "14-faculty-apply": "wanglaoshi-teacher/pc/14-faculty-apply.jpg"
+    },
+    "mobile": {
+      "01-home": "wanglaoshi-teacher/mobile/01-home.jpg",
+      "02-calendar": "wanglaoshi-teacher/mobile/02-calendar.jpg",
+      "03-skill-course": "wanglaoshi-teacher/mobile/03-skill-course.jpg",
+      "04-online-course": "wanglaoshi-teacher/mobile/04-online-course.jpg",
+      "05-activity": "wanglaoshi-teacher/mobile/05-activity.jpg",
+      "06-clinical-course": "wanglaoshi-teacher/mobile/06-clinical-course.jpg",
+      "07-rotation-students": "wanglaoshi-teacher/mobile/07-rotation-students.jpg",
+      "08-mentees": "wanglaoshi-teacher/mobile/08-mentees.jpg",
+      "09-resources": "wanglaoshi-teacher/mobile/09-resources.jpg",
+      "10-question-bank": "wanglaoshi-teacher/mobile/10-question-bank.jpg",
+      "11-assessment": "wanglaoshi-teacher/mobile/11-assessment.jpg",
+      "12-r2c2": "wanglaoshi-teacher/mobile/12-r2c2.jpg",
+      "13-committee": "wanglaoshi-teacher/mobile/13-committee.jpg",
+      "14-faculty-apply": "wanglaoshi-teacher/mobile/14-faculty-apply.jpg",
+      "15-messages": "wanglaoshi-teacher/mobile/15-messages.jpg"
+    }
+  },
+  "admin-chaiyiming": {
+    "pc": {
+      "01-home": "admin-chaiyiming/pc/01-home.jpg",
+      "02-calendar": "admin-chaiyiming/pc/02-calendar.jpg",
+      "03-course-review": "admin-chaiyiming/pc/03-course-review.jpg",
+      "04-achievements": "admin-chaiyiming/pc/04-achievements.jpg",
+      "05-space-approval": "admin-chaiyiming/pc/05-space-approval.jpg",
+      "06-question-bank": "admin-chaiyiming/pc/06-question-bank.jpg",
+      "07-certificates": "admin-chaiyiming/pc/07-certificates.jpg",
+      "08-enroll-mgmt": "admin-chaiyiming/pc/08-enroll-mgmt.jpg",
+      "09-teaching-activity": "admin-chaiyiming/pc/09-teaching-activity.jpg"
+    },
+    "mobile": {
+      "01-home": "admin-chaiyiming/mobile/01-home.jpg",
+      "02-todo": "admin-chaiyiming/mobile/02-todo.jpg",
+      "03-calendar": "admin-chaiyiming/mobile/03-calendar.jpg",
+      "04-course-review": "admin-chaiyiming/mobile/04-course-review.jpg",
+      "05-achievements": "admin-chaiyiming/mobile/05-achievements.jpg",
+      "06-space-approval": "admin-chaiyiming/mobile/06-space-approval.jpg",
+      "07-teaching-activity": "admin-chaiyiming/mobile/07-teaching-activity.jpg",
+      "08-messages": "admin-chaiyiming/mobile/08-messages.jpg"
+    }
+  },
+  "skill-mgr-tan": {
+    "pc": {
+      "01-home": "skill-mgr-tan/pc/01-home.jpg",
+      "02-space-workbench": "skill-mgr-tan/pc/02-space-workbench.jpg",
+      "03-space-approval": "skill-mgr-tan/pc/03-space-approval.jpg",
+      "04-rooms": "skill-mgr-tan/pc/04-rooms.jpg",
+      "05-material-ops": "skill-mgr-tan/pc/05-material-ops.jpg",
+      "06-mat-archive": "skill-mgr-tan/pc/06-mat-archive.jpg",
+      "07-enroll-mgmt": "skill-mgr-tan/pc/07-enroll-mgmt.jpg"
+    },
+    "mobile": {
+      "01-home": "skill-mgr-tan/mobile/01-home.jpg",
+      "02-space-workbench": "skill-mgr-tan/mobile/02-space-workbench.jpg",
+      "03-remote-door": "skill-mgr-tan/mobile/03-remote-door.jpg",
+      "04-space-approval": "skill-mgr-tan/mobile/04-space-approval.jpg",
+      "05-rooms": "skill-mgr-tan/mobile/05-rooms.jpg",
+      "06-signboard": "skill-mgr-tan/mobile/06-signboard.jpg",
+      "07-mat-workbench": "skill-mgr-tan/mobile/07-mat-workbench.jpg",
+      "08-mat-teaching": "skill-mgr-tan/mobile/08-mat-teaching.jpg",
+      "09-mat-borrow": "skill-mgr-tan/mobile/09-mat-borrow.jpg",
+      "10-mat-archive": "skill-mgr-tan/mobile/10-mat-archive.jpg",
+      "11-availability": "skill-mgr-tan/mobile/11-availability.jpg",
+      "12-enroll-remind": "skill-mgr-tan/mobile/12-enroll-remind.jpg"
+    }
+  },
+  "skill-mgr-shen": {
+    "pc": {
+      "01-home": "skill-mgr-shen/pc/01-home.jpg",
+      "02-space-workbench": "skill-mgr-shen/pc/02-space-workbench.jpg",
+      "03-material-ops": "skill-mgr-shen/pc/03-material-ops.jpg"
+    },
+    "mobile": {
+      "01-home": "skill-mgr-shen/mobile/01-home.jpg"
+    }
+  }
+}

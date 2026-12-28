@@ -1,28 +1,17 @@
-// 审计数据清单索引：每完成一个角色，在此处注册其 roleKey，并由对应 <roleKey>.js 写入 window.AUDIT_ROLE_DATA
+// 审计数据清单索引（2026-12-28 精简至 6 个核心角色：张明轩 / 王同学 / 王老师 / 柴毅明 / 谭老师 / 沈老师）
 window.AUDIT_MANIFEST = {
-  updatedAt: '2026-12-20',
+  updatedAt: '2026-12-28',
   defaultLocalScreenshotBase: '../../留痕仓库/audit-screenshots/',
   defaultRemoteScreenshotBase: 'https://pakeypay.github.io/ui_revise_note/audit-screenshots/',
+  defaultLocalScreenshotBaseToday: '../../留痕仓库/audit-screenshots-20261228/',
+  defaultRemoteScreenshotBaseToday: 'https://pakeypay.github.io/ui_revise_note/audit-screenshots-20261228/',
   roles: [
-  "zhangmingxuan",
-  "admin-chaiyiming",
-  "wangtongxue",
-  "wanglaoshi-teacher",
-  "skill-mgr-tan",
-  "dept-mgr-xue",
-  "base-mgr-ped",
-  "dept-leader-lu",
-  "base-td-surg",
-  "base-td-ped",
-  "base-leader-ped",
-  "base-leader-surg",
-  "base-mgr-surg",
-  "wanglaoshi-supervisor",
-  "liyisheng",
-  "training-mgr-wang",
-  "tr-mgr",
-  "skill-mgr-shen",
-  "backend-zhao"
-]
+    "zhangmingxuan",
+    "wangtongxue",
+    "wanglaoshi-teacher",
+    "admin-chaiyiming",
+    "skill-mgr-tan",
+    "skill-mgr-shen"
+  ]
 };
 window.AUDIT_ROLE_DATA = window.AUDIT_ROLE_DATA || {};

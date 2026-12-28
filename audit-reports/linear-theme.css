@@ -1435,9 +1435,46 @@ table.issue-table tbody td {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  width: 102px;
+  width: 98px;
   justify-content: flex-end;
   flex-shrink: 0;
+}
+
+.issue-shot-single {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 66px;
+  flex-shrink: 0;
+}
+
+.issue-shot-single .mini-thumb,
+.issue-shot-single .mini-thumb-empty {
+  width: 58px;
+  height: 36px;
+}
+
+.mini-thumb.is-today {
+  border-color: rgba(23, 88, 152, 0.45);
+}
+
+.drawer-section-title {
+  margin: 18px 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drawer-section-title .pill-today {
+  background: rgba(23, 88, 152, 0.12);
+  color: #5ea3f2;
+  border: 1px solid rgba(94, 163, 242, 0.35);
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 999px;
 }
 
 .mini-thumb {

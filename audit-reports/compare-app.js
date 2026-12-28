@@ -252,6 +252,15 @@
     return base + rel;
   }
 
+  function imgUrlToday(rel) {
+    if (!rel) return '';
+    if (/^https?:\/\//.test(rel)) return rel;
+    const base = elImgSource && elImgSource.value === 'remote'
+      ? (manifest.defaultRemoteScreenshotBaseToday || 'https://pakeypay.github.io/ui_revise_note/audit-screenshots-20261228/')
+      : (manifest.defaultLocalScreenshotBaseToday || '../../留痕仓库/audit-screenshots-20261228/');
+    return base + rel;
+  }
+
   function esc(s) {
     return String(s == null ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -385,12 +394,20 @@
     tbody.innerHTML = rows.map((r, idx) => {
       const pcShots = normalizeShots(r.pcScreenshots, r.pcScreenshot, 'PC主图');
       const mShots = normalizeShots(r.mobileScreenshots, r.mobileScreenshot, '移动端主图');
+      const pcTodayShots = normalizeShots(r.pcScreenshotsToday, r.pcScreenshotToday, '今日PC');
+      const mTodayShots = normalizeShots(r.mobileScreenshotsToday, r.mobileScreenshotToday, '今日移动');
       const pcThumb = pcShots.length
-        ? `<img class="mini-thumb" src="${esc(imgUrl(pcShots[0].src))}" alt="PC" title="PC · 共 ${pcShots.length} 张（点击放大）" data-caption="PC · ${esc(pcShots[0].label)} · ${esc(r.modulePath)}">`
-        : `<span class="mini-thumb-empty" title="无 PC 截图">PC</span>`;
+        ? `<img class="mini-thumb" src="${esc(imgUrl(pcShots[0].src))}" alt="PC旧" title="旧版PC (12-20) · 共 ${pcShots.length} 张" data-caption="旧版PC (12-20) · ${esc(pcShots[0].label)} · ${esc(r.modulePath)}">`
+        : `<span class="mini-thumb-empty" title="无旧版 PC 截图">PC</span>`;
       const mThumb = mShots.length
-        ? `<img class="mini-thumb" src="${esc(imgUrl(mShots[0].src))}" alt="H5" title="移动端 · 共 ${mShots.length} 张（点击放大）" data-caption="移动端 · ${esc(mShots[0].label)} · ${esc(r.modulePath)}">`
-        : `<span class="mini-thumb-empty" title="无移动端截图">H5</span>`;
+        ? `<img class="mini-thumb" src="${esc(imgUrl(mShots[0].src))}" alt="H5旧" title="旧版移动端 (12-20) · 共 ${mShots.length} 张" data-caption="旧版移动端 (12-20) · ${esc(mShots[0].label)} · ${esc(r.modulePath)}">`
+        : `<span class="mini-thumb-empty" title="无旧版移动端截图">H5</span>`;
+      const pcTodayThumb = pcTodayShots.length
+        ? `<img class="mini-thumb is-today" src="${esc(imgUrlToday(pcTodayShots[0].src))}" alt="今日PC" title="今日PC (12-28) · 点击放大" data-caption="今日PC (12-28) · ${esc(pcTodayShots[0].label)} · ${esc(r.modulePath)}">`
+        : `<span class="mini-thumb-empty" title="无今日 PC 截图">—</span>`;
+      const mTodayThumb = mTodayShots.length
+        ? `<img class="mini-thumb is-today" src="${esc(imgUrlToday(mTodayShots[0].src))}" alt="今日H5" title="今日移动端 (12-28) · 点击放大" data-caption="今日移动端 (12-28) · ${esc(mTodayShots[0].label)} · ${esc(r.modulePath)}">`
+        : `<span class="mini-thumb-empty" title="无今日移动端截图">—</span>`;
 
       const ks = getKeepState(r);
       const modTag = isModified(r) ? '<em class="mod-tag">改</em>' : '';
@@ -443,6 +460,8 @@
             </div>
             <div class="issue-meta">
               <div class="issue-shots">${pcThumb}${mThumb}</div>
+              <div class="issue-shot-single">${pcTodayThumb}</div>
+              <div class="issue-shot-single">${mTodayThumb}</div>
               <div class="issue-status-slot"><span class="${alignPillClass(r.alignStatus)}" title="${esc(r.alignStatus)}">${esc(shortAlignLabel(r.alignStatus))}</span></div>
               ${compSlot}
               ${recSlot}
@@ -495,12 +514,13 @@
     lb.classList.add('open');
   }
 
-  function renderShotList(shots, side) {
+  function renderShotList(shots, side, useToday) {
     if (!shots.length) return `<p style="color:var(--ink-tertiary);font-size:13px;">（无 ${side} 截图）</p>`;
+    const resolver = useToday ? imgUrlToday : imgUrl;
     return shots.map((s, i) => `
       <div class="shot-card">
         <div class="shot-card-title">${i + 1}. ${esc(s.label)}</div>
-        <img class="drawer-img" src="${esc(imgUrl(s.src))}" alt="${esc(s.label)}" data-caption="${esc(side + ' · ' + s.label)}">
+        <img class="drawer-img" src="${esc(resolver(s.src))}" alt="${esc(s.label)}" data-caption="${esc(side + ' · ' + s.label)}">
       </div>
     `).join('');
   }
@@ -513,6 +533,20 @@
     const reasonText = IS_INTERNAL ? (rc.reason || '—') : (sanitizeClientReason(rc.reason) || '—');
     const pcShots = normalizeShots(row.pcScreenshots, row.pcScreenshot, 'PC主图');
     const mShots = normalizeShots(row.mobileScreenshots, row.mobileScreenshot, '移动端主图');
+    const pcTodayShots = normalizeShots(row.pcScreenshotsToday, row.pcScreenshotToday, '今日PC');
+    const mTodayShots = normalizeShots(row.mobileScreenshotsToday, row.mobileScreenshotToday, '今日移动');
+    const todaySection = (pcTodayShots.length || mTodayShots.length) ? `
+      <div class="drawer-section-title"><span>今日实机对比截图</span><span class="pill-today">2026-12-28 @ ab576bd5</span></div>
+      <div class="compare-shots">
+        <div>
+          <h3>今日 PC 端（共 ${pcTodayShots.length} 张）</h3>
+          ${renderShotList(pcTodayShots, '今日PC', true)}
+        </div>
+        <div>
+          <h3>今日移动端（共 ${mTodayShots.length} 张）</h3>
+          ${renderShotList(mTodayShots, '今日移动端', true)}
+        </div>
+      </div>` : '';
     drawerTitle.textContent = `${row.code ? '[' + row.code + '] ' : ''}${row.role} · ${row.modulePath}`;
     drawerBody.innerHTML = `
       <div class="drawer-meta-bar">
@@ -535,14 +569,16 @@
         ${d.pcUrl ? `<a href="${esc(d.pcUrl)}" target="_blank" rel="noopener">打开 PC 页面 ↗</a>` : ''}
         ${d.mobileUrl ? `<a href="${esc(d.mobileUrl)}" target="_blank" rel="noopener">打开移动端页面 ↗</a>` : ''}
       </div>` : ''}
+      ${todaySection}
+      <div class="drawer-section-title" style="margin-top:24px;"><span>历史基线截图（2026-12-20 / 21）</span></div>
       <div class="compare-shots">
         <div>
-          <h3>PC 端截图（共 ${pcShots.length} 张）</h3>
-          ${renderShotList(pcShots, 'PC')}
+          <h3>旧版 PC 端截图（共 ${pcShots.length} 张）</h3>
+          ${renderShotList(pcShots, '旧版PC', false)}
         </div>
         <div>
-          <h3>移动端截图（共 ${mShots.length} 张）</h3>
-          ${renderShotList(mShots, '移动端')}
+          <h3>旧版移动端截图（共 ${mShots.length} 张）</h3>
+          ${renderShotList(mShots, '旧版移动端', false)}
         </div>
       </div>
     `;
@@ -599,7 +635,7 @@
       '对齐结论', '详细功能清单', '子页面', '子弹窗/抽屉', '功能差异', '字段差异', 'Mock数据差异'
     ];
     if (IS_INTERNAL) header.push('CCMTV对比关系', 'CCMTV端分布', 'CCMTV手册章节');
-    header.push('建议是否需要该功能', '建议是否双端有', '建议说明', 'PC截图数', '移动端截图数');
+    header.push('建议是否需要该功能', '建议是否双端有', '建议说明', '旧版PC截图数', '旧版移动端截图数', '今日PC截图数', '今日移动端截图数');
 
     const lines = [header.map((c) => '"' + c + '"').join(',')];
     allRows.forEach((r, i) => {
@@ -609,6 +645,8 @@
       const ks = getKeepState(r);
       const pcShots = normalizeShots(r.pcScreenshots, r.pcScreenshot, 'PC主图');
       const mShots = normalizeShots(r.mobileScreenshots, r.mobileScreenshot, '移动端主图');
+      const pcTodayShots = normalizeShots(r.pcScreenshotsToday, r.pcScreenshotToday, '今日PC');
+      const mTodayShots = normalizeShots(r.mobileScreenshotsToday, r.mobileScreenshotToday, '今日移动');
       const keepText = hasChildren(r)
         ? (ks.indeterminate ? `部分保留(${ks.keepCount}/${ks.totalCount})` : (ks.checked ? '全部保留' : '不保留'))
         : (ks.checked ? '保留' : '不保留');
@@ -635,7 +673,9 @@
         rc.dualEnd || '',
         IS_INTERNAL ? (rc.reason || '') : sanitizeClientReason(rc.reason),
         pcShots.length,
-        mShots.length
+        mShots.length,
+        pcTodayShots.length,
+        mTodayShots.length
       );
       lines.push(cols.map((x) => '"' + String(x).replace(/"/g, '""') + '"').join(','));
     });
