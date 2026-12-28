@@ -804,6 +804,30 @@
       <figure><img src="2026-12-28-对比截图/r40-11-adm-split-students.png"><figcaption><span class="tag-after">[拆分]</span> <b>柴老师独立「学员管理」子系统（无合并底栏）</b></figcaption></figure>
     </div>
   </section>
+
+  <section class="card" id="sec-41">
+    <div class="sec-head">
+      <h2>41. 柴老师子系统精修 + 证书抽屉重构 + 筛选按钮规范 + 新建课程菜单精简（2026-12-28 · <code>f80a087c</code>）</h2>
+      <span class="badge ok">已验证 · 11 张 390×844 @2x 截图</span>
+    </div>
+    <div class="notes">
+      <div class="note-box before"><strong>本轮需求</strong>① <code>报名名单提醒</code> 5 个换行按钮收敛为「更多 ▾」抽屉 +「开课提醒」主按钮；② <code>结业办理</code> 区分演示状态（已准予结业/待终审/有卡点），改为紧凑列表整行点击核验；③ 从移动端移除 <code>师资管理</code> 与 <code>学员管理</code>，仅保留独立子系统 <code>成果管理</code> 与 <code>发证管理</code>（3 列 KPI + 紧凑列表 + 修复成果元信息字段与「审批→审核」）；④ <code>成果申报</code> 筛选改为底部 3 列 Chip 抽屉；⑤ 全局补齐 <code>.subapp-outline-btn</code> 圆角双按钮规范；⑥ <code>我的证书</code> 升级为 <code>86dvh</code> 真实 PC 风格双边框证书抽屉（含二维码与电子章）；⑦ 教师端新建课程菜单移除「从课程开发示范库生成」，并在 <code>教案生成</code> / <code>常规建课</code> 卡片内强化「选择授课对象 · 课程类型」全宽按钮。</div>
+      <div class="note-box after"><strong>验证结果</strong><code>node --check 移动端/shared/tdesign-app.js</code> 通过；全部 11 张实机截图均 <code>overflow=false 390/390</code>，视觉复检后已同步修正成果列表字段（<code>typeLabel / ownerName / dept</code>）、电子章透明度与教案生成按钮对称网格布局。</div>
+    </div>
+    <div class="shot-grid">
+      <figure><img src="2026-12-28-对比截图/r41-01-enroll-remind.png"><figcaption><span class="tag-after">[改后]</span> <b>图一 · 报名名单提醒（收敛为 更多 ▾ + 开课提醒）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/r41-02-enroll-sheet.png"><figcaption><span class="tag-after">[新增]</span> <b>图一 · 更多操作底部抽屉</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/r41-03-graduation.png"><figcaption><span class="tag-after">[改后]</span> <b>图二 · 结业办理（区分状态 + 紧凑整行核验）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/r41-04-admin-certs.png"><figcaption><span class="tag-after">[重构]</span> <b>图三 · 发证管理独立子系统（3 列 KPI，无 4-Tab 底栏）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/r41-05-admin-ach.png"><figcaption><span class="tag-after">[重构]</span> <b>成果管理独立子系统（3 列 KPI + 去审核）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/r41-06-admin-home.png"><figcaption><span class="tag-after">[精简]</span> <b>图四/五 · 柴老师首页已移除师资管理与学员管理</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/r41-07-stu-ach-filter.png"><figcaption><span class="tag-after">[改后]</span> <b>图六 · 成果申报底部 3 列 Chip 筛选抽屉</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/r41-11-stu-score-filter.png"><figcaption><span class="tag-after">[规范]</span> <b>图七 · 筛选成绩与评估记录（双按钮圆角规范）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/r41-08-stu-cert-drawer.png"><figcaption><span class="tag-after">[重构]</span> <b>图八 · 我的证书（86dvh 真实 PC 双边框证书抽屉）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/r41-09-teacher-create-sheet.png"><figcaption><span class="tag-after">[精简]</span> <b>教师新建课程抽屉（已移除示范库生成）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/r41-10-teacher-create-lp.png"><figcaption><span class="tag-after">[优化]</span> <b>教案生成卡片（对称上传行 + 选择授课对象·课程类型）</b></figcaption></figure>
+    </div>
+  </section>
 </main>
 </body>
 </html>
