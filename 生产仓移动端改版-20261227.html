@@ -195,6 +195,8 @@
           <tr><td>Batch 11</td><td><code>fef8119ae</code></td><td><code>plan/annual.vue</code>、<code>calendar/index.vue</code>、<code>message/index.vue</code>、<code>assessment/index.vue</code>、<code>profile/settings.vue</code>、<code>exam/theory.vue</code></td><td>已推 <code>origin/main</code></td></tr>
           <tr><td>Batch 12</td><td><code>a17a8551e</code></td><td><code>admin/admin-data.ts</code>、<code>admin/index.vue</code>、<code>mobile-p1b-20261221-guards.test.mjs</code></td><td>已推 <code>origin/main</code></td></tr>
           <tr><td>Batch 13</td><td><code>b57d4984f</code></td><td><code>teacher/{course-dev,schedule-confirm,annual-talks,form-dev,assessment}.vue</code>、<code>pages.json</code></td><td>已推 <code>origin/main</code></td></tr>
+          <tr><td>Batch 14</td><td><code>9be73af0f</code></td><td><code>faculty-apply</code>、<code>grade-records</code>、<code>course-dev</code>、<code>grades</code>、<code>exit-summary</code>、<code>certificate</code>、<code>basic</code></td><td>已推 <code>origin/main</code></td></tr>
+          <tr><td>Batch 14B</td><td><code>78ba8f6e1</code></td><td><code>resource/index.vue</code>、<code>message/index.vue</code>、<code>exam/theory.vue</code>、<code>calendar/index.vue</code>、<code>teacher/course-dev.vue</code>、<code>pages.json</code>、<code>p1a/p1b</code> 守卫</td><td>已推 <code>origin/main</code></td></tr>
         </tbody>
       </table>
     </section>
@@ -614,6 +616,48 @@
         <figure class="is-after">
           <a href="生产仓移动端改版-20261227-对比截图/b13_teacher_demo_detail.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b13_teacher_demo_detail.png" alt="示范课完整 5 节结构详情页" /></a>
           <figcaption><span>示范课完整 5 节结构详情页</span><span class="tag after">Batch 13</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="batch" id="batch-14">
+      <div class="batch-head">
+        <h2>Batch 14 / 14B · 严格对齐设计仓 688616c4 真源返工（同步替换旧图）</h2>
+        <span class="commit">commits 9be73af0f + 78ba8f6e1</span>
+      </div>
+      <p class="batch-desc">合并并发提交 <code>9be73af0f</code>（师资申请/成绩 3 项筛选抽屉/课程 6 态与实施/教师成绩 KPI/出科小结 500 字与锁定/证书筛选/基本信息编号）与 <code>78ba8f6e1</code>（严格按设计仓源码重写 5 页）：<strong>教学资源库</strong>改为 P1 圆角库切换 + P2 单行格式下拉（带遮罩）+ 去掉首屏「最近访问」大卡 + 单张合并 <code>.mf-group-card</code> + 行尾 <code>⋯</code> 操作抽屉；<strong>消息中心</strong>去蓝色大头图与彩色方块，对齐设计仓单排 P1 +「本页全部已读」+ 7px 红点 +「去处理 ›」；<strong>理论考试</strong>移除重复的顶部 4 栏 KPI 卡片；<strong>教学日历</strong>升级全屏 <code>.subapp-header</code> 页；<strong>示范课程详情</strong>对齐 01 基本信息 2 列网格 / 02 概述+建设依据 / 03 K1-S1-A1 目标 / 04 Pre-In-Post 大纲 / 05 配套资源 + 双底栏。旧批次对应截图已同步覆盖为新版。</p>
+      <div class="grid">
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b14_resource.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b14_resource.png" alt="教学资源库真源重写" /></a>
+          <figcaption><span>教学资源库（P1 胶囊 + 单行合并大卡）</span><span class="tag after">Batch 14B</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b14_resource_fmt_dropdown.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b14_resource_fmt_dropdown.png" alt="教学资源库格式下拉" /></a>
+          <figcaption><span>教学资源库格式下拉面板（带遮罩）</span><span class="tag after">Batch 14B</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b14_messages.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b14_messages.png" alt="消息中心真源重写" /></a>
+          <figcaption><span>消息中心（去大头图 + 本页全部已读）</span><span class="tag after">Batch 14B</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b14_theory.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b14_theory.png" alt="理论考试去重KPI" /></a>
+          <figcaption><span>理论考试（移除重复 4 栏 KPI 卡片）</span><span class="tag after">Batch 14B</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b14_calendar.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b14_calendar.png" alt="教学日历全屏子系统" /></a>
+          <figcaption><span>教学日历（全屏顶栏 + 全部筛选）</span><span class="tag after">Batch 14B</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b14_create_drawer.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b14_create_drawer.png" alt="飞书4项新建课程抽屉" /></a>
+          <figcaption><span>新建课程飞书 4 项操作抽屉</span><span class="tag after">Batch 14B</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b14_demo_lib.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b14_demo_lib.png" alt="课程开发示范库列表" /></a>
+          <figcaption><span>课程开发示范库（双维筛选入口）</span><span class="tag after">Batch 14B</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b14_demo_detail.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b14_demo_detail.png" alt="示范课程5节完整结构详情" /></a>
+          <figcaption><span>示范课程详情（01–05 完整结构）</span><span class="tag after">Batch 14B</span></figcaption>
         </figure>
       </div>
     </section>
