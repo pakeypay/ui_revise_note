@@ -608,6 +608,24 @@
       <figure><img src="2026-12-28-对比截图/t8-select-pad.png"><figcaption><span class="tag-after">[改后]</span> <b>窄栏下拉右侧留白与 04 排期结业卡</b></figcaption></figure>
     </div>
   </section>
+
+  <section class="card" id="sec-32">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">32</span>协作 Batch 3 · 成绩记录 3 项筛选 + 全局 16px 左基线吸顶修复 + 新建成果申报</h2>
+      <span class="badge ok">b2f1feb5 · 85a12920 · +173/-88</span>
+    </div>
+    <div class="note-grid">
+      <div class="note-box before"><strong>修改前问题</strong>① 成绩与评估记录缺少 PC 3 项筛选（评估类型/科室/年月）；② 技能中心/线上课程 P2 缺少吸顶，且 <code>.mf-sticky-filters .mf-p1-strip</code> 与 <code>.mf-p2-wrap</code> 缺失 <code>-16px</code> 抵消导致全站双重左缩进；③ 新建成果申报仍用裸原生控件。</div>
+      <div class="note-box after"><strong>修改后效果</strong>① 成绩与评估记录补 3 项筛选抽屉 + <code>.mf-p2-backdrop</code> 遮罩；② 修复全站 16px 左基线对齐（「里程碑 1」完整露出）与吸顶；③ 新建成果申报升级 <code>01/02/03</code> 白卡 + 44px <code>.mf-form-cell-inline-input</code>（<code>ERRORS: 0</code>、<code>scrollW: 390</code>）。</div>
+    </div>
+    <div class="shot-grid">
+      <figure><img src="2026-12-28-对比截图/b3-stu-records.png"><figcaption><span class="tag-after">[改后]</span> <b>成绩与评估记录（16px 左基线完美对齐）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/b3-stu-records-drawer.png"><figcaption><span class="tag-after">[改后]</span> <b>成绩记录 3 项筛选抽屉（类型/科室/年月）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/b3-stu-skill.png"><figcaption><span class="tag-after">[改后]</span> <b>技能中心课程吸顶与对齐</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/b3-stu-online.png"><figcaption><span class="tag-after">[改后]</span> <b>线上课程吸顶与对齐</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/b3-stu-ach-form.png"><figcaption><span class="tag-after">[改后]</span> <b>新建成果申报 01/02/03 规范化表单</b></figcaption></figure>
+    </div>
+  </section>
 </main>
 </body>
 </html>
