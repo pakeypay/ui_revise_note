@@ -162,14 +162,14 @@
     <div class="hdr-inner">
       <a class="back-link" href="index.html">← 返回留痕总览</a>
       <h1>生产仓移动端改版留痕（2026-12-27 / 12-28）</h1>
-      <p>目标生产仓库：<code>evaluation-system-main</code>（<code>main</code>） · 设计基线：<code>FudanErke_SkillCenter</code> <code>feat/mobile-redesign-20261227</code></p>
-      <p>全部截图为 390×844 @2x 实机视口渲染，共 36 张（改版前基线 6 张 + 改版后 Batch 1–5、吸顶修复、Batch 6 共 30 张）。</p>
+      <p>目标生产仓库：<code>evaluation-system-main</code>（<code>main</code> @ <code>338d3e430</code>） · 设计基线：<code>FudanErke_SkillCenter</code> <code>ab576bd5</code></p>
+      <p>全部截图为 390×844 @2x 实机视口渲染，共 <strong>88 张</strong>（改版前基线 6 张 + Batch 1–15 全量覆盖，含 Batch 11: 6张、Batch 12: 2张、Batch 13: 5张、Batch 14: 10张、Batch 14B: 8张、Batch 15: 1张）。</p>
       <div class="badges">
         <span class="badge">品牌主色 #175898</span>
-        <span class="badge">字体守卫 2291/2291 PASS</span>
+        <span class="badge">字体守卫 2452/2452 PASS</span>
         <span class="badge">零数据层改动</span>
         <span class="badge">零 @contextmenu.prevent</span>
-        <span class="badge">12-27 真实数据 0 报错</span>
+        <span class="badge">共 88 张 · 0 报错</span>
       </div>
     </div>
   </header>
@@ -197,6 +197,7 @@
           <tr><td>Batch 13</td><td><code>b57d4984f</code></td><td><code>teacher/{course-dev,schedule-confirm,annual-talks,form-dev,assessment}.vue</code>、<code>pages.json</code></td><td>已推 <code>origin/main</code></td></tr>
           <tr><td>Batch 14</td><td><code>9be73af0f</code></td><td><code>faculty-apply</code>、<code>grade-records</code>、<code>course-dev</code>、<code>grades</code>、<code>exit-summary</code>、<code>certificate</code>、<code>basic</code></td><td>已推 <code>origin/main</code></td></tr>
           <tr><td>Batch 14B</td><td><code>78ba8f6e1</code></td><td><code>resource/index.vue</code>、<code>message/index.vue</code>、<code>exam/theory.vue</code>、<code>calendar/index.vue</code>、<code>teacher/course-dev.vue</code>、<code>pages.json</code>、<code>p1a/p1b</code> 守卫</td><td>已推 <code>origin/main</code></td></tr>
+          <tr><td>Batch 15</td><td><code>338d3e430</code></td><td><code>supervision/index.vue</code>（对齐设计仓 <code>ab576bd5</code>：督导详情补 <code>photoUrl</code> 纸质评分表附件展示；另 2 项仅设计仓 mock 文案 / 1 字段后端未建）</td><td>已推 <code>origin/main</code></td></tr>
         </tbody>
       </table>
     </section>
@@ -658,6 +659,72 @@
         <figure class="is-after">
           <a href="生产仓移动端改版-20261227-对比截图/b14_demo_detail.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b14_demo_detail.png" alt="示范课程5节完整结构详情" /></a>
           <figcaption><span>示范课程详情（01–05 完整结构）</span><span class="tag after">Batch 14B</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b14_grade_records.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b14_grade_records.png" alt="S-08 成绩与评估记录" /></a>
+          <figcaption><span>S-08 成绩与评估记录</span><span class="tag after">Batch 14</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b14_grade_records_filter.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b14_grade_records_filter.png" alt="S-08 全部筛选抽屉" /></a>
+          <figcaption><span>S-08 3 项筛选底部抽屉</span><span class="tag after">Batch 14</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b14_faculty_apply.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b14_faculty_apply.png" alt="T-13 师资申请列表" /></a>
+          <figcaption><span>T-13 师资申请列表（搜索+状态筛选）</span><span class="tag after">Batch 14</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b14_faculty_apply_form.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b14_faculty_apply_form.png" alt="T-13 师资申请新建表单" /></a>
+          <figcaption><span>T-13 师资申请 01/02/03 白卡表单</span><span class="tag after">Batch 14</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b14_course_dev_6state.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b14_course_dev_6state.png" alt="T-08 课程开发 6 态筛选" /></a>
+          <figcaption><span>T-08 课程开发 6 态 Tab</span><span class="tag after">Batch 14</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b14_course_impl_today.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b14_course_impl_today.png" alt="T-08 课程实施含今日与已下架" /></a>
+          <figcaption><span>T-08 课程实施（今日 / 已下架）</span><span class="tag after">Batch 14</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b14_teacher_grades.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b14_teacher_grades.png" alt="T-17 教师成绩录入" /></a>
+          <figcaption><span>T-17 教师成绩录入（空态/KPI）</span><span class="tag after">Batch 14</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b14_exit_summary.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b14_exit_summary.png" alt="S-07 出科小结 500 字" /></a>
+          <figcaption><span>S-07 出科小结（500 字与锁定）</span><span class="tag after">Batch 14</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b14_certificate.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b14_certificate.png" alt="S-14 我的证书" /></a>
+          <figcaption><span>S-14 我的证书（FDCH 统计与筛选）</span><span class="tag after">Batch 14</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b14_profile_basic.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b14_profile_basic.png" alt="T-19 基本信息页" /></a>
+          <figcaption><span>T-19 基本信息（01/02 白卡）</span><span class="tag after">Batch 14</span></figcaption>
+        </figure>
+      </div>
+      <div class="note">
+        <strong>走查记录</strong>：<code>b14_faculty_apply.png</code> 中搜索框占位文字「搜索申请身份 / 编号」略偏上，待后续小步样式精修；其余页面控制台 <strong>0 报错</strong>。
+      </div>
+    </section>
+
+    <section class="batch" id="batch-15">
+      <div class="batch-head">
+        <h2>Batch 15 · 对齐设计仓 ab576bd5（PC 口径与督导详情附件）</h2>
+        <span class="commit">commit 338d3e430</span>
+      </div>
+      <p class="batch-desc">逐项核查设计仓 <code>ab576bd5</code> 在生产仓的对应位置（零 Java / SQL 改动；字体守卫 <strong>2452/2452 PASS</strong>，督导单测 3/3 全绿）：</p>
+      <table style="margin-bottom:16px">
+        <thead><tr><th>设计仓 ab576bd5 改动项</th><th>生产仓核查与处置</th></tr></thead>
+        <tbody>
+          <tr><td>督导详情补 <code>纸质评分表附件</code>（<code>photo</code>）</td><td>✅ <strong>已同步</strong>：后端 <code>SupervisionRecord.photoUrl</code> 已存在，已在 <code>pages/supervision/index.vue</code> 详情面板补齐展示（浅蓝圆角卡片提取文件名）。</td></tr>
+          <tr><td>督导详情补 <code>考核按要求完成</code>（<code>done</code>）</td><td>⏸ <strong>暂不可落库</strong>：生产仓实体 <code>SupervisionRecord</code> 与 <code>SupervisionRecordRow</code> 无 <code>done</code> 字段（已遵循零后端改动原则，不伪造默认值）。</td></tr>
+          <tr><td><code>病案考 → 病例分析</code> / 轮转工作台文案更新</td><td>ℹ️ <strong>生产仓无对应硬编码文案</strong>：全仓检索 0 命中（属设计仓 <code>department-eval-mobile.js</code> / <code>tdesign-app.js</code> 演示文案；生产端出科监控为只读透传后端 <code>detail</code>）。</td></tr>
+          <tr><td>评估方法去 <code>理论考试</code>（<code>teaDevMethodDict</code>）</td><td>ℹ️ <strong>生产仓无对应字典</strong>：<code>pages/teacher/form-dev.vue</code> 使用独立 4 项 <code>formTypeOptions</code> 与 3 项 <code>frameworkOptions</code>，无 <code>teaDevMethodDict</code>。</td></tr>
+        </tbody>
+      </table>
+      <div class="grid">
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b15_supervision.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b15_supervision.png" alt="督导日历（非专家诚实空态）" /></a>
+          <figcaption><span>督导日历（t04 非专家诚实空态；详情已接 <code>photoUrl</code>）</span><span class="tag after">Batch 15</span></figcaption>
         </figure>
       </div>
     </section>
