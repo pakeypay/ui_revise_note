@@ -463,6 +463,31 @@
       <figure><img src="2026-12-28-对比截图/adm-home-after.png"><figcaption><span class="tag-after">[改后]</span> <b>ADM-01 住培管理员首页（去冗余小工作台 + 高频审批 7+1 直达）</b></figcaption></figure>
     </div>
   </section>
+
+  <section class="card" id="sec-24">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">24</span>PC 源码逐页自检返工（教学日历 / 年度课程计划 / 年度谈话 / 授课时间表单 / 新建课程）</h2>
+      <span class="badge ok">PC 100% 源码对齐 · 7073b55ce..b3ec33610</span>
+    </div>
+    <div class="note-grid">
+      <div class="note-box before"><strong>修改前问题</strong>① 教学日历未做成独立子系统，视图切换不在顶栏且缺少对齐 PC clinical-calendar.js 左侧全量筛选项的抽屉；② 年度课程计划非独立子系统、顶部两张卡堆叠过高且含冗余达标率；③ 年度谈话二级学员详情仍存在正文/底部返回按钮且顶部两卡割裂；④ 授课时间表单仅剩单选快捷芯片，缺失 PC 排课与报名页的可授课/不可授课双组与自由时段选择；⑤ 新建课程误用旧版快速建课并编造「课程设想与参考资料」等非 PC 文案。</div>
+      <div class="note-box after"><strong>修改后效果</strong>逐一打开 PC 真实运行源码核对后彻底返工：① 教学日历升级子系统壳，月/周/议程置顶栏，「全部筛选」底部抽屉 100% 对齐 PC 3 大分组（类型 5 项、授课对象管理员 5 项、日历 3 层 + 8 固定科室）并接入真实筛选；② 年度课程计划升级子系统、+ 自主添加置顶栏、顶部双卡合并为单张紧凑卡（住院医师·学年 / 总学时要求 120 / 已完成学时 78/120，去除达标率）；③ 年度谈话升级子系统，二级学员页仅由顶栏 ‹ 返回学员列表（删除正文与底部返回按钮）并合并顶部双卡；④ 授课时间表单 100% 对齐 PC 排课与报名：绿色可授课 + 红色不可授课标签组 + 周一至周日/全天或 08:00-22:00 任意 30 分钟/自由文本添加 + 暂存并退出/提交给管理员；⑤ 新建课程 100% 对齐 PC views/development.js：恢复「教案生成 / 常规建课 / 跳过 AI，直接编辑」，删除所有编造文案，接入 CoursePedagogyProfiles 动态提示与课程开发示范库。</div>
+    </div>
+    <div class="shot-grid">
+      <figure><img src="2026-12-28-对比截图/t15-calendar-after.png"><figcaption><span class="tag-before">[改前]</span> <b>① 教学日历（返工前：非子系统、无全部筛选抽屉）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/v2-1-calendar-subapp.png"><figcaption><span class="tag-after">[改后]</span> <b>① 教学日历（返工后：子系统顶栏月/周/议程 + 全部筛选入口）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/v2-1b-calendar-filter-drawer.png"><figcaption><span class="tag-after">[改后]</span> <b>① 教学日历 · 全部筛选抽屉（对齐 PC 3 大分组 + 8 科室 + 重置/应用筛选）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/s05-annual-plan-after.png"><figcaption><span class="tag-before">[改前]</span> <b>② 年度课程计划（返工前：双卡堆叠 + 达标率）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/v2-2-annual-plan-subapp.png"><figcaption><span class="tag-after">[改后]</span> <b>② 年度课程计划（返工后：子系统 + 顶栏自主添加 + 单卡 120 与 78/120）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/t02-r2c2-teacher-after.png"><figcaption><span class="tag-before">[改前]</span> <b>③ 年度谈话（返工前：非子系统、正文返回、双卡割裂）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/v2-3-r2c2-detail.png"><figcaption><span class="tag-after">[改后]</span> <b>③ 年度谈话（返工后：子系统顶栏 ‹ 返回 + 去底部按钮 + 单卡合并）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/t01-avail-after.png"><figcaption><span class="tag-before">[改前]</span> <b>④ 授课时间表单（返工前：仅快捷多选，与 PC 脱节）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/v2-4-avail-pc-aligned.png"><figcaption><span class="tag-after">[改后]</span> <b>④ 授课时间表单（返工后：绿可授课/红不可授课 + 自由时段添加 + 暂存/提交）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/nc-2-ai-step1.png"><figcaption><span class="tag-before">[改前]</span> <b>⑤ 新建课程（返工前：误用快速建课与编造分组标题）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/v2-5a-new-course-sheet.png"><figcaption><span class="tag-after">[改后]</span> <b>⑤ 新建课程抽屉（返工后：教案生成 / 常规建课 / 跳过 AI，直接编辑）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/v2-5b-new-course-page.png"><figcaption><span class="tag-after">[改后]</span> <b>⑤ 新建课程页（返工后：对齐 PC development.js 与 CoursePedagogyProfiles）</b></figcaption></figure>
+    </div>
+  </section>
 </main>
 </body>
 </html>
