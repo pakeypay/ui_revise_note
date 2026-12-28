@@ -160,19 +160,19 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
     <div class="metrics">
       <div class="m-card">
         <div class="m-label">归档总天数</div>
-        <div class="m-val">23<span class="m-unit">个工作日</span></div>
+        <div class="m-val">24<span class="m-unit">个工作日</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">全量修改与对比项</div>
-        <div class="m-val">159<span class="m-unit">项</span></div>
+        <div class="m-val">198<span class="m-unit">项</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">对比留痕截图总数</div>
-        <div class="m-val">512<span class="m-unit">张</span></div>
+        <div class="m-val">687<span class="m-unit">张</span></div>
       </div>
       <div class="m-card">
         <div class="m-label">最新更新日期</div>
-        <div class="m-val" style="font-size:19px">2026-12-27</div>
+        <div class="m-val" style="font-size:19px">2026-12-28</div>
       </div>
     </div>
   </div>
@@ -182,8 +182,9 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
   <div class="toolbar-inner">
     <div class="filter-group" id="dateFilters">
       <span class="filter-label">日期：</span>
-      <button class="chip active" data-date="all">全部日期 (159)</button>
-      <button class="chip" data-date="2026-12-27">2026-12-27 (最新 · 5项)</button>
+      <button class="chip active" data-date="all">全部日期 (198)</button>
+      <button class="chip" data-date="2026-12-28">2026-12-28 (最新 · 39项)</button>
+      <button class="chip" data-date="2026-12-27">2026-12-27 (5项)</button>
       <button class="chip" data-date="2026-12-26">2026-12-26 (5项)</button>
       <button class="chip" data-date="2026-12-25">2026-12-25 (10项)</button>
       <button class="chip" data-date="2026-12-14">2026-12-14 (7项)</button>
@@ -222,12 +223,677 @@ body.mode-stacked .pair-grid, body.mode-stacked .pair, body.mode-stacked .compar
         <button class="view-btn active" id="btnSideBySide" title="左右并排对比">并排对比</button>
         <button class="view-btn" id="btnStacked" title="上下堆叠展示">单栏聚焦</button>
       </div>
-      <div class="stat-pill" id="counterPill">显示 159 / 159 项</div>
+      <div class="stat-pill" id="counterPill">显示 198 / 198 项</div>
     </div>
   </div>
 </div>
 
 <main id="mainContainer">
+
+<article class="item-card" id="2026-12-28-sec-01" data-date="2026-12-28" data-scope="移动端" data-search="Batch 1 · 预约训练 &amp; 选课报名 预约训练收敛为 2 Tab（场地预约 / 预约记录），并入我的训练增量字段与 3 个二级页（日历/表单/详情）；选课报名常驻搜索 + 顶栏购物车图标 + 禁用态置灰 + 清空暂存区 + 去除重复“已确认开课”文案。 预约训练 · 场地列表 二级页 · 预约日历 （修复方法调用空栅格） 预约记录 （合并我的训练） 选课报名 · 顶栏常驻购物车 二级页 · 我的选课暂存区 我的报名 （去重状态文案）">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>01 · Batch 1 · 预约训练 &amp; 选课报名</h2>
+      <p class="item-path">Commit：<code>已提交 7ef1dfa6 / 8ad10479</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>首版能力上线，无修改前对照；以下为改造后实机截图。</p></div>
+    <div class="pane after"><h3>修改后</h3><p>预约训练收敛为 2 Tab（场地预约 / 预约记录），并入我的训练增量字段与 3 个二级页（日历/表单/详情）；选课报名常驻搜索 + 顶栏购物车图标 + 禁用态置灰 + 清空暂存区 + 去除重复“已确认开课”文案。</p><div class="shot-block"><div class="shot-cap">预约训练 · 场地列表</div><img src="2026-12-28-对比截图/b1-1-train-rooms.png" alt="预约训练 · 场地列表" loading="lazy"></div><div class="shot-block"><div class="shot-cap">二级页 · 预约日历 （修复方法调用空栅格）</div><img src="2026-12-28-对比截图/b1-2-train-calendar.png" alt="二级页 · 预约日历 （修复方法调用空栅格）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">预约记录 （合并我的训练）</div><img src="2026-12-28-对比截图/b1-4-train-records.png" alt="预约记录 （合并我的训练）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">选课报名 · 顶栏常驻购物车</div><img src="2026-12-28-对比截图/b1-6-enroll-list.png" alt="选课报名 · 顶栏常驻购物车" loading="lazy"></div><div class="shot-block"><div class="shot-cap">二级页 · 我的选课暂存区</div><img src="2026-12-28-对比截图/b1-7-enroll-cart.png" alt="二级页 · 我的选课暂存区" loading="lazy"></div><div class="shot-block"><div class="shot-cap">我的报名 （去重状态文案）</div><img src="2026-12-28-对比截图/b1-8-enroll-mine.png" alt="我的报名 （去重状态文案）" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-02" data-date="2026-12-28" data-scope="双端协同" data-search="Batch 2A / 2A-Fix · 双端 2×2 入口与 4 子系统壳 学员「学习」与教师「我的授课」升级为 2×2 真实计数入口骨架；线上课程补齐 5 维筛选 + 可搜索双栏级联「授课对象」（直连 AudienceDict.GROUPS ）；教学活动补齐参训进度与导出考勤；预约训练取消弹窗 5 项原因 100% 对齐 PC。 学员端 · 学习 2×2 入口 教师端 · 我的授课 2×2 入口 线上课程 · 排序+筛选+视图切换 可搜索双栏级联 · 授课对象 学员教学活动">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">双端协同</span>
+      </div>
+      <h2>02 · Batch 2A / 2A-Fix · 双端 2×2 入口与 4 子系统壳</h2>
+      <p class="item-path">Commit：<code>已提交 11c9f779 / ee906e4d</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>首版能力上线，无修改前对照；以下为改造后实机截图。</p></div>
+    <div class="pane after"><h3>修改后</h3><p>学员「学习」与教师「我的授课」升级为 2×2 真实计数入口骨架；线上课程补齐 5 维筛选 + 可搜索双栏级联「授课对象」（直连 <code>AudienceDict.GROUPS</code>）；教学活动补齐参训进度与导出考勤；预约训练取消弹窗 5 项原因 100% 对齐 PC。</p><div class="shot-block"><div class="shot-cap">学员端 · 学习 2×2 入口</div><img src="2026-12-28-对比截图/b2a-1-student-hub.png" alt="学员端 · 学习 2×2 入口" loading="lazy"></div><div class="shot-block"><div class="shot-cap">教师端 · 我的授课 2×2 入口</div><img src="2026-12-28-对比截图/b2a-7-teacher-hub.png" alt="教师端 · 我的授课 2×2 入口" loading="lazy"></div><div class="shot-block"><div class="shot-cap">线上课程 · 排序+筛选+视图切换</div><img src="2026-12-28-对比截图/b2af-1-online-root.png" alt="线上课程 · 排序+筛选+视图切换" loading="lazy"></div><div class="shot-block"><div class="shot-cap">可搜索双栏级联 · 授课对象</div><img src="2026-12-28-对比截图/b2af-2-online-filter-cascade.png" alt="可搜索双栏级联 · 授课对象" loading="lazy"></div><div class="shot-block"><div class="shot-cap">学员教学活动 · 参训进度与导出</div><img src="2026-12-28-对比截图/b2af-3-activity-root.png" alt="学员教学活动 · 参训进度与导出" loading="lazy"></div><div class="shot-block"><div class="shot-cap">取消原因 5 项对齐 PC</div><img src="2026-12-28-对比截图/b2af-7-train-cancel-popup-v2.png" alt="取消原因 5 项对齐 PC" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-03" data-date="2026-12-28" data-scope="移动端" data-search="Batch 2B · 教师端线上课程 / 临床思维 / 教学活动 3 门教师端模块升级独立子系统壳；线上课程右上角「+」支持新建录播/直播/专项，QA 修复后补算透传真实 passedCount/passRate （如 1/3 达标 33%、3/3 达标 100%）；教学活动按 PC 权限口径保持 CtaPolicy.isOwnActivity 一致。 教师线上课程 · 真实达标率与进度条 新建录播 / 直播 / 专项菜单 教师临床思维课程 教师教学活动（活动列表/签到管理）">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>03 · Batch 2B · 教师端线上课程 / 临床思维 / 教学活动</h2>
+      <p class="item-path">Commit：<code>已提交 f6a09d40 / 88caa554</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>首版能力上线，无修改前对照；以下为改造后实机截图。</p></div>
+    <div class="pane after"><h3>修改后</h3><p>3 门教师端模块升级独立子系统壳；线上课程右上角「+」支持新建录播/直播/专项，QA 修复后补算透传真实 <code>passedCount/passRate</code>（如 1/3 达标 33%、3/3 达标 100%）；教学活动按 PC 权限口径保持 <code>CtaPolicy.isOwnActivity</code> 一致。</p><div class="shot-block"><div class="shot-cap">教师线上课程 · 真实达标率与进度条</div><img src="2026-12-28-对比截图/qa-fix-1-tea-online.png" alt="教师线上课程 · 真实达标率与进度条" loading="lazy"></div><div class="shot-block"><div class="shot-cap">新建录播 / 直播 / 专项菜单</div><img src="2026-12-28-对比截图/b2b-2-tea-online-create.png" alt="新建录播 / 直播 / 专项菜单" loading="lazy"></div><div class="shot-block"><div class="shot-cap">教师临床思维课程</div><img src="2026-12-28-对比截图/b2b-4-tea-clinical.png" alt="教师临床思维课程" loading="lazy"></div><div class="shot-block"><div class="shot-cap">教师教学活动（活动列表/签到管理）</div><img src="2026-12-28-对比截图/b2b-5-tea-activity.png" alt="教师教学活动（活动列表/签到管理）" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-04" data-date="2026-12-28" data-scope="移动端" data-search="Batch 2C · 技能中心课程 &amp; 交我办双态编辑器 + 右侧章节目录 引入 course-dev-seed / course-dev-tasks / course-impl-demo / filter-dictionary ；底部 3 项胶囊（课程开发 / 课程池 / 课程实施）；课程详情默认只读折叠卡 + 底部编辑切无框 Cell 表单（红星必填、无拖拽目标、视频无弹题、Switch 开关、圆角计数徽标）；右滑边缘「≡」改为 右侧滑出单列纵向抽屉（01→07） 。课程">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>04 · Batch 2C · 技能中心课程 &amp; 交我办双态编辑器 + 右侧章节目录</h2>
+      <p class="item-path">Commit：<code>已提交 72c2fb1e / 184322dd / e11aa8ce</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>首版能力上线，无修改前对照；以下为改造后实机截图。</p></div>
+    <div class="pane after"><h3>修改后</h3><p>引入 <code>course-dev-seed / course-dev-tasks / course-impl-demo / filter-dictionary</code>；底部 3 项胶囊（课程开发 / 课程池 / 课程实施）；课程详情默认只读折叠卡 + 底部编辑切无框 Cell 表单（红星必填、无拖拽目标、视频无弹题、Switch 开关、圆角计数徽标）；右滑边缘「≡」改为<strong>右侧滑出单列纵向抽屉（01→07）</strong>。课程开发拆出「返修中」、课程池统一「儿科/儿外科/两基地共用」、课程实施对齐 <code>implStatus</code>。</p><div class="shot-block"><div class="shot-cap">课程开发 （含返修中 + mine 蓝图任务）</div><img src="2026-12-28-对比截图/b4-post-tea-dev.png" alt="课程开发 （含返修中 + mine 蓝图任务）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">默认只读态 （留白 + 编号 + 圆角徽标）</div><img src="2026-12-28-对比截图/b2cp-1-readonly.png" alt="默认只读态 （留白 + 编号 + 圆角徽标）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">编辑态 （吸顶锚点条 + ≡ + 空值一致）</div><img src="2026-12-28-对比截图/b2cp-2-edit-top.png" alt="编辑态 （吸顶锚点条 + ≡ + 空值一致）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">右侧滑出章节目录抽屉（01→07）</div><img src="2026-12-28-对比截图/b2cp-3-anchor-sheet.png" alt="右侧滑出章节目录抽屉（01→07）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">锚点精准落点 + Switch + 分离操作</div><img src="2026-12-28-对比截图/b2cp-4-edit-scrolled.png" alt="锚点精准落点 + Switch + 分离操作" loading="lazy"></div><div class="shot-block"><div class="shot-cap">课程池 （全部基地/结构 + 归一角标）</div><img src="2026-12-28-对比截图/qa4-pool.png" alt="课程池 （全部基地/结构 + 归一角标）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">课程实施 （对齐 implStatus）</div><img src="2026-12-28-对比截图/b4-post-tea-impl.png" alt="课程实施 （对齐 implStatus）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">临床思维 （补充人次与达标率）</div><img src="2026-12-28-对比截图/b4-post-tea-clinical.png" alt="临床思维 （补充人次与达标率）" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-05" data-date="2026-12-28" data-scope="移动端" data-search="Batch 3 · 教学资源库去密集化（前后对比） 4 排筛选堆叠（“可下载”孤立换行）；每行 5–6 行高密图标汤，首屏仅放 3.5 条。 统一为搜索 + P1 库切换 + P2（格式下拉 / 排序 / 计数）；浅彩语义圆角方标 + 单行标题 + 最多 1 徽标 + 单行 3 要素 meta，完整详情保留在「···」。 高密度 5–6 行图标汤 + 孤立换行 语义浅彩方标 + 单行精简列表">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>05 · Batch 3 · 教学资源库去密集化（前后对比）</h2>
+      <p class="item-path">Commit：<code>已提交 a2870ea4</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>4 排筛选堆叠（“可下载”孤立换行）；每行 5–6 行高密图标汤，首屏仅放 3.5 条。</p><div class="shot-block"><div class="shot-cap">高密度 5–6 行图标汤 + 孤立换行</div><img src="2026-12-28-对比截图/b3-pre-res.png" alt="高密度 5–6 行图标汤 + 孤立换行" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>统一为搜索 + P1 库切换 + P2（格式下拉 / 排序 / 计数）；浅彩语义圆角方标 + 单行标题 + 最多 1 徽标 + 单行 3 要素 meta，完整详情保留在「···」。</p><div class="shot-block"><div class="shot-cap">语义浅彩方标 + 单行精简列表</div><img src="2026-12-28-对比截图/b3-post-res.png" alt="语义浅彩方标 + 单行精简列表" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-06" data-date="2026-12-28" data-scope="移动端" data-search="Batch 3 · 理论考试（前后对比） 顶部 4 大卡与双排横滑胶囊重复打架且均右侧裁切；独立浮卡按钮过大。 可点击 4 栏紧凑概览条 + 单排 P1 状态 + P2 来源下拉（带数量）+ 单卡分组列表与统一按钮。 双排横滑胶囊打架 + 巨型按钮 单排 P1 + 来源下拉 + 分组单卡">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>06 · Batch 3 · 理论考试（前后对比）</h2>
+      <p class="item-path">Commit：<code>已提交 a2870ea4</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>顶部 4 大卡与双排横滑胶囊重复打架且均右侧裁切；独立浮卡按钮过大。</p><div class="shot-block"><div class="shot-cap">双排横滑胶囊打架 + 巨型按钮</div><img src="2026-12-28-对比截图/b3-pre-exam.png" alt="双排横滑胶囊打架 + 巨型按钮" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>可点击 4 栏紧凑概览条 + 单排 P1 状态 + P2 来源下拉（带数量）+ 单卡分组列表与统一按钮。</p><div class="shot-block"><div class="shot-cap">单排 P1 + 来源下拉 + 分组单卡</div><img src="2026-12-28-对比截图/b3-post-exam.png" alt="单排 P1 + 来源下拉 + 分组单卡" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-07" data-date="2026-12-28" data-scope="移动端" data-search="Batch 3 · 自适应学习（前后对比） 正文重复大标题；已轮转 7 个标签折成 3 行；年级硬编码 2025 级。 精简上下文卡 + 规则/复核按钮 + 双段切换 + 单行横滑已轮转（带历史状态标注）+ 读取真实 currentAccount.grade （2024级）。 重复标题 + 3 行标签堆叠 动态年级 + 单行横滑已轮转 + 历史标注">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>07 · Batch 3 · 自适应学习（前后对比）</h2>
+      <p class="item-path">Commit：<code>已提交 a2870ea4 / 34f9dfe8</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>正文重复大标题；已轮转 7 个标签折成 3 行；年级硬编码 2025 级。</p><div class="shot-block"><div class="shot-cap">重复标题 + 3 行标签堆叠</div><img src="2026-12-28-对比截图/b3-pre-adaptive.png" alt="重复标题 + 3 行标签堆叠" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>精简上下文卡 + 规则/复核按钮 + 双段切换 + 单行横滑已轮转（带历史状态标注）+ 读取真实 <code>currentAccount.grade</code>（2024级）。</p><div class="shot-block"><div class="shot-cap">动态年级 + 单行横滑已轮转 + 历史标注</div><img src="2026-12-28-对比截图/qa4-adaptive.png" alt="动态年级 + 单行横滑已轮转 + 历史标注" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-08" data-date="2026-12-28" data-scope="移动端" data-search="Batch 4 · 成绩与评估记录 &amp; 年度课程计划（前后对比） 成绩记录待开展项被过滤导致 KPI 恒为 0 且按钮偏大；年度课程计划两块换行筛选占半屏，缺少自主添加选修入口。 成绩记录保留真实待开展项（12/11/1）并展示 types/resultSub ；年度课程计划单排 P1 + P2 类型下拉 + 实写学分/来源 + 新增「＋ 自主添加选修课程」弹窗；清理旧 myCertList 死兜底分支。 成绩与评估记录 （KPI 0 + 浮卡拥挤） 成绩与评估记录 （真实 ">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>08 · Batch 4 · 成绩与评估记录 &amp; 年度课程计划（前后对比）</h2>
+      <p class="item-path">Commit：<code>已提交 289f0da0 / 34f9dfe8 / ccd60485</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>成绩记录待开展项被过滤导致 KPI 恒为 0 且按钮偏大；年度课程计划两块换行筛选占半屏，缺少自主添加选修入口。</p><div class="shot-block"><div class="shot-cap">成绩与评估记录 （KPI 0 + 浮卡拥挤）</div><img src="2026-12-28-对比截图/b4-pre-records.png" alt="成绩与评估记录 （KPI 0 + 浮卡拥挤）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">年度课程计划 （双块换行筛选）</div><img src="2026-12-28-对比截图/b4-pre-plan.png" alt="年度课程计划 （双块换行筛选）" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>成绩记录保留真实待开展项（12/11/1）并展示 <code>types/resultSub</code>；年度课程计划单排 P1 + P2 类型下拉 + 实写学分/来源 + 新增「＋ 自主添加选修课程」弹窗；清理旧 <code>myCertList</code> 死兜底分支。</p><div class="shot-block"><div class="shot-cap">成绩与评估记录 （真实 12/11/1 + resultSub）</div><img src="2026-12-28-对比截图/qa4-records.png" alt="成绩与评估记录 （真实 12/11/1 + resultSub）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">年度课程计划 （学分/来源透传）</div><img src="2026-12-28-对比截图/qa4-plan.png" alt="年度课程计划 （学分/来源透传）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">自主添加选修课程弹窗</div><img src="2026-12-28-对比截图/s1-plan-add-sheet.png" alt="自主添加选修课程弹窗" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-09" data-date="2026-12-28" data-scope="双端协同" data-search="通用吸顶筛选组件修复 &amp; 年度谈话双端走查 修复 .overlay-body 顶部 16px 透缝与 P1/P2 吸顶 z-index 反转，补齐 .mf-sticky-filters 联合吸顶与 .mf-p2-panel 浮层下拉样式；完成双端「年度谈话」实景走查（保持 r2c2 数据契约无破坏）。 P1+P2 联合吸顶无缝贴合 .mf-p2-panel 浮层下拉恢复 学员端 · 年度谈话（r2c2） 教师端 · 年度谈话（r2c2）">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">双端协同</span>
+      </div>
+      <h2>09 · 通用吸顶筛选组件修复 &amp; 年度谈话双端走查</h2>
+      <p class="item-path">Commit：<code>已提交 05575ddf / ccd60485</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>首版能力上线，无修改前对照；以下为改造后实机截图。</p></div>
+    <div class="pane after"><h3>修改后</h3><p>修复 <code>.overlay-body</code> 顶部 16px 透缝与 P1/P2 吸顶 z-index 反转，补齐 <code>.mf-sticky-filters</code> 联合吸顶与 <code>.mf-p2-panel</code> 浮层下拉样式；完成双端「年度谈话」实景走查（保持 r2c2 数据契约无破坏）。</p><div class="shot-block"><div class="shot-cap">P1+P2 联合吸顶无缝贴合</div><img src="2026-12-28-对比截图/s1-records-sticky.png" alt="P1+P2 联合吸顶无缝贴合" loading="lazy"></div><div class="shot-block"><div class="shot-cap">.mf-p2-panel 浮层下拉恢复</div><img src="2026-12-28-对比截图/qa-fix-2-pool-dropdown.png" alt=".mf-p2-panel 浮层下拉恢复" loading="lazy"></div><div class="shot-block"><div class="shot-cap">学员端 · 年度谈话（r2c2）</div><img src="2026-12-28-对比截图/s1-talk-student.png" alt="学员端 · 年度谈话（r2c2）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">教师端 · 年度谈话（r2c2）</div><img src="2026-12-28-对比截图/s1-talk-teacher.png" alt="教师端 · 年度谈话（r2c2）" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-10" data-date="2026-12-28" data-scope="移动端" data-search="自适应学习子系统壳化 · 微信式 ··· 浮窗 · 已轮转右侧抽屉 自适应学习仍为普通返回页，正文双段切换与「规则/复核」按钮占用首屏高度；「已轮转」7 个科室横滑被裁切无法看全。 升级为独立子系统壳（顶部 自适应学习 ··· × + 底部悬浮双 Tab 科室自测 / 我的学习路径 ）； 判定规则 / 我的复核 [1] / 取消常用 收进右上角微信式浮窗（三角箭头精准对齐 ··· ）；「已轮转」条右侧增加 ≡ 按钮弹出单列抽屉（共 7 个科室，有卡片定位高亮、无题库/操作为主">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>10 · 自适应学习子系统壳化 · 微信式 <code>···</code> 浮窗 · 已轮转右侧抽屉</h2>
+      <p class="item-path">Commit：<code>已提交 86c8e14e / b6f89a2c</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>自适应学习仍为普通返回页，正文双段切换与「规则/复核」按钮占用首屏高度；「已轮转」7 个科室横滑被裁切无法看全。</p></div>
+    <div class="pane after"><h3>修改后</h3><p>升级为独立子系统壳（顶部 <code>自适应学习 ··· ×</code> + 底部悬浮双 Tab <code>科室自测 / 我的学习路径</code>）；<code>判定规则 / 我的复核 [1] / 取消常用</code> 收进右上角微信式浮窗（三角箭头精准对齐 <code>···</code>）；「已轮转」条右侧增加 <code>≡</code> 按钮弹出单列抽屉（共 7 个科室，有卡片定位高亮、无题库/操作为主置灰）。</p><div class="shot-block"><div class="shot-cap">独立子系统壳 + 底部双 Tab</div><img src="2026-12-28-对比截图/u5-1-adaptive-subapp.png" alt="独立子系统壳 + 底部双 Tab" loading="lazy"></div><div class="shot-block"><div class="shot-cap">微信式 ··· 浮窗（箭头居中对齐）</div><img src="2026-12-28-对比截图/u5-2-adaptive-more-popover.png" alt="微信式 ··· 浮窗（箭头居中对齐）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">已轮转科室右侧单列抽屉（共 7 项）</div><img src="2026-12-28-对比截图/u6-2-adaptive-past-drawer.png" alt="已轮转科室右侧单列抽屉（共 7 项）" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-11" data-date="2026-12-28" data-scope="双端协同" data-search="教学资源库子系统顶栏 &amp; 教师端线上课程 + 微信式浮窗 教学资源库沿用返回箭头页头（无「添加到常用」）；教师端线上课程「+」弹出底部半屏抽屉，操作路径过重。 教学资源库统一为子系统顶栏（ 教学资源库 ··· × ，无底部 Tab，支持常用收藏）；教师端线上课程「+」改为微信式右上角小浮窗（三角箭头精准对齐 + ），直达新建录播/直播/专项课程。 教学资源库 · 子系统顶栏（无底 Tab） 教师线上课程 · + 浮窗（箭头对齐）">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">双端协同</span>
+      </div>
+      <h2>11 · 教学资源库子系统顶栏 &amp; 教师端线上课程 <code>+</code> 微信式浮窗</h2>
+      <p class="item-path">Commit：<code>已提交 86c8e14e</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>教学资源库沿用返回箭头页头（无「添加到常用」）；教师端线上课程「+」弹出底部半屏抽屉，操作路径过重。</p></div>
+    <div class="pane after"><h3>修改后</h3><p>教学资源库统一为子系统顶栏（<code>教学资源库 ··· ×</code>，无底部 Tab，支持常用收藏）；教师端线上课程「+」改为微信式右上角小浮窗（三角箭头精准对齐 <code>+</code>），直达新建录播/直播/专项课程。</p><div class="shot-block"><div class="shot-cap">教学资源库 · 子系统顶栏（无底 Tab）</div><img src="2026-12-28-对比截图/u5-3-resource-subapp.png" alt="教学资源库 · 子系统顶栏（无底 Tab）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">教师线上课程 · + 浮窗（箭头对齐）</div><img src="2026-12-28-对比截图/u5-4-tea-online-plus-popover.png" alt="教师线上课程 · + 浮窗（箭头对齐）" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-12" data-date="2026-12-28" data-scope="移动端" data-search=".mf-rec-btn 官方副按钮与禁用态全站修复 .mf-rec-btn 基础类漏写默认边框/背景/文字色与 :disabled 态，导致自适应学习「学习路径 / 重新自测」、选课报名「重新选择」、理论考试「查看解析 / 去课程」等副按钮全部回退为浏览器原生黑粗边框。 沿用项目官方次按钮规范（白底 + 1px solid var(--fdek-border-light) #e8ecf3 + 主字色 #1d2129 ）并补齐 :active 与 :disabled 态；经禁用">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>12 · <code>.mf-rec-btn</code> 官方副按钮与禁用态全站修复</h2>
+      <p class="item-path">Commit：<code>已提交 b6f89a2c</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p><code>.mf-rec-btn</code> 基础类漏写默认边框/背景/文字色与 <code>:disabled</code> 态，导致自适应学习「学习路径 / 重新自测」、选课报名「重新选择」、理论考试「查看解析 / 去课程」等副按钮全部回退为浏览器原生黑粗边框。</p></div>
+    <div class="pane after"><h3>修改后</h3><p>沿用项目官方次按钮规范（白底 + <code>1px solid var(--fdek-border-light)</code> <code>#e8ecf3</code> + 主字色 <code>#1d2129</code>）并补齐 <code>:active</code> 与 <code>:disabled</code> 态；经禁用缓存计算样式复核无黑框残留，全站复用处一次修复。</p><div class="shot-block"><div class="shot-cap">自适应学习 · 副按钮浅灰细边 + 右侧 ≡</div><img src="2026-12-28-对比截图/u6-1b-adaptive-btns-verify.png" alt="自适应学习 · 副按钮浅灰细边 + 右侧 ≡" loading="lazy"></div><div class="shot-block"><div class="shot-cap">理论考试 · 查看解析/查看作业同步生效</div><img src="2026-12-28-对比截图/u6-4-exam-btns.png" alt="理论考试 · 查看解析/查看作业同步生效" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-13" data-date="2026-12-28" data-scope="双端协同" data-search="年度谈话双端规范化与三态胶囊按钮 学员端原生 Choose Files 按钮与双边框 textarea ；教师端筛选胶囊带全角括号、行尾仅为纯文字 处理 / 查看 / 未开始 ，缺乏操作主次。 双端统一虚线上传区与简洁计数胶囊（ 全部 5 ）；去掉 谈话共识 外层双边框；教师端行尾升级为三态视觉胶囊（不嵌套 &lt;button&gt; ）： 处理 实心医院蓝、 查看 官方白底浅灰边副按钮、 未开始 浅灰弱化态。 学员端 · 虚线上传区 + 单边框输入框 教师端 · 胶囊筛选规整（文字按">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">双端协同</span>
+      </div>
+      <h2>13 · 年度谈话双端规范化与三态胶囊按钮</h2>
+      <p class="item-path">Commit：<code>已提交 86c8e14e / b6f89a2c</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>学员端原生 <code>Choose Files</code> 按钮与双边框 <code>textarea</code>；教师端筛选胶囊带全角括号、行尾仅为纯文字 <code>处理 / 查看 / 未开始</code>，缺乏操作主次。</p></div>
+    <div class="pane after"><h3>修改后</h3><p>双端统一虚线上传区与简洁计数胶囊（<code>全部 5</code>）；去掉 <code>谈话共识</code> 外层双边框；教师端行尾升级为三态视觉胶囊（不嵌套 <code>&lt;button&gt;</code>）：<code>处理</code> 实心医院蓝、<code>查看</code> 官方白底浅灰边副按钮、<code>未开始</code> 浅灰弱化态。</p><div class="shot-block"><div class="shot-cap">学员端 · 虚线上传区 + 单边框输入框</div><img src="2026-12-28-对比截图/u5-5-talk-student.png" alt="学员端 · 虚线上传区 + 单边框输入框" loading="lazy"></div><div class="shot-block"><div class="shot-cap">教师端 · 胶囊筛选规整（文字按钮）</div><img src="2026-12-28-对比截图/u5-6-talk-teacher.png" alt="教师端 · 胶囊筛选规整（文字按钮）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">教师端 · 三态胶囊按钮（处理/查看/未开始）</div><img src="2026-12-28-对比截图/u6-3-talk-teacher-btns.png" alt="教师端 · 三态胶囊按钮（处理/查看/未开始）" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-14" data-date="2026-12-28" data-scope="移动端" data-search="第一梯队收口 · 成果申报 / 理论考试 / 我的证书 + P1 对齐修复 成果申报 2×2 四格大卡占位高且用原生 select；理论考试 4 栏数字概览与下方 Tab 完全重复且 成绩 0 分 竖排折行；我的证书卡片松散、二维码偏大、首枚 P1 Tab 下沉 6px ，中间态左竖线 AI 味重。 成果申报收敛为单排 P1 Tab + P2 下拉 + 单卡分组；理论考试删重复 4 卡并修 成绩 0 分 单行；全局修复 .mf-p1-chip { margin: 0 !imp">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>14 · 第一梯队收口 · 成果申报 / 理论考试 / 我的证书 + P1 对齐修复</h2>
+      <p class="item-path">Commit：<code>已提交 9f047a45 / 09b76950 / ad8863d0</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>成果申报 2×2 四格大卡占位高且用原生 select；理论考试 4 栏数字概览与下方 Tab 完全重复且 <code>成绩 0 分</code> 竖排折行；我的证书卡片松散、二维码偏大、首枚 P1 Tab 下沉 <code>6px</code>，中间态左竖线 AI 味重。</p></div>
+    <div class="pane after"><h3>修改后</h3><p>成果申报收敛为单排 P1 Tab + P2 下拉 + 单卡分组；理论考试删重复 4 卡并修 <code>成绩 0 分</code> 单行；全局修复 <code>.mf-p1-chip { margin: 0 !important; }</code>；我的证书改紧凑中性细边凭证卡（去掉左竖线，一屏展示 5 张）；另同步将「我的导师」面谈/更换导师升为全屏二级表单页 <code>.mf-mm-subpage</code>。</p><div class="shot-block"><div class="shot-cap">成果申报 · 对齐 Tab + P2 下拉 + 单卡</div><img src="2026-12-28-对比截图/pol-1-achievements.png" alt="成果申报 · 对齐 Tab + P2 下拉 + 单卡" loading="lazy"></div><div class="shot-block"><div class="shot-cap">理论考试 · 去重复 4 卡 + 成绩单行</div><img src="2026-12-28-对比截图/pol-2-exam.png" alt="理论考试 · 去重复 4 卡 + 成绩单行" loading="lazy"></div><div class="shot-block"><div class="shot-cap">我的证书 · 紧凑凭证卡（无左竖线）</div><img src="2026-12-28-对比截图/pol-3-certificates-clean.png" alt="我的证书 · 紧凑凭证卡（无左竖线）" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-15" data-date="2026-12-28" data-scope="移动端" data-search="第二梯队 · 教师端 P0 重表单全屏二级页化 + 专项课程 +/✓ 选择钮 5 个高频 P0 重表单仍是 85–92dvh 圆角半屏弹窗；新建录播课程为平铺零散字段；新建专项课程使用原生左侧 checkbox 且初版竖向错位。 统一升为 100dvh 方角全屏二级页（ .mf-p0-page-popup + ‹ 返回箭头 + 44px 触控）；新建录播/直播课程重构为 01/02/03 编号白卡 + 虚线上传区；新建专项课程复用「物资借用」同款右置圆形 + / ✓ 选择钮。">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>15 · 第二梯队 · 教师端 P0 重表单全屏二级页化 + 专项课程 +/✓ 选择钮</h2>
+      <p class="item-path">Commit：<code>已提交 8e46d8cb / 09b76950</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>5 个高频 P0 重表单仍是 85–92dvh 圆角半屏弹窗；新建录播课程为平铺零散字段；新建专项课程使用原生左侧 checkbox 且初版竖向错位。</p></div>
+    <div class="pane after"><h3>修改后</h3><p>统一升为 <code>100dvh</code> 方角全屏二级页（<code>.mf-p0-page-popup</code> + <code>‹</code> 返回箭头 + 44px 触控）；新建录播/直播课程重构为 <code>01/02/03</code> 编号白卡 + 虚线上传区；新建专项课程复用「物资借用」同款右置圆形 <code>+ / ✓</code> 选择钮。</p><div class="shot-block"><div class="shot-cap">新建录播课程 · 01/02/03 编号卡片化</div><img src="2026-12-28-对比截图/pol-4-online-course.png" alt="新建录播课程 · 01/02/03 编号卡片化" loading="lazy"></div><div class="shot-block"><div class="shot-cap">新建专项课程 · 圆形 + / ✓ 选择钮</div><img src="2026-12-28-对比截图/pol-5-package-editor.png" alt="新建专项课程 · 圆形 + / ✓ 选择钮" loading="lazy"></div><div class="shot-block"><div class="shot-cap">发布教学活动 · 全屏二级页</div><img src="2026-12-28-对比截图/t2-3-new-activity-page.png" alt="发布教学活动 · 全屏二级页" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-16" data-date="2026-12-28" data-scope="移动端" data-search="第三梯队 · 死弹窗清理与管理端规范化复核 核查全仓引用后安全移除 100% 零引用死弹窗 showTrainingBookingPopup （ -113 行）；保留仍在 shell 外分支使用的回退弹窗；同步将独立备用管理端 admin-tdesign-app.js 内 6 个重弹窗升为 100dvh 全屏二级页，并复核 admin-tdesign.html 首页规范。 管理端首页 · 52×52 圆角正方形与待办">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>16 · 第三梯队 · 死弹窗清理与管理端规范化复核</h2>
+      <p class="item-path">Commit：<code>已提交 2ab66b78</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>首版能力上线，无修改前对照；以下为改造后实机截图。</p></div>
+    <div class="pane after"><h3>修改后</h3><p>核查全仓引用后安全移除 100% 零引用死弹窗 <code>showTrainingBookingPopup</code>（<code>-113</code> 行）；保留仍在 shell 外分支使用的回退弹窗；同步将独立备用管理端 <code>admin-tdesign-app.js</code> 内 6 个重弹窗升为 <code>100dvh</code> 全屏二级页，并复核 <code>admin-tdesign.html</code> 首页规范。</p><div class="shot-block"><div class="shot-cap">管理端首页 · 52×52 圆角正方形与待办</div><img src="2026-12-28-对比截图/t3-1-admin-space-page.png" alt="管理端首页 · 52×52 圆角正方形与待办" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-17" data-date="2026-12-28" data-scope="双端协同" data-search="剩余 16 个 P1/P2 重表单全部升级 100dvh 全屏二级页 将轮转手册记录 ×5（大病历/病种/技能/手术/抢救）、教学资源库 ×3（上传/编辑/导航管理）、题库与试卷 ×3（新建试题/AI 命题/智能组卷）、教学活动与评估 ×5（批量排期/活动编辑/添加评估/批改作业/量表打分）统一升级为 100dvh 方角全屏二级页（ .mf-p0-page-popup + ‹ 返回箭头 + 44px 控件地板）。 上传教学资源 · 全屏二级页 添加评估 · 全屏二级页（旧 4">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">双端协同</span>
+      </div>
+      <h2>17 · 剩余 16 个 P1/P2 重表单全部升级 <code>100dvh</code> 全屏二级页</h2>
+      <p class="item-path">Commit：<code>已提交 8b27d124</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>修改前实测留痕：</p><div class="shot-block"><div class="shot-cap">添加评估 · 全屏二级页（旧 4 层切换）</div><img src="2026-12-28-对比截图/p12-4-eval-composer.png" alt="添加评估 · 全屏二级页（旧 4 层切换）" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>将轮转手册记录 ×5（大病历/病种/技能/手术/抢救）、教学资源库 ×3（上传/编辑/导航管理）、题库与试卷 ×3（新建试题/AI 命题/智能组卷）、教学活动与评估 ×5（批量排期/活动编辑/添加评估/批改作业/量表打分）统一升级为 <code>100dvh</code> 方角全屏二级页（<code>.mf-p0-page-popup</code> + <code>‹</code> 返回箭头 + 44px 控件地板）。</p><div class="shot-block"><div class="shot-cap">上传教学资源 · 全屏二级页</div><img src="2026-12-28-对比截图/p12-2-upload-resource.png" alt="上传教学资源 · 全屏二级页" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-18" data-date="2026-12-28" data-scope="移动端" data-search="添加评估 / 反馈流程重构：飞书式新建抽屉 + 2 步直线流 顶部 4 层切换堆叠吃掉近半首屏、默认停在「空白手工搭建」、7 颗评估方法胶囊折 3 行、底栏双大按钮竖叠、红星 * 跑偏且开发术语 本课程副本 前置。 新增时先弹飞书式清爽 4 项底部抽屉（图标 + 单行标题 + 独立取消）；顶栏瘦身为 ‹ 添加评估 1/2 + 2px 蓝进度线；Step 1 仅显示对应来源区块（内嵌表单库选择 + 底栏固定 确认选择 、单行 评估方法 ▾ 弹层、课程目标左对齐列表行 + 圆形 ">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>18 · 添加评估 / 反馈流程重构：飞书式新建抽屉 + 2 步直线流</h2>
+      <p class="item-path">Commit：<code>已提交 dab3e882</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>顶部 4 层切换堆叠吃掉近半首屏、默认停在「空白手工搭建」、7 颗评估方法胶囊折 3 行、底栏双大按钮竖叠、红星 <code>*</code> 跑偏且开发术语 <code>本课程副本</code> 前置。</p></div>
+    <div class="pane after"><h3>修改后</h3><p>新增时先弹飞书式清爽 4 项底部抽屉（图标 + 单行标题 + 独立取消）；顶栏瘦身为 <code>‹ 添加评估 1/2</code> + <code>2px</code> 蓝进度线；Step 1 仅显示对应来源区块（内嵌表单库选择 + 底栏固定 <code>确认选择</code>、单行 <code>评估方法 ▾</code> 弹层、课程目标左对齐列表行 + 圆形 <code>+ / ✓</code>）；Step 2 收敛为 <code>01/02/03</code> 编号白卡 + 时间预设胶囊 + 单行底栏。</p><div class="shot-block"><div class="shot-cap">飞书式底部新建操作抽屉（4 项清爽单行）</div><img src="2026-12-28-对比截图/ev2-1-feishu-sheet.png" alt="飞书式底部新建操作抽屉（4 项清爽单行）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">Step 1 内嵌表单库 + 圆形 +/✓ + 确认选择</div><img src="2026-12-28-对比截图/ev2-2-step1-import.png" alt="Step 1 内嵌表单库 + 圆形 +/✓ + 确认选择" loading="lazy"></div><div class="shot-block"><div class="shot-cap">Step 1 空白编辑（单行评估方法 ▾ + 红星贴字）</div><img src="2026-12-28-对比截图/ev2-3-step1-blank.png" alt="Step 1 空白编辑（单行评估方法 ▾ + 红星贴字）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">Step 2 任务设置（01/02/03 卡片 + 时间预设）</div><img src="2026-12-28-对比截图/ev2-4-step2-task.png" alt="Step 2 任务设置（01/02/03 卡片 + 时间预设）" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-19" data-date="2026-12-28" data-scope="移动端" data-search="教师端新建课程重构：飞书式 3 项抽屉 + PC 对齐 2 步直线流（T-00） 旧版 showNewCourseDevModal 为 8 字段传统草稿表单，与 PC pages/新建课程优化/page.js 完全脱节；且 dept:&#x27;PICU&#x27; 、 type:&#x27;急救技能&#x27; 、 structure:undefined 与字典不匹配导致前 3 项打开即空白，保存后停在列表页未进入编辑器。 逐字对齐 PC 官方命名：飞书式 3 项抽屉（ 常规建课 / 快速建课（模板生成） / 跳">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>19 · 教师端新建课程重构：飞书式 3 项抽屉 + PC 对齐 2 步直线流（T-00）</h2>
+      <p class="item-path">Commit：<code>已提交 208fc03f5</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>旧版 <code>showNewCourseDevModal</code> 为 8 字段传统草稿表单，与 PC <code>pages/新建课程优化/page.js</code> 完全脱节；且 <code>dept:'PICU'</code>、<code>type:'急救技能'</code>、<code>structure:undefined</code> 与字典不匹配导致前 3 项打开即空白，保存后停在列表页未进入编辑器。</p></div>
+    <div class="pane after"><h3>修改后</h3><p>逐字对齐 PC 官方命名：飞书式 3 项抽屉（<code>常规建课</code> / <code>快速建课（模板生成）</code> / <code>跳过 AI，直接编辑</code>）；<code>常规建课</code> 支持设想输入 + 灵感建议 + <code>本地上传</code>/<code>从资源库选择</code> + <code>学员培训/师资培训</code>；<code>快速建课</code> 引入 PC 同源 <code>teaching-resources.js</code>（15 门示范课 + 分类 P1 + 圆形 <code>+/✓</code>）；Step 2 <code>确认课程结构</code> 支持 PC 4 套骨架切换，确认后自动落库并进入双态编辑器编辑态。</p><div class="shot-block"><div class="shot-cap">飞书式 3 项抽屉（常规建课/快速建课/跳过AI直接编辑）</div><img src="2026-12-28-对比截图/nc-1-feishu-sheet.png" alt="飞书式 3 项抽屉（常规建课/快速建课/跳过AI直接编辑）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">常规建课 Step 1（本地上传/从资源库选择 + 课程定位）</div><img src="2026-12-28-对比截图/nc-2-ai-step1.png" alt="常规建课 Step 1（本地上传/从资源库选择 + 课程定位）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">快速建课 Step 1（PC 同源 15 门示范课 + 分类 P1）</div><img src="2026-12-28-对比截图/nc-3-tpl-step1.png" alt="快速建课 Step 1（PC 同源 15 门示范课 + 分类 P1）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">Step 2 确认课程结构（4 套骨架 + 单元资料包预览）</div><img src="2026-12-28-对比截图/nc-4-step2-skeleton.png" alt="Step 2 确认课程结构（4 套骨架 + 单元资料包预览）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">确认后自动写入草稿并进入双态编辑器编辑态</div><img src="2026-12-28-对比截图/nc-5-editor-entered.png" alt="确认后自动写入草稿并进入双态编辑器编辑态" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-20" data-date="2026-12-28" data-scope="双端协同" data-search="教师端 + 学员端 Batch P0-1 对齐与 Bug 清零（T-01 / T-02 / S-01 / S-05） ① 教师端授课时间表单所有卡片共用 availForm.deadline 导致严重输入串扰；② 教师端年度谈话缺少 PC 核心操作「退回重传」，且验收弹窗仍为 84dvh ；③ 学员端大病历评分卡写死 · 良好 、读错字段且无法点开评价表弹窗；④ 学员端年度课程计划存储键与 PC fdek.annual-plan.v2 不通、课程行不可点击、P2 下拉缺遮罩。">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">双端协同</span>
+      </div>
+      <h2>20 · 教师端 + 学员端 Batch P0-1 对齐与 Bug 清零（T-01 / T-02 / S-01 / S-05）</h2>
+      <p class="item-path">Commit：<code>已提交 d7ecb1109 ~ c91019600</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>① 教师端授课时间表单所有卡片共用 <code>availForm.deadline</code> 导致严重输入串扰；② 教师端年度谈话缺少 PC 核心操作「退回重传」，且验收弹窗仍为 <code>84dvh</code>；③ 学员端大病历评分卡写死 <code>· 良好</code>、读错字段且无法点开评价表弹窗；④ 学员端年度课程计划存储键与 PC <code>fdek.annual-plan.v2</code> 不通、课程行不可点击、P2 下拉缺遮罩。</p><div class="shot-block"><div class="shot-cap">T-01 授课时间表单（多卡片共用 deadline 串扰）</div><img src="2026-12-28-对比截图/t01-avail-before.png" alt="T-01 授课时间表单（多卡片共用 deadline 串扰）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">T-02 年度谈话教师端（缺退回重传）</div><img src="2026-12-28-对比截图/t02-r2c2-teacher-before.png" alt="T-02 年度谈话教师端（缺退回重传）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">S-01 学员大病历评分（写死良好且不可点）</div><img src="2026-12-28-对比截图/s01-handbook-eval-before.png" alt="S-01 学员大病历评分（写死良好且不可点）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">S-05 年度课程计划（行不可点、键不通）</div><img src="2026-12-28-对比截图/s05-annual-plan-before.png" alt="S-05 年度课程计划（行不可点、键不通）" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>① 授课时间表单改为 <code>teacherAvailDraftMap[af.id]</code> 逐任务隔离 + 周时段胶囊多选 + 独立备注；② 年度谈话教师端补齐「退回重传（必填退回原因）」并升验收弹窗为 <code>100dvh</code> 二级页；③ 大病历评分改读 <code>finalScore/finalLevel</code> 并绑定 <code>openEvalModal(r)</code>，同时清理死弹窗 <code>rotationRecordForm</code>；④ 年度课程计划同步读写 PC <code>fdek.annual-plan.v2</code>，补课程行点击直达与 P2 遮罩，并打通年度谈话 <code>@open-course</code>。</p><div class="shot-block"><div class="shot-cap">T-01 授课时间表单（独立周时段胶囊多选）</div><img src="2026-12-28-对比截图/t01-avail-after.png" alt="T-01 授课时间表单（独立周时段胶囊多选）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">T-02 年度谈话教师端（补退回重传 + 100dvh 验收页）</div><img src="2026-12-28-对比截图/t02-r2c2-teacher-after.png" alt="T-02 年度谈话教师端（补退回重传 + 100dvh 验收页）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">S-01 学员大病历评分（真实分值 + 点击查看评价表 ›）</div><img src="2026-12-28-对比截图/s01-handbook-eval-after.png" alt="S-01 学员大病历评分（真实分值 + 点击查看评价表 ›）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">S-05 年度课程计划（同步 PC 存储键 + 去修读 › 直达）</div><img src="2026-12-28-对比截图/s05-annual-plan-after.png" alt="S-05 年度课程计划（同步 PC 存储键 + 去修读 › 直达）" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-21" data-date="2026-12-28" data-scope="移动端" data-search="教师端表单开发新建 / 题库管理 / 评估任务对齐 PC（T-03 / T-06 / T-07 / T-09） 表单开发新建缺表单类型/评估框架/预览模板；题库管理被 Toast 拦截且误含无权限组卷；评估任务 Tab 文案与 PC 不一致且打分弹窗仅 90dvh；资源库教师科室硬编码呼吸科。 表单开发新建逐字对齐 PC「自主申报开发」+单行底栏「创建并开始开发」；题库管理解除拦截并接 QuestionSSOT 与 .mf-* 样式；评估任务对齐「待我处理/他人评我」+打分弹">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>21 · 教师端表单开发新建 / 题库管理 / 评估任务对齐 PC（T-03 / T-06 / T-07 / T-09）</h2>
+      <p class="item-path">Commit：<code>已提交 6386d08dd ~ 343cf2335</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>表单开发新建缺表单类型/评估框架/预览模板；题库管理被 Toast 拦截且误含无权限组卷；评估任务 Tab 文案与 PC 不一致且打分弹窗仅 90dvh；资源库教师科室硬编码呼吸科。</p><div class="shot-block"><div class="shot-cap">T-03 表单开发新建（旧字段/双按钮堆叠）</div><img src="2026-12-28-对比截图/t03-dev-create-before.png" alt="T-03 表单开发新建（旧字段/双按钮堆叠）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">T-06 题库管理（点击被 PC Toast 拦截）</div><img src="2026-12-28-对比截图/t06-qbank-before.png" alt="T-06 题库管理（点击被 PC Toast 拦截）" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>表单开发新建逐字对齐 PC「自主申报开发」+单行底栏「创建并开始开发」；题库管理解除拦截并接 QuestionSSOT 与 .mf-* 样式；评估任务对齐「待我处理/他人评我」+打分弹窗升 100dvh；教师资源库科室自动匹配当前账号。</p><div class="shot-block"><div class="shot-cap">T-03 自主申报开发（表单类型/框架/开发说明/单行底栏）</div><img src="2026-12-28-对比截图/t03-dev-create-after.png" alt="T-03 自主申报开发（表单类型/框架/开发说明/单行底栏）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">T-06 题库管理（解除拦截 + QuestionSSOT + .mf-p1-strip）</div><img src="2026-12-28-对比截图/t06-qbank-after.png" alt="T-06 题库管理（解除拦截 + QuestionSSOT + .mf-p1-strip）" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-22" data-date="2026-12-28" data-scope="双端协同" data-search="全角色通用底座升级：消息中心 / 教学日历 / 理论考试 / 个人中心设置（T-14 / T-15 / S-04 / S-06 / S-15） 消息中心用旧 t-tabs 且无全部已读与红点持久化；教学日历仅 85dvh 弹窗且缺类型筛选；理论考试 P2 缺遮罩且自适应疑问弹窗 60dvh 截断；个人中心缺系统设置入口且设置页写死移动端教师端。 消息中心升级 .mf-p1-strip + 本页全部已读 + .mf-group-card + 精准路由；教学日历升 100dvh ">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">双端协同</span>
+      </div>
+      <h2>22 · 全角色通用底座升级：消息中心 / 教学日历 / 理论考试 / 个人中心设置（T-14 / T-15 / S-04 / S-06 / S-15）</h2>
+      <p class="item-path">Commit：<code>已提交 c99f5a81e ~ e5cc03469</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>消息中心用旧 t-tabs 且无全部已读与红点持久化；教学日历仅 85dvh 弹窗且缺类型筛选；理论考试 P2 缺遮罩且自适应疑问弹窗 60dvh 截断；个人中心缺系统设置入口且设置页写死移动端教师端。</p><div class="shot-block"><div class="shot-cap">T-14 消息中心（旧 t-tabs 无全部已读）</div><img src="2026-12-28-对比截图/t14-messages-before.png" alt="T-14 消息中心（旧 t-tabs 无全部已读）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">T-15 教学日历（85dvh 弹窗无筛选）</div><img src="2026-12-28-对比截图/t15-calendar-before.png" alt="T-15 教学日历（85dvh 弹窗无筛选）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">S-06 理论考试（P2 缺遮罩）</div><img src="2026-12-28-对比截图/s06-theory-exam-before.png" alt="S-06 理论考试（P2 缺遮罩）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">S-15 个人中心（缺系统设置入口）</div><img src="2026-12-28-对比截图/s15-mine-before.png" alt="S-15 个人中心（缺系统设置入口）" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>消息中心升级 .mf-p1-strip + 本页全部已读 + .mf-group-card + 精准路由；教学日历升 100dvh 二级页 + 类型 P1 筛选；理论考试补遮罩、自适应疑问弹窗可滚动；个人中心补系统设置且按角色动态展示版本。</p><div class="shot-block"><div class="shot-cap">T-14 消息中心（.mf-p1-strip + 本页全部已读 + 分组白卡）</div><img src="2026-12-28-对比截图/t14-messages-after.png" alt="T-14 消息中心（.mf-p1-strip + 本页全部已读 + 分组白卡）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">T-15 教学日历（100dvh 全屏 + 日程类型 P1 筛选）</div><img src="2026-12-28-对比截图/t15-calendar-after.png" alt="T-15 教学日历（100dvh 全屏 + 日程类型 P1 筛选）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">S-06 理论考试（P2 遮罩 + 错题本自动隐藏来源筛选）</div><img src="2026-12-28-对比截图/s06-theory-exam-after.png" alt="S-06 理论考试（P2 遮罩 + 错题本自动隐藏来源筛选）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">S-15 个人中心（补系统设置入口 + 动态角色版本）</div><img src="2026-12-28-对比截图/s15-mine-after.png" alt="S-15 个人中心（补系统设置入口 + 动态角色版本）" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-23" data-date="2026-12-28" data-scope="移动端" data-search="住培管理员 &amp; 基地教秘 IA 精简：砍掉冗余模块小工作台、重排高频审批 7+1 宫格（ADM-01） 住培管理员（柴毅明）首页首格为冗余的「空间工作台」「物资工作台」小工作台，高频审批入口被挤到后排；基地教秘（储晨）默认姓名误写为柴毅明且快捷操作仍挂轮转工作台。 遵循第一性原理砍掉重复模块小工作台，住培管理员首页 7+1 直达最高频审批与业务（课程审核/空间预约审批/成果管理/师资准入审批/提醒未出科学员/教学活动列表/教学资源库），顶栏补教学日历，全部功能保留 23 项业">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>23 · 住培管理员 & 基地教秘 IA 精简：砍掉冗余模块小工作台、重排高频审批 7+1 宫格（ADM-01）</h2>
+      <p class="item-path">Commit：<code>已提交 9474c817f</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>住培管理员（柴毅明）首页首格为冗余的「空间工作台」「物资工作台」小工作台，高频审批入口被挤到后排；基地教秘（储晨）默认姓名误写为柴毅明且快捷操作仍挂轮转工作台。</p><div class="shot-block"><div class="shot-cap">ADM-01 住培管理员首页（冗余空间/物资工作台占位）</div><img src="2026-12-28-对比截图/adm-home-before.png" alt="ADM-01 住培管理员首页（冗余空间/物资工作台占位）" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>遵循第一性原理砍掉重复模块小工作台，住培管理员首页 7+1 直达最高频审批与业务（课程审核/空间预约审批/成果管理/师资准入审批/提醒未出科学员/教学活动列表/教学资源库），顶栏补教学日历，全部功能保留 23 项业务直达；基地教秘账号名修正为储晨并改直达出科考核/课程审核/教学日历。</p><div class="shot-block"><div class="shot-cap">ADM-01 住培管理员首页（去冗余小工作台 + 高频审批 7+1 直达）</div><img src="2026-12-28-对比截图/adm-home-after.png" alt="ADM-01 住培管理员首页（去冗余小工作台 + 高频审批 7+1 直达）" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-24" data-date="2026-12-28" data-scope="双端协同" data-search="PC 源码逐页自检返工（教学日历 / 年度课程计划 / 年度谈话 / 授课时间表单 / 新建课程） ① 教学日历未做成独立子系统，视图切换不在顶栏且缺少对齐 PC clinical-calendar.js 左侧全量筛选项的抽屉；② 年度课程计划非独立子系统、顶部两张卡堆叠过高且含冗余达标率；③ 年度谈话二级学员详情仍存在正文/底部返回按钮且顶部两卡割裂；④ 授课时间表单仅剩单选快捷芯片，缺失 PC 排课与报名页的可授课/不可授课双组与自由时段选择；⑤ 新建课程误用旧版快速建课">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">双端协同</span>
+      </div>
+      <h2>24 · PC 源码逐页自检返工（教学日历 / 年度课程计划 / 年度谈话 / 授课时间表单 / 新建课程）</h2>
+      <p class="item-path">Commit：<code>PC 100% 源码对齐 · 7073b55ce..b3ec33610</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>① 教学日历未做成独立子系统，视图切换不在顶栏且缺少对齐 PC clinical-calendar.js 左侧全量筛选项的抽屉；② 年度课程计划非独立子系统、顶部两张卡堆叠过高且含冗余达标率；③ 年度谈话二级学员详情仍存在正文/底部返回按钮且顶部两卡割裂；④ 授课时间表单仅剩单选快捷芯片，缺失 PC 排课与报名页的可授课/不可授课双组与自由时段选择；⑤ 新建课程误用旧版快速建课并编造「课程设想与参考资料」等非 PC 文案。</p><div class="shot-block"><div class="shot-cap">① 教学日历（返工前：非子系统、无全部筛选抽屉）</div><img src="2026-12-28-对比截图/t15-calendar-after.png" alt="① 教学日历（返工前：非子系统、无全部筛选抽屉）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">② 年度课程计划（返工前：双卡堆叠 + 达标率）</div><img src="2026-12-28-对比截图/s05-annual-plan-after.png" alt="② 年度课程计划（返工前：双卡堆叠 + 达标率）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">③ 年度谈话（返工前：非子系统、正文返回、双卡割裂）</div><img src="2026-12-28-对比截图/t02-r2c2-teacher-after.png" alt="③ 年度谈话（返工前：非子系统、正文返回、双卡割裂）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">④ 授课时间表单（返工前：仅快捷多选，与 PC 脱节）</div><img src="2026-12-28-对比截图/t01-avail-after.png" alt="④ 授课时间表单（返工前：仅快捷多选，与 PC 脱节）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">⑤ 新建课程（返工前：误用快速建课与编造分组标题）</div><img src="2026-12-28-对比截图/nc-2-ai-step1.png" alt="⑤ 新建课程（返工前：误用快速建课与编造分组标题）" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>逐一打开 PC 真实运行源码核对后彻底返工：① 教学日历升级子系统壳，月/周/议程置顶栏，「全部筛选」底部抽屉 100% 对齐 PC 3 大分组（类型 5 项、授课对象管理员 5 项、日历 3 层 + 8 固定科室）并接入真实筛选；② 年度课程计划升级子系统、+ 自主添加置顶栏、顶部双卡合并为单张紧凑卡（住院医师·学年 / 总学时要求 120 / 已完成学时 78/120，去除达标率）；③ 年度谈话升级子系统，二级学员页仅由顶栏 ‹ 返回学员列表（删除正文与底部返回按钮）并合并顶部双卡；④ 授课时间表单 100% 对齐 PC 排课与报名：绿色可授课 + 红色不可授课标签组 + 周一至周日/全天或 08:00-22:00 任意 30 分钟/自由文本添加 + 暂存并退出/提交给管理员；⑤ 新建课程 100% 对齐 PC views/development.js：恢复「教案生成 / 常规建课 / 跳过 AI，直接编辑」，删除所有编造文案，接入 CoursePedagogyProfiles 动态提示与课程开发示范库。</p><div class="shot-block"><div class="shot-cap">① 教学日历（返工后：子系统顶栏月/周/议程 + 全部筛选入口）</div><img src="2026-12-28-对比截图/v2-1-calendar-subapp.png" alt="① 教学日历（返工后：子系统顶栏月/周/议程 + 全部筛选入口）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">① 教学日历 · 全部筛选抽屉（对齐 PC 3 大分组 + 8 科室 + 重置/应用筛选）</div><img src="2026-12-28-对比截图/v2-1b-calendar-filter-drawer.png" alt="① 教学日历 · 全部筛选抽屉（对齐 PC 3 大分组 + 8 科室 + 重置/应用筛选）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">② 年度课程计划（返工后：子系统 + 顶栏自主添加 + 单卡 120 与 78/120）</div><img src="2026-12-28-对比截图/v2-2-annual-plan-subapp.png" alt="② 年度课程计划（返工后：子系统 + 顶栏自主添加 + 单卡 120 与 78/120）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">③ 年度谈话（返工后：子系统顶栏 ‹ 返回 + 去底部按钮 + 单卡合并）</div><img src="2026-12-28-对比截图/v2-3-r2c2-detail.png" alt="③ 年度谈话（返工后：子系统顶栏 ‹ 返回 + 去底部按钮 + 单卡合并）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">④ 授课时间表单（返工后：绿可授课/红不可授课 + 自由时段添加 + 暂存/提交）</div><img src="2026-12-28-对比截图/v2-4-avail-pc-aligned.png" alt="④ 授课时间表单（返工后：绿可授课/红不可授课 + 自由时段添加 + 暂存/提交）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">⑤ 新建课程抽屉（返工后：教案生成 / 常规建课 / 跳过 AI，直接编辑）</div><img src="2026-12-28-对比截图/v2-5a-new-course-sheet.png" alt="⑤ 新建课程抽屉（返工后：教案生成 / 常规建课 / 跳过 AI，直接编辑）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">⑤ 新建课程页（返工后：对齐 PC development.js 与 CoursePedagogyProfiles）</div><img src="2026-12-28-对比截图/v2-5b-new-course-page.png" alt="⑤ 新建课程页（返工后：对齐 PC development.js 与 CoursePedagogyProfiles）" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-25" data-date="2026-12-28" data-scope="移动端" data-search="新建课程独立分流重构（1B 4项抽屉 + 2B 复合选择 + 独立示范库与详情页） 教案生成/常规建课页内同时塞入了快速输入灵感建议与课程开发示范库，导致主流程不纯净、示范库无法查看完整详情。 按 1B + 2B 拍板彻底分流：① 飞书式底部抽屉提供 4 项独立入口（教案生成 / 常规建课 / 从课程开发示范库生成 / 跳过 AI，直接编辑）；② 教案生成与常规建课页彻底移除快速输入与示范库，仅保留输入框 + 本地上传/从资源库选择 + 授课对象·课程类型单行复合选择；③ 课">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>25 · 新建课程独立分流重构（1B 4项抽屉 + 2B 复合选择 + 独立示范库与详情页）</h2>
+      <p class="item-path">Commit：<code>已推送 · adcd4ebfc</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>教案生成/常规建课页内同时塞入了快速输入灵感建议与课程开发示范库，导致主流程不纯净、示范库无法查看完整详情。</p></div>
+    <div class="pane after"><h3>修改后</h3><p>按 1B + 2B 拍板彻底分流：① 飞书式底部抽屉提供 4 项独立入口（教案生成 / 常规建课 / 从课程开发示范库生成 / 跳过 AI，直接编辑）；② 教案生成与常规建课页彻底移除快速输入与示范库，仅保留输入框 + 本地上传/从资源库选择 + 授课对象·课程类型单行复合选择；③ 课程开发示范库拆为独立列表页（搜索+分类筛选+查看详情/使用此课程）及示范课程详情二级页（教案/录像/模板清单 + 底部使用此课程）。</p><div class="shot-block"><div class="shot-cap">新建课程 4 项独立入口抽屉（1B）</div><img src="2026-12-28-对比截图/v2-5a-new-course-sheet.png" alt="新建课程 4 项独立入口抽屉（1B）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">纯净教案生成/常规建课页（去快速输入与示范库，保留 2B 复合选择）</div><img src="2026-12-28-对比截图/v2-5b-new-course-page.png" alt="纯净教案生成/常规建课页（去快速输入与示范库，保留 2B 复合选择）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">独立课程开发示范库列表页（查看详情 + 使用此课程）</div><img src="2026-12-28-对比截图/v2-5c-demo-library.png" alt="独立课程开发示范库列表页（查看详情 + 使用此课程）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">示范课程详情二级页（教案/录像/模板 + 底部使用此课程）</div><img src="2026-12-28-对比截图/v2-5d-demo-detail.png" alt="示范课程详情二级页（教案/录像/模板 + 底部使用此课程）" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-26" data-date="2026-12-28" data-scope="移动端" data-search="课程开发示范库筛选抽屉 &amp; 详情页 100% 对齐 PC 完整课程结构 ① 示范库列表缺少右侧「全部筛选」弹窗且卡片上冗余「查看详情」按钮；② 示范课程详情页仅展示附件清单，缺失 PC 端 development.js demoDetailModel 的完整课程结构（概述、依据、K/S/A 课程目标、Pre/In/Post 三段式大纲）。 ① 列表顶栏改为搜索框 + 右侧「全部筛选」按钮，弹窗对齐 PC 授课对象（学员/师资培训）与课程类型（4 大类）并实时计数；② 去掉「查">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>26 · 课程开发示范库筛选抽屉 & 详情页 100% 对齐 PC 完整课程结构</h2>
+      <p class="item-path">Commit：<code>已推送 · PC demoDetailModel 1:1</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>① 示范库列表缺少右侧「全部筛选」弹窗且卡片上冗余「查看详情」按钮；② 示范课程详情页仅展示附件清单，缺失 PC 端 development.js demoDetailModel 的完整课程结构（概述、依据、K/S/A 课程目标、Pre/In/Post 三段式大纲）。</p></div>
+    <div class="pane after"><h3>修改后</h3><p>① 列表顶栏改为搜索框 + 右侧「全部筛选」按钮，弹窗对齐 PC 授课对象（学员/师资培训）与课程类型（4 大类）并实时计数；② 去掉「查看详情」按钮，点击整张卡片直达详情、右侧仅留「使用此课程」；③ 详情页 1:1 复刻 PC demoDetailModel：01 基本信息 / 02 课程概述与建设依据 / 03 课程目标（K1/S1/A1） / 04 课程大纲（课前 Pre / 课中 In / 课后 Post 完整三段式）/ 05 配套资源与考核。</p><div class="shot-block"><div class="shot-cap">示范库列表（右侧全部筛选按钮 + 点击卡片直达详情 + 仅留使用此课程）</div><img src="2026-12-28-对比截图/v2-5c-demo-library.png" alt="示范库列表（右侧全部筛选按钮 + 点击卡片直达详情 + 仅留使用此课程）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">示范库全部筛选抽屉（对齐 PC 授课对象 + 课程类型 + 查看 15 门课程）</div><img src="2026-12-28-对比截图/v2-5c2-demo-filter-drawer.png" alt="示范库全部筛选抽屉（对齐 PC 授课对象 + 课程类型 + 查看 15 门课程）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">示范课程详情页（对齐 PC 完整 5 节课程结构：基本信息/概述与依据/K·S·A目标/三段大纲/配套资源）</div><img src="2026-12-28-对比截图/v2-5d-demo-detail.png" alt="示范课程详情页（对齐 PC 完整 5 节课程结构：基本信息/概述与依据/K·S·A目标/三段大纲/配套资源）" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-27" data-date="2026-12-28" data-scope="双端协同" data-search="复验 36202d62 修复（日历白字/防残留抽屉）+ T-04 / T-05 / T-08 推进 ① 教学日历选中态日期（14 日）深色字压蓝底，对比度不足；② 从示范库切往教学日历时 mDemoFilterDrawerVisible 未重置，导致双层「全部筛选」抽屉叠压；③ 线上课程编辑缺失排期/结业/胜任力目标/审核流程；④ 遗留死弹窗 showAssessmentLaunchPopup 含硬编码假数据；⑤ 教师端课程开发缺少「修订中 / 已下架」，1 门已下架课被误归">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">双端协同</span>
+      </div>
+      <h2>27 · 复验 36202d62 修复（日历白字/防残留抽屉）+ T-04 / T-05 / T-08 推进</h2>
+      <p class="item-path">Commit：<code>已提交 6ff54f87 · 0 报错</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>① 教学日历选中态日期（14 日）深色字压蓝底，对比度不足；② 从示范库切往教学日历时 <code>mDemoFilterDrawerVisible</code> 未重置，导致双层「全部筛选」抽屉叠压；③ 线上课程编辑缺失排期/结业/胜任力目标/审核流程；④ 遗留死弹窗 <code>showAssessmentLaunchPopup</code> 含硬编码假数据；⑤ 教师端课程开发缺少「修订中 / 已下架」，1 门已下架课被误归入「审核通过」。</p><div class="shot-block"><div class="shot-cap">日历选中日期 14 对比度偏低</div><img src="2026-12-28-对比截图/t458-cal-contrast-before.png" alt="日历选中日期 14 对比度偏低" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>① 日历选中态日期与标签强制纯白（<code>#ffffff !important</code>）；② <code>openFeature()</code> 两处入口统一清空筛选抽屉态；③ T-04 线上课程编辑新增「04 排期、结业与目标」（直播开播/时长、录播多章、观看比例、电子证书、胜任力目标与审核提示）；④ T-05 删除死弹窗保留 <code>teaLaunchPopup/stuLaunchPopup</code>；⑤ T-08 精准分流 6 态（拆分出「已下架 1」）并统一科室课程工作台 <code>.mf-p1-strip</code>。</p><div class="shot-block"><div class="shot-cap">白字高对比度 + 切页自动清理筛选抽屉</div><img src="2026-12-28-对比截图/t458-cal-contrast-after.png" alt="白字高对比度 + 切页自动清理筛选抽屉" loading="lazy"></div><div class="shot-block"><div class="shot-cap">T-04 线上课程 04 排期、结业与目标 + 提交审核</div><img src="2026-12-28-对比截图/t458-online-editor-04-after.png" alt="T-04 线上课程 04 排期、结业与目标 + 提交审核" loading="lazy"></div><div class="shot-block"><div class="shot-cap">T-08 课程开发 6 态分流（含已下架 1）</div><img src="2026-12-28-对比截图/t458-dev-6states-after.png" alt="T-08 课程开发 6 态分流（含已下架 1）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">科室端技能中心课程统一 .mf-p1-strip</div><img src="2026-12-28-对比截图/t458-dept-skill-p1-after.png" alt="科室端技能中心课程统一 .mf-p1-strip" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-28" data-date="2026-12-28" data-scope="移动端" data-search="5 角色管理/基地/科室首页 390×844 全量走查（监督记录） ① admin-tdesign.html?role=base-manager 仍显示 柴毅明 （应为 储晨）， ?role=base-leader 显示 王艺 （待核对演示账号名郑继翠/王艺）；② 基地负责人「只读监督模式」横幅下方待办卡仍保留可点击蓝色「去审批/去提醒」按钮；③「提醒未出科…」「提醒未达标…」长标签轻微截断。 5 个管理/基地/科室角色（住培管理员/基地教秘/基地负责人/学科主任/科室教秘）">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>28 · 5 角色管理/基地/科室首页 390×844 全量走查（监督记录）</h2>
+      <p class="item-path">Commit：<code>5/5 4×2 · 发现 2 项待修</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>① <code>admin-tdesign.html?role=base-manager</code> 仍显示 <b>柴毅明</b>（应为 储晨），<code>?role=base-leader</code> 显示 <b>王艺</b>（待核对演示账号名郑继翠/王艺）；② 基地负责人「只读监督模式」横幅下方待办卡仍保留可点击蓝色「去审批/去提醒」按钮；③「提醒未出科…」「提醒未达标…」长标签轻微截断。</p><div class="shot-block"><div class="shot-cap">基地教秘 · 仍显示柴毅明（待修正储晨）</div><img src="2026-12-28-对比截图/role5-chuchen-check.png" alt="基地教秘 · 仍显示柴毅明（待修正储晨）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">基地负责人 · 只读模式仍显可点审批钮</div><img src="2026-12-28-对比截图/role5-baseleader-check.png" alt="基地负责人 · 只读模式仍显可点审批钮" loading="lazy"></div></div>
+    <div class="pane after"><h3>修改后</h3><p>5 个管理/基地/科室角色（住培管理员/基地教秘/基地负责人/学科主任/科室教秘）首页常用功能均严格满足 <b>4×2（7+1）</b>、<code>overflowX: false</code>、<code>scrollW: 390</code>、<code>ERRORS: 0</code>。</p><div class="shot-block"><div class="shot-cap">住培管理员 · 柴毅明（4×2 正常）</div><img src="2026-12-28-对比截图/role5-chuyiming.png" alt="住培管理员 · 柴毅明（4×2 正常）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">学科主任 · 陆主任（4×2 正常）</div><img src="2026-12-28-对比截图/role5-luzhuren.png" alt="学科主任 · 陆主任（4×2 正常）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">科室教秘 · 薛老师（4×2 正常）</div><img src="2026-12-28-对比截图/role5-xuelaoshi.png" alt="科室教秘 · 薛老师（4×2 正常）" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-29" data-date="2026-12-28" data-scope="双端协同" data-search="协作 Batch 1 · 委员会工作 / 我的证书弹层 / 资源库遮罩 / 死代码清理 ① 委员会工作保留 PC 已下线的第 3 Tab「置信级别标准」且委员意见对照用原生表格易横滑；② 我的证书详情使用 2 处原生 &lt;dialog&gt; ；③ 教学资源库 P2 下拉缺少遮罩；④ mStudentQuizPopup / rotationRecordForm 死弹窗残留，满意度兜底写死文案。 ① 移除第 3 Tab 与 teaCommitteePropPopup ，切 .mf-p1">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">双端协同</span>
+      </div>
+      <h2>29 · 协作 Batch 1 · 委员会工作 / 我的证书弹层 / 资源库遮罩 / 死代码清理</h2>
+      <p class="item-path">Commit：<code>b2f1feb5 · 330c19cf · -155 行</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>① 委员会工作保留 PC 已下线的第 3 Tab「置信级别标准」且委员意见对照用原生表格易横滑；② 我的证书详情使用 2 处原生 <code>&lt;dialog&gt;</code>；③ 教学资源库 P2 下拉缺少遮罩；④ <code>mStudentQuizPopup</code> / <code>rotationRecordForm</code> 死弹窗残留，满意度兜底写死文案。</p></div>
+    <div class="pane after"><h3>修改后</h3><p>① 移除第 3 Tab 与 <code>teaCommitteePropPopup</code>，切 <code>.mf-p1-strip</code> + 意见卡片化；② 统一换为 TDesign <code>&lt;t-popup placement="center"&gt;</code>；③ 资源库补 <code>.mf-p2-backdrop</code>；④ 清理死弹窗与残留方法，净删 155 行（<code>ERRORS: 0</code>、<code>scrollW: 390</code>）。</p><div class="shot-block"><div class="shot-cap">我的证书 TDesign 居中弹层（替代原生 dialog）</div><img src="2026-12-28-对比截图/b1-stu-cert-popup.png" alt="我的证书 TDesign 居中弹层（替代原生 dialog）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">委员会工作对齐 PC 2 Tab（去置信级别标准）</div><img src="2026-12-28-对比截图/b1-tea-committee.png" alt="委员会工作对齐 PC 2 Tab（去置信级别标准）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">教学资源库 P2 格式下拉补遮罩</div><img src="2026-12-28-对比截图/b1-stu-res-backdrop.png" alt="教学资源库 P2 格式下拉补遮罩" loading="lazy"></div><div class="shot-block"><div class="shot-cap">课程满意度评价动态绑定</div><img src="2026-12-28-对比截图/b1-stu-feedback.png" alt="课程满意度评价动态绑定" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-30" data-date="2026-12-28" data-scope="双端协同" data-search="协作 Batch 2 · 我的导师协议/顺位进度 + 责任学员全屏抽屉 + 年度谈话证据上传 ① 学员端「我的导师」缺失志愿顺位进度条与《责任导师指导协议书》预览/导出；② 教师端「我的责任学员」3 个抽屉非全屏二级页；③ 年度谈话历史学年缺胜任力与行动计划明细，提交完成证据不支持附件上传。 ① S-03 补顺位进度条 + 协议书 100dvh 全屏预览与 PDF 导出；② T-11 学员档案/访谈审核/导师简介升 100dvh .mf-mm-subpage + .mf-p1">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">双端协同</span>
+      </div>
+      <h2>30 · 协作 Batch 2 · 我的导师协议/顺位进度 + 责任学员全屏抽屉 + 年度谈话证据上传</h2>
+      <p class="item-path">Commit：<code>b2f1feb5 · 8171139b · +197/-54</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>① 学员端「我的导师」缺失志愿顺位进度条与《责任导师指导协议书》预览/导出；② 教师端「我的责任学员」3 个抽屉非全屏二级页；③ 年度谈话历史学年缺胜任力与行动计划明细，提交完成证据不支持附件上传。</p></div>
+    <div class="pane after"><h3>修改后</h3><p>① S-03 补顺位进度条 + 协议书 <code>100dvh</code> 全屏预览与 PDF 导出；② T-11 学员档案/访谈审核/导师简介升 <code>100dvh .mf-mm-subpage</code> + <code>.mf-p1-strip</code>；③ S-10(续) 补最多 5 个佐证附件与历史学年完整 6 维胜任力/反思/计划卡（<code>ERRORS: 0</code>）。</p><div class="shot-block"><div class="shot-cap">学员端我的导师</div><img src="2026-12-28-对比截图/b2-stu-mentor.png" alt="学员端我的导师" loading="lazy"></div><div class="shot-block"><div class="shot-cap">学员端年度谈话与证据上传</div><img src="2026-12-28-对比截图/b2-stu-r2c2.png" alt="学员端年度谈话与证据上传" loading="lazy"></div><div class="shot-block"><div class="shot-cap">教师端我的责任学员</div><img src="2026-12-28-对比截图/b2-tea-mentees.png" alt="教师端我的责任学员" loading="lazy"></div><div class="shot-block"><div class="shot-cap">学员档案 100dvh 全屏二级页 + .mf-p1-strip</div><img src="2026-12-28-对比截图/b2-tea-mentee-profile.png" alt="学员档案 100dvh 全屏二级页 + .mf-p1-strip" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-31" data-date="2026-12-28" data-scope="移动端" data-search="ADM-03 基地账号/只读模式修复 + T-08 课程开发渐隐 ≡ 按钮与实施筛选收尾 ① ?role=base-manager 错绑 account: &#x27;chai&#x27; 显示为柴毅明（应为储晨）；② 基地负责人「只读监督模式」待办卡仍显示可点蓝色「去审批/去提醒」按钮；③ 课程开发 6 态 P1 栏超宽无右侧 ≡ 入口；④ 课程实施缺「今日 / 已下架」态；⑤ 窄栏下拉文字贴近箭头。 ① mobile-role-registry.js 新增 chu_chen 档案，基地教秘正">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>31 · ADM-03 基地账号/只读模式修复 + T-08 课程开发渐隐 ≡ 按钮与实施筛选收尾</h2>
+      <p class="item-path">Commit：<code>8376a79b · 0 报错</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>① <code>?role=base-manager</code> 错绑 <code>account: 'chai'</code> 显示为柴毅明（应为储晨）；② 基地负责人「只读监督模式」待办卡仍显示可点蓝色「去审批/去提醒」按钮；③ 课程开发 6 态 P1 栏超宽无右侧 <code>≡</code> 入口；④ 课程实施缺「今日 / 已下架」态；⑤ 窄栏下拉文字贴近箭头。</p></div>
+    <div class="pane after"><h3>修改后</h3><p>① <code>mobile-role-registry.js</code> 新增 <code>chu_chen</code> 档案，基地教秘正确显示 <b>储晨</b>；② 只读模式待办按钮统一降级为中性 <b>查看</b> 钮；③ 课程开发改 <code>.mf-p1-wrap + .mf-p1-scroll</code>（渐隐遮罩 + <code>≡</code> 6 态抽屉，零遮挡）；④ 课程实施补「今日 / 已下架」；⑤ <code>.resv-field select</code> 补 <code>padding-right: 28px</code>。</p><div class="shot-block"><div class="shot-cap">基地教秘已修正显示「储晨」</div><img src="2026-12-28-对比截图/adm3-chuchen-fixed.png" alt="基地教秘已修正显示「储晨」" loading="lazy"></div><div class="shot-block"><div class="shot-cap">基地负责人只读模式统一中性「查看」钮</div><img src="2026-12-28-对比截图/adm3-baseleader-fixed.png" alt="基地负责人只读模式统一中性「查看」钮" loading="lazy"></div><div class="shot-block"><div class="shot-cap">课程开发 6 态渐隐遮罩 + 右侧 ≡ 抽屉</div><img src="2026-12-28-对比截图/t8-dev-menu-btn-fixed.png" alt="课程开发 6 态渐隐遮罩 + 右侧 ≡ 抽屉" loading="lazy"></div><div class="shot-block"><div class="shot-cap">窄栏下拉右侧留白与 04 排期结业卡</div><img src="2026-12-28-对比截图/t8-select-pad.png" alt="窄栏下拉右侧留白与 04 排期结业卡" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-32" data-date="2026-12-28" data-scope="移动端" data-search="协作 Batch 3 · 成绩记录 3 项筛选 + 全局 16px 左基线吸顶修复 + 新建成果申报 ① 成绩与评估记录缺少 PC 3 项筛选（评估类型/科室/年月）；② 技能中心/线上课程 P2 缺少吸顶，且 .mf-sticky-filters .mf-p1-strip 与 .mf-p2-wrap 缺失 -16px 抵消导致全站双重左缩进；③ 新建成果申报仍用裸原生控件。 ① 成绩与评估记录补 3 项筛选抽屉 + .mf-p2-backdrop 遮罩；② 修复全站 16p">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>32 · 协作 Batch 3 · 成绩记录 3 项筛选 + 全局 16px 左基线吸顶修复 + 新建成果申报</h2>
+      <p class="item-path">Commit：<code>b2f1feb5 · 85a12920 · +173/-88</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>① 成绩与评估记录缺少 PC 3 项筛选（评估类型/科室/年月）；② 技能中心/线上课程 P2 缺少吸顶，且 <code>.mf-sticky-filters .mf-p1-strip</code> 与 <code>.mf-p2-wrap</code> 缺失 <code>-16px</code> 抵消导致全站双重左缩进；③ 新建成果申报仍用裸原生控件。</p></div>
+    <div class="pane after"><h3>修改后</h3><p>① 成绩与评估记录补 3 项筛选抽屉 + <code>.mf-p2-backdrop</code> 遮罩；② 修复全站 16px 左基线对齐（「里程碑 1」完整露出）与吸顶；③ 新建成果申报升级 <code>01/02/03</code> 白卡 + 44px <code>.mf-form-cell-inline-input</code>（<code>ERRORS: 0</code>、<code>scrollW: 390</code>）。</p><div class="shot-block"><div class="shot-cap">成绩与评估记录（16px 左基线完美对齐）</div><img src="2026-12-28-对比截图/b3-stu-records.png" alt="成绩与评估记录（16px 左基线完美对齐）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">成绩记录 3 项筛选抽屉（类型/科室/年月）</div><img src="2026-12-28-对比截图/b3-stu-records-drawer.png" alt="成绩记录 3 项筛选抽屉（类型/科室/年月）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">技能中心课程吸顶与对齐</div><img src="2026-12-28-对比截图/b3-stu-skill.png" alt="技能中心课程吸顶与对齐" loading="lazy"></div><div class="shot-block"><div class="shot-cap">线上课程吸顶与对齐</div><img src="2026-12-28-对比截图/b3-stu-online.png" alt="线上课程吸顶与对齐" loading="lazy"></div><div class="shot-block"><div class="shot-cap">新建成果申报 01/02/03 规范化表单</div><img src="2026-12-28-对比截图/b3-stu-ach-form.png" alt="新建成果申报 01/02/03 规范化表单" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-33" data-date="2026-12-28" data-scope="移动端" data-search="协作 Batch 4 · S-07 轮转手册细节收口（学员端全部待办清零） 门急诊缺按月汇总与凭证多图上传；管床数无日均自动推算；手术角色非单选胶囊；出科小结缺 500 字上限/实时计数与提交后锁定；技能考核详情缺少考官逐项只读量表。 对照 PC 我的电子轮转手册 补齐门急诊 month/days/count/dailyAvg 与最多 6 张凭证图、管床数自动推算、手术单选胶囊、出科小结 500 字 计数及提交锁定、考官逐项得分只读展示（ ERRORS: 0 、 scroll">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>33 · 协作 Batch 4 · S-07 轮转手册细节收口（学员端全部待办清零）</h2>
+      <p class="item-path">Commit：<code>b2f1feb5 · febce944 · +118/-24</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>门急诊缺按月汇总与凭证多图上传；管床数无日均自动推算；手术角色非单选胶囊；出科小结缺 500 字上限/实时计数与提交后锁定；技能考核详情缺少考官逐项只读量表。</p></div>
+    <div class="pane after"><h3>修改后</h3><p>对照 PC <code>我的电子轮转手册</code> 补齐门急诊 <code>month/days/count/dailyAvg</code> 与最多 6 张凭证图、管床数自动推算、手术单选胶囊、出科小结 <code>500 字</code>计数及提交锁定、考官逐项得分只读展示（<code>ERRORS: 0</code>、<code>scrollW: 390</code>）。</p><div class="shot-block"><div class="shot-cap">出科小结 500 字限制与实时计数/提交锁定提示</div><img src="2026-12-28-对比截图/s07-hb-summary.png" alt="出科小结 500 字限制与实时计数/提交锁定提示" loading="lazy"></div><div class="shot-block"><div class="shot-cap">门急诊工作量按月登记与凭证多图上传</div><img src="2026-12-28-对比截图/s07-hb-clinic-form.png" alt="门急诊工作量按月登记与凭证多图上传" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-34" data-date="2026-12-28" data-scope="移动端" data-search="ADM-03 管理端待办 Tab 与审批详情 100dvh 二级页 + 5 账号全量复验 管理端「待办」Tab 仍用旧 &lt;t-tabs&gt; 、深蓝胶囊与居中 task-item 错位按钮； showAdminTodoPopup 审批详情为 85dvh 圆角弹窗 + × 。 ① 待办 Tab 升级 .mf-p1-strip + 紧凑筛选胶囊 + 左对齐 .mf-group-card / .mf-rec-row + 遵循只读权限的 .mf-rec-btn ；② 审批详情升级 100">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>34 · ADM-03 管理端待办 Tab 与审批详情 100dvh 二级页 + 5 账号全量复验</h2>
+      <p class="item-path">Commit：<code>b2f1feb5 · 8ab222ca · +62/-59</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>管理端「待办」Tab 仍用旧 <code>&lt;t-tabs&gt;</code>、深蓝胶囊与居中 <code>task-item</code> 错位按钮；<code>showAdminTodoPopup</code> 审批详情为 85dvh 圆角弹窗 + <code>×</code>。</p></div>
+    <div class="pane after"><h3>修改后</h3><p>① 待办 Tab 升级 <code>.mf-p1-strip</code> + 紧凑筛选胶囊 + 左对齐 <code>.mf-group-card / .mf-rec-row</code> + 遵循只读权限的 <code>.mf-rec-btn</code>；② 审批详情升级 <code>100dvh .mf-p0-page-popup</code> + 内联 SVG <code>‹</code> + <code>01 申请信息 / 02 审批决定</code> + 单行双按钮底栏；③ 5 账号 <code>390×844</code> 全数 4×2、<code>overflowX: false</code>。</p><div class="shot-block"><div class="shot-cap">管理端待办 Tab（单排 P1 + 左对齐卡片）</div><img src="2026-12-28-对比截图/adm4-admin-todo-after.png" alt="管理端待办 Tab（单排 P1 + 左对齐卡片）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">审批详情 100dvh 二级页（01/02 白卡 + 单行底栏）</div><img src="2026-12-28-对比截图/adm4-admin-todo-detail-fixed.png" alt="审批详情 100dvh 二级页（01/02 白卡 + 单行底栏）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">基地教秘 · 储晨（4×2 正常）</div><img src="2026-12-28-对比截图/adm4-chuchen-home.png" alt="基地教秘 · 储晨（4×2 正常）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">儿外科基地教学主任 · 郑继翠</div><img src="2026-12-28-对比截图/adm4-zhengjicui-home.png" alt="儿外科基地教学主任 · 郑继翠" loading="lazy"></div><div class="shot-block"><div class="shot-cap">住培管理员 · 柴毅明（4×2）</div><img src="2026-12-28-对比截图/adm4-admin-home.png" alt="住培管理员 · 柴毅明（4×2）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">学科主任 · 陆主任（4×2）</div><img src="2026-12-28-对比截图/adm4-luzhuren-home.png" alt="学科主任 · 陆主任（4×2）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">科室教秘 · 薛老师（4×2）</div><img src="2026-12-28-对比截图/adm4-xuelaoshi-home.png" alt="科室教秘 · 薛老师（4×2）" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-35" data-date="2026-12-28" data-scope="移动端" data-search="协作 Batch 5 · T-13 师资申请对齐 PC + T-12 原始评估记录详情 100dvh 师资申请缺少 PC 种子编号（ FA-2026-0108 等）、搜索与状态筛选，4 项准入证明合并上传且表单控件非规范化；委员会 teaCommitteeSourcePopup 为 78dvh 圆角弹窗 + × 。 ① T-13 列表补搜索/ .mf-p1-strip /编号与单行省略；新建切 01/02/03 白卡 + 4 项独立 上传证明 / 已上传 + 300 字计数 ">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>35 · 协作 Batch 5 · T-13 师资申请对齐 PC + T-12 原始评估记录详情 100dvh</h2>
+      <p class="item-path">Commit：<code>b2f1feb5 · 85bc99d7 · +217/-75</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>师资申请缺少 PC 种子编号（<code>FA-2026-0108</code> 等）、搜索与状态筛选，4 项准入证明合并上传且表单控件非规范化；委员会 <code>teaCommitteeSourcePopup</code> 为 78dvh 圆角弹窗 + <code>×</code>。</p></div>
+    <div class="pane after"><h3>修改后</h3><p>① T-13 列表补搜索/<code>.mf-p1-strip</code>/编号与单行省略；新建切 <code>01/02/03</code> 白卡 + 4 项独立 <code>上传证明 / 已上传</code> + 300 字计数 + 双写互通 <code>fdek.faculty.apply.v1</code>；② T-12 升 <code>100dvh .mf-p0-page-popup</code> + 内联 SVG <code>‹</code>（<code>ERRORS: 0</code>、<code>scrollW: 390</code>）。</p><div class="shot-block"><div class="shot-cap">师资申请列表（FA 编号 + 搜索 + P1 状态筛选）</div><img src="2026-12-28-对比截图/b4-tea-faculty-list.png" alt="师资申请列表（FA 编号 + 搜索 + P1 状态筛选）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">师资申请表单（4 项独立上传证明 + 资质自动校验）</div><img src="2026-12-28-对比截图/b4-tea-faculty-form.png" alt="师资申请表单（4 项独立上传证明 + 资质自动校验）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">师资申请详情 01/02 白卡</div><img src="2026-12-28-对比截图/b4-tea-faculty-detail.png" alt="师资申请详情 01/02 白卡" loading="lazy"></div><div class="shot-block"><div class="shot-cap">原始评估记录详情 100dvh 全屏二级页</div><img src="2026-12-28-对比截图/b4-tea-committee-source.png" alt="原始评估记录详情 100dvh 全屏二级页" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-36" data-date="2026-12-28" data-scope="移动端" data-search="协作 Batch 6 · T-10 轮转学员 5 弹窗 100dvh + T-17 课堂闭环 4 页升级 教师端 advisorProfile/nextUnlockPreview/rotationProgress/m360/comment 仍为半屏弹窗或旧控件；课堂闭环 4 页（排课确认/课前准备/课堂管理/成绩录入）样式散乱，缺少统一白卡与实时统计。 ① T-10 全部 5 个弹窗升级 100dvh .mf-p0-page-popup + 内联 SVG ‹ （360 环评补">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>36 · 协作 Batch 6 · T-10 轮转学员 5 弹窗 100dvh + T-17 课堂闭环 4 页升级</h2>
+      <p class="item-path">Commit：<code>b2f1feb5 · e3f7e9d8 · +251/-169</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>教师端 <code>advisorProfile/nextUnlockPreview/rotationProgress/m360/comment</code> 仍为半屏弹窗或旧控件；课堂闭环 4 页（排课确认/课前准备/课堂管理/成绩录入）样式散乱，缺少统一白卡与实时统计。</p></div>
+    <div class="pane after"><h3>修改后</h3><p>① T-10 全部 5 个弹窗升级 <code>100dvh .mf-p0-page-popup</code> + 内联 SVG <code>‹</code>（360 环评补 1–5 评分胶囊与 0/300 计数、评语补 0/500 计数与 AI 草稿）；② T-17 课堂闭环 4 页统一 <code>.mf-form-card</code> + 实时统计徽标 + <code>localStorage</code> 持久化（<code>ERRORS: 0</code>、<code>scrollW: 390</code>）。</p><div class="shot-block"><div class="shot-cap">排课确认（冲突校验 + 协调日志 + 双按钮底栏）</div><img src="2026-12-28-对比截图/b5-tea-sched.png" alt="排课确认（冲突校验 + 协调日志 + 双按钮底栏）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">课前准备（5/6 实时就绪 + 圆形勾选）</div><img src="2026-12-28-对比截图/b5-tea-prep.png" alt="课前准备（5/6 实时就绪 + 圆形勾选）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">课堂管理（三列 KPI + 现场动作）</div><img src="2026-12-28-对比截图/b5-tea-classroom.png" alt="课堂管理（三列 KPI + 现场动作）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">成绩录入（实时均分/及格统计 + 分级徽标）</div><img src="2026-12-28-对比截图/b5-tea-score.png" alt="成绩录入（实时均分/及格统计 + 分级徽标）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">360 环评 100dvh 二级页（5 级行为锚定）</div><img src="2026-12-28-对比截图/b5-tea-m360.png" alt="360 环评 100dvh 二级页（5 级行为锚定）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">科室评语 100dvh 二级页（0/500 计数）</div><img src="2026-12-28-对比截图/b5-tea-comment.png" alt="科室评语 100dvh 二级页（0/500 计数）" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-37" data-date="2026-12-28" data-scope="移动端" data-search="协作收官 · T-16 全局搜索扩充 + T-19/T-20 档案/成果收敛（全清单完成） 全局搜索缺少教学资源库、学员名册与 SSOT 课程；账号基本信息/资质与成果/成果详情页未收敛为统一 .mf-form-card ；成果类型 P2 下拉缺少遮罩。 ① 全局搜索新增「资源 / 学员」页签与分组，支持直达教学资源库与学员详情；② 基本信息/资质/成果详情统一 .mf-form-card + .mf-form-cell-ro （画像 #H1 原样保留未动）；③ 成果类型 P">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>37 · 协作收官 · T-16 全局搜索扩充 + T-19/T-20 档案/成果收敛（全清单完成）</h2>
+      <p class="item-path">Commit：<code>b2f1feb5 · b642a414 · +109/-41</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>全局搜索缺少教学资源库、学员名册与 SSOT 课程；账号基本信息/资质与成果/成果详情页未收敛为统一 <code>.mf-form-card</code>；成果类型 P2 下拉缺少遮罩。</p></div>
+    <div class="pane after"><h3>修改后</h3><p>① 全局搜索新增「资源 / 学员」页签与分组，支持直达教学资源库与学员详情；② 基本信息/资质/成果详情统一 <code>.mf-form-card + .mf-form-cell-ro</code>（画像 <code>#H1</code> 原样保留未动）；③ 成果类型 P2 补 <code>.mf-p2-backdrop</code>；④ 复测 <code>admin-tdesign.html</code> 三角色均 0 个 404（<code>ERRORS: 0</code>、<code>scrollW: 390</code>）。</p><div class="shot-block"><div class="shot-cap">全局搜索（资源/学员名册分组与关键字高亮）</div><img src="2026-12-28-对比截图/b6-tea-search.png" alt="全局搜索（资源/学员名册分组与关键字高亮）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">账号基本信息 .mf-form-card 收敛</div><img src="2026-12-28-对比截图/b6-tea-account.png" alt="账号基本信息 .mf-form-card 收敛" loading="lazy"></div><div class="shot-block"><div class="shot-cap">成果详情与证明材料白卡</div><img src="2026-12-28-对比截图/b6-tea-ach-detail.png" alt="成果详情与证明材料白卡" loading="lazy"></div><div class="shot-block"><div class="shot-cap">成果类型 P2 下拉遮罩</div><img src="2026-12-28-对比截图/b6-tea-ach-backdrop.png" alt="成果类型 P2 下拉遮罩" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-38" data-date="2026-12-28" data-scope="双端协同" data-search="PC 口径与 SSOT 对齐补漏（eval-tool-dev v7 / 病例分析 / 督导详情 / 方法字典） ① 移动端 eval-tool-dev.js 停在 v6 （示例开发人仍为张老师，缺 重症医学科: 陆主任 及 formKind/framework/devNote ）；② department-eval-mobile.js 4 处仍称「病案考」（PC 现为「病例分析」）；③ 轮转工作台兜底文案仍写旧版「5 页签」；④ 科室 deptSupDetailPopup 缺">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">双端协同</span>
+      </div>
+      <h2>38 · PC 口径与 SSOT 对齐补漏（eval-tool-dev v7 / 病例分析 / 督导详情 / 方法字典）</h2>
+      <p class="item-path">Commit：<code>ab576bd5 · 已推送 origin/main</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>① 移动端 <code>eval-tool-dev.js</code> 停在 <code>v6</code>（示例开发人仍为张老师，缺 <code>重症医学科: 陆主任</code> 及 <code>formKind/framework/devNote</code>）；② <code>department-eval-mobile.js</code> 4 处仍称「病案考」（PC 现为「病例分析」）；③ 轮转工作台兜底文案仍写旧版「5 页签」；④ 科室 <code>deptSupDetailPopup</code> 缺「考核按要求完成」与纸质评分表附件；⑤ <code>teaDevMethodDict['学员']</code> 多出 PC 已剔除的「理论考试」。</p></div>
+    <div class="pane after"><h3>修改后</h3><p>同步 PC <code>shared/data/eval-tool-dev.js</code>（<code>v7</code> md5 一致），修正 4 处「病例分析」、更新轮转工作台实际 2 视图/3 主题文案、督导详情补齐「考核按要求完成」与纸质附件提示、剔除多余「理论考试」方法（<code>ALL_SYNTAX_OK</code>、<code>ERRORS: 0</code>）。</p><div class="shot-block"><div class="shot-cap">出科考核已清除「病案考」旧文案</div><img src="2026-12-28-对比截图/par-1-dept-exit-case.png" alt="出科考核已清除「病案考」旧文案" loading="lazy"></div><div class="shot-block"><div class="shot-cap">督导反馈详情补齐「考核按要求完成：是」</div><img src="2026-12-28-对比截图/par-2-dept-sup-detail.png" alt="督导反馈详情补齐「考核按要求完成：是」" loading="lazy"></div><div class="shot-block"><div class="shot-cap">自主申报开发对齐 PC 7 项评估方法（去理论考试）</div><img src="2026-12-28-对比截图/par-3-tea-dev-create.png" alt="自主申报开发对齐 PC 7 项评估方法（去理论考试）" loading="lazy"></div></div>
+  </div>
+</article>
+
+<article class="item-card" id="2026-12-28-sec-39" data-date="2026-12-28" data-scope="移动端" data-search="柴老师三大子系统 + Batch 1 Bug 解锁与沈老师角色修正 + Batch 2 高频现场闭环 ① 住培管理员首页功能分散，缺 技能中心课程 / 教学活动 / 师生管理 统一子系统壳；② openFeature 早退遮蔽 题库管理 （误写未绑定变量 showOverlay ）、 表单开发审核 、 课程开发 、 发证管理 、 轮转看板与预警 ；③ 沈老师 角色错配为 department-manager ；④ 物资档案 徽标显示英文 confirm 、 报名名单提醒 显示">
+  <div class="item-header">
+    <div class="item-title-wrap">
+      <div class="item-badges">
+        <span class="badge-date">2026-12-28</span>
+        <span class="badge-scope">移动端</span>
+      </div>
+      <h2>39 · 柴老师三大子系统 + Batch 1 Bug 解锁与沈老师角色修正 + Batch 2 高频现场闭环</h2>
+      <p class="item-path">Commit：<code>ab13eef5 · 已推送 origin/main</code></p>
+    </div>
+  </div>
+  <div class="panes">
+    <div class="pane before"><h3>修改前</h3><p>① 住培管理员首页功能分散，缺 <code>技能中心课程 / 教学活动 / 师生管理</code> 统一子系统壳；② <code>openFeature</code> 早退遮蔽 <code>题库管理</code>（误写未绑定变量 <code>showOverlay</code>）、<code>表单开发审核</code>、<code>课程开发</code>、<code>发证管理</code>、<code>轮转看板与预警</code>；③ <code>沈老师</code> 角色错配为 <code>department-manager</code>；④ <code>物资档案</code> 徽标显示英文 <code>confirm</code>、<code>报名名单提醒</code> 显示英文 <code>enrolled/pending-teacher</code>；⑤ 缺 <code>结业办理</code>、<code>日历发通知</code>、<code>拍照报修/保养记录</code>、<code>报名4Tab与催办/代确认/改期</code>。</p></div>
+    <div class="pane after"><h3>修改后</h3><p>① 上线柴老师三大独立子系统（<strong>技能中心课程</strong> 4 Tab 不含课程工作台、<strong>教学活动</strong> 4 Tab、<strong>师生管理</strong> 4 Tab 不含师生工作台），首页合并收敛为 <code>7+1</code> 宫格并兼容全部旧别名；② <code>Batch 1</code> 全部解锁并修复 <code>沈老师</code> 为 <code>skill-center-manager</code>，徽标全中文化；③ <code>Batch 2</code> 补齐 <code>结业办理</code>（单人核验/退回/准予结业）、<code>教学日历发通知</code>、<code>维保拍照报修+保养记录</code>、<code>盘点刷新结果</code>、<code>报名4Tab+催办教师/代确认/改期取消</code>。实测 <code>SYNTAX_OK</code>、<code>ERRORS: 0</code>、全部 <code>390/390</code> 零横滑。</p><div class="shot-block"><div class="shot-cap">住培管理员首页（三大子系统合并 7+1）</div><img src="2026-12-28-对比截图/adm-sub-01-home.png" alt="住培管理员首页（三大子系统合并 7+1）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">技能中心课程 · 课程开发 6 态（7 门真实数据）</div><img src="2026-12-28-对比截图/adm-sub-02-skill-dev.png" alt="技能中心课程 · 课程开发 6 态（7 门真实数据）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">技能中心课程 · 课程审核</div><img src="2026-12-28-对比截图/adm-sub-03-skill-review.png" alt="技能中心课程 · 课程审核" loading="lazy"></div><div class="shot-block"><div class="shot-cap">技能中心课程 · 课程池（13 门真实课程）</div><img src="2026-12-28-对比截图/adm-sub-04-skill-pool.png" alt="技能中心课程 · 课程池（13 门真实课程）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">技能中心课程 · 课程实施（11 场真实课次）</div><img src="2026-12-28-对比截图/adm-sub-05-skill-impl.png" alt="技能中心课程 · 课程实施（11 场真实课次）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">教学活动 · 4-Tab 子系统（活动列表）</div><img src="2026-12-28-对比截图/adm-sub-06-act-list.png" alt="教学活动 · 4-Tab 子系统（活动列表）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">教学活动 · 科室开展排行</div><img src="2026-12-28-对比截图/adm-sub-07-act-rank.png" alt="教学活动 · 科室开展排行" loading="lazy"></div><div class="shot-block"><div class="shot-cap">师生管理 · 师资管理（准入审批/名册档案）</div><img src="2026-12-28-对比截图/adm-sub-08-people-faculty.png" alt="师生管理 · 师资管理（准入审批/名册档案）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">师生管理 · 学员管理（检索与个人档案）</div><img src="2026-12-28-对比截图/adm-sub-09-people-students.png" alt="师生管理 · 学员管理（检索与个人档案）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">师生管理 · 发证管理</div><img src="2026-12-28-对比截图/adm-sub-10-people-certs.png" alt="师生管理 · 发证管理" loading="lazy"></div><div class="shot-block"><div class="shot-cap">题库管理解锁（修复 showOverlay 误写）</div><img src="2026-12-28-对比截图/adm-sub-11-qbank-fixed.png" alt="题库管理解锁（修复 showOverlay 误写）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">结业办理（单人核验与终审签批）</div><img src="2026-12-28-对比截图/adm-sub-12-graduation.png" alt="结业办理（单人核验与终审签批）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">教学日历顶栏「发通知」入口</div><img src="2026-12-28-对比截图/adm-sub-13-cal-notice-btn.png" alt="教学日历顶栏「发通知」入口" loading="lazy"></div><div class="shot-block"><div class="shot-cap">物资档案「confirm」中文化为「待确认」</div><img src="2026-12-28-对比截图/adm-sub-14-mat-archive-zh.png" alt="物资档案「confirm」中文化为「待确认」" loading="lazy"></div><div class="shot-block"><div class="shot-cap">维保管理（维修队列/保养记录/+拍照报修）</div><img src="2026-12-28-对比截图/adm-sub-15-mat-repair.png" alt="维保管理（维修队列/保养记录/+拍照报修）" loading="lazy"></div><div class="shot-block"><div class="shot-cap">报名名单管理（4Tab+催办/代确认/改期取消+中文徽标）</div><img src="2026-12-28-对比截图/adm-sub-16-enroll-actions.png" alt="报名名单管理（4Tab+催办/代确认/改期取消+中文徽标）" loading="lazy"></div></div>
+  </div>
+</article>
+
+
 
 <article class="item-card" id="2026-12-27-sec-01" data-date="2026-12-27" data-scope="移动端" data-search="2026-12-27 移动端 首页精修 圆角正方形 52x52 7+1 B-06 铃铛去圆底 蓝卡直角">
   <div class="item-header">
