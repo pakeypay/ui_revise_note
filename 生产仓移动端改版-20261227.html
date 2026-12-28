@@ -192,6 +192,9 @@
           <tr><td>Batch 9</td><td><code>a92f4a99d</code></td><td><code>resource/index.vue</code>、<code>exam/theory.vue</code>、<code>exam/adaptive.vue</code></td><td>已推 <code>origin/main</code></td></tr>
           <tr><td>Batch 10</td><td><code>96fa0b362</code></td><td><code>assessment/grade-records.vue</code>、<code>plan/annual.vue</code></td><td>已推 <code>origin/main</code></td></tr>
           <tr><td>Batch 8</td><td><code>7695290cd</code></td><td><code>teacher/course-dev.vue</code>、<code>teacher/annual-talks.vue</code>、<code>plan/feedback.vue</code></td><td>已推 <code>origin/main</code></td></tr>
+          <tr><td>Batch 11</td><td><code>fef8119ae</code></td><td><code>plan/annual.vue</code>、<code>calendar/index.vue</code>、<code>message/index.vue</code>、<code>assessment/index.vue</code>、<code>profile/settings.vue</code>、<code>exam/theory.vue</code></td><td>已推 <code>origin/main</code></td></tr>
+          <tr><td>Batch 12</td><td><code>a17a8551e</code></td><td><code>admin/admin-data.ts</code>、<code>admin/index.vue</code>、<code>mobile-p1b-20261221-guards.test.mjs</code></td><td>已推 <code>origin/main</code></td></tr>
+          <tr><td>Batch 13</td><td><code>b57d4984f</code></td><td><code>teacher/{course-dev,schedule-confirm,annual-talks,form-dev,assessment}.vue</code>、<code>pages.json</code></td><td>已推 <code>origin/main</code></td></tr>
         </tbody>
       </table>
     </section>
@@ -529,6 +532,88 @@
         <figure class="is-after">
           <a href="生产仓移动端改版-20261227-对比截图/b8_student_feedback.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b8_student_feedback.png" alt="学员端反馈与年度谈话" /></a>
           <figcaption><span>学员端反馈与年度谈话</span><span class="tag after">Annual Talks</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="batch" id="batch-11">
+      <div class="batch-head">
+        <h2>Batch 11 · 学员端与 L1 通用底座增量对齐</h2>
+        <span class="commit">commit fef8119ae</span>
+      </div>
+      <p class="batch-desc">对齐设计仓 <code>36202d62</code>（零后端改动）：年度课程计划合并单张紧凑卡、去掉达标率与重复「基地」字样并将 <code>＋ 自主添加</code> 移至顶栏；教学日历新增「全部筛选」3 大分组底部抽屉（类型即时过滤）；消息中心与评估页对齐 <code>#175898</code> 医院蓝并修复胶囊/角标排版；系统设置补动态角色文案；理论考试错题本自动隐藏来源下拉。守卫测试 24/24 全绿。</p>
+      <div class="grid">
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b11_annual_compact.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b11_annual_compact.png" alt="年度课程计划紧凑单卡（去达标率）" /></a>
+          <figcaption><span>年度课程计划紧凑单卡（去达标率）</span><span class="tag after">Batch 11</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b11_calendar.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b11_calendar.png" alt="教学日历（月/周/议程 + 筛选）" /></a>
+          <figcaption><span>教学日历（月/周/议程 + 筛选）</span><span class="tag after">Batch 11</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b11_calendar_filter.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b11_calendar_filter.png" alt="教学日历 3 大分组筛选抽屉" /></a>
+          <figcaption><span>教学日历 3 大分组筛选抽屉</span><span class="tag after">Batch 11</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b11_messages.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b11_messages.png" alt="消息中心（#175898 + 胶囊修复）" /></a>
+          <figcaption><span>消息中心（#175898 + 胶囊修复）</span><span class="tag after">Batch 11</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b11_assessment.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b11_assessment.png" alt="评估任务（#175898）" /></a>
+          <figcaption><span>评估任务（#175898）</span><span class="tag after">Batch 11</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b11_theory_wrong.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b11_theory_wrong.png" alt="理论考试错题本隐藏来源下拉" /></a>
+          <figcaption><span>理论考试错题本隐藏来源下拉</span><span class="tag after">Batch 11</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="batch" id="batch-12">
+      <div class="batch-head">
+        <h2>Batch 12 · 住培管理员端 ADM-01 高频审批重排与 ADM-02 成果审批详情</h2>
+        <span class="commit">commit a17a8551e</span>
+      </div>
+      <p class="batch-desc"><code>admin-data.ts</code> 按高频审批重排 7+1 宫格置顶；<code>admin/index.vue</code> 全量对齐 <code>#175898</code>、修复首页「领取」胶囊居中，并将「师资与成果」升级为 <strong>01/02 白卡 + 单行底栏（驳回 / 审核通过）</strong> 审批详情页（审批写接口待后端透出，见<a href="后端开发待办-20261228.html" style="color:#175898;font-weight:600">后端待办 #9</a>）。守卫测试 35/35 全绿。</p>
+      <div class="grid">
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b12_admin_faculty_audit.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b12_admin_faculty_audit.png" alt="ADM-02 成果申报审批 01/02 白卡" /></a>
+          <figcaption><span>ADM-02 成果申报审批 01/02 白卡</span><span class="tag after">Batch 12</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b12_admin_home_fixed.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b12_admin_home_fixed.png" alt="ADM-01 住培管理员 7+1 高频审批首页" /></a>
+          <figcaption><span>ADM-01 住培管理员 7+1 高频审批首页</span><span class="tag after">Batch 12</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="batch" id="batch-13">
+      <div class="batch-head">
+        <h2>Batch 13 · 教师端 T-00/T-01/T-02/T-03/T-07 全量增量迁入</h2>
+        <span class="commit">commit b57d4984f</span>
+      </div>
+      <p class="batch-desc"><code>teacher/course-dev.vue</code> 升级 4 项飞书式新建抽屉、纯净教案生成/常规建课 Sheet 及独立「课程开发示范库」（右侧筛选抽屉 + 完整 5 节课程结构）；<code>teacher/schedule-confirm.vue</code> 新增 PC 同源双标签「可授课/不可授课」自由时段填报；<code>teacher/annual-talks.vue</code> 补「退回重传」必填原因弹窗；<code>teacher/form-dev.vue</code> 升级「自主申报开发」（表单类型/框架/预览模板）；<code>teacher/assessment.vue</code> 对齐医院蓝 <code>#175898</code>。实测 0 报错。</p>
+      <div class="grid">
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b13_teacher_avail.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b13_teacher_avail.png" alt="T-01 可授课/不可授课自由时段填报" /></a>
+          <figcaption><span>T-01 可授课/不可授课自由时段填报</span><span class="tag after">Batch 13</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b13_teacher_form_dev.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b13_teacher_form_dev.png" alt="T-03 自主申报开发（类型/框架/预览）" /></a>
+          <figcaption><span>T-03 自主申报开发（类型/框架/预览）</span><span class="tag after">Batch 13</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b13_teacher_create_drawer.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b13_teacher_create_drawer.png" alt="T-00 4 项飞书式新建课程抽屉" /></a>
+          <figcaption><span>T-00 4 项飞书式新建课程抽屉</span><span class="tag after">Batch 13</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b13_teacher_demo_lib.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b13_teacher_demo_lib.png" alt="课程开发示范库列表页" /></a>
+          <figcaption><span>课程开发示范库列表页</span><span class="tag after">Batch 13</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b13_teacher_demo_detail.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b13_teacher_demo_detail.png" alt="示范课完整 5 节结构详情页" /></a>
+          <figcaption><span>示范课完整 5 节结构详情页</span><span class="tag after">Batch 13</span></figcaption>
         </figure>
       </div>
     </section>
