@@ -574,6 +574,40 @@
       <figure><img src="2026-12-28-对比截图/b1-stu-feedback.png"><figcaption><span class="tag-after">[改后]</span> <b>课程满意度评价动态绑定</b></figcaption></figure>
     </div>
   </section>
+
+  <section class="card" id="sec-30">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">30</span>协作 Batch 2 · 我的导师协议/顺位进度 + 责任学员全屏抽屉 + 年度谈话证据上传</h2>
+      <span class="badge ok">b2f1feb5 · 8171139b · +197/-54</span>
+    </div>
+    <div class="note-grid">
+      <div class="note-box before"><strong>修改前问题</strong>① 学员端「我的导师」缺失志愿顺位进度条与《责任导师指导协议书》预览/导出；② 教师端「我的责任学员」3 个抽屉非全屏二级页；③ 年度谈话历史学年缺胜任力与行动计划明细，提交完成证据不支持附件上传。</div>
+      <div class="note-box after"><strong>修改后效果</strong>① S-03 补顺位进度条 + 协议书 <code>100dvh</code> 全屏预览与 PDF 导出；② T-11 学员档案/访谈审核/导师简介升 <code>100dvh .mf-mm-subpage</code> + <code>.mf-p1-strip</code>；③ S-10(续) 补最多 5 个佐证附件与历史学年完整 6 维胜任力/反思/计划卡（<code>ERRORS: 0</code>）。</div>
+    </div>
+    <div class="shot-grid">
+      <figure><img src="2026-12-28-对比截图/b2-stu-mentor.png"><figcaption><span class="tag-after">[改后]</span> <b>学员端我的导师</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/b2-stu-r2c2.png"><figcaption><span class="tag-after">[改后]</span> <b>学员端年度谈话与证据上传</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/b2-tea-mentees.png"><figcaption><span class="tag-after">[改后]</span> <b>教师端我的责任学员</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/b2-tea-mentee-profile.png"><figcaption><span class="tag-after">[改后]</span> <b>学员档案 100dvh 全屏二级页 + .mf-p1-strip</b></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card" id="sec-31">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">31</span>ADM-03 基地账号/只读模式修复 + T-08 课程开发渐隐 ≡ 按钮与实施筛选收尾</h2>
+      <span class="badge ok">8376a79b · 0 报错</span>
+    </div>
+    <div class="note-grid">
+      <div class="note-box before"><strong>修改前问题</strong>① <code>?role=base-manager</code> 错绑 <code>account: 'chai'</code> 显示为柴毅明（应为储晨）；② 基地负责人「只读监督模式」待办卡仍显示可点蓝色「去审批/去提醒」按钮；③ 课程开发 6 态 P1 栏超宽无右侧 <code>≡</code> 入口；④ 课程实施缺「今日 / 已下架」态；⑤ 窄栏下拉文字贴近箭头。</div>
+      <div class="note-box after"><strong>修改后效果</strong>① <code>mobile-role-registry.js</code> 新增 <code>chu_chen</code> 档案，基地教秘正确显示 <b>储晨</b>；② 只读模式待办按钮统一降级为中性 <b>查看</b> 钮；③ 课程开发改 <code>.mf-p1-wrap + .mf-p1-scroll</code>（渐隐遮罩 + <code>≡</code> 6 态抽屉，零遮挡）；④ 课程实施补「今日 / 已下架」；⑤ <code>.resv-field select</code> 补 <code>padding-right: 28px</code>。</div>
+    </div>
+    <div class="shot-grid">
+      <figure><img src="2026-12-28-对比截图/adm3-chuchen-fixed.png"><figcaption><span class="tag-after">[改后]</span> <b>基地教秘已修正显示「储晨」</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/adm3-baseleader-fixed.png"><figcaption><span class="tag-after">[改后]</span> <b>基地负责人只读模式统一中性「查看」钮</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/t8-dev-menu-btn-fixed.png"><figcaption><span class="tag-after">[改后]</span> <b>课程开发 6 态渐隐遮罩 + 右侧 ≡ 抽屉</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/t8-select-pad.png"><figcaption><span class="tag-after">[改后]</span> <b>窄栏下拉右侧留白与 04 排期结业卡</b></figcaption></figure>
+    </div>
+  </section>
 </main>
 </body>
 </html>
