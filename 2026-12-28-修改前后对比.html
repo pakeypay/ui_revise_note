@@ -521,6 +521,42 @@
       <figure><img src="2026-12-28-对比截图/v2-5d-demo-detail.png"><figcaption><span class="tag-after">[改后]</span> <b>示范课程详情页（对齐 PC 完整 5 节课程结构：基本信息/概述与依据/K·S·A目标/三段大纲/配套资源）</b></figcaption></figure>
     </div>
   </section>
+
+  <section class="card" id="sec-27">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">27</span>复验 36202d62 修复（日历白字/防残留抽屉）+ T-04 / T-05 / T-08 推进</h2>
+      <span class="badge ok">已提交 6ff54f87 · 0 报错</span>
+    </div>
+    <div class="note-grid">
+      <div class="note-box before"><strong>修改前问题</strong>① 教学日历选中态日期（14 日）深色字压蓝底，对比度不足；② 从示范库切往教学日历时 <code>mDemoFilterDrawerVisible</code> 未重置，导致双层「全部筛选」抽屉叠压；③ 线上课程编辑缺失排期/结业/胜任力目标/审核流程；④ 遗留死弹窗 <code>showAssessmentLaunchPopup</code> 含硬编码假数据；⑤ 教师端课程开发缺少「修订中 / 已下架」，1 门已下架课被误归入「审核通过」。</div>
+      <div class="note-box after"><strong>修改后效果</strong>① 日历选中态日期与标签强制纯白（<code>#ffffff !important</code>）；② <code>openFeature()</code> 两处入口统一清空筛选抽屉态；③ T-04 线上课程编辑新增「04 排期、结业与目标」（直播开播/时长、录播多章、观看比例、电子证书、胜任力目标与审核提示）；④ T-05 删除死弹窗保留 <code>teaLaunchPopup/stuLaunchPopup</code>；⑤ T-08 精准分流 6 态（拆分出「已下架 1」）并统一科室课程工作台 <code>.mf-p1-strip</code>。</div>
+    </div>
+    <div class="shot-grid">
+      <figure><img src="2026-12-28-对比截图/t458-cal-contrast-before.png"><figcaption><span class="tag-before">[改前]</span> <b>日历选中日期 14 对比度偏低</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/t458-cal-contrast-after.png"><figcaption><span class="tag-after">[改后]</span> <b>白字高对比度 + 切页自动清理筛选抽屉</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/t458-online-editor-04-after.png"><figcaption><span class="tag-after">[改后]</span> <b>T-04 线上课程 04 排期、结业与目标 + 提交审核</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/t458-dev-6states-after.png"><figcaption><span class="tag-after">[改后]</span> <b>T-08 课程开发 6 态分流（含已下架 1）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/t458-dept-skill-p1-after.png"><figcaption><span class="tag-after">[改后]</span> <b>科室端技能中心课程统一 .mf-p1-strip</b></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card" id="sec-28">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">28</span>5 角色管理/基地/科室首页 390×844 全量走查（监督记录）</h2>
+      <span class="badge">5/5 4×2 · 发现 2 项待修</span>
+    </div>
+    <div class="note-grid">
+      <div class="note-box before"><strong>走查发现（待 ADM-03 收口）</strong>① <code>admin-tdesign.html?role=base-manager</code> 仍显示 <b>柴毅明</b>（应为 储晨），<code>?role=base-leader</code> 显示 <b>王艺</b>（待核对演示账号名郑继翠/王艺）；② 基地负责人「只读监督模式」横幅下方待办卡仍保留可点击蓝色「去审批/去提醒」按钮；③「提醒未出科…」「提醒未达标…」长标签轻微截断。</div>
+      <div class="note-box after"><strong>已验证达标项</strong>5 个管理/基地/科室角色（住培管理员/基地教秘/基地负责人/学科主任/科室教秘）首页常用功能均严格满足 <b>4×2（7+1）</b>、<code>overflowX: false</code>、<code>scrollW: 390</code>、<code>ERRORS: 0</code>。</div>
+    </div>
+    <div class="shot-grid">
+      <figure><img src="2026-12-28-对比截图/role5-chuyiming.png"><figcaption><span class="tag-after">[走查]</span> <b>住培管理员 · 柴毅明（4×2 正常）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/role5-chuchen-check.png"><figcaption><span class="tag-before">[待修]</span> <b>基地教秘 · 仍显示柴毅明（待修正储晨）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/role5-baseleader-check.png"><figcaption><span class="tag-before">[待修]</span> <b>基地负责人 · 只读模式仍显可点审批钮</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/role5-luzhuren.png"><figcaption><span class="tag-after">[走查]</span> <b>学科主任 · 陆主任（4×2 正常）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/role5-xuelaoshi.png"><figcaption><span class="tag-after">[走查]</span> <b>科室教秘 · 薛老师（4×2 正常）</b></figcaption></figure>
+    </div>
+  </section>
 </main>
 </body>
 </html>
