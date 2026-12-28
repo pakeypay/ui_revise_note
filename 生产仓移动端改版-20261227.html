@@ -162,14 +162,14 @@
     <div class="hdr-inner">
       <a class="back-link" href="index.html">← 返回留痕总览</a>
       <h1>生产仓移动端改版留痕（2026-12-27 / 12-28）</h1>
-      <p>目标生产仓库：<code>evaluation-system-main</code>（<code>main</code> @ <code>338d3e430</code>） · 设计基线：<code>FudanErke_SkillCenter</code> <code>ab576bd5</code></p>
-      <p>全部截图为 390×844 @2x 实机视口渲染，共 <strong>88 张</strong>（改版前基线 6 张 + Batch 1–15 全量覆盖，含 Batch 11: 6张、Batch 12: 2张、Batch 13: 5张、Batch 14: 10张、Batch 14B: 8张、Batch 15: 1张）。</p>
+      <p>目标生产仓库：<code>evaluation-system-main</code>（<code>main</code> @ <code>2bc0287c8</code>） · 设计基线：<code>FudanErke_SkillCenter</code> <code>ab576bd5</code></p>
+      <p>全部截图为 390×844 @2x 实机视口渲染，共 <strong>91 张</strong>（改版前基线 6 张 + Batch 1–16 全量覆盖）。</p>
       <div class="badges">
         <span class="badge">品牌主色 #175898</span>
-        <span class="badge">字体守卫 2452/2452 PASS</span>
-        <span class="badge">零数据层改动</span>
+        <span class="badge">字体守卫 2461/2461 PASS</span>
+        <span class="badge">移动端守卫 35/35 PASS</span>
         <span class="badge">零 @contextmenu.prevent</span>
-        <span class="badge">共 88 张 · 0 报错</span>
+        <span class="badge">共 91 张 · 0 报错</span>
       </div>
     </div>
   </header>
@@ -198,6 +198,7 @@
           <tr><td>Batch 14</td><td><code>9be73af0f</code></td><td><code>faculty-apply</code>、<code>grade-records</code>、<code>course-dev</code>、<code>grades</code>、<code>exit-summary</code>、<code>certificate</code>、<code>basic</code></td><td>已推 <code>origin/main</code></td></tr>
           <tr><td>Batch 14B</td><td><code>78ba8f6e1</code></td><td><code>resource/index.vue</code>、<code>message/index.vue</code>、<code>exam/theory.vue</code>、<code>calendar/index.vue</code>、<code>teacher/course-dev.vue</code>、<code>pages.json</code>、<code>p1a/p1b</code> 守卫</td><td>已推 <code>origin/main</code></td></tr>
           <tr><td>Batch 15</td><td><code>338d3e430</code></td><td><code>supervision/index.vue</code>（对齐设计仓 <code>ab576bd5</code>：督导详情补 <code>photoUrl</code> 纸质评分表附件展示；另 2 项仅设计仓 mock 文案 / 1 字段后端未建）</td><td>已推 <code>origin/main</code></td></tr>
+          <tr><td>Batch 16</td><td><code>2bc0287c8</code></td><td><code>admin/index.vue</code>、<code>teacher/index.vue</code>（三角色首页统一对齐设计仓 v3 通用 Hero / 双态待办按钮 / 52×52 常用功能 / 管理员 7+1）</td><td>已推 <code>origin/main</code></td></tr>
         </tbody>
       </table>
     </section>
@@ -725,6 +726,28 @@
         <figure class="is-after">
           <a href="生产仓移动端改版-20261227-对比截图/b15_supervision.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b15_supervision.png" alt="督导日历（非专家诚实空态）" /></a>
           <figcaption><span>督导日历（t04 非专家诚实空态；详情已接 <code>photoUrl</code>）</span><span class="tag after">Batch 15</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="batch" id="batch-16">
+      <div class="batch-head">
+        <h2>Batch 16 · 三角色首页统一对齐设计仓 v3 通用组件</h2>
+        <span class="commit">commit 2bc0287c8</span>
+      </div>
+      <p class="batch-desc">根治 12-21 存量 Bug（<code>admin/index.vue</code> 与 <code>teacher/index.vue</code> 仍沿用旧版 Hero 且 <code>logo_white_cropped.png</code> <code>width:auto</code> 在 H5 塌缩为 0px 不可见）：统一升级为设计仓 v3 通用组件 —— 单行复合 <code>[扫码｜搜索…🔍]</code> + 白底身份胶囊 + 去圆底铃铛 + 平底渐变建筑头、双态待办胶囊钮（紧急实心蓝 / 普通或已通过浅蓝 <code>.is-soft</code>）、区头蓝竖条 + <code>管理</code>/<code>全部功能 ›</code> 文字钮（44px 触控区）、真 <code>52×52</code> 圆角正方形浅彩底宫格（住培管理员收成 <strong>7+1</strong>，教师保持 D-37 守卫 8 宫格）。字体守卫 <strong>2461/2461 PASS</strong>，移动端守卫 <strong>35/35 PASS</strong>，控制台 <strong>0 报错</strong>。</p>
+      <div class="grid">
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b16_admin_home.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b16_admin_home.png" alt="住培管理员首页新版 Hero 与 7+1" /></a>
+          <figcaption><span>住培管理员首页（新版 Hero + 7+1 + 管理）</span><span class="tag after">Batch 16</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b16_teacher_home.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b16_teacher_home.png" alt="教师首页新版 Hero 与 52x52 宫格" /></a>
+          <figcaption><span>教师首页（新版 Hero + 52×52 8 宫格）</span><span class="tag after">Batch 16</span></figcaption>
+        </figure>
+        <figure class="is-after">
+          <a href="生产仓移动端改版-20261227-对比截图/b16_student_home.png" target="_blank"><img src="生产仓移动端改版-20261227-对比截图/b16_student_home.png" alt="学员首页三角色一致对照" /></a>
+          <figcaption><span>学员首页（与前两角色完全一致）</span><span class="tag after">Batch 16</span></figcaption>
         </figure>
       </div>
     </section>
