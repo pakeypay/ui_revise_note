@@ -557,6 +557,23 @@
       <figure><img src="2026-12-28-对比截图/role5-xuelaoshi.png"><figcaption><span class="tag-after">[走查]</span> <b>科室教秘 · 薛老师（4×2 正常）</b></figcaption></figure>
     </div>
   </section>
+
+  <section class="card" id="sec-29">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">29</span>协作 Batch 1 · 委员会工作 / 我的证书弹层 / 资源库遮罩 / 死代码清理</h2>
+      <span class="badge ok">b2f1feb5 · 330c19cf · -155 行</span>
+    </div>
+    <div class="note-grid">
+      <div class="note-box before"><strong>修改前问题</strong>① 委员会工作保留 PC 已下线的第 3 Tab「置信级别标准」且委员意见对照用原生表格易横滑；② 我的证书详情使用 2 处原生 <code>&lt;dialog&gt;</code>；③ 教学资源库 P2 下拉缺少遮罩；④ <code>mStudentQuizPopup</code> / <code>rotationRecordForm</code> 死弹窗残留，满意度兜底写死文案。</div>
+      <div class="note-box after"><strong>修改后效果</strong>① 移除第 3 Tab 与 <code>teaCommitteePropPopup</code>，切 <code>.mf-p1-strip</code> + 意见卡片化；② 统一换为 TDesign <code>&lt;t-popup placement="center"&gt;</code>；③ 资源库补 <code>.mf-p2-backdrop</code>；④ 清理死弹窗与残留方法，净删 155 行（<code>ERRORS: 0</code>、<code>scrollW: 390</code>）。</div>
+    </div>
+    <div class="shot-grid">
+      <figure><img src="2026-12-28-对比截图/b1-stu-cert-popup.png"><figcaption><span class="tag-after">[改后]</span> <b>我的证书 TDesign 居中弹层（替代原生 dialog）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/b1-tea-committee.png"><figcaption><span class="tag-after">[改后]</span> <b>委员会工作对齐 PC 2 Tab（去置信级别标准）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/b1-stu-res-backdrop.png"><figcaption><span class="tag-after">[改后]</span> <b>教学资源库 P2 格式下拉补遮罩</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/b1-stu-feedback.png"><figcaption><span class="tag-after">[改后]</span> <b>课程满意度评价动态绑定</b></figcaption></figure>
+    </div>
+  </section>
 </main>
 </body>
 </html>
