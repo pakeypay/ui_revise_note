@@ -780,6 +780,30 @@
       <figure><img src="2026-12-28-对比截图/adm-sub-16-enroll-actions.png"><figcaption><span class="tag-after">[新增]</span> <b>报名名单管理（4Tab+催办/代确认/改期取消+中文徽标）</b></figcaption></figure>
     </div>
   </section>
+
+  <section class="card" id="sec-40">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">40</span>全表单字号规范 + 双端文案统一（审批→审核/线上专项/R2C2）+ 学员/教师/柴老师子系统精简重构</h2>
+      <span class="badge ok">befcdeb3 · 已推送 origin/main</span>
+    </div>
+    <div class="note-grid">
+      <div class="note-box before"><strong>本轮需求</strong>① 图一去掉教学活动黄色缺口文字；② 图二规范全部表单 <code>input / select / textarea / 下拉值</code> 统一字号；③ 图三成果申报增加时间范围筛选；④ 双端「新建专项课程→新建线上专项课程」、去用户可见「R2C2」、全仓「审批→审核」（181 处）；⑤ 学员评估 Tab 增加「成绩与评估结果」入口；⑥ 教师委员会工作升独立子系统；⑦ 柴老师新增「评估表单」（评估表单库+任务）与精简版「轮转工作台」（科室工作量+教师工作量+轮转进度），并将师生管理拆为 4 个独立子系统。</div>
+      <div class="note-box after"><strong>验证结果</strong>全部 JS 语法通过（<code>ALL_MODIFIED_JS_SYNTAX_OK</code>），<code>EvalToolCatalog.allForms()</code> 接入 32 份标准评估表单；11 张 <code>390×844 @2x</code> 实机截图全部 <code>overflow=false 390/390</code>。</div>
+    </div>
+    <div class="shot-grid">
+      <figure><img src="2026-12-28-对比截图/r40-01-stu-act-nogap.png"><figcaption><span class="tag-after">[改后]</span> <b>图一 · 学员端教学活动（已去橙色缺口文字）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/r40-02-stu-ach-time.png"><figcaption><span class="tag-after">[改后]</span> <b>图三 · 成果申报（新增「全部时间」下拉筛选）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/r40-03-stu-eval-entry.png"><figcaption><span class="tag-after">[新增]</span> <b>学员端评估任务（顶部「成绩与评估结果」入口）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/r40-04-tea-committee-subapp.png"><figcaption><span class="tag-after">[升级]</span> <b>教师端委员会工作（独立子系统壳）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/r40-05-adm-home-split.png"><figcaption><span class="tag-after">[重构]</span> <b>柴老师首页（审批→审核 + 4 拆分 + 评估表单 + 轮转工作台）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/r40-06-adm-evalform-lib.png"><figcaption><span class="tag-after">[新增]</span> <b>柴老师评估表单 · 评估表单库（32 份标准表单）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/r40-07-adm-evalform-tasks.png"><figcaption><span class="tag-after">[新增]</span> <b>柴老师评估表单 · 评估表单任务（v7）</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/r40-08-adm-rotwb-dept.png"><figcaption><span class="tag-after">[新增]</span> <b>柴老师轮转工作台 · 科室工作量</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/r40-09-adm-rotwb-teacher.png"><figcaption><span class="tag-after">[新增]</span> <b>柴老师轮转工作台 · 教师工作量</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/r40-10-adm-rotwb-progress.png"><figcaption><span class="tag-after">[新增]</span> <b>柴老师轮转工作台 · 轮转进度</b></figcaption></figure>
+      <figure><img src="2026-12-28-对比截图/r40-11-adm-split-students.png"><figcaption><span class="tag-after">[拆分]</span> <b>柴老师独立「学员管理」子系统（无合并底栏）</b></figcaption></figure>
+    </div>
+  </section>
 </main>
 </body>
 </html>
