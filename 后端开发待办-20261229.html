@@ -214,15 +214,6 @@
   </header>
 
   <main>
-    <section class="callout">
-      <strong>📨 给后端（君哥）的转发说明（可直接复制下方文字）：</strong>
-      <div class="copy-box" id="forwardText">
-        君哥，麻烦看一下，这是生产仓库的更新，我只改了前端，如果有数据需求的，我整理到了一个文档中，提需求给你。<br>
-        （所有的数据需求都是 PC 端有的，在移动端你放开部分数据就行。如果有双端都没有的，请帮我补上）<br><br>
-        本次是管理端 IA 与子系统改版：只改了前端（含导航栏与菜单子系统化），缺移动端接口的页面我已先用 mock 假数据把交互全做出来了（页面上标了「演示数据 · 待接接口」）。清单里我分了两类：<strong>A 类是 PC 端已经有接口/数据，请在移动端放开/包装成 <code>/api/mobile/admin/...</code>；B 类是双端要新增的（其中批次 62 提过的发证/结业/报名 sessions/维保接口，我今天实测还是 404，已合并沿用原端点）</strong>。具体端点、说明和所需字段都在下面表格里。
-      </div>
-      <button class="copy-btn" onclick="copyForward(this)">复制转发话术</button>
-    </section>
 
     <section class="callout" style="border-left-color:#0a8f5f;background:#f6fffb;">
       <strong>本轮已直接接真接口（不需要后端再处理）</strong>：远程开门（60 间真实门禁房间 <code>info-panels.doorRooms</code>）、空间预约审批、报名管理的报名名额统计（<code>info-panels.enrollView</code>）、物资的教学使用与借用归还、技能中心课程的课程池/课程事务、成果申报审核、请假登记、题库/试卷/自适应只读页、师生查询、评估异常、教学日历与教学资源库。
@@ -365,11 +356,5 @@
       <strong>说明</strong>：12-28 清单中批次 60/61 已上线的 11 项不重复列出；原「待产品 / 后端共同拍板的存量口径」（如题库只读口径）本次按原样保留、未做改动。
     </section>
   </main>
-<script>
-function copyForward(btn) {
-  var t = document.getElementById('forwardText').innerText;
-  navigator.clipboard.writeText(t).then(function() { btn.textContent = '已复制 ✓'; setTimeout(function(){ btn.textContent = '复制转发话术'; }, 2000); });
-}
-</script>
 </body>
 </html>
