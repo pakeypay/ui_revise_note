@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>后端开发待办清单 · 2026-12-29 管理端 IA 改版</title>
+<style>
+    :root {
+      --brand: #175898;
+      --brand-deep: #0f4a7a;
+      --brand-soft: #edf4fb;
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --text: #1d2129;
+      --sub: #4e5969;
+      --muted: #86909c;
+      --border: #e5e9f0;
+      --p0-bg: #fff1f0;
+      --p0-bd: #ffa39e;
+      --p0-tx: #cf1322;
+      --p1-bg: #fff7e6;
+      --p1-bd: #ffd591;
+      --p1-tx: #d46b08;
+      --ok-bg: #e6f7f0;
+      --ok-bd: #b7ebce;
+      --ok-tx: #0a8f5f;
+      --new-bg: #e6f4ff;
+      --new-bd: #91caff;
+      --new-tx: #0958d9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0 0 64px;
+      font: 14px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      background: linear-gradient(135deg, #0f4a7a 0%, #175898 65%, #2d76b0 100%);
+      color: #fff;
+      padding: 26px 24px 30px;
+    }
+    .hdr-inner { max-width: 1140px; margin: 0 auto; }
+    .nav-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .nav-pill:hover { background: rgba(255,255,255,0.26); }
+    header h1 { margin: 0 0 8px; font-size: 23px; font-weight: 700; }
+    header p { margin: 4px 0; font-size: 13.5px; opacity: 0.92; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+    main { max-width: 1140px; margin: 24px auto 0; padding: 0 20px; }
+    .callout {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--brand);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      font-size: 13.5px;
+      color: var(--sub);
+    }
+    .callout strong { color: var(--text); }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+    .stat-num { font-size: 24px; font-weight: 700; color: var(--brand); line-height: 1.2; }
+    .stat-label { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-head h2 { margin: 0; font-size: 18px; color: var(--text); }
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .tag.p0 { background: var(--p0-bg); border-color: var(--p0-bd); color: var(--p0-tx); }
+    .tag.p1 { background: var(--p1-bg); border-color: var(--p1-bd); color: var(--p1-tx); }
+    .tag.ok { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok-tx); }
+    .tag.new { background: var(--new-bg); border-color: var(--new-bd); color: var(--new-tx); }
+    .todo-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      background: #fcfdff;
+    }
+    .todo-item:last-child { margin-bottom: 0; }
+    .todo-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 0 10px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .tag-group { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+    .meta-line { margin: 5px 0; font-size: 13px; color: var(--sub); }
+    .meta-line strong { color: var(--text); }
+    code {
+      background: var(--brand-soft);
+      color: var(--brand);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      word-break: break-word;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13px;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f3f6fa; color: var(--text); font-weight: 600; }
+    .method {
+      display: inline-block;
+      min-width: 46px;
+      text-align: center;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #fff;
+    }
+    .method.get { background: #1677ff; }
+    .method.post { background: #0a8f5f; }
+    .method.put { background: #d46b08; }
+    @media (max-width: 720px) { table { display: block; overflow-x: auto; } }
+  
+.copy-box { background:#f0f7ff; border:1px dashed #91caff; border-radius:10px; padding:14px 16px; margin:10px 0 0; color:#1d2129; font-size:13.5px; position:relative; }
+.copy-btn { margin-top:10px; background:#175898; color:#fff; border:none; border-radius:8px; padding:6px 14px; font-size:13px; cursor:pointer; }
+.endpoint-total td, .endpoint-total th { font-size:13px; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="hdr-inner">
+      <div class="nav-row">
+        <a class="nav-pill" href="index.html">← 返回留痕总览</a>
+        <a class="nav-pill" href="2026-12-29-修改前后对比.html">📋 查看 12-29 主对比报告（差异 + IA 改造）</a>
+        <a class="nav-pill" href="后端开发待办-20261228.html">📄 上一份待办（12-28 批次 62）</a>
+      </div>
+      <h1>管理端 IA 改版 · 后端开发 / API 与数据需求清单（2026-12-29）</h1>
+      <p>同步方向：设计仓先行改造 → 生产仓 <code>wechat_app_student</code> 前端对齐 · 本地验证构建 <code>index-DM6qCNKu.js</code>（45351 本地 jar 已验证）</p>
+      <div class="badges">
+        <span class="badge">8 个模块含前端 Mock 演示</span>
+        <span class="badge">共 33 条建议端点</span>
+        <span class="badge">沿用批次 62 未上线端点（实测 404）</span>
+        <span class="badge">0 处 Java / SQL / 数据库改动</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="callout">
+      <strong>📨 给后端（君哥）的转发说明（可直接复制下方文字）：</strong>
+      <div class="copy-box" id="forwardText">
+        君哥，麻烦看一下，这是生产仓库的更新，我只改了前端，如果有数据需求的，我整理到了一个文档中，提需求给你。<br>
+        （所有的数据需求都是 PC 端有的，在移动端你放开部分数据就行。如果有双端都没有的，请帮我补上）<br><br>
+        本次是管理端 IA 与子系统改版：只改了前端（含导航栏与菜单子系统化），缺移动端接口的页面我已先用 mock 假数据把交互全做出来了（页面上标了「演示数据 · 待接接口」）。清单里我分了两类：<strong>A 类是 PC 端已经有接口/数据，请在移动端放开/包装成 <code>/api/mobile/admin/...</code>；B 类是双端要新增的（其中批次 62 提过的发证/结业/报名 sessions/维保接口，我今天实测还是 404，已合并沿用原端点）</strong>。具体端点、说明和所需字段都在下面表格里。
+      </div>
+      <button class="copy-btn" onclick="copyForward(this)">复制转发话术</button>
+    </section>
+
+    <section class="callout" style="border-left-color:#0a8f5f;background:#f6fffb;">
+      <strong>本轮已直接接真接口（不需要后端再处理）</strong>：远程开门（60 间真实门禁房间 <code>info-panels.doorRooms</code>）、空间预约审批、报名管理的报名名额统计（<code>info-panels.enrollView</code>）、物资的教学使用与借用归还、技能中心课程的课程池/课程事务、成果申报审核、请假登记、题库/试卷/自适应只读页、师生查询、评估异常、教学日历与教学资源库。
+    </section>
+
+    <section class="section-card">
+      <div class="section-head">
+        <h2>一、按模块拆分的接口与字段需求（共 8 项）</h2>
+        <span class="tag new">A 类优先：PC 已有请放开移动端</span>
+      </div>
+      
+      <article class="todo-item">
+        <h3 class="todo-title">
+          <span>1. 收集教师可授课时间</span>
+          <span class="tag-group"><span class="tag new">A类 · PC已有请放开移动端</span><span class="tag p1">前端已用 Mock 填充</span></span>
+        </h3>
+        <p class="meta-line"><strong>前端当前范围</strong>：整页（收集进度概览、发放收集、提醒未填报、填报状态列表、可授课时间段明细抽屉）（页面带「演示数据 · 待接接口」标签，接口就绪后可直接替换数据源）。</p>
+        <p class="meta-line"><strong>PC 端 / 现有可复用接口</strong>：PC 已有：GET /api/cs/schedule-plan/{id}/teacher-availability（某排期下教师可授课时间）、POST /api/cs/schedule-plan/{id}/send-availability-form（发送可授课时间收集表）、GET /api/cs/schedule-plan/teacher-availability-slots-global；教师移动端填报已有 /api/mobile/teacher/availability/plans、/my、/slots、/{planId}/submit，缺管理端汇总视图</p>
+        <p class="meta-line"><strong>归类说明</strong>：PC 已有可授课时间数据与发放接口，请在移动端开放管理端汇总/发放/催办能力；教师端填报接口已上线可复用</p>
+        <table>
+          <thead><tr><th style="width:86px">方法</th><th style="width:38%">建议端点</th><th>说明</th></tr></thead>
+          <tbody><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/availability/plans</code></td><td>收集计划列表及各计划应填人数/已填人数/截止时间/发放状态</td></tr><tr><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/availability/plans</code></td><td>新建并发放一次教师可授课时间收集（计划名、截止时间、目标课程/科室范围）</td></tr><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/availability/{planId}/submissions</code></td><td>按科室/教师查询填报状态（keyword、submitted 筛选）及可授课时间段明细</td></tr><tr><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/availability/{planId}/remind</code></td><td>提醒未填报教师（支持单条 teacherId 或批量全部未交，写消息通知）</td></tr></tbody>
+        </table>
+        <p class="meta-line" style="margin-top:8px"><strong>所需字段</strong>：计划：planId、name、deadline、status、totalTeachers、submittedCount；教师行：teacherId、teacherName、dept、courseName、room、submitted、reminded、availableTimes（时间段字符串数组）、unavailableTimes、remark</p>
+      </article>
+      <article class="todo-item">
+        <h3 class="todo-title">
+          <span>2. 报名管理（名单与提醒）</span>
+          <span class="tag-group"><span class="tag new">A类 · PC已有请放开移动端</span><span class="tag p1">前端已用 Mock 填充</span></span>
+        </h3>
+        <p class="meta-line"><strong>前端当前范围</strong>：名单与提醒 Tab 的「只读名单明细」「开课提醒」按钮交互（报名情况 Tab 与场次报名数字已接 /api/mobile/admin/info-panels 的 enrollView 真接口）（页面带「演示数据 · 待接接口」标签，接口就绪后可直接替换数据源）。</p>
+        <p class="meta-line"><strong>PC 端 / 现有可复用接口</strong>：PC 已有：GET /api/cs/enroll/list（报名场次列表）、GET /api/cs/enroll/{configId}/records（报名名单明细，CsEnrollController:159）、GET /api/cs/enroll/{configId}/reminders；12-28 待办 #3 已拟 /api/mobile/admin/enroll/sessions、/{id}/remind</p>
+        <p class="meta-line"><strong>归类说明</strong>：PC 已有报名场次与报名名单接口（/api/cs/enroll/...），请开放移动端名单明细与提醒；/enroll/sessions 为批次 62 已提未上线项</p>
+        <table>
+          <thead><tr><th style="width:86px">方法</th><th style="width:38%">建议端点</th><th>说明</th></tr></thead>
+          <tbody><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/enroll/sessions</code></td><td>场次列表补充 configId/sessionId、教室、日期、教师名单等字段（当前 info-panels 的 enrollView 仅有 title/desc/status 三字段，无法直接取明细 ID）</td></tr><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/enroll/{id}/roster</code></td><td>某场次只读报名名单明细（学员姓名、基地/科室、年级/角色、报名时间、状态）</td></tr><tr><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/enroll/{id}/remind</code></td><td>开课提醒（写入消息通知给已报名学员/授课教师，返回发送成功人数）</td></tr></tbody>
+        </table>
+        <p class="meta-line" style="margin-top:8px"><strong>所需字段</strong>：场次唯一 id（configId 或课次 id）、title、joined、quota、minCount、status、teacherNames、room、sessionDate；名单行：studentName、dept、gradeOrRole、enrollTime、confirmStatus；开课提醒返回：ok、notifiedCount</p>
+      </article>
+      <article class="todo-item">
+        <h3 class="todo-title">
+          <span>3. 空间管理（空间资产管理、班牌管理）</span>
+          <span class="tag-group"><span class="tag new">A类 · PC已有请放开移动端</span><span class="tag p1">前端已用 Mock 填充</span></span>
+        </h3>
+        <p class="meta-line"><strong>前端当前范围</strong>：空间资产管理 Tab、班牌管理 Tab（空间预约审批已接真接口 /api/mobile/admin/space-audit，远程开门已接真接口 doorRooms）（页面带「演示数据 · 待接接口」标签，接口就绪后可直接替换数据源）。</p>
+        <p class="meta-line"><strong>PC 端 / 现有可复用接口</strong>：PC 已有：空间台账 /api/cs/space（CsSpaceController）、空间预约 /api/cs/space-reservation；班牌 /api/banpai/board（BanpaiBoardController）、班牌设备异常 /api/cs/display/device-anomalies（CsDisplayController）</p>
+        <p class="meta-line"><strong>归类说明</strong>：PC 已有空间台账与班牌终端接口（/api/cs/space、/api/banpai/board），请包装开放移动端只读/状态开关端点</p>
+        <table>
+          <thead><tr><th style="width:86px">方法</th><th style="width:38%">建议端点</th><th>说明</th></tr></thead>
+          <tbody><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/space/assets</code></td><td>教室空间资产列表（房号、教室类型、容量、设备数、设备清单、开放状态）</td></tr><tr><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/space/assets/{id}/open-status</code></td><td>切换教室开放/暂停状态（open: boolean，不影响存量预约需说明）</td></tr><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/signboards</code></td><td>电子班牌终端列表（房间、设备编号、在线状态、运行模式、启用状态）</td></tr><tr><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/signboards/{id}/enabled</code></td><td>启用/停用电子班牌终端（enabled: boolean）</td></tr></tbody>
+        </table>
+        <p class="meta-line" style="margin-top:8px"><strong>所需字段</strong>：空间资产：spaceId、roomNo、roomName、spaceType、capacity、deviceCount、devicesSummary、openStatus（open/paused）；班牌：boardId、roomName、deviceCode、online（在线/离线）、mode（运行模式）、enabled、lastHeartbeat</p>
+      </article>
+      <article class="todo-item">
+        <h3 class="todo-title">
+          <span>4. 物资管理（物资档案、维保管理、盘点管理）</span>
+          <span class="tag-group"><span class="tag new">A类 · PC已有请放开移动端</span><span class="tag p1">前端已用 Mock 填充</span></span>
+        </h3>
+        <p class="meta-line"><strong>前端当前范围</strong>：物资档案 Tab、维保管理 Tab（含新建报修与工单状态推进）、盘点管理 Tab（盘点计划与历史结果明细）（教学使用、借用与归还已接真接口 /api/mobile/admin/material-prep 与 /api/mobile/admin/return-sign）（页面带「演示数据 · 待接接口」标签，接口就绪后可直接替换数据源）。</p>
+        <p class="meta-line"><strong>PC 端 / 现有可复用接口</strong>：PC/终端已有：GET /api/ped/material/assets、GET /api/ped/material/asset/{code}（PedMaterialAssetController）；GET/POST /api/ped/maintenance/orders、POST /api/ped/maintenance/orders/{id}/start、/finish、/asset-options（PedMaintenanceController，注意 /api/ped/** 走终端鉴权非移动端 token）；盘点 GET /api/ped/rfid/inventory/task/list、POST /task/create、GET /task/current（PedInventoryTaskController）</p>
+        <p class="meta-line"><strong>归类说明</strong>：PC/PAD 已有物资档案、维保工单、盘点任务接口（/api/ped/...），因走终端鉴权需包装为移动端 token 鉴权端点</p>
+        <table>
+          <thead><tr><th style="width:86px">方法</th><th style="width:38%">建议端点</th><th>说明</th></tr></thead>
+          <tbody><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/material/assets</code></td><td>物资档案台账分页（category=模型设备/耗材、keyword 筛选，返回编码/规格/数量/是否需归还）</td></tr><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/material/assets/{code}</code></td><td>物资档案单条详情（含在库/借出分布）</td></tr><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/maintenance/orders</code></td><td>维保工单列表（status 待报修/维修中/已修好筛选）</td></tr><tr><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/maintenance/orders</code></td><td>新建报修工单（deviceCode/deviceName、faultDesc、照片路径走 RustFS）</td></tr><tr><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/maintenance/orders/{id}/status</code></td><td>推进工单状态（开始维修 / 标记已修好，或复用 /start、/finish 移动端路径）</td></tr><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/inventory/plans</code></td><td>当前盘点计划进度 + 历史盘点单列表（单号、范围、日期、盘盈盘亏差异数、状态）</td></tr><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/inventory/tasks/{id}</code></td><td>盘点明细（差异明细行列表）</td></tr></tbody>
+        </table>
+        <p class="meta-line" style="margin-top:8px"><strong>所需字段</strong>：档案：assetCode、name、category、spec、quantity、unit、needReturn；维保：orderId、deviceName、reporter、faultDesc、createdAt、status（pending/repairing/done）、photoUrl；盘点：taskId、taskNo、scope、planDate、status、bookCount、checkedCount、diffCount、resultLabel</p>
+      </article>
+      <article class="todo-item">
+        <h3 class="todo-title">
+          <span>5. 轮转与出科（轮转工作台、提醒未出科、提醒未达标）</span>
+          <span class="tag-group"><span class="tag p0">B类 · 新增/批次62延续未上线</span><span class="tag p1">前端已用 Mock 填充</span></span>
+        </h3>
+        <p class="meta-line"><strong>前端当前范围</strong>：3 个 Tab 全 mock（轮转工作台概览卡与科室/教师工作量/轮转进度、提醒未出科学员列表与批量提醒、提醒未达标科室列表与批量提醒）（页面带「演示数据 · 待接接口」标签，接口就绪后可直接替换数据源）。</p>
+        <p class="meta-line"><strong>PC 端 / 现有可复用接口</strong>：移动端科室教秘已有 GET /api/mobile/dept-admin/rotation/overview（仅科室范围）；PC 轮转管理端排期/出科统计在 rotation 域控制器（如 /api/rotation 下出科与考核统计），缺院级/管理员视角的跨科室未出科与未达标汇总</p>
+        <p class="meta-line"><strong>归类说明</strong>：移动端目前仅有科室教秘范围 overview（/api/mobile/dept-admin/rotation/overview），缺院级跨科室未出科/未达标汇总与催办，需新增</p>
+        <table>
+          <thead><tr><th style="width:86px">方法</th><th style="width:38%">建议端点</th><th>说明</th></tr></thead>
+          <tbody><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/rotation/workbench-summary</code></td><td>轮转工作台概览（在科/待出科/待补考/已出科统计、待出科学员总数、未达标科室数、科室工作量与轮转进度列表）</td></tr><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/rotation/unexited</code></td><td>未出科学员列表（姓名、科室、年级、待出科天数、教秘、是否已提醒）</td></tr><tr><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/rotation/unexited/remind</code></td><td>批量或单条提醒未出科学员（ids 为空表示全部未提醒，返回提醒人数）</td></tr><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/rotation/undertarget</code></td><td>未达标科室列表（科室名/基地、待出科人数、待补考人数、教秘姓名、未达标原因）</td></tr><tr><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/rotation/undertarget/remind</code></td><td>批量提醒未达标科室教秘（deptIds 可选，写消息通知）</td></tr></tbody>
+        </table>
+        <p class="meta-line" style="margin-top:8px"><strong>所需字段</strong>：概览：inDeptCount、pendingExitCount、retakeCount、exitedCount、deptWorkload[{deptName,activeCount,pendingExit,retake,exited}]；未出科行：studentId、studentName、deptName、baseName、grade、daysOverdue、secretaryName、reminded；未达标科室：deptId、deptName、pendingExitCount、retakeCount、secretaryName、reason、reminded</p>
+      </article>
+      <article class="todo-item">
+        <h3 class="todo-title">
+          <span>6. 结业办理</span>
+          <span class="tag-group"><span class="tag new">A类 · PC已有请放开移动端</span><span class="tag p1">前端已用 Mock 填充</span></span>
+        </h3>
+        <p class="meta-line"><strong>前端当前范围</strong>：整页（全部/待终审/有卡点/已准予结业/已退回筛选、结业列表、单人核验 4 项达标明细、退回补正与准予结业状态流转）（页面带「演示数据 · 待接接口」标签，接口就绪后可直接替换数据源）。</p>
+        <p class="meta-line"><strong>PC 端 / 现有可复用接口</strong>：PC 已有 RotationGraduationController：GET /api/rotation/graduation/list、/summary、/gate、POST /api/rotation/graduation/audit、/set-graduable、/confirm。12-28 待办 #2 已拟移动端端点（实测未上线 404）</p>
+        <p class="meta-line"><strong>归类说明</strong>：PC 已有结业管理接口（RotationGraduationController /api/rotation/graduation/...），请按移动口径包装开放；与 12-28 批次 62 #2 合并延续（实测 /api/mobile/admin/graduation/list 仍 404）</p>
+        <table>
+          <thead><tr><th style="width:86px">方法</th><th style="width:38%">建议端点</th><th>说明</th></tr></thead>
+          <tbody><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/graduation/list</code></td><td>结业办理列表（status 筛选：all/pending/blocked/approved/returned + 关键词，含卡点摘要）</td></tr><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/graduation/{id}</code></td><td>单人核验明细（轮转完成情况、出科考核、年度考核、理论/技能成绩 4 项 ok 与缺项说明）</td></tr><tr><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/graduation/{id}/approve</code></td><td>终审准予结业（校验无未豁免卡点，留痕审核意见）</td></tr><tr><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/graduation/{id}/return</code></td><td>退回补正（reason 必填，写入状态与退回原因）</td></tr></tbody>
+        </table>
+        <p class="meta-line" style="margin-top:8px"><strong>所需字段</strong>：列表行：id、name、code（工号/学号）、baseName、grade、exitedCount、totalDepts、status、blockerSummary；核验项：rotationOk、examOk、annualOk、scoreOk 及各自 detail/missingReason，理论成绩与技能成绩数值</p>
+      </article>
+      <article class="todo-item">
+        <h3 class="todo-title">
+          <span>7. 发证管理</span>
+          <span class="tag-group"><span class="tag p0">B类 · 新增/批次62延续未上线</span><span class="tag p1">前端已用 Mock 填充</span></span>
+        </h3>
+        <p class="meta-line"><strong>前端当前范围</strong>：整页（有效/已过期/已撤销 3 KPI、筛选胶囊、证书卡片、证书预览抽屉、撤销证书原因弹窗与本地状态更新）（页面带「演示数据 · 待接接口」标签，接口就绪后可直接替换数据源）。</p>
+        <p class="meta-line"><strong>PC 端 / 现有可复用接口</strong>：12-28 待办 #1 已明确：复用 CourseCertificateIssue 及教师端 MobileTeacherGovernController#cert/* 规则；PC 端证书模板/发证管理已有课程证书相关服务（需移动端只读列表 + 撤销端点），实测 /api/mobile/admin/certs 目前 404</p>
+        <p class="meta-line"><strong>归类说明</strong>：12-28 批次 62 #1 已拟接口（延续未上线，实测 /api/mobile/admin/certs 仍 404），复用 CourseCertificateIssue 即可</p>
+        <table>
+          <thead><tr><th style="width:86px">方法</th><th style="width:38%">建议端点</th><th>说明</th></tr></thead>
+          <tbody><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/certs</code></td><td>全院已发证书分页列表（status=valid/expired/revoked、keyword 筛选 + 顶部有效/已过期/已撤销 3 态 KPI 计数）</td></tr><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/certs/{id}/preview</code></td><td>证书预览渲染数据（模板样式字段、学员名、课程/证书名、编号、成绩、发证日期、有效期、落款）</td></tr><tr><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/certs/{id}/revoke</code></td><td>撤销证书（reason 必填，保留审计留痕并同步状态）</td></tr></tbody>
+        </table>
+        <p class="meta-line" style="margin-top:8px"><strong>所需字段</strong>：证书：id、studentName、certName、certType、certNo、score、issueDate、expireAt（或长期有效标记）、status（有效/已过期/已撤销）、revokeReason、templateCode</p>
+      </article>
+      <article class="todo-item">
+        <h3 class="todo-title">
+          <span>8. 评估表单（表单库）</span>
+          <span class="tag-group"><span class="tag new">A类 · PC已有请放开移动端</span><span class="tag p1">前端已用 Mock 填充</span></span>
+        </h3>
+        <p class="meta-line"><strong>前端当前范围</strong>：表单库 Tab（搜索、类别胶囊、标准表单卡片、查看表单题目维度详情抽屉）；表单任务 Tab 已接真接口 /api/mobile/teacher/form-dev-tasks（但仅返回本人创建/被分配任务，管理端全院待审核任务需另开放）（页面带「演示数据 · 待接接口」标签，接口就绪后可直接替换数据源）。</p>
+        <p class="meta-line"><strong>PC 端 / 现有可复用接口</strong>：PC 已有 EvalFormLibraryController（/api/eval）：GET /api/eval/forms、GET /api/eval/forms/{id}、GET /api/eval/forms/by-code/{code}、GET /api/eval/forms/{id}/versions；表单任务现有 GET /api/mobile/teacher/form-dev-tasks</p>
+        <p class="meta-line"><strong>归类说明</strong>：PC 已有 EvalFormLibraryController（/api/eval/forms...），请开放移动端只读端点；另建议补管理端全院表单任务列表接口以区别于教师端本人视角</p>
+        <table>
+          <thead><tr><th style="width:86px">方法</th><th style="width:38%">建议端点</th><th>说明</th></tr></thead>
+          <tbody><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/eval-forms</code></td><td>移动端只读表单库列表（category、keyword 筛选，返回名称/编码/类别/适用对象/题项数）——PC 已有请放开移动端只读权限</td></tr><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/eval-forms/{idOrCode}</code></td><td>表单题目详情（维度分组、题干列表、分值/权重）——复用 PC EvalFormLibraryService</td></tr><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/form-dev-tasks</code></td><td>（建议补充）管理端全院表单开发任务列表与待审核筛选，区别于教师端仅看本人的接口</td></tr></tbody>
+        </table>
+        <p class="meta-line" style="margin-top:8px"><strong>所需字段</strong>：表单：formId、name、code、category（课程评估/技能评估/出科考核/督导评估）、audience、itemCount；详情：dimensions[{title,score,questions[]}] 或标准 items 树；任务：id、title、ownerName、deptName、status、statusLabel、dueDate</p>
+      </article>
+    </section>
+
+    <section class="section-card">
+      <div class="section-head">
+        <h2>二、全部建议端点一览总表（33 条，方便检索与排期）</h2>
+        <span class="tag p1">A=PC已有开放 / B=新增或延续</span>
+      </div>
+      <div style="overflow-x:auto;">
+      <table class="endpoint-total">
+        <thead><tr><th>#</th><th>模块</th><th>方法</th><th>建议端点</th><th>说明</th><th>类别</th></tr></thead>
+        <tbody><tr><td>1</td><td>收集教师可授课时间</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/availability/plans</code></td><td>收集计划列表及各计划应填人数/已填人数/截止时间/发放状态</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>1</td><td>收集教师可授课时间</td><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/availability/plans</code></td><td>新建并发放一次教师可授课时间收集（计划名、截止时间、目标课程/科室范围）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>1</td><td>收集教师可授课时间</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/availability/{planId}/submissions</code></td><td>按科室/教师查询填报状态（keyword、submitted 筛选）及可授课时间段明细</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>1</td><td>收集教师可授课时间</td><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/availability/{planId}/remind</code></td><td>提醒未填报教师（支持单条 teacherId 或批量全部未交，写消息通知）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>2</td><td>报名管理（名单与提醒）</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/enroll/sessions</code></td><td>场次列表补充 configId/sessionId、教室、日期、教师名单等字段（当前 info-panels 的 enrollView 仅有 title/desc/status 三字段，无法直接取明细 ID）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>2</td><td>报名管理（名单与提醒）</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/enroll/{id}/roster</code></td><td>某场次只读报名名单明细（学员姓名、基地/科室、年级/角色、报名时间、状态）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>2</td><td>报名管理（名单与提醒）</td><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/enroll/{id}/remind</code></td><td>开课提醒（写入消息通知给已报名学员/授课教师，返回发送成功人数）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>3</td><td>空间管理（空间资产管理、班牌管理）</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/space/assets</code></td><td>教室空间资产列表（房号、教室类型、容量、设备数、设备清单、开放状态）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>3</td><td>空间管理（空间资产管理、班牌管理）</td><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/space/assets/{id}/open-status</code></td><td>切换教室开放/暂停状态（open: boolean，不影响存量预约需说明）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>3</td><td>空间管理（空间资产管理、班牌管理）</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/signboards</code></td><td>电子班牌终端列表（房间、设备编号、在线状态、运行模式、启用状态）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>3</td><td>空间管理（空间资产管理、班牌管理）</td><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/signboards/{id}/enabled</code></td><td>启用/停用电子班牌终端（enabled: boolean）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>4</td><td>物资管理（物资档案、维保管理、盘点管理）</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/material/assets</code></td><td>物资档案台账分页（category=模型设备/耗材、keyword 筛选，返回编码/规格/数量/是否需归还）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>4</td><td>物资管理（物资档案、维保管理、盘点管理）</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/material/assets/{code}</code></td><td>物资档案单条详情（含在库/借出分布）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>4</td><td>物资管理（物资档案、维保管理、盘点管理）</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/maintenance/orders</code></td><td>维保工单列表（status 待报修/维修中/已修好筛选）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>4</td><td>物资管理（物资档案、维保管理、盘点管理）</td><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/maintenance/orders</code></td><td>新建报修工单（deviceCode/deviceName、faultDesc、照片路径走 RustFS）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>4</td><td>物资管理（物资档案、维保管理、盘点管理）</td><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/maintenance/orders/{id}/status</code></td><td>推进工单状态（开始维修 / 标记已修好，或复用 /start、/finish 移动端路径）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>4</td><td>物资管理（物资档案、维保管理、盘点管理）</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/inventory/plans</code></td><td>当前盘点计划进度 + 历史盘点单列表（单号、范围、日期、盘盈盘亏差异数、状态）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>4</td><td>物资管理（物资档案、维保管理、盘点管理）</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/inventory/tasks/{id}</code></td><td>盘点明细（差异明细行列表）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>5</td><td>轮转与出科（轮转工作台、提醒未出科、提醒未达标）</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/rotation/workbench-summary</code></td><td>轮转工作台概览（在科/待出科/待补考/已出科统计、待出科学员总数、未达标科室数、科室工作量与轮转进度列表）</td><td><span class="tag p0">B·新增/延续</span></td></tr><tr><td>5</td><td>轮转与出科（轮转工作台、提醒未出科、提醒未达标）</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/rotation/unexited</code></td><td>未出科学员列表（姓名、科室、年级、待出科天数、教秘、是否已提醒）</td><td><span class="tag p0">B·新增/延续</span></td></tr><tr><td>5</td><td>轮转与出科（轮转工作台、提醒未出科、提醒未达标）</td><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/rotation/unexited/remind</code></td><td>批量或单条提醒未出科学员（ids 为空表示全部未提醒，返回提醒人数）</td><td><span class="tag p0">B·新增/延续</span></td></tr><tr><td>5</td><td>轮转与出科（轮转工作台、提醒未出科、提醒未达标）</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/rotation/undertarget</code></td><td>未达标科室列表（科室名/基地、待出科人数、待补考人数、教秘姓名、未达标原因）</td><td><span class="tag p0">B·新增/延续</span></td></tr><tr><td>5</td><td>轮转与出科（轮转工作台、提醒未出科、提醒未达标）</td><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/rotation/undertarget/remind</code></td><td>批量提醒未达标科室教秘（deptIds 可选，写消息通知）</td><td><span class="tag p0">B·新增/延续</span></td></tr><tr><td>6</td><td>结业办理</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/graduation/list</code></td><td>结业办理列表（status 筛选：all/pending/blocked/approved/returned + 关键词，含卡点摘要）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>6</td><td>结业办理</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/graduation/{id}</code></td><td>单人核验明细（轮转完成情况、出科考核、年度考核、理论/技能成绩 4 项 ok 与缺项说明）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>6</td><td>结业办理</td><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/graduation/{id}/approve</code></td><td>终审准予结业（校验无未豁免卡点，留痕审核意见）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>6</td><td>结业办理</td><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/graduation/{id}/return</code></td><td>退回补正（reason 必填，写入状态与退回原因）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>7</td><td>发证管理</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/certs</code></td><td>全院已发证书分页列表（status=valid/expired/revoked、keyword 筛选 + 顶部有效/已过期/已撤销 3 态 KPI 计数）</td><td><span class="tag p0">B·新增/延续</span></td></tr><tr><td>7</td><td>发证管理</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/certs/{id}/preview</code></td><td>证书预览渲染数据（模板样式字段、学员名、课程/证书名、编号、成绩、发证日期、有效期、落款）</td><td><span class="tag p0">B·新增/延续</span></td></tr><tr><td>7</td><td>发证管理</td><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/certs/{id}/revoke</code></td><td>撤销证书（reason 必填，保留审计留痕并同步状态）</td><td><span class="tag p0">B·新增/延续</span></td></tr><tr><td>8</td><td>评估表单（表单库）</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/eval-forms</code></td><td>移动端只读表单库列表（category、keyword 筛选，返回名称/编码/类别/适用对象/题项数）——PC 已有请放开移动端只读权限</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>8</td><td>评估表单（表单库）</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/eval-forms/{idOrCode}</code></td><td>表单题目详情（维度分组、题干列表、分值/权重）——复用 PC EvalFormLibraryService</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>8</td><td>评估表单（表单库）</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/form-dev-tasks</code></td><td>（建议补充）管理端全院表单开发任务列表与待审核筛选，区别于教师端仅看本人的接口</td><td><span class="tag new">A·PC开放</span></td></tr></tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="callout">
+      <strong>说明</strong>：12-28 清单中批次 60/61 已上线的 11 项不重复列出；原「待产品 / 后端共同拍板的存量口径」（如题库只读口径）本次按原样保留、未做改动。
+    </section>
+  </main>
+<script>
+function copyForward(btn) {
+  var t = document.getElementById('forwardText').innerText;
+  navigator.clipboard.writeText(t).then(function() { btn.textContent = '已复制 ✓'; setTimeout(function(){ btn.textContent = '复制转发话术'; }, 2000); });
+}
+</script>
+</body>
+</html>

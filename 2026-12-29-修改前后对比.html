@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-29 管理端 IA 改造与差异验收留痕（IA-4 复审更新版） · 复旦儿科技能中心</title>
+<style>
+    :root {
+      --brand: #175898;
+      --brand-deep: #0f4a7a;
+      --brand-soft: #edf4fb;
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --text: #1d2129;
+      --sub: #4e5969;
+      --muted: #86909c;
+      --border: #e5e9f0;
+      --p0-bg: #fff1f0;
+      --p0-bd: #ffa39e;
+      --p0-tx: #cf1322;
+      --p1-bg: #fff7e6;
+      --p1-bd: #ffd591;
+      --p1-tx: #d46b08;
+      --ok-bg: #e6f7f0;
+      --ok-bd: #b7ebce;
+      --ok-tx: #0a8f5f;
+      --new-bg: #e6f4ff;
+      --new-bd: #91caff;
+      --new-tx: #0958d9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0 0 64px;
+      font: 14px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      background: linear-gradient(135deg, #0f4a7a 0%, #175898 65%, #2d76b0 100%);
+      color: #fff;
+      padding: 26px 24px 30px;
+    }
+    .hdr-inner { max-width: 1140px; margin: 0 auto; }
+    .nav-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .nav-pill:hover { background: rgba(255,255,255,0.26); }
+    header h1 { margin: 0 0 8px; font-size: 23px; font-weight: 700; }
+    header p { margin: 4px 0; font-size: 13.5px; opacity: 0.92; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+    main { max-width: 1140px; margin: 24px auto 0; padding: 0 20px; }
+    .callout {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--brand);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      font-size: 13.5px;
+      color: var(--sub);
+    }
+    .callout strong { color: var(--text); }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+    .stat-num { font-size: 24px; font-weight: 700; color: var(--brand); line-height: 1.2; }
+    .stat-label { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-head h2 { margin: 0; font-size: 18px; color: var(--text); }
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .tag.p0 { background: var(--p0-bg); border-color: var(--p0-bd); color: var(--p0-tx); }
+    .tag.p1 { background: var(--p1-bg); border-color: var(--p1-bd); color: var(--p1-tx); }
+    .tag.ok { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok-tx); }
+    .tag.new { background: var(--new-bg); border-color: var(--new-bd); color: var(--new-tx); }
+    .todo-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      background: #fcfdff;
+    }
+    .todo-item:last-child { margin-bottom: 0; }
+    .todo-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 0 10px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .tag-group { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+    .meta-line { margin: 5px 0; font-size: 13px; color: var(--sub); }
+    .meta-line strong { color: var(--text); }
+    code {
+      background: var(--brand-soft);
+      color: var(--brand);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      word-break: break-word;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13px;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f3f6fa; color: var(--text); font-weight: 600; }
+    .method {
+      display: inline-block;
+      min-width: 46px;
+      text-align: center;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #fff;
+    }
+    .method.get { background: #1677ff; }
+    .method.post { background: #0a8f5f; }
+    .method.put { background: #d46b08; }
+    @media (max-width: 720px) { table { display: block; overflow-x: auto; } }
+  
+.cmp-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 20px; }
+.cmp-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.cmp-head h3 { margin: 0; font-size: 17px; }
+.pair-img { width: 100%; max-width: 1080px; display: block; margin: 0 auto; border-radius: 10px; border: 1px solid #e5e9f0; cursor: zoom-in; }
+.cmp-note { font-size: 13.5px; color: var(--sub); margin: 10px 0 0; }
+.tag.ok { background: var(--ok-bg); color: var(--ok-tx); border: 1px solid var(--ok-bd); }
+.tag.warn { background: var(--p1-bg); color: var(--p1-tx); border: 1px solid var(--p1-bd); }
+.tag.info { background: var(--new-bg); color: var(--new-tx); border: 1px solid var(--new-bd); }
+.tag.mute { background: #f2f3f5; color: #86909c; font-weight: 400; font-size: 11.5px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.two-col img { width: 100%; border: 1px solid #e5e9f0; border-radius: 10px; display: block; cursor: zoom-in; }
+.mini-cap { font-size: 12px; font-weight: 700; color: #6d28d9; margin: 4px 0 6px; }
+.prod-cap { color: var(--ok-tx); }
+.subtab-block { border-top: 1px dashed #e5e9f0; padding-top: 12px; margin-top: 12px; }
+.subtab-block h4 { margin: 0 0 8px; font-size: 15px; }
+.shot-full { width: 100%; border-radius: 10px; border: 1px solid #e5e9f0; margin: 8px 0; cursor: zoom-in; display: block; }
+.batch-card { background:#fff; border:1px solid var(--border); border-radius:12px; padding:16px 20px; margin-bottom:16px; }
+.batch-card h3 { margin:0 0 8px; font-size:16.5px; color:var(--brand); }
+@media (max-width: 720px) { .two-col { grid-template-columns: 1fr; } }
+
+.verdict-ok { color: #15803d; font-weight: 700; }
+.verdict-warn { color: #b45309; font-weight: 700; }
+.shot-link { font-size: 12px; color: var(--brand); text-decoration: none; margin-right: 8px; white-space: nowrap; }
+.shot-link:hover { text-decoration: underline; }
+.review-banner { background: linear-gradient(135deg,#eff6ff,#f5f3ff); border:1px solid #bfdbfe; border-radius:12px; padding:14px 18px; margin-bottom:18px; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="hdr-inner">
+      <div class="nav-row">
+        <a class="nav-pill" href="index.html">← 返回留痕总览</a>
+        <a class="nav-pill" href="后端开发待办-20261229.html">🧰 后端开发待办（2026-12-29 独立版）</a>
+        <a class="nav-pill" href="后端开发待办-20261228.html">📄 后端开发待办（12-28 上一份）</a>
+        <a class="nav-pill" href="生产仓移动端改版-20261227.html">🚀 12-27 生产仓改版留痕</a>
+      </div>
+      <h1>管理端 IA 改造与差异验收留痕（2026-12-29 · 含 IA-4 前端复审更新）</h1>
+      <p>执行顺序：<strong>先改设计稿 → 以设计稿为基准改生产前端</strong>；随后经另一前端 AI 复审修正（IA-4），本报告已基于<strong>复审后最新截图与你的 Edge 实机现场图</strong>全面重拍更新（无新旧图混用）。</p>
+      <p>生产验证版本：本地 <code>127.0.0.1:45351</code> 最新 jar（PID <code>2981</code>，H5 bundle <code>assets/index-DM6qCNKu.js</code>）· 账号角色 <code>admin_role</code>（柴老师）· <strong>云端未部署</strong>，两仓代码改动均在工作区未 commit</p>
+      <div class="badges">
+        <span class="badge">只改设计稿与前端 · 0 处 Java / SQL 业务改动</span>
+        <span class="badge">菜单 6 大分组两边完全一致</span>
+        <span class="badge">首页常用功能 8 项两边完全一致</span>
+        <span class="badge">19 个共同外部按钮 100% 可打开可返回 · 0 pageerror</span>
+        <span class="badge">后端建议端点 33 条（未因本轮壳调整失效）</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="callout">
+      <strong>本次更新说明（相对 14:20 版报告）</strong>：另一前端 AI 复审后改了设计仓与生产前端（废除专用顶部 <code>subsys-main-tabs</code>、空间改 2×2 卡片门户、物资改 5 卡门户、4 个子系统改回底部悬浮胶囊、文案「审批→审核」等）。我们已：① 将本地 45351 重启到最新 H5 包（<code>index-DM6qCNKu.js</code>）；② 重新采集两边各 31/35 张全新无头截图（全部在 <code>2026-12-29-对比截图/ia4-design/</code> 与 <code>ia4-prod/</code>）；③ 在你的 Edge 实机用 Kimi Computer Use 点击复拍。<br>
+      报告结构：<strong>第一部分「差异记录」</strong>（1.1 改造前基线存档 → 1.2 Edge 实机现场 → 1.3 最新 19 组双边主落点对照 → 1.4 IA-4 复审专项对照 → 1.5 独有保留项清单 → 1.6 已解决项与最新遗留差异表）；<strong>第二部分「IA 改造说明 + 数据需求」</strong>（含新增 <strong>Batch IA-4</strong> 最终结构说明，以及给君哥的后端接口需求，独立版见 <a href="后端开发待办-20261229.html"><strong>后端开发待办-20261229.html</strong></a>）。
+    </section>
+
+    <h2 style="font-size:22px;margin:26px 0 14px;color:var(--brand-deep)">第一部分 · 差异记录</h2>
+
+    <section class="section-card">
+      <div class="section-head"><h2>1.1 改造前三方差异基线（历史快照存档）</h2><span class="tag p1">改前记录 · 已完成问题归档</span></div>
+      <p class="meta-line">说明：以下截图是改造前用 Kimi Computer Use 在 Edge 实点拍摄的原始三方对照（左 1 设计仓库 / 中 2 线上云端 / 右 3 本地生产仓库），记录本轮 IA 改造前的问题来源。其中云端（2）未包含用户本地未提交的「首页提醒/积压白卡」改动。</p>
+
+      <h3>① 首页（今日待办）改造前</h3>
+      <ul>
+        <li><strong>差异 a（你拍板的原结论）</strong>：待办事项中 3 本地生产有最新样式（含「审批超时提醒」提醒行与「积压」行白卡列表）；1 设计没有这两类行；2 云端有数据但错误展示为顶部黄底横幅「积压 527 项」+ 单条 <code>QA13_20261228_CANCELMO...</code> 标题卡（源码完整标题实为 <code>QA13_20261228_CANCELMODEL_095016 物资借用</code>，英文状态枚举外露截断）。</li>
+        <li><strong>差异 b</strong>：1 头部身份为「柴毅明」（原型 registry 写死），2/3 为「柴老师」（后端账号 admin_role 实际当前身份：院级管理员，科室字段显示「耳鼻咽喉头颈外科」），导致搜索占位文案、Hero 三快捷入口和常用功能集均不同（已按 1A 归为角色/菜单基线差异）。</li>
+      </ul>
+      <a href="2026-12-29-对比截图/pre-home.png" target="_blank"><img class="shot-full" src="2026-12-29-对比截图/pre-home.png" loading="lazy"></a>
+
+      <h3>② 全部功能总览改造前</h3>
+      <p class="meta-line">1 为全屏独立页（← 返回、≡列表切换、管理按钮、搜索框），分组为「教学统筹/轮转与结业/成果与发证/排课与空间/物资管理」（未参考 PC 左侧导航）；2/3 为底部弹层（✕ 关闭、无返回/列表切换/管理/搜索），分组为「考核评价/空间管理/物资管理/课程与教学…」（对齐 PC 分组但按钮分散、同名重复按钮多）。</p>
+      <a href="2026-12-29-对比截图/pre-hall.png" target="_blank"><img class="shot-full" src="2026-12-29-对比截图/pre-hall.png" loading="lazy"></a>
+
+      <h3>③ 题库管理 / 空间审核（改造前落地页对比）</h3>
+      <p class="meta-line">题库管理：1 内嵌题库视图有正常题型筛选胶囊按钮与左标题返回导航；2/3 顶部工具栏高度高且居中标题、正文又重复「题库管理」标题和「全院 · 只读查看」副标题、筛选项是错误的静态标签样式（<code>A1 127</code> 等），列表主标题只有 <code>A1 · 难度 难</code> 无题干、详情展开源码不含题干选项答案。<br>空间审核：按钮叫「空间预约审批」进去标题却变「空间审核」；筛选胶囊「已撤回 (…」被右边缘截断；「全部」下首屏全是「已通过·查看」看不到待办；卡片主标题用场地名导致满屏同名。</p>
+      <a href="2026-12-29-对比截图/pre-qbank.png" target="_blank"><img class="shot-full" src="2026-12-29-对比截图/pre-qbank.png" loading="lazy"></a>
+      <a href="2026-12-29-对比截图/pre-space-audit.png" target="_blank"><img class="shot-full" src="2026-12-29-对比截图/pre-space-audit.png" loading="lazy"></a>
+
+      <h3>④ 其他疑问面板改造前实测（排课管理 / 今日课程 / 报名查看 / 评估异常）</h3>
+      <p class="meta-line">排课管理：按环节统计场次数量但每一行右侧标签硬编码「进行中」（连「已取消 53 个场次」也标进行中）→ 按拍板<strong>移动端移除排课管理</strong>；今日课程：只是「今日暂无课程安排·见 PC 端」空面板、不会切到技能中心课程 → 按拍板<strong>去掉</strong>；报名查看：为具体场次「报名 X/Y·下限 Z 人」名额信息 → 按拍板<strong>升级并入「报名管理」独立子系统</strong>；评估异常：实际查的是评估表未提交（eval_date 为空）记录，标签统一写「提醒」 → 按拍板<strong>暂时保留现状</strong>。</p>
+      <a href="2026-12-29-对比截图/pre-panels-4in1.png" target="_blank"><img class="shot-full" src="2026-12-29-对比截图/pre-panels-4in1.png" loading="lazy"></a>
+
+      <h3>⑤ 前置工具栏共性问题修复验证</h3>
+      <p class="meta-line">在改 IA 之前，先按第 3 屏确认修复了全局 H5 原生导航（46px 高度 + 左返回右邻左标题），并删除题库/试卷/自适应等页正文的重复标题和「全院 · 只读查看」副标题，随后又在阶段 2 删掉了工作台信息面板内部的重复标题公共块。</p>
+      <a href="2026-12-29-对比截图/toolbar-fixed-verify.png" target="_blank"><img class="shot-full" src="2026-12-29-对比截图/toolbar-fixed-verify.png" loading="lazy" style="max-width:460px"></a>
+    </section>
+
+    
+    <section class="section-card">
+      <div class="section-head"><h2>1.2 最新复审后 Kimi Computer Use 在真实 Edge 现场复拍</h2><span class="tag ok">用户 Edge 实机已跑最新包</span></div>
+      <p class="meta-line">采集时间：2026-12-29 15:25–15:30。设计窗口为 Edge CGWindowID <code>20668</code>（<code>file://…/admin-tdesign.html?role=admin</code>），本地生产窗口为 InPrivate 无痕窗口 <code>20433</code>（<code>http://127.0.0.1:45351/wb_h5/index.html</code>）。通过 Kimi Computer Use（AXPress 真实点击「空间管理」「返回空间管理」「全部功能 ›」）在浏览器实机操作并用 <code>screencapture -l</code> 单窗口无鼠标指针截屏，确认你屏幕上的浏览器已加载另一个前端 AI 复审后的最新版本（bundle <code>index-DM6qCNKu.js</code>）。</p>
+      <div class="two-col">
+        <div><div class="mini-cap">Edge 实拍 · 1 设计首页（常用功能 8 项已与生产一致）</div><a href="2026-12-29-对比截图/edge-ia4-design-home.png" target="_blank"><img src="2026-12-29-对比截图/edge-ia4-design-home.png" loading="lazy"></a></div>
+        <div><div class="mini-cap prod-cap">Edge 实拍 · 3 生产首页（常用功能 8 项一致 + 提醒/积压白卡）</div><a href="2026-12-29-对比截图/edge-ia4-prod-home.png" target="_blank"><img src="2026-12-29-对比截图/edge-ia4-prod-home.png" loading="lazy"></a></div>
+      </div>
+      <div class="two-col" style="margin-top:14px">
+        <div><div class="mini-cap">Edge 实拍 · 1 设计「全部功能」（全屏 + 搜索框 + 列表/管理按钮）</div><a href="2026-12-29-对比截图/edge-ia4-design-all-functions.png" target="_blank"><img src="2026-12-29-对比截图/edge-ia4-design-all-functions.png" loading="lazy"></a></div>
+        <div><div class="mini-cap prod-cap">Edge 实拍 · 3 生产「全部功能」（底部弹层形态）</div><a href="2026-12-29-对比截图/edge-ia4-prod-all-functions.png" target="_blank"><img src="2026-12-29-对比截图/edge-ia4-prod-all-functions.png" loading="lazy"></a></div>
+      </div>
+      <div class="two-col" style="margin-top:14px">
+        <div><div class="mini-cap">Edge 实拍 · 1 设计常用功能点「空间管理」→ 直落 2×2 门户</div><a href="2026-12-29-对比截图/edge-ia4-design-space-hub.png" target="_blank"><img src="2026-12-29-对比截图/edge-ia4-design-space-hub.png" loading="lazy"></a></div>
+        <div><div class="mini-cap prod-cap">Edge 实拍 · 3 生产点「空间管理」再返回后进入的 2×2 门户（汉字占位图标）</div><a href="2026-12-29-对比截图/edge-ia4-prod-space-hub.png" target="_blank"><img src="2026-12-29-对比截图/edge-ia4-prod-space-hub.png" loading="lazy"></a></div>
+      </div>
+      <p class="cmp-note">补充：生产在 Edge 常用功能点击「空间管理」的首落点原图也已存档（落「空间预约审核」子页）：<a href="2026-12-29-对比截图/edge-ia4-prod-space-landing.png" target="_blank">查看 edge-ia4-prod-space-landing.png</a>。这张现场图与 1.3 第 07 组无头截图一致，证明「生产直落子页而非门户」是稳定现象。</p>
+    </section>
+
+    <section class="section-card">
+      <div class="section-head"><h2>1.3 改造后逐项双边对照（IA-4 复审后最新截图 · 19 组共同入口主落点）</h2><span class="tag ok">19/19 可打开可返回</span></div>
+      <p class="meta-line">左列 = 设计仓库最新实测（<code>admin-tdesign.html?role=admin</code>），右列 = 本地生产最新包实测（<code>index-DM6qCNKu.js</code>）。每张都是点击外部「全部功能」宫格按钮后的<strong>真实首落点</strong>（因此第 07「空间管理」和第 09「物资管理」右图是生产当前实际落到的子页，门户本体对比见 1.4①③）。图片均为本次新截并以新文件名 <code>final-pair-XX.png</code> 保存，无浏览器缓存旧图。</p>
+      
+      <article class="cmp-card">
+        <div class="cmp-head">
+          <h3>01. 技能中心课程</h3>
+          <div><span class="tag ok">生产接真接口</span> <span class="tag mute">IA-4 复审后最新无头实测 · 390×844 @2x 同视口</span></div>
+        </div>
+        <a href="2026-12-29-对比截图/final-pair-01.png" target="_blank"><img class="pair-img" src="2026-12-29-对比截图/final-pair-01.png" loading="lazy" alt="技能中心课程"></a>
+        <p class="cmp-note">外部同名同标题；底部悬浮胶囊导航两边均已生效，切第 2 项正常且不与顶部状态筛选胶囊堆叠。差异：设计为带 SVG 图标的 4 项（课程开发/课程审核/课程池/课程实施），生产为纯文字 3 项（无「课程实施」）。生产课程开发/审核/课程池接真接口。</p>
+      </article>
+      <article class="cmp-card">
+        <div class="cmp-head">
+          <h3>02. 报名管理</h3>
+          <div><span class="tag info">生产真接口+Mock 混合</span> <span class="tag mute">IA-4 复审后最新无头实测 · 390×844 @2x 同视口</span></div>
+        </div>
+        <a href="2026-12-29-对比截图/final-pair-02.png" target="_blank"><img class="pair-img" src="2026-12-29-对比截图/final-pair-02.png" loading="lazy" alt="报名管理"></a>
+        <p class="cmp-note">两边同名、均用底部悬浮胶囊（报名情况 / 名单与提醒），第 2 项切换实测正常；生产「报名情况」接真接口（名额进度卡），「名单与提醒」为 mock 待接口。</p>
+      </article>
+      <article class="cmp-card">
+        <div class="cmp-head">
+          <h3>03. 教学活动</h3>
+          <div><span class="tag ok">生产接真接口</span> <span class="tag mute">IA-4 复审后最新无头实测 · 390×844 @2x 同视口</span></div>
+        </div>
+        <a href="2026-12-29-对比截图/final-pair-03.png" target="_blank"><img class="pair-img" src="2026-12-29-对比截图/final-pair-03.png" loading="lazy" alt="教学活动"></a>
+        <p class="cmp-note">外部同名，但容器与结构不同：设计是完整活动子系统页（顶部状态筛选 + 底部悬浮 4 项导航「活动列表/签到管理/发起活动/开展排行」）；生产打开的是底部信息面板（.panel-sheet，✕ 关闭返回全部功能来源页），无子系统底部导航。</p>
+      </article>
+      <article class="cmp-card">
+        <div class="cmp-head">
+          <h3>04. 教学日历</h3>
+          <div><span class="tag ok">生产接真接口</span> <span class="tag mute">IA-4 复审后最新无头实测 · 390×844 @2x 同视口</span></div>
+        </div>
+        <a href="2026-12-29-对比截图/final-pair-04.png" target="_blank"><img class="pair-img" src="2026-12-29-对比截图/final-pair-04.png" loading="lazy" alt="教学日历"></a>
+        <p class="cmp-note">两边同名入口直达日历页，均可正常返回；生产跳完整日历页接真接口，设计为原型日历视图（含「发通知」交互，接口已在需求清单中）。</p>
+      </article>
+      <article class="cmp-card">
+        <div class="cmp-head">
+          <h3>05. 收集教师可授课时间</h3>
+          <div><span class="tag warn">生产 Mock 待接口</span> <span class="tag mute">IA-4 复审后最新无头实测 · 390×844 @2x 同视口</span></div>
+        </div>
+        <a href="2026-12-29-对比截图/final-pair-05.png" target="_blank"><img class="pair-img" src="2026-12-29-对比截图/final-pair-05.png" loading="lazy" alt="收集教师可授课时间"></a>
+        <p class="cmp-note">两边同名；标题单行无孤字、生产 DemoTag「演示数据 · 待接接口」单行不换行均已验证修复 ✅。生产含收集概览/发放提醒/明细抽屉（mock 待接口）；两边「全部功能」宫格里按钮文字均截断为「收集教师可…」（见 R8）。</p>
+      </article>
+      <article class="cmp-card">
+        <div class="cmp-head">
+          <h3>06. 题库管理</h3>
+          <div><span class="tag ok">生产接真接口</span> <span class="tag mute">IA-4 复审后最新无头实测 · 390×844 @2x 同视口</span></div>
+        </div>
+        <a href="2026-12-29-对比截图/final-pair-06.png" target="_blank"><img class="pair-img" src="2026-12-29-对比截图/final-pair-06.png" loading="lazy" alt="题库管理"></a>
+        <p class="cmp-note">前置工具栏共性已修好（均 ← 返回 + 左标题，无重复大标题和「全院只读」），但第 3 屏指出的筛选项问题生产仍未改：设计是可点击题型筛选胶囊（全部题型/A1 单选题…）+ 完整题干/选项/答案解析卡片；生产仍是静态「题型分布」标签（A1 127 等）和「A1 · 难度 难」无题干列表（见 R7）。</p>
+      </article>
+      <article class="cmp-card">
+        <div class="cmp-head">
+          <h3>07. 空间管理</h3>
+          <div><span class="tag info">生产真接口+Mock 混合</span> <span class="tag mute">IA-4 复审后最新无头实测 · 390×844 @2x 同视口</span></div>
+        </div>
+        <a href="2026-12-29-对比截图/final-pair-07.png" target="_blank"><img class="pair-img" src="2026-12-29-对比截图/final-pair-07.png" loading="lazy" alt="空间管理"></a>
+        <p class="cmp-note">外部按钮同名「空间管理」，但主落点不同：设计直落 2×2 卡片门户（左标题 subapp-header + 右 ···/× + SVG 图标卡 + 快捷远程开门）；生产直落「空间预约审核」子页（原生 < 空间预约审核 + 页面内 ‹ 返回空间管理 双返回双标题），需再点一次返回才到 2×2 门户（门户本体对比见 1.4①）。</p>
+      </article>
+      <article class="cmp-card">
+        <div class="cmp-head">
+          <h3>08. 远程开门</h3>
+          <div><span class="tag ok">生产接真接口</span> <span class="tag mute">IA-4 复审后最新无头实测 · 390×844 @2x 同视口</span></div>
+        </div>
+        <a href="2026-12-29-对比截图/final-pair-08.png" target="_blank"><img class="pair-img" src="2026-12-29-对比截图/final-pair-08.png" loading="lazy" alt="远程开门"></a>
+        <p class="cmp-note">外部同名按钮两边都打开远程开门界面：生产为全屏 .rd-overlay 覆盖层（自建 ‹ 远程开门 头部，60 间真门禁数据），设计为底部全高弹层（原型数据）。生产长班牌编码已单行省略号截断、不挤压「开门」按钮 ✅（对比见 1.4⑧）。</p>
+      </article>
+      <article class="cmp-card">
+        <div class="cmp-head">
+          <h3>09. 物资管理</h3>
+          <div><span class="tag info">生产真接口+Mock 混合</span> <span class="tag mute">IA-4 复审后最新无头实测 · 390×844 @2x 同视口</span></div>
+        </div>
+        <a href="2026-12-29-对比截图/final-pair-09.png" target="_blank"><img class="pair-img" src="2026-12-29-对比截图/final-pair-09.png" loading="lazy" alt="物资管理"></a>
+        <p class="cmp-note">外部同名「物资管理」，但主落点不同：设计直落 5 张全名卡的门户（2 列网格，SVG 图标）；生产直落「教学使用」子页（且「全部 (0)」筛选胶囊渲染成异常高椭圆），点「‹ 返回物资管理」后才显示 5 卡门户，但顶部原生标题残留为「教学使用」、图标为汉字占位（门户本体对比见 1.4③）。</p>
+      </article>
+      <article class="cmp-card">
+        <div class="cmp-head">
+          <h3>10. 借用与归还</h3>
+          <div><span class="tag ok">生产接真接口</span> <span class="tag mute">IA-4 复审后最新无头实测 · 390×844 @2x 同视口</span></div>
+        </div>
+        <a href="2026-12-29-对比截图/final-pair-10.png" target="_blank"><img class="pair-img" src="2026-12-29-对比截图/final-pair-10.png" loading="lazy" alt="借用与归还"></a>
+        <p class="cmp-note">外部高频直达按钮：两边均进入「借用与归还」同一子页（与物资门户内「借用与归还」卡进入同一视图）。生产页顶部有原生头 + sub-back-bar 双返回双标题；点返回后两边都回到「物资管理」门户。</p>
+      </article>
+      <article class="cmp-card">
+        <div class="cmp-head">
+          <h3>11. 轮转工作台</h3>
+          <div><span class="tag warn">生产 Mock 待接口</span> <span class="tag mute">IA-4 复审后最新无头实测 · 390×844 @2x 同视口</span></div>
+        </div>
+        <a href="2026-12-29-对比截图/final-pair-11.png" target="_blank"><img class="pair-img" src="2026-12-29-对比截图/final-pair-11.png" loading="lazy" alt="轮转工作台"></a>
+        <p class="cmp-note">同名同落点「轮转工作台」，底部悬浮胶囊 3 项（轮转工作台 / 提醒未出科 / 提醒未达标）两边一致且可互切；生产看板当前为 mock 待接口（端点见 2.2 #5）。</p>
+      </article>
+      <article class="cmp-card">
+        <div class="cmp-head">
+          <h3>12. 提醒未出科学员</h3>
+          <div><span class="tag warn">生产 Mock 待接口</span> <span class="tag mute">IA-4 复审后最新无头实测 · 390×844 @2x 同视口</span></div>
+        </div>
+        <a href="2026-12-29-对比截图/final-pair-12.png" target="_blank"><img class="pair-img" src="2026-12-29-对比截图/final-pair-12.png" loading="lazy" alt="提醒未出科学员"></a>
+        <p class="cmp-note">外部同名按钮直达同一轮转子系统的「提醒未出科」视图并激活对应底部胶囊（胶囊文字用简称「提醒未出科」）；生产含批量提醒交互（mock 待接口）。</p>
+      </article>
+      <article class="cmp-card">
+        <div class="cmp-head">
+          <h3>13. 提醒未达标科室</h3>
+          <div><span class="tag warn">生产 Mock 待接口</span> <span class="tag mute">IA-4 复审后最新无头实测 · 390×844 @2x 同视口</span></div>
+        </div>
+        <a href="2026-12-29-对比截图/final-pair-13.png" target="_blank"><img class="pair-img" src="2026-12-29-对比截图/final-pair-13.png" loading="lazy" alt="提醒未达标科室"></a>
+        <p class="cmp-note">外部同名按钮直达轮转子系统「提醒未达标」页签并激活底部胶囊；生产当前为 mock 待接口。</p>
+      </article>
+      <article class="cmp-card">
+        <div class="cmp-head">
+          <h3>14. 结业办理</h3>
+          <div><span class="tag warn">生产 Mock 待接口</span> <span class="tag mute">IA-4 复审后最新无头实测 · 390×844 @2x 同视口</span></div>
+        </div>
+        <a href="2026-12-29-对比截图/final-pair-14.png" target="_blank"><img class="pair-img" src="2026-12-29-对比截图/final-pair-14.png" loading="lazy" alt="结业办理"></a>
+        <p class="cmp-note">同名同标题，5 状态筛选胶囊 + 结业卡片 + 四项达标核验抽屉两边均可用；生产当前为 mock + DemoTag 演示标签（沿用 2.2 #6 结业端点需求）。</p>
+      </article>
+      <article class="cmp-card">
+        <div class="cmp-head">
+          <h3>15. 请假登记</h3>
+          <div><span class="tag ok">生产接真接口</span> <span class="tag mute">IA-4 复审后最新无头实测 · 390×844 @2x 同视口</span></div>
+        </div>
+        <a href="2026-12-29-对比截图/final-pair-15.png" target="_blank"><img class="pair-img" src="2026-12-29-对比截图/final-pair-15.png" loading="lazy" alt="请假登记"></a>
+        <p class="cmp-note">同名直达请假登记视图：生产为真接口只读列表，设计为请假列表 + 新增登记表单原型（移动端是否开放新增登记可由产品后续拍板）。</p>
+      </article>
+      <article class="cmp-card">
+        <div class="cmp-head">
+          <h3>16. 成果管理</h3>
+          <div><span class="tag ok">生产接真接口</span> <span class="tag mute">IA-4 复审后最新无头实测 · 390×844 @2x 同视口</span></div>
+        </div>
+        <a href="2026-12-29-对比截图/final-pair-16.png" target="_blank"><img class="pair-img" src="2026-12-29-对比截图/final-pair-16.png" loading="lazy" alt="成果管理"></a>
+        <p class="cmp-note">外部按钮同名「成果管理」，落点标题不同：设计落「成果管理」视图，生产落「成果申报审核」底部面板（点进详情为「成果申报审核详情」）。两边成果详情页标题与内文可见区域的「审批」字样均已清零 ✅。</p>
+      </article>
+      <article class="cmp-card">
+        <div class="cmp-head">
+          <h3>17. 发证管理</h3>
+          <div><span class="tag warn">生产 Mock 待接口</span> <span class="tag mute">IA-4 复审后最新无头实测 · 390×844 @2x 同视口</span></div>
+        </div>
+        <a href="2026-12-29-对比截图/final-pair-17.png" target="_blank"><img class="pair-img" src="2026-12-29-对比截图/final-pair-17.png" loading="lazy" alt="发证管理"></a>
+        <p class="cmp-note">同名同标题，3 KPI、状态筛选、证书预览抽屉与撤销原因弹窗两边结构对齐；生产当前为 mock + DemoTag（沿用 12-28 证书端点需求）。</p>
+      </article>
+      <article class="cmp-card">
+        <div class="cmp-head">
+          <h3>18. 评估表单</h3>
+          <div><span class="tag info">生产真接口+Mock 混合</span> <span class="tag mute">IA-4 复审后最新无头实测 · 390×844 @2x 同视口</span></div>
+        </div>
+        <a href="2026-12-29-对比截图/final-pair-18.png" target="_blank"><img class="pair-img" src="2026-12-29-对比截图/final-pair-18.png" loading="lazy" alt="评估表单"></a>
+        <p class="cmp-note">同名入口，底部悬浮胶囊均生效可切；但胶囊文案设计为「评估表单库 / 评估表单任务」，生产为「表单库 / 表单任务」（生产第 2 项点进去面板标题又写「表单开发任务」，见 R6）。</p>
+      </article>
+      <article class="cmp-card">
+        <div class="cmp-head">
+          <h3>19. 教学资源库</h3>
+          <div><span class="tag ok">生产接真接口</span> <span class="tag mute">IA-4 复审后最新无头实测 · 390×844 @2x 同视口</span></div>
+        </div>
+        <a href="2026-12-29-对比截图/final-pair-19.png" target="_blank"><img class="pair-img" src="2026-12-29-对比截图/final-pair-19.png" loading="lazy" alt="教学资源库"></a>
+        <p class="cmp-note">同名入口直达资源库目录浏览（生产真接口 vs 设计原型目录）；生产页面顶部有两行横向筛选胶囊（目录类型行 + 文件格式行），虽与底部导航不冲突但筛选区占两行。</p>
+      </article>
+    </section>
+
+    <section class="section-card">
+      <div class="section-head"><h2>1.4 IA-4 复审专项对照（门户本体 / ··· 菜单 / 二级头部 / 悬浮导航 / 文案与细节）</h2><span class="tag info">9 组专项实测</span></div>
+      <p class="meta-line">这一节专门核对另一个前端 AI 复审修改后的核心细节：左边取设计仓同一时刻截图，右边取生产仓对应位置截图（若生产无对应控件，右图以真实页面证明缺失，并在标题注明）。</p>
+      <div class="subtab-block" style="margin-top:18px">
+      <h4>① 空间管理 2×2 卡片门户本体（左=设计基准，右=生产门户本体）</h4>
+      <div class="two-col">
+        <div><div class="mini-cap">1 设计 · 外部「空间管理」直落 2×2 门户</div><a href="2026-12-29-对比截图/ia4-design/space-hub.png" target="_blank"><img src="2026-12-29-对比截图/ia4-design/space-hub.png" loading="lazy"></a></div>
+        <div><div class="mini-cap prod-cap">3 生产 · 从子页点「返回空间管理」后看到的门户本体</div><a href="2026-12-29-对比截图/ia4-prod/space-more-menu.png" target="_blank"><img src="2026-12-29-对比截图/ia4-prod/space-more-menu.png" loading="lazy"></a></div>
+      </div>
+      <p class="cmp-note">4 张卡片名称与顺序两边一致（总览 / 空间预约审核 / 空间资产管理 / 班牌管理，全名不截断）+ 下方快捷操作「远程开门」。<strong>差异</strong>：设计为 SVG 图标 + 左标题 subapp-header + 右上 ···/×；生产门户顶部是原生 uni-page-head（右侧无 ···），图标是汉字占位（览/审/室/牌/门）。另注意生产外部「空间管理」首落点并不是这张图而是审核子页（见 1.3 第 07 组，遗留 R1）。</p>
+    </div><div class="subtab-block" style="margin-top:18px">
+      <h4>② 空间子系统「···」菜单与外部首落点差异</h4>
+      <div class="two-col">
+        <div><div class="mini-cap">1 设计 · 点右上 ··· 弹出底部更多菜单</div><a href="2026-12-29-对比截图/ia4-design/space-more-menu.png" target="_blank"><img src="2026-12-29-对比截图/ia4-design/space-more-menu.png" loading="lazy"></a></div>
+        <div><div class="mini-cap prod-cap">3 生产 · 外部「空间管理」首落点（审核子页）</div><a href="2026-12-29-对比截图/ia4-prod/space-hub.png" target="_blank"><img src="2026-12-29-对比截图/ia4-prod/space-hub.png" loading="lazy"></a></div>
+      </div>
+      <p class="cmp-note">设计点右上「···」弹出底部菜单（含「远程开门」「回到空间管理首页」），z-index=2700，实测 elementFromPoint 命中无遮挡 ✅。生产没有 ··· 菜单；右图同时展示了生产外部「空间管理」实际首落的「空间预约审核」子页：顶部原生头与白色返回条右侧标题重复（都是「空间预约审核」），「查看」按钮为高瘦蓝色方块。</p>
+    </div><div class="subtab-block" style="margin-top:18px">
+      <h4>③ 物资管理 5 卡门户本体（教学使用 / 借用与归还 / 物资档案 / 维保管理 / 盘点管理）</h4>
+      <div class="two-col">
+        <div><div class="mini-cap">1 设计 · 外部「物资管理」直落 5 卡门户</div><a href="2026-12-29-对比截图/ia4-design/material-hub.png" target="_blank"><img src="2026-12-29-对比截图/ia4-design/material-hub.png" loading="lazy"></a></div>
+        <div><div class="mini-cap prod-cap">3 生产 · 返回后的 5 卡门户（顶部标题残留「教学使用」）</div><a href="2026-12-29-对比截图/ia4-prod/material-portal-only.png" target="_blank"><img src="2026-12-29-对比截图/ia4-prod/material-portal-only.png" loading="lazy"></a></div>
+      </div>
+      <p class="cmp-note">两边 5 张卡片名全部完整未截断、副标题语义一致 ✅。<strong>差异</strong>：① 设计外部直落门户，生产外部落「教学使用」子页（遗留 R1）；② 生产返回门户后顶部原生标题仍残留「教学使用」未重置为「物资管理」（见右图顶部）；③ 设计为 SVG 图标，生产为汉字占位（教/借/档/维/盘）。</p>
+    </div><div class="subtab-block" style="margin-top:18px">
+      <h4>④ 门户内二级页头部与返回条对比（以「物资档案」为例）</h4>
+      <div class="two-col">
+        <div><div class="mini-cap">1 设计 · 物资档案二级页（标题居中）</div><a href="2026-12-29-对比截图/ia4-design/material-sub-archive.png" target="_blank"><img src="2026-12-29-对比截图/ia4-design/material-sub-archive.png" loading="lazy"></a></div>
+        <div><div class="mini-cap prod-cap">3 生产 · 物资档案二级页（双返回双标题）</div><a href="2026-12-29-对比截图/ia4-prod/material-sub-archive.png" target="_blank"><img src="2026-12-29-对比截图/ia4-prod/material-sub-archive.png" loading="lazy"></a></div>
+      </div>
+      <p class="cmp-note">两边都能正常打开并返回门户。<strong>差异</strong>：生产同时存在原生 uni-page-head「< 物资档案」和白色 .sub-back-bar「‹ 返回物资管理 ｜ 物资档案」，双返回控件 + 双标题；设计二级页用单一 subapp-header（左 ← + 居中标题「物资档案」+ 右 ···/×），但与设计一级门户的「左标题」不一致（设计二级页标题居中，建议统一左对齐，见 R3）。</p>
+    </div><div class="subtab-block" style="margin-top:18px">
+      <h4>⑤ 「审批 → 审核」文案实测：主体已改，局部徽标与提醒仍有残留</h4>
+      <div class="two-col">
+        <div><div class="mini-cap">1 设计 · 空间预约审核二级页（徽标仍写待审批）</div><a href="2026-12-29-对比截图/ia4-design/space-sub-audit.png" target="_blank"><img src="2026-12-29-对比截图/ia4-design/space-sub-audit.png" loading="lazy"></a></div>
+        <div><div class="mini-cap prod-cap">3 生产 · 空间预约审核二级页（状态为待处理/已通过）</div><a href="2026-12-29-对比截图/ia4-prod/space-sub-audit.png" target="_blank"><img src="2026-12-29-对比截图/ia4-prod/space-sub-audit.png" loading="lazy"></a></div>
+      </div>
+      <p class="cmp-note"><strong>已改好</strong>：门户卡片两边均为「空间预约审核」；设计顶部胶囊「待审核」、按钮「审核」；成果详情两边可见区域「审批」均为 0。<strong>残留</strong>：设计本页每张卡片右上橙色徽标仍写「待审批」（同页胶囊已是「待审核」）；生产本页无「审批」字样，但首页待办第 1 行摘要仍为「审批超时提醒」（详见 R5）。</p>
+    </div><div class="subtab-block" style="margin-top:18px">
+      <h4>⑥ 底部悬浮胶囊导航切换第 2 项 · 技能中心课程</h4>
+      <div class="two-col">
+        <div><div class="mini-cap">1 设计 · 课程审核胶囊（4 项带图标）</div><a href="2026-12-29-对比截图/ia4-design/skill-courses-tab2.png" target="_blank"><img src="2026-12-29-对比截图/ia4-design/skill-courses-tab2.png" loading="lazy"></a></div>
+        <div><div class="mini-cap prod-cap">3 生产 · 课程审核胶囊（3 项纯文字）</div><a href="2026-12-29-对比截图/ia4-prod/skill-courses-tab2.png" target="_blank"><img src="2026-12-29-对比截图/ia4-prod/skill-courses-tab2.png" loading="lazy"></a></div>
+      </div>
+      <p class="cmp-note">两边均为 position:fixed 底部悬浮胶囊（距底约 12px），第 2 项「课程审核」激活态与列表内容均切换成功，与顶部状态筛选胶囊无堆叠无重叠 ✅。差异：设计胶囊带图标且含第 4 项「课程实施」；生产为纯文字 3 项。其他 3 个子系统（报名管理、评估表单、轮转工作台）悬浮导航切换同样全部 pass（原图在 ia4-design / ia4-prod 的 *-tab2.png）。</p>
+    </div><div class="subtab-block" style="margin-top:18px">
+      <h4>⑦ 底部悬浮胶囊导航切换第 2 项 · 评估表单</h4>
+      <div class="two-col">
+        <div><div class="mini-cap">1 设计 · 评估表单任务</div><a href="2026-12-29-对比截图/ia4-design/eval-forms-tab2.png" target="_blank"><img src="2026-12-29-对比截图/ia4-design/eval-forms-tab2.png" loading="lazy"></a></div>
+        <div><div class="mini-cap prod-cap">3 生产 · 表单任务</div><a href="2026-12-29-对比截图/ia4-prod/eval-forms-tab2.png" target="_blank"><img src="2026-12-29-对比截图/ia4-prod/eval-forms-tab2.png" loading="lazy"></a></div>
+      </div>
+      <p class="cmp-note">两边悬浮导航位置与切换行为一致 ✅；仅文案长短不同：设计为「评估表单库 / 评估表单任务」，生产为「表单库 / 表单任务」（且生产点进第 2 项后内容面板标题显示「表单开发任务」，见 R6）。</p>
+    </div><div class="subtab-block" style="margin-top:18px">
+      <h4>⑧ 远程开门弹层与长班牌编码省略号（旧 R5 已修复 ✅）</h4>
+      <div class="two-col">
+        <div><div class="mini-cap">1 设计 · 快捷操作打开的远程开门弹层</div><a href="2026-12-29-对比截图/ia4-design/space-quick-remote-door.png" target="_blank"><img src="2026-12-29-对比截图/ia4-design/space-quick-remote-door.png" loading="lazy"></a></div>
+        <div><div class="mini-cap prod-cap">3 生产 · 快捷操作打开的远程开门（长编码省略号）</div><a href="2026-12-29-对比截图/ia4-prod/space-quick-remote-door.png" target="_blank"><img src="2026-12-29-对比截图/ia4-prod/space-quick-remote-door.png" loading="lazy"></a></div>
+      </div>
+      <p class="cmp-note">两边从空间门户「快捷操作 → 远程开门」均打开与外部「远程开门」相同的界面，全程未点击任何「开门」。生产长编码「班牌 QA12_20261224_BP02主题字段_192623 · …」已实测 nowrap/hidden/ellipsis 生效，与「开门」按钮间距 8px 不挤压 ✅（旧报告 R5 关闭）。遗留小点：设计卡片不显示班牌编码且点「开门」直接写 mock 日志无二次确认；生产列表所有「开门」按钮均未按 openable 状态禁用（点击有「确认远程开门」二次弹窗，本次未点，见 R10）。</p>
+    </div><div class="subtab-block" style="margin-top:18px">
+      <h4>⑨ 收集教师可授课时间标题与 DemoTag 换行检查（已修复 ✅）</h4>
+      <div class="two-col">
+        <div><div class="mini-cap">1 设计 · 收集教师可授课时间</div><a href="2026-12-29-对比截图/ia4-design/teacher-availability.png" target="_blank"><img src="2026-12-29-对比截图/ia4-design/teacher-availability.png" loading="lazy"></a></div>
+        <div><div class="mini-cap prod-cap">3 生产 · 收集教师可授课时间（DemoTag 单行）</div><a href="2026-12-29-对比截图/ia4-prod/teacher-availability.png" target="_blank"><img src="2026-12-29-对比截图/ia4-prod/teacher-availability.png" loading="lazy"></a></div>
+      </div>
+      <p class="cmp-note">两边顶部标题「收集教师可授课时间」均单行不换行（lineCount=1、nowrap，x+width 在 390 视口内）；生产卡片上的「演示数据 · 待接接口」标签单行未折行 ✅。两边内容结构一致（学年收集卡 + 填报统计/明细），生产为 mock 数据待接口。</p>
+    </div>
+    </section>
+
+    <section class="section-card">
+      <div class="section-head"><h2>1.5 设计独有保留项 & 生产独有保留项清单（不占 19 组对比分母）</h2><span class="tag p1">已实测并附原图链接</span></div>
+      <p class="meta-line">最新「全部功能」外部菜单：设计 <strong>20</strong> 个按钮（6 组）、生产 <strong>24</strong> 个按钮（同样 6 个分组名与顺序完全一致）；19 个共同按钮全部进入上方对照，以下是各自保留项。首页「常用功能」8 个宫格按钮两边文案已完全一致：技能中心课程、空间管理、教学活动、轮转工作台、借用与归还、评估表单、教学资源库、全部功能。</p>
+      <table>
+        <thead><tr><th style="width:170px">类别</th><th style="width:130px">入口</th><th>最新实测表现与处理口径</th></tr></thead>
+        <tbody><tr><td>仅设计保留（暂不推生产）</td><td>数据汇总</td><td>6 个统计卡片原型，页面标注「设计保留 · 暂不推送生产」。<a class="shot-link" href="2026-12-29-对比截图/ia4-design/design-only-data-summary.png" target="_blank">看截图</a></td></tr><tr><td>仅生产保留</td><td>试卷中心</td><td>生产只读题库/试卷路由页，真接口；按拍板不加到设计菜单（自适应学习属独立子系统，学员端已有）。 <a class="shot-link" href="2026-12-29-对比截图/ia4-prod/prod-only-paper-center.png" target="_blank">看截图</a></td></tr><tr><td>仅生产保留</td><td>自适应学习</td><td>保留生产入口（当前真接口返回 0 条记录，页面正常空态）；按你明确指示不添加进设计仓。 <a class="shot-link" href="2026-12-29-对比截图/ia4-prod/prod-only-adaptive.png" target="_blank">看截图</a></td></tr><tr><td>仅生产保留</td><td>异常上报</td><td>按你拍板「暂时不动」，保留原入口与面板（.panel-sheet 弹层，带 ✕ 和底部关闭）。 <a class="shot-link" href="2026-12-29-对比截图/ia4-prod/prod-only-material-exception.png" target="_blank">看截图</a></td></tr><tr><td>仅生产保留</td><td>师生查询</td><td>按你拍板保留，后续在设计仓库规划「师生管理」系统；生产保留单入口真接口面板。 <a class="shot-link" href="2026-12-29-对比截图/ia4-prod/prod-only-teacher-student.png" target="_blank">看截图</a></td></tr><tr><td>仅生产保留</td><td>评估异常</td><td>按你拍板「暂时保留」，保留原入口与评估表未提交提醒逻辑。 <a class="shot-link" href="2026-12-29-对比截图/ia4-prod/prod-only-eval-exception.png" target="_blank">看截图</a></td></tr></tbody>
+      </table>
+    </section>
+
+    <section class="section-card">
+      <div class="section-head"><h2>1.6 已解决确认项与最新剩余差异（修改建议）</h2><span class="tag p1">基于 IA-4 最新截图判定</span></div>
+
+      <h3 style="color:var(--ok-tx)">A. 本轮已验证解决的差异（不再列入遗留）</h3>
+      <table>
+        <thead><tr><th style="width:56px">序号</th><th style="width:220px">已解决项</th><th>验证依据</th></tr></thead>
+        <tbody>
+          <tr><td>S1</td><td><strong>子系统顶部大 Tab 与二级筛选双排堆叠</strong></td><td>设计已废除顶部 <code>.subsys-main-tabs</code> 与专用「← 返回」顶栏；技能中心课程/报名管理/评估表单/轮转工作台 4 个子系统两边统一恢复<strong>底部悬浮胶囊导航</strong>，切第 2 项实测 active 与内容同步更新、不与筛选胶囊重叠（见 1.4⑥⑦）。</td></tr>
+          <tr><td>S2</td><td><strong>空间/物资门户卡片名称截断或缺门户结构</strong></td><td>空间 2×2 门户（总览/空间预约审核/空间资产管理/班牌管理）与物资 5 卡门户（教学使用/借用与归还/物资档案/维保管理/盘点管理）两边卡片名均完整显示，设计带快捷操作远程开门（见 1.4①③）。</td></tr>
+          <tr><td>S3</td><td><strong>远程开门长班牌编码挤压「开门」按钮（旧 R5）</strong></td><td>生产已加 <code>nowrap / hidden / ellipsis</code>，<code>QA12_…192623</code> 长编码实测触发省略号并与按钮保持 8px 间距，不再挤压（见 1.4⑧）。</td></tr>
+          <tr><td>S4</td><td><strong>收集教师可授课时间标题孤字换行 / DemoTag 折行</strong></td><td>两边标题均单行 nowrap（lineCount=1）；生产「演示数据 · 待接接口」DemoTag 独立单行显示（见 1.4⑨）。</td></tr>
+          <tr><td>S5</td><td><strong>「审批 → 审核」主路径文案与成果详情</strong></td><td>空间门户卡片均改为「空间预约审核」；设计审核页筛选胶囊「待审核」与按钮「审核」；成果详情两边标题和内文可见区域「审批」残留均为 0（局部徽标/Hero 少量残留见 R5）</td></tr>
+          <tr><td>S6</td><td><strong>菜单分组、常用功能与顶部工具栏底座</strong></td><td>6 大分组名及顺序两边一致，首页常用功能 8 项一致；全局原生导航 46px 左标题、题库等页正文重复大标题和「全院只读」副标题清除均保持通过。</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="color:var(--p1-tx);margin-top:22px">B. 最新截图中仍真实存在的差异与修改建议</h3>
+      <table>
+        <thead><tr><th style="width:48px">编号</th><th style="width:165px">遗留差异点</th><th>最新实测表现（1 设计 vs 3 生产）</th><th>修改建议（建议改动侧）</th></tr></thead>
+        <tbody>
+          <tr><td>R1</td><td><strong>生产空间/物资外部入口直落子页而非门户</strong></td><td>设计点外部「空间管理」直落 2×2 门户、「物资管理」直落 5 卡门户；生产点「空间管理」直落「空间预约审核」子页、点「物资管理」直落「教学使用」子页，需多点一次返回才见门户，且物资返回门户后原生标题仍残留「教学使用」。证据：1.3 第 07/09 组、1.2 Edge 实拍。</td><td><strong>改生产前端</strong>：外部入口默认展示门户首屏（去掉默认 <code>tab=approval</code> 直达或默认 <code>hub</code> 态），「借用与归还」「远程开门」外部高频直达保持不变；返回门户时用 <code>uni.setNavigationBarTitle</code> 重置标题为「物资管理」/「空间管理」。</td></tr>
+          <tr><td>R2</td><td><strong>生产门户无 ··· 菜单、图标用汉字占位及宫格图标错配</strong></td><td>设计门户用 subapp-header（右 ··· 菜单含远程开门/回到首页，z-index 2700 无遮挡）和 SVG 图标；生产门户是原生 uni-page-head（无 ···），卡片图标为汉字「览/审/室/牌/门」「教/借/档/维/盘」。外部宫格图标也错配（空间管理=书本、题库管理=文件夹、报名管理/教学活动=铅笔等）。证据：1.4①②③。</td><td><strong>改生产前端</strong>：把门户 <code>icon</code> 字段改为内联 SVG（直接搬设计稿 5 个 SVG path 或 /static/home-icons 对应 svg），替换汉字占位；同步补齐首页 <code>icon</code>→svg 映射表的新 key。若需要 ··· 菜单，在自定义头部右侧加 <code>···</code> 按钮弹同一底部菜单。</td></tr>
+          <tr><td>R3</td><td><strong>二级页双返回双标题与局部样式异常（含设计标题对齐）</strong></td><td>生产空间审核子页、物资教学使用/借用归还/物资档案二级页均同时渲染原生 uni-page-head 标题和 .sub-back-bar 右侧同名标题（双返回双标题）；空间审核「查看」按钮呈高瘦蓝色方块；教学使用「全部 (0)」胶囊为高椭圆（见 1.4④⑤、1.3 第 09 组）。设计二级页（如物资档案）标题居中，与一级门户左标题不一致（见 1.4④）。</td><td><strong>改生产为主、设计微调</strong>：生产二级页只保留一套返回头（有 sub-back-bar 时隐藏原生标题重复项或去掉 bar 右侧重复标题）；检查 <code>ops-shared.css</code> 里按钮/胶囊 padding、line-height 被全局样式撑大的问题；设计把二级 subapp-header 标题统一改为左对齐。</td></tr>
+          <tr><td>R4</td><td><strong>「全部功能」容器形态未改（第 2 屏拍板项）</strong></td><td>设计是全屏独立页（← 返回、右侧「列表 / 管理」按钮、搜索框、分组卡片对齐 PC 导航）；生产仍是底部 .panel-sheet 弹层（× 关闭 + 居中标题，无搜索框/列表切换/管理按钮）。证据：1.2 中间一组 Edge 现场图、各 19 组返回实测。</td><td><strong>改生产前端</strong>：若要落实第 2 屏拍板结论，把生产 <code>showAllApps</code> 弹层改为全屏页（复用全屏容器 + 顶部返回/列表/管理 + 搜索输入框，数据仍用现有 6 组菜单数组）。</td></tr>
+          <tr><td>R5</td><td><strong>「审批 → 审核」局部文案残留（两边各有点位）</strong></td><td>设计首屏可见残留：Hero 第 2 快捷入口「空间预约审批」、空间审核卡右上橙色徽标「待审批」（同页胶囊已叫「待审核」，见 1.4⑤）；另有模拟单据业务标题「模拟病房 302 预约审批」（属数据文案）。生产残留：首页待办第 1 行「审批超时提醒」（首屏可见）、角色抽屉说明「全院 · 审批、空间物资…」（默认收起不可见）。</td><td><strong>双方小改</strong>：设计改 Hero 文案为「空间预约审核」（或点击直达空间审核页）与徽标「待审核」；生产「审批超时提醒」若按统一口径改为「审核超时提醒」，需先与你确认（超时提醒是否特指审批流术语由你拍板）。</td></tr>
+          <tr><td>R6</td><td><strong>子系统内部胶囊文案与项数不一致</strong></td><td>① 技能中心课程：设计底部悬浮导航 4 项带图标（含「课程实施」），生产 3 项纯文字（无课程实施）。② 评估表单：设计胶囊「评估表单库 / 评估表单任务」，生产「表单库 / 表单任务」，生产第 2 项内面板标题又写「表单开发任务」。证据：1.4⑥⑦。</td><td><strong>需你拍板 + 前端统一</strong>：技能中心是否纳入「课程实施」移动端管理（若要则生产补第 4 项，若不要则设计去掉）；胶囊文字建议统一一套（求简洁用「表单库/表单任务」，求全名用设计文案），并把生产内面板标题同步改掉；设计悬浮导航图标样式与生产统一。</td></tr>
+          <tr><td>R7</td><td><strong>题库管理筛选样式与题干列表缺失（第 3 屏老问题未修）</strong></td><td>顶部工具栏、重复标题、只读副标题已修好，但生产「题型分布」仍是静态大圆饼标签（A1 127 / X 55 / 判断 8）不可筛选，「最近记录」主标题只有「A1 · 难度 难」无题干；设计是可点击题型筛选胶囊 + 完整题干/选项/答案解析卡片。证据：1.3 第 06 组。</td><td><strong>改生产前端 + 后端补字段</strong>：生产题库页复用设计题库的筛选按钮组与题干卡片交互；列表主标题改题干摘要，详情展开题干/选项/解析（需君哥确认移动端 qbank 列表/详情接口是否已返回题干与选项字段，未返回则补字段——可追加进后端待办）。</td></tr>
+          <tr><td>R8</td><td><strong>宫格长按钮名视觉截断</strong></td><td>两边「全部功能」宫格里「收集教师可授课时间」都显示成「收集教师可…」；生产「提醒未出科学员」「提醒未达标科室」也发生视觉省略（DOM innerText 为全名，纯 CSS 宽度截断）。证据：1.3 第 05 组、1.2 全部功能图。</td><td><strong>双方小改</strong>：宫格 label 改显示短名（如「时间收集」「提醒未出科」「提醒未达标」，页面标题仍用全名），或将 label 的 CSS 改为允许两行居中（line-clamp:2）。</td></tr>
+          <tr><td>R9</td><td><strong>首页 Hero / 身份名 / 今日待办数据口径差异（原型 vs 真接口）</strong></td><td>① Hero：设计「技能中心课程 / 空间预约审批 / 教学日历」、姓名「柴毅明」；生产「课程审核 / 表单开发任务 / 教学资源库」、姓名「柴老师」。② 今日待办：设计 3 条 mock 卡（右角标 2），无积压/提醒行；生产已有你本地改的提醒行+积压行合并白卡样式，但页头「今日 3 · 待办共 761」、积压 523、底部待办角标 8 多套数字并存，且列表混入「OSCE考前联合演练（教师）」右侧为「使用中」状态标签而非待办按钮。证据：1.2 第一组 Edge 实拍。</td><td><strong>按口径拍板后改</strong>：计数与角标不一致若需修，属后端待办聚合口径（今日数 / 总数 / 积压数 / tab 角标同一来源）；「使用中」教学活动卡若不属于管理待办，建议从 admin 今日待办列表过滤或提供单独类型跳转；Hero 与显示名差异如需完全对齐请指定以哪边为准。</td></tr>
+          <tr><td>R10</td><td><strong>Mock 模块待接接口 + 远程开门交互安全细节</strong></td><td>8 组 Mock 模块（空间资产/班牌、物资档案/维保/盘点、轮转看板与催办、结业办理、发证管理、可授课时间、评估表单库、报名名单提醒）仍挂「演示数据 · 待接接口」标签（这是预期的待后端项，非缺陷）。另外实测：生产远程开门列表所有「开门」按钮 disabled=false（源码未绑 openable 禁用态，点击会先弹「确认远程开门」二次确认，本次未点）；设计远程开门不显示班牌编码、点「开门」直接写 mock 日志无二次确认。</td><td><strong>接口按 2.2 推进 + 前端小改</strong>：接口就绪后把 DemoTag 模块切真数据；生产给「开门」绑定班牌可开门状态禁用条件；设计给「开门」补二次确认弹窗与班牌编码展示以对齐生产真实交互。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <h2 style="font-size:22px;margin:28px 0 14px;color:var(--brand-deep)">第二部分 · IA 改造说明 + 数据需求</h2>
+
+    <section class="section-card">
+      <div class="section-head"><h2>2.1 IA 改造说明（先改设计稿 → 以设计稿为基准改生产前端 → IA-4 前端复审修正）</h2><span class="tag ok">最终结构以 Batch IA-4 为准</span></div>
+
+      <div class="batch-card">
+        <h3>Batch IA-0 · 前置共性底座：顶部工具栏与重复标题清理</h3>
+        <p class="meta-line"><strong>生产改动</strong>：全局 H5 原生导航统一为 46px 高度 + 返回键右侧左对齐标题（保留 44×44 热区与超长省略号）；清理 <code>services/index.vue</code>、<code>material-prep</code>、<code>leave</code> 等页正文重复标题块，并删掉 <code>pages/admin/index.vue</code> 信息面板公共模板里的「移动端轻量页横幅 + infoTitle + 副标题」内部重复块。</p>
+        <p class="meta-line"><strong>验证结论</strong>：题库管理等只读页的原生工具栏高度与重复标题问题已修复并持续保持（见 1.3 第 06 组）。注意 IA-4 门户/二级页改造后，部分子系统内部子页又新出现了「原生头 + sub-back-bar」双层头（已作为新遗留 R3 单列，与 IA-0 的原工具栏问题区分开）。</p>
+      </div>
+
+      <div class="batch-card">
+        <h3>Batch IA-1 · 菜单分组与外部入口子系统化收敛（设计先改 → 生产对齐）</h3>
+        <p class="meta-line"><strong>改动原则</strong>：分组参考 PC 左侧导航大域（课程与教学 / 题库与试卷 / 空间管理 / 物资管理 / 轮转与结业 / 师生与评估），高频按钮保留直达子系统对应子页，低频或同类功能收进子系统内部。IA-4 复审后外部菜单分组与按钮数量未变，实测两边分组名与顺序完全一致。</p>
+        <table>
+          <thead><tr><th>目标分组</th><th>设计外部按钮（20 个）</th><th>生产外部按钮（24 个）</th></tr></thead>
+          <tbody>
+            <tr><td>课程与教学</td><td>技能中心课程、报名管理、教学活动、教学日历、收集教师可授课时间</td><td>与左侧完全一致（5 个）</td></tr>
+            <tr><td>题库与试卷</td><td>题库管理（不加自适应学习/试卷中心）</td><td>题库管理 + 试卷中心、自适应学习（生产保留）</td></tr>
+            <tr><td>空间管理</td><td>空间管理、远程开门</td><td>与左侧完全一致（2 个）</td></tr>
+            <tr><td>物资管理</td><td>物资管理、借用与归还</td><td>物资管理、借用与归还 + 异常上报（按拍板暂时不动保留）</td></tr>
+            <tr><td>轮转与结业</td><td>轮转工作台、提醒未出科学员、提醒未达标科室、结业办理、请假登记、数据汇总（设计保留暂不推生产）</td><td>轮转工作台、提醒未出科学员、提醒未达标科室、结业办理、请假登记（不加数据汇总）</td></tr>
+            <tr><td>师生与评估</td><td>成果管理、发证管理、评估表单、教学资源库</td><td>成果管理、发证管理、评估表单、教学资源库 + 师生查询（已合并原 3 个重复按钮）、评估异常（暂时保留）</td></tr>
+          </tbody>
+        </table>
+        <p class="meta-line"><strong>已移除的独立外部宫格按钮</strong>：排课管理（移动端不放）、今日课程（去掉）、课程审核与课程池（收进技能中心课程，课程审核仍可经首页待办进入）、空间资产管理与班牌管理（收进空间门户）、教学使用/物资准备/归还签收/物资档案/维保管理/盘点管理独立按钮（收进物资门户，保留高频「借用与归还」外置）、表单开发任务（并入评估表单）、证书发放（统一为发证管理）、师资与成果（统一为成果管理）、报名查看类重复按钮（收进报名管理）。</p>
+      </div>
+
+      <div class="batch-card" style="border-color:#93c5fd;background:#f8fbff">
+        <h3 style="color:#1d4ed8">Batch IA-4 · 前端复审优化批次（另一前端 AI 执行代码，本轮已实测验收并同步报告）</h3>
+        <p class="meta-line"><strong>复审动机与结果</strong>：IA-1/IA-2 首版曾给子系统加过顶部横向 <code>subsys-main-tabs</code> 或「← 返回」专用顶栏。复审认为应回归标准 <code>subapp-header</code>（左侧标题 + 右侧 <code>···</code> / <code>×</code>）和底部悬浮胶囊导航，空间/物资改用「卡片门户（hub-grid）+ 二级页返回」模式。两仓工作区改动均<strong>未 commit</strong>，方便你验收后再提交。</p>
+        <table>
+          <thead><tr><th style="width:150px">子系统 / 区域</th><th>IA-4 定稿结构（设计基准）</th><th>生产同步情况（本次实测）</th></tr></thead>
+          <tbody>
+            <tr><td>顶部与关闭导航</td><td>一级子系统统一 <code>subapp-header</code>（左标题 + 右 <code>···</code> / <code>×</code>）；部分二级页（如物资档案）为左 ← + 居中标题 + <code>···</code> / <code>×</code></td><td>底部悬浮类子系统用原生 <code>uni-page-head</code>；空间/物资子页额外加了 <code>.sub-back-bar</code>（因此出现双层头，见 R3），门户无 <code>···</code></td></tr>
+            <tr><td>空间管理（门户）</td><td><strong>2×2 卡片门户</strong>：总览 / 空间预约审核 / 空间资产管理 / 班牌管理（全名）+ 快捷操作「远程开门」横条卡；<code>···</code> 菜单含「远程开门」「回到空间管理首页」（z-index 2700）</td><td>门户卡片名与结构已同步 ✅；但外部入口默认直落「空间预约审核」子页（R1）、图标汉字占位无 ···（R2）、二级页双标题（R3）</td></tr>
+            <tr><td>物资管理（门户）</td><td><strong>5 卡门户</strong>（2 列网格）：教学使用 / 借用与归还 / 物资档案 / 维保管理 / 盘点管理；点卡进二级页可返回门户</td><td>5 张全名卡已同步 ✅；外部入口默认直落「教学使用」（R1），返回后标题残留（R1），汉字图标（R2）</td></tr>
+            <tr><td>4 个胶囊导航子系统</td><td>技能中心课程 / 报名管理 / 评估表单 / 轮转工作台：恢复底部悬浮胶囊导航 <code>subapp-floating-nav-wrap</code>（技能 4 项带图标，其余 2~3 项）</td><td>全部改为 <code>.floating-nav-wrap</code>（fixed 距底 12px）且切换验证通过 ✅；技能 3 项纯文字、评估表单文案略短（R6）；技能课程筛选改单行横滚 ✅</td></tr>
+            <tr><td>高频直达与远程开门</td><td>外部「借用与归还」直达借用归还子页；「远程开门」外部入口与空间门户快捷操作共用独立弹层，不加 mock</td><td>均共用同一远程开门界面（真门禁 60 间）✅；长编码省略号截断已修复 ✅（RemoteDoorModal.vue）</td></tr>
+            <tr><td>文案与细节修复</td><td>空间预约审批 / 审批按钮 → <strong>审核</strong>（卡片名、筛选胶囊、审核按钮、成果详情与审核）</td><td>主体文案已同步「审核」✅（admin-data.ts 等）；可授课时间标题孤字与 DemoTag 换行已修 ✅（availability-collect.vue）；局部残留见 R5</td></tr>
+          </tbody>
+        </table>
+        <p class="meta-line"><strong>改动文件清单（均未 commit）</strong>：<br>
+        · 设计仓 <code>FudanErke_SkillCenter</code>：<code>移动端/shared/tdesign-app.js</code>（原有备份 <code>other-ai-design.patch</code>）。<br>
+        · 生产仓 <code>evaluation-system-main/wechat_app_student/src/pages/admin/</code>：<code>ops-shared.css</code>（新增 .hub-grid/.hub-card/.sub-back-bar/.floating-nav-wrap/.ops-chips-scroll）、<code>space-audit.vue</code>、<code>material-prep.vue</code>、<code>skill-courses.vue</code>、<code>enroll-manage.vue</code>、<code>eval-forms.vue</code>、<code>rotation-ops.vue</code>、<code>availability-collect.vue</code>、<code>components/RemoteDoorModal.vue</code>、<code>admin-data.ts</code>。</p>
+      </div>
+
+      <div class="batch-card">
+        <h3>Batch IA-3 · 数据源落地与本地构建验证记录（含 IA-4 最新包信息）</h3>
+        <p class="meta-line"><strong>真接口模块</strong>：远程开门（60 间真实门禁房间）、空间预约审核列表（首屏默认全部排序显示已通过居多，可切待处理筛选）、报名管理的「报名情况」、技能中心课程、物资教学使用与借用归还（当前教学使用真库待准备为 0 显示空态）、成果申报审核、请假登记、题库/试卷/自适应只读页、师生查询、评估异常、教学日历、教学资源库。</p>
+        <p class="meta-line"><strong>Mock 演示模块</strong>：8 组模块仅改前端本地 state/mock 变量，挂 <code>DemoTag</code>「演示数据 · 待接接口」浅灰标签，点击筛选/提醒/流转不会写入后端数据库。</p>
+        <p class="meta-line"><strong>构建与部署边界</strong>：另一 AI 执行 <code>npm run build:h5:spring</code> 成功并同步 H5；本轮报告验证时仅用 <code>mvn -DskipTests -DskipVueBuild=true -DskipH5Build=true package</code> 重打本地 jar（<strong>未用 mvn install</strong>，避免触发 wagon 自动部署生产服务器），重启本地 45351（当前 <strong>PID 2981</strong>，bundle <code>assets/index-DM6qCNKu.js</code>）。用户原有的未提交首页「提醒/积压白卡合并」改动完整保留并包含在最新包内。<strong>未推送云端、未部署线上</strong>。采集全程两边 19 个共同入口真实点击打开与返回 38/38 通过，<code>pageerror = 0</code>、非噪音 <code>console.error = 0</code>。</p>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <div class="section-head">
+        <h2>2.2 给后端的数据 / API 需求汇总</h2>
+        <a href="后端开发待办-20261229.html" style="font-weight:700;color:var(--brand)">打开独立版（含一键复制转发话术）→</a>
+      </div>
+      <p class="meta-line"><strong>转发口径</strong>：「君哥，麻烦看一下，这是生产仓库的更新，我只改了前端，如果有数据需求的，我整理到了一个文档中，提需求给你。（所有的数据需求都是 PC 端有的，在移动端你放开部分数据就行。如果有双端都没有的，请帮我补上）」</p>
+      <p class="meta-line"><strong>接口实测备注</strong>：12-28 清单中批次 62 拟议的 <code>GET /api/mobile/admin/certs</code>、<code>/graduation/list</code>、<code>/enroll/sessions</code>、<code>/maintenance</code> 我在本轮本地后端用 admin_role token 实测均返回 <strong>404</strong>（未实现）；因此本轮沿用原拟定路径合并进下方清单（标注批次 62 延续），不另起冲突路径。</p>
+
+      
+      <article class="todo-item">
+        <h3 class="todo-title">
+          <span>1. 收集教师可授课时间</span>
+          <span class="tag-group"><span class="tag new">A类 · PC已有请放开移动端</span><span class="tag p1">前端已用 Mock 填充</span></span>
+        </h3>
+        <p class="meta-line"><strong>前端当前范围</strong>：整页（收集进度概览、发放收集、提醒未填报、填报状态列表、可授课时间段明细抽屉）（页面带「演示数据 · 待接接口」标签，接口就绪后可直接替换数据源）。</p>
+        <p class="meta-line"><strong>PC 端 / 现有可复用接口</strong>：PC 已有：GET /api/cs/schedule-plan/{id}/teacher-availability（某排期下教师可授课时间）、POST /api/cs/schedule-plan/{id}/send-availability-form（发送可授课时间收集表）、GET /api/cs/schedule-plan/teacher-availability-slots-global；教师移动端填报已有 /api/mobile/teacher/availability/plans、/my、/slots、/{planId}/submit，缺管理端汇总视图</p>
+        <p class="meta-line"><strong>归类说明</strong>：PC 已有可授课时间数据与发放接口，请在移动端开放管理端汇总/发放/催办能力；教师端填报接口已上线可复用</p>
+        <table>
+          <thead><tr><th style="width:86px">方法</th><th style="width:38%">建议端点</th><th>说明</th></tr></thead>
+          <tbody><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/availability/plans</code></td><td>收集计划列表及各计划应填人数/已填人数/截止时间/发放状态</td></tr><tr><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/availability/plans</code></td><td>新建并发放一次教师可授课时间收集（计划名、截止时间、目标课程/科室范围）</td></tr><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/availability/{planId}/submissions</code></td><td>按科室/教师查询填报状态（keyword、submitted 筛选）及可授课时间段明细</td></tr><tr><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/availability/{planId}/remind</code></td><td>提醒未填报教师（支持单条 teacherId 或批量全部未交，写消息通知）</td></tr></tbody>
+        </table>
+        <p class="meta-line" style="margin-top:8px"><strong>所需字段</strong>：计划：planId、name、deadline、status、totalTeachers、submittedCount；教师行：teacherId、teacherName、dept、courseName、room、submitted、reminded、availableTimes（时间段字符串数组）、unavailableTimes、remark</p>
+      </article>
+      <article class="todo-item">
+        <h3 class="todo-title">
+          <span>2. 报名管理（名单与提醒）</span>
+          <span class="tag-group"><span class="tag new">A类 · PC已有请放开移动端</span><span class="tag p1">前端已用 Mock 填充</span></span>
+        </h3>
+        <p class="meta-line"><strong>前端当前范围</strong>：名单与提醒 Tab 的「只读名单明细」「开课提醒」按钮交互（报名情况 Tab 与场次报名数字已接 /api/mobile/admin/info-panels 的 enrollView 真接口）（页面带「演示数据 · 待接接口」标签，接口就绪后可直接替换数据源）。</p>
+        <p class="meta-line"><strong>PC 端 / 现有可复用接口</strong>：PC 已有：GET /api/cs/enroll/list（报名场次列表）、GET /api/cs/enroll/{configId}/records（报名名单明细，CsEnrollController:159）、GET /api/cs/enroll/{configId}/reminders；12-28 待办 #3 已拟 /api/mobile/admin/enroll/sessions、/{id}/remind</p>
+        <p class="meta-line"><strong>归类说明</strong>：PC 已有报名场次与报名名单接口（/api/cs/enroll/...），请开放移动端名单明细与提醒；/enroll/sessions 为批次 62 已提未上线项</p>
+        <table>
+          <thead><tr><th style="width:86px">方法</th><th style="width:38%">建议端点</th><th>说明</th></tr></thead>
+          <tbody><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/enroll/sessions</code></td><td>场次列表补充 configId/sessionId、教室、日期、教师名单等字段（当前 info-panels 的 enrollView 仅有 title/desc/status 三字段，无法直接取明细 ID）</td></tr><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/enroll/{id}/roster</code></td><td>某场次只读报名名单明细（学员姓名、基地/科室、年级/角色、报名时间、状态）</td></tr><tr><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/enroll/{id}/remind</code></td><td>开课提醒（写入消息通知给已报名学员/授课教师，返回发送成功人数）</td></tr></tbody>
+        </table>
+        <p class="meta-line" style="margin-top:8px"><strong>所需字段</strong>：场次唯一 id（configId 或课次 id）、title、joined、quota、minCount、status、teacherNames、room、sessionDate；名单行：studentName、dept、gradeOrRole、enrollTime、confirmStatus；开课提醒返回：ok、notifiedCount</p>
+      </article>
+      <article class="todo-item">
+        <h3 class="todo-title">
+          <span>3. 空间管理（空间资产管理、班牌管理）</span>
+          <span class="tag-group"><span class="tag new">A类 · PC已有请放开移动端</span><span class="tag p1">前端已用 Mock 填充</span></span>
+        </h3>
+        <p class="meta-line"><strong>前端当前范围</strong>：空间资产管理 Tab、班牌管理 Tab（空间预约审批已接真接口 /api/mobile/admin/space-audit，远程开门已接真接口 doorRooms）（页面带「演示数据 · 待接接口」标签，接口就绪后可直接替换数据源）。</p>
+        <p class="meta-line"><strong>PC 端 / 现有可复用接口</strong>：PC 已有：空间台账 /api/cs/space（CsSpaceController）、空间预约 /api/cs/space-reservation；班牌 /api/banpai/board（BanpaiBoardController）、班牌设备异常 /api/cs/display/device-anomalies（CsDisplayController）</p>
+        <p class="meta-line"><strong>归类说明</strong>：PC 已有空间台账与班牌终端接口（/api/cs/space、/api/banpai/board），请包装开放移动端只读/状态开关端点</p>
+        <table>
+          <thead><tr><th style="width:86px">方法</th><th style="width:38%">建议端点</th><th>说明</th></tr></thead>
+          <tbody><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/space/assets</code></td><td>教室空间资产列表（房号、教室类型、容量、设备数、设备清单、开放状态）</td></tr><tr><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/space/assets/{id}/open-status</code></td><td>切换教室开放/暂停状态（open: boolean，不影响存量预约需说明）</td></tr><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/signboards</code></td><td>电子班牌终端列表（房间、设备编号、在线状态、运行模式、启用状态）</td></tr><tr><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/signboards/{id}/enabled</code></td><td>启用/停用电子班牌终端（enabled: boolean）</td></tr></tbody>
+        </table>
+        <p class="meta-line" style="margin-top:8px"><strong>所需字段</strong>：空间资产：spaceId、roomNo、roomName、spaceType、capacity、deviceCount、devicesSummary、openStatus（open/paused）；班牌：boardId、roomName、deviceCode、online（在线/离线）、mode（运行模式）、enabled、lastHeartbeat</p>
+      </article>
+      <article class="todo-item">
+        <h3 class="todo-title">
+          <span>4. 物资管理（物资档案、维保管理、盘点管理）</span>
+          <span class="tag-group"><span class="tag new">A类 · PC已有请放开移动端</span><span class="tag p1">前端已用 Mock 填充</span></span>
+        </h3>
+        <p class="meta-line"><strong>前端当前范围</strong>：物资档案 Tab、维保管理 Tab（含新建报修与工单状态推进）、盘点管理 Tab（盘点计划与历史结果明细）（教学使用、借用与归还已接真接口 /api/mobile/admin/material-prep 与 /api/mobile/admin/return-sign）（页面带「演示数据 · 待接接口」标签，接口就绪后可直接替换数据源）。</p>
+        <p class="meta-line"><strong>PC 端 / 现有可复用接口</strong>：PC/终端已有：GET /api/ped/material/assets、GET /api/ped/material/asset/{code}（PedMaterialAssetController）；GET/POST /api/ped/maintenance/orders、POST /api/ped/maintenance/orders/{id}/start、/finish、/asset-options（PedMaintenanceController，注意 /api/ped/** 走终端鉴权非移动端 token）；盘点 GET /api/ped/rfid/inventory/task/list、POST /task/create、GET /task/current（PedInventoryTaskController）</p>
+        <p class="meta-line"><strong>归类说明</strong>：PC/PAD 已有物资档案、维保工单、盘点任务接口（/api/ped/...），因走终端鉴权需包装为移动端 token 鉴权端点</p>
+        <table>
+          <thead><tr><th style="width:86px">方法</th><th style="width:38%">建议端点</th><th>说明</th></tr></thead>
+          <tbody><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/material/assets</code></td><td>物资档案台账分页（category=模型设备/耗材、keyword 筛选，返回编码/规格/数量/是否需归还）</td></tr><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/material/assets/{code}</code></td><td>物资档案单条详情（含在库/借出分布）</td></tr><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/maintenance/orders</code></td><td>维保工单列表（status 待报修/维修中/已修好筛选）</td></tr><tr><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/maintenance/orders</code></td><td>新建报修工单（deviceCode/deviceName、faultDesc、照片路径走 RustFS）</td></tr><tr><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/maintenance/orders/{id}/status</code></td><td>推进工单状态（开始维修 / 标记已修好，或复用 /start、/finish 移动端路径）</td></tr><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/inventory/plans</code></td><td>当前盘点计划进度 + 历史盘点单列表（单号、范围、日期、盘盈盘亏差异数、状态）</td></tr><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/inventory/tasks/{id}</code></td><td>盘点明细（差异明细行列表）</td></tr></tbody>
+        </table>
+        <p class="meta-line" style="margin-top:8px"><strong>所需字段</strong>：档案：assetCode、name、category、spec、quantity、unit、needReturn；维保：orderId、deviceName、reporter、faultDesc、createdAt、status（pending/repairing/done）、photoUrl；盘点：taskId、taskNo、scope、planDate、status、bookCount、checkedCount、diffCount、resultLabel</p>
+      </article>
+      <article class="todo-item">
+        <h3 class="todo-title">
+          <span>5. 轮转与出科（轮转工作台、提醒未出科、提醒未达标）</span>
+          <span class="tag-group"><span class="tag p0">B类 · 新增/批次62延续未上线</span><span class="tag p1">前端已用 Mock 填充</span></span>
+        </h3>
+        <p class="meta-line"><strong>前端当前范围</strong>：3 个 Tab 全 mock（轮转工作台概览卡与科室/教师工作量/轮转进度、提醒未出科学员列表与批量提醒、提醒未达标科室列表与批量提醒）（页面带「演示数据 · 待接接口」标签，接口就绪后可直接替换数据源）。</p>
+        <p class="meta-line"><strong>PC 端 / 现有可复用接口</strong>：移动端科室教秘已有 GET /api/mobile/dept-admin/rotation/overview（仅科室范围）；PC 轮转管理端排期/出科统计在 rotation 域控制器（如 /api/rotation 下出科与考核统计），缺院级/管理员视角的跨科室未出科与未达标汇总</p>
+        <p class="meta-line"><strong>归类说明</strong>：移动端目前仅有科室教秘范围 overview（/api/mobile/dept-admin/rotation/overview），缺院级跨科室未出科/未达标汇总与催办，需新增</p>
+        <table>
+          <thead><tr><th style="width:86px">方法</th><th style="width:38%">建议端点</th><th>说明</th></tr></thead>
+          <tbody><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/rotation/workbench-summary</code></td><td>轮转工作台概览（在科/待出科/待补考/已出科统计、待出科学员总数、未达标科室数、科室工作量与轮转进度列表）</td></tr><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/rotation/unexited</code></td><td>未出科学员列表（姓名、科室、年级、待出科天数、教秘、是否已提醒）</td></tr><tr><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/rotation/unexited/remind</code></td><td>批量或单条提醒未出科学员（ids 为空表示全部未提醒，返回提醒人数）</td></tr><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/rotation/undertarget</code></td><td>未达标科室列表（科室名/基地、待出科人数、待补考人数、教秘姓名、未达标原因）</td></tr><tr><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/rotation/undertarget/remind</code></td><td>批量提醒未达标科室教秘（deptIds 可选，写消息通知）</td></tr></tbody>
+        </table>
+        <p class="meta-line" style="margin-top:8px"><strong>所需字段</strong>：概览：inDeptCount、pendingExitCount、retakeCount、exitedCount、deptWorkload[{deptName,activeCount,pendingExit,retake,exited}]；未出科行：studentId、studentName、deptName、baseName、grade、daysOverdue、secretaryName、reminded；未达标科室：deptId、deptName、pendingExitCount、retakeCount、secretaryName、reason、reminded</p>
+      </article>
+      <article class="todo-item">
+        <h3 class="todo-title">
+          <span>6. 结业办理</span>
+          <span class="tag-group"><span class="tag new">A类 · PC已有请放开移动端</span><span class="tag p1">前端已用 Mock 填充</span></span>
+        </h3>
+        <p class="meta-line"><strong>前端当前范围</strong>：整页（全部/待终审/有卡点/已准予结业/已退回筛选、结业列表、单人核验 4 项达标明细、退回补正与准予结业状态流转）（页面带「演示数据 · 待接接口」标签，接口就绪后可直接替换数据源）。</p>
+        <p class="meta-line"><strong>PC 端 / 现有可复用接口</strong>：PC 已有 RotationGraduationController：GET /api/rotation/graduation/list、/summary、/gate、POST /api/rotation/graduation/audit、/set-graduable、/confirm。12-28 待办 #2 已拟移动端端点（实测未上线 404）</p>
+        <p class="meta-line"><strong>归类说明</strong>：PC 已有结业管理接口（RotationGraduationController /api/rotation/graduation/...），请按移动口径包装开放；与 12-28 批次 62 #2 合并延续（实测 /api/mobile/admin/graduation/list 仍 404）</p>
+        <table>
+          <thead><tr><th style="width:86px">方法</th><th style="width:38%">建议端点</th><th>说明</th></tr></thead>
+          <tbody><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/graduation/list</code></td><td>结业办理列表（status 筛选：all/pending/blocked/approved/returned + 关键词，含卡点摘要）</td></tr><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/graduation/{id}</code></td><td>单人核验明细（轮转完成情况、出科考核、年度考核、理论/技能成绩 4 项 ok 与缺项说明）</td></tr><tr><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/graduation/{id}/approve</code></td><td>终审准予结业（校验无未豁免卡点，留痕审核意见）</td></tr><tr><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/graduation/{id}/return</code></td><td>退回补正（reason 必填，写入状态与退回原因）</td></tr></tbody>
+        </table>
+        <p class="meta-line" style="margin-top:8px"><strong>所需字段</strong>：列表行：id、name、code（工号/学号）、baseName、grade、exitedCount、totalDepts、status、blockerSummary；核验项：rotationOk、examOk、annualOk、scoreOk 及各自 detail/missingReason，理论成绩与技能成绩数值</p>
+      </article>
+      <article class="todo-item">
+        <h3 class="todo-title">
+          <span>7. 发证管理</span>
+          <span class="tag-group"><span class="tag p0">B类 · 新增/批次62延续未上线</span><span class="tag p1">前端已用 Mock 填充</span></span>
+        </h3>
+        <p class="meta-line"><strong>前端当前范围</strong>：整页（有效/已过期/已撤销 3 KPI、筛选胶囊、证书卡片、证书预览抽屉、撤销证书原因弹窗与本地状态更新）（页面带「演示数据 · 待接接口」标签，接口就绪后可直接替换数据源）。</p>
+        <p class="meta-line"><strong>PC 端 / 现有可复用接口</strong>：12-28 待办 #1 已明确：复用 CourseCertificateIssue 及教师端 MobileTeacherGovernController#cert/* 规则；PC 端证书模板/发证管理已有课程证书相关服务（需移动端只读列表 + 撤销端点），实测 /api/mobile/admin/certs 目前 404</p>
+        <p class="meta-line"><strong>归类说明</strong>：12-28 批次 62 #1 已拟接口（延续未上线，实测 /api/mobile/admin/certs 仍 404），复用 CourseCertificateIssue 即可</p>
+        <table>
+          <thead><tr><th style="width:86px">方法</th><th style="width:38%">建议端点</th><th>说明</th></tr></thead>
+          <tbody><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/certs</code></td><td>全院已发证书分页列表（status=valid/expired/revoked、keyword 筛选 + 顶部有效/已过期/已撤销 3 态 KPI 计数）</td></tr><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/certs/{id}/preview</code></td><td>证书预览渲染数据（模板样式字段、学员名、课程/证书名、编号、成绩、发证日期、有效期、落款）</td></tr><tr><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/certs/{id}/revoke</code></td><td>撤销证书（reason 必填，保留审计留痕并同步状态）</td></tr></tbody>
+        </table>
+        <p class="meta-line" style="margin-top:8px"><strong>所需字段</strong>：证书：id、studentName、certName、certType、certNo、score、issueDate、expireAt（或长期有效标记）、status（有效/已过期/已撤销）、revokeReason、templateCode</p>
+      </article>
+      <article class="todo-item">
+        <h3 class="todo-title">
+          <span>8. 评估表单（表单库）</span>
+          <span class="tag-group"><span class="tag new">A类 · PC已有请放开移动端</span><span class="tag p1">前端已用 Mock 填充</span></span>
+        </h3>
+        <p class="meta-line"><strong>前端当前范围</strong>：表单库 Tab（搜索、类别胶囊、标准表单卡片、查看表单题目维度详情抽屉）；表单任务 Tab 已接真接口 /api/mobile/teacher/form-dev-tasks（但仅返回本人创建/被分配任务，管理端全院待审核任务需另开放）（页面带「演示数据 · 待接接口」标签，接口就绪后可直接替换数据源）。</p>
+        <p class="meta-line"><strong>PC 端 / 现有可复用接口</strong>：PC 已有 EvalFormLibraryController（/api/eval）：GET /api/eval/forms、GET /api/eval/forms/{id}、GET /api/eval/forms/by-code/{code}、GET /api/eval/forms/{id}/versions；表单任务现有 GET /api/mobile/teacher/form-dev-tasks</p>
+        <p class="meta-line"><strong>归类说明</strong>：PC 已有 EvalFormLibraryController（/api/eval/forms...），请开放移动端只读端点；另建议补管理端全院表单任务列表接口以区别于教师端本人视角</p>
+        <table>
+          <thead><tr><th style="width:86px">方法</th><th style="width:38%">建议端点</th><th>说明</th></tr></thead>
+          <tbody><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/eval-forms</code></td><td>移动端只读表单库列表（category、keyword 筛选，返回名称/编码/类别/适用对象/题项数）——PC 已有请放开移动端只读权限</td></tr><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/eval-forms/{idOrCode}</code></td><td>表单题目详情（维度分组、题干列表、分值/权重）——复用 PC EvalFormLibraryService</td></tr><tr><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/form-dev-tasks</code></td><td>（建议补充）管理端全院表单开发任务列表与待审核筛选，区别于教师端仅看本人的接口</td></tr></tbody>
+        </table>
+        <p class="meta-line" style="margin-top:8px"><strong>所需字段</strong>：表单：formId、name、code、category（课程评估/技能评估/出科考核/督导评估）、audience、itemCount；详情：dimensions[{title,score,questions[]}] 或标准 items 树；任务：id、title、ownerName、deptName、status、statusLabel、dueDate</p>
+      </article>
+
+      <h3 style="margin:18px 0 8px;">全部建议端点一览表（33 条）</h3>
+      <div style="overflow-x:auto;">
+      <table class="endpoint-total">
+        <thead><tr><th>#</th><th>模块</th><th>方法</th><th>建议端点</th><th>说明</th><th>类别</th></tr></thead>
+        <tbody><tr><td>1</td><td>收集教师可授课时间</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/availability/plans</code></td><td>收集计划列表及各计划应填人数/已填人数/截止时间/发放状态</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>1</td><td>收集教师可授课时间</td><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/availability/plans</code></td><td>新建并发放一次教师可授课时间收集（计划名、截止时间、目标课程/科室范围）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>1</td><td>收集教师可授课时间</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/availability/{planId}/submissions</code></td><td>按科室/教师查询填报状态（keyword、submitted 筛选）及可授课时间段明细</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>1</td><td>收集教师可授课时间</td><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/availability/{planId}/remind</code></td><td>提醒未填报教师（支持单条 teacherId 或批量全部未交，写消息通知）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>2</td><td>报名管理（名单与提醒）</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/enroll/sessions</code></td><td>场次列表补充 configId/sessionId、教室、日期、教师名单等字段（当前 info-panels 的 enrollView 仅有 title/desc/status 三字段，无法直接取明细 ID）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>2</td><td>报名管理（名单与提醒）</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/enroll/{id}/roster</code></td><td>某场次只读报名名单明细（学员姓名、基地/科室、年级/角色、报名时间、状态）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>2</td><td>报名管理（名单与提醒）</td><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/enroll/{id}/remind</code></td><td>开课提醒（写入消息通知给已报名学员/授课教师，返回发送成功人数）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>3</td><td>空间管理（空间资产管理、班牌管理）</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/space/assets</code></td><td>教室空间资产列表（房号、教室类型、容量、设备数、设备清单、开放状态）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>3</td><td>空间管理（空间资产管理、班牌管理）</td><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/space/assets/{id}/open-status</code></td><td>切换教室开放/暂停状态（open: boolean，不影响存量预约需说明）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>3</td><td>空间管理（空间资产管理、班牌管理）</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/signboards</code></td><td>电子班牌终端列表（房间、设备编号、在线状态、运行模式、启用状态）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>3</td><td>空间管理（空间资产管理、班牌管理）</td><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/signboards/{id}/enabled</code></td><td>启用/停用电子班牌终端（enabled: boolean）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>4</td><td>物资管理（物资档案、维保管理、盘点管理）</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/material/assets</code></td><td>物资档案台账分页（category=模型设备/耗材、keyword 筛选，返回编码/规格/数量/是否需归还）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>4</td><td>物资管理（物资档案、维保管理、盘点管理）</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/material/assets/{code}</code></td><td>物资档案单条详情（含在库/借出分布）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>4</td><td>物资管理（物资档案、维保管理、盘点管理）</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/maintenance/orders</code></td><td>维保工单列表（status 待报修/维修中/已修好筛选）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>4</td><td>物资管理（物资档案、维保管理、盘点管理）</td><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/maintenance/orders</code></td><td>新建报修工单（deviceCode/deviceName、faultDesc、照片路径走 RustFS）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>4</td><td>物资管理（物资档案、维保管理、盘点管理）</td><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/maintenance/orders/{id}/status</code></td><td>推进工单状态（开始维修 / 标记已修好，或复用 /start、/finish 移动端路径）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>4</td><td>物资管理（物资档案、维保管理、盘点管理）</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/inventory/plans</code></td><td>当前盘点计划进度 + 历史盘点单列表（单号、范围、日期、盘盈盘亏差异数、状态）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>4</td><td>物资管理（物资档案、维保管理、盘点管理）</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/inventory/tasks/{id}</code></td><td>盘点明细（差异明细行列表）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>5</td><td>轮转与出科（轮转工作台、提醒未出科、提醒未达标）</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/rotation/workbench-summary</code></td><td>轮转工作台概览（在科/待出科/待补考/已出科统计、待出科学员总数、未达标科室数、科室工作量与轮转进度列表）</td><td><span class="tag p0">B·新增/延续</span></td></tr><tr><td>5</td><td>轮转与出科（轮转工作台、提醒未出科、提醒未达标）</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/rotation/unexited</code></td><td>未出科学员列表（姓名、科室、年级、待出科天数、教秘、是否已提醒）</td><td><span class="tag p0">B·新增/延续</span></td></tr><tr><td>5</td><td>轮转与出科（轮转工作台、提醒未出科、提醒未达标）</td><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/rotation/unexited/remind</code></td><td>批量或单条提醒未出科学员（ids 为空表示全部未提醒，返回提醒人数）</td><td><span class="tag p0">B·新增/延续</span></td></tr><tr><td>5</td><td>轮转与出科（轮转工作台、提醒未出科、提醒未达标）</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/rotation/undertarget</code></td><td>未达标科室列表（科室名/基地、待出科人数、待补考人数、教秘姓名、未达标原因）</td><td><span class="tag p0">B·新增/延续</span></td></tr><tr><td>5</td><td>轮转与出科（轮转工作台、提醒未出科、提醒未达标）</td><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/rotation/undertarget/remind</code></td><td>批量提醒未达标科室教秘（deptIds 可选，写消息通知）</td><td><span class="tag p0">B·新增/延续</span></td></tr><tr><td>6</td><td>结业办理</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/graduation/list</code></td><td>结业办理列表（status 筛选：all/pending/blocked/approved/returned + 关键词，含卡点摘要）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>6</td><td>结业办理</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/graduation/{id}</code></td><td>单人核验明细（轮转完成情况、出科考核、年度考核、理论/技能成绩 4 项 ok 与缺项说明）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>6</td><td>结业办理</td><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/graduation/{id}/approve</code></td><td>终审准予结业（校验无未豁免卡点，留痕审核意见）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>6</td><td>结业办理</td><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/graduation/{id}/return</code></td><td>退回补正（reason 必填，写入状态与退回原因）</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>7</td><td>发证管理</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/certs</code></td><td>全院已发证书分页列表（status=valid/expired/revoked、keyword 筛选 + 顶部有效/已过期/已撤销 3 态 KPI 计数）</td><td><span class="tag p0">B·新增/延续</span></td></tr><tr><td>7</td><td>发证管理</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/certs/{id}/preview</code></td><td>证书预览渲染数据（模板样式字段、学员名、课程/证书名、编号、成绩、发证日期、有效期、落款）</td><td><span class="tag p0">B·新增/延续</span></td></tr><tr><td>7</td><td>发证管理</td><td><span class="method post">POST</span></td><td><code>/api/mobile/admin/certs/{id}/revoke</code></td><td>撤销证书（reason 必填，保留审计留痕并同步状态）</td><td><span class="tag p0">B·新增/延续</span></td></tr><tr><td>8</td><td>评估表单（表单库）</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/eval-forms</code></td><td>移动端只读表单库列表（category、keyword 筛选，返回名称/编码/类别/适用对象/题项数）——PC 已有请放开移动端只读权限</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>8</td><td>评估表单（表单库）</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/eval-forms/{idOrCode}</code></td><td>表单题目详情（维度分组、题干列表、分值/权重）——复用 PC EvalFormLibraryService</td><td><span class="tag new">A·PC开放</span></td></tr><tr><td>8</td><td>评估表单（表单库）</td><td><span class="method get">GET</span></td><td><code>/api/mobile/admin/form-dev-tasks</code></td><td>（建议补充）管理端全院表单开发任务列表与待审核筛选，区别于教师端仅看本人的接口</td><td><span class="tag new">A·PC开放</span></td></tr></tbody>
+      </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
