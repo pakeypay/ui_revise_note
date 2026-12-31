@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-12-31 · 修改前后对比</title>
+<style>
+  body{margin:0;background:#f5f6f8;color:#1d2129;font:14px/1.7 -apple-system,'PingFang SC',sans-serif}
+  header{background:#1d5b97;color:#fff;padding:24px 36px}
+  header h1{font-size:22px;margin:0}
+  header .sub{margin-top:4px;opacity:.9;font-size:13px}
+  main{max-width:1400px;margin:24px auto 64px;padding:0 24px}
+  section{background:#fff;border:1px solid #e5e9f0;border-radius:12px;padding:24px;margin-top:24px}
+  section[id]{scroll-margin-top:20px}
+  #change-index{margin-top:0}
+  h2{font-size:18px;margin-top:0}
+  img{width:100%;max-width:375px;border:1px solid #e5e9f0;border-radius:8px;display:block}
+  a{color:#1d5b97;text-decoration:none}
+  a:hover{text-decoration:underline}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .summary-row{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 16px}
+  .summary-badge{background:#f2f6fb;border:1px solid #d6e4f5;border-radius:8px;padding:6px 12px;font-size:13px;color:#1d5b97}
+  .audit-table{width:100%;border-collapse:collapse;font-size:13px}
+  .audit-table th,.audit-table td{border:1px solid #e5e9f0;padding:9px 12px;text-align:left;vertical-align:top}
+  .audit-table th{background:#f7f8fa;font-weight:600}
+  .scope-tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;background:#eef4fb;color:#1d5b97;white-space:nowrap}
+  .back-to-index{position:fixed;right:24px;bottom:24px;z-index:50;background:#1d5b97;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;box-shadow:0 6px 18px rgba(29,91,151,.28)}
+  @media(max-width:850px){.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px;text-decoration:none">← 返回留痕总览（所有日期清单）</a></div>
+  <h1>2026-12-31 · 修改前后对比</h1>
+  <div class="sub">共 4 项修改记录 · 提交 <code>7d6bca8f</code> · 移动端全部功能分组对齐 PC 端与空间/物资入口拍平</div>
+</header>
+<main>
+  <section id="change-index">
+    <h2>修改记录总清单（索引）</h2>
+    <div class="summary-row">
+      <div class="summary-badge"><strong>记录总数</strong>：4 项</div>
+      <div class="summary-badge"><strong>业务端</strong>：移动端</div>
+      <div class="summary-badge"><strong>主仓库提交</strong>：<code>7d6bca8f</code></div>
+    </div>
+    <table class="audit-table">
+      <thead>
+        <tr>
+          <th style="width:56px">序号</th>
+          <th style="width:34%">模块与改动主题（点击跳转）</th>
+          <th style="width:88px">端别</th>
+          <th style="width:24%">定位 / 触发路径</th>
+          <th>涉及文件与留痕形式</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>01</td>
+          <td><a href="#sec-01"><strong>住培管理员 · 「全部功能」分组名与拆分对齐 PC</strong></a></td>
+          <td><span class="scope-tag">移动端</span></td>
+          <td>柴毅明 · 住培管理员 → 全部功能</td>
+          <td><code>移动端/shared/tdesign-app.js</code> · 图文对比（4 张）</td>
+        </tr>
+        <tr>
+          <td>02</td>
+          <td><a href="#sec-02"><strong>住培管理员 · 空间管理与物资管理拍平直达</strong></a></td>
+          <td><span class="scope-tag">移动端</span></td>
+          <td>住培管理员 → 全部功能 → 空间管理 / 物资管理</td>
+          <td><code>移动端/shared/tdesign-app.js</code> · 图文对比（4 张）</td>
+        </tr>
+        <tr>
+          <td>03</td>
+          <td><a href="#sec-03"><strong>住培管理员 · 轮转管理保留数据汇总并对齐 PC 命名</strong></a></td>
+          <td><span class="scope-tag">移动端</span></td>
+          <td>住培管理员 → 全部功能 → 轮转管理</td>
+          <td><code>移动端/shared/tdesign-app.js</code> · 图文对比（2 张）</td>
+        </tr>
+        <tr>
+          <td>04</td>
+          <td><a href="#sec-04"><strong>全角色巡检 · 技能中心/基地教秘/科室/教师/学员同步对齐</strong></a></td>
+          <td><span class="scope-tag">移动端</span></td>
+          <td>谭老师 / 基地教秘 / 学科主任 / 教师 / 学员</td>
+          <td><code>移动端/shared/tdesign-app.js</code> · 图文对比（4 张）</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="sec-01">
+    <h2>01 · 住培管理员 · 「全部功能」分组名与拆分对齐 PC</h2>
+    <p>定位：柴毅明 · 住培管理员（<code>移动端/admin-tdesign.html?role=admin</code>）→ 全部功能。涉及文件：<code>移动端/shared/tdesign-app.js</code>。</p>
+    <div class="pair">
+      <div>
+        <h3>修改前 · 存在问题</h3>
+        <ul>
+          <li>分组名为「课程与教学」「轮转与结业」「师生与评估」，与 PC 端导航命名不一致；</li>
+          <li>「师生与评估」混放了成果管理、发证管理、评估表单、教学资源库。</li>
+        </ul>
+        <a href="2026-12-31-对比截图/admin-全部功能-修改前.png" target="_blank"><img alt="修改前-上半部" src="2026-12-31-对比截图/admin-全部功能-修改前.png"></a>
+        <div style="margin-top:12px"><a href="2026-12-31-对比截图/admin-全部功能-下半部-修改前.png" target="_blank"><img alt="修改前-下半部" src="2026-12-31-对比截图/admin-全部功能-下半部-修改前.png"></a></div>
+      </div>
+      <div>
+        <h3>修改后 · 落地改造</h3>
+        <ul>
+          <li>「课程与教学」→「<strong>课程管理</strong>」，「轮转与结业」→「<strong>轮转管理</strong>」；</li>
+          <li>「师生与评估」拆分为 3 个独立分组：<strong>师生管理</strong>（成果管理、发证管理）、<strong>评估管理</strong>（评估表单）、<strong>教学资源库</strong>（教学资源库），与 PC 端一致。</li>
+        </ul>
+        <a href="2026-12-31-对比截图/admin-全部功能-修改后.png" target="_blank"><img alt="修改后-上半部" src="2026-12-31-对比截图/admin-全部功能-修改后.png"></a>
+        <div style="margin-top:12px"><a href="2026-12-31-对比截图/admin-全部功能-下半部-修改后.png" target="_blank"><img alt="修改后-下半部" src="2026-12-31-对比截图/admin-全部功能-下半部-修改后.png"></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-02">
+    <h2>02 · 住培管理员 · 空间管理与物资管理拍平直达</h2>
+    <p>定位：柴毅明 · 住培管理员 → 全部功能 → 空间管理 / 物资管理。去掉 2×2 / 2×3 门户中间页，按钮直达子模块。</p>
+    <div class="pair">
+      <div>
+        <h3>修改前 · 存在问题</h3>
+        <ul>
+          <li>「空间管理」「物资管理」各有一个卡片门户中间页，多一层点击；</li>
+          <li>空间门户页内含冗余「总览 / 空间工作台」入口。</li>
+        </ul>
+        <a href="2026-12-31-对比截图/admin-空间管理-修改前.png" target="_blank"><img alt="修改前-空间门户" src="2026-12-31-对比截图/admin-空间管理-修改前.png"></a>
+        <div style="margin-top:12px"><a href="2026-12-31-对比截图/admin-物资管理-修改前.png" target="_blank"><img alt="修改前-物资门户" src="2026-12-31-对比截图/admin-物资管理-修改前.png"></a></div>
+      </div>
+      <div>
+        <h3>修改后 · 落地改造</h3>
+        <ul>
+          <li><strong>空间管理</strong>删掉「空间工作台/总览」，平铺 4 个直达按钮：<strong>空间预约审核、空间资产管理、班牌管理、远程开门</strong>；</li>
+          <li><strong>物资管理</strong>平铺现有 5 个直达按钮：<strong>教学使用、借用与归还、物资档案、维保管理、盘点管理</strong>；</li>
+          <li>子页移除「返回门户页」按钮，点击关闭直接回到来源页。</li>
+        </ul>
+        <a href="2026-12-31-对比截图/admin-全部功能-中部-修改后.png" target="_blank"><img alt="修改后-平铺分组" src="2026-12-31-对比截图/admin-全部功能-中部-修改后.png"></a>
+        <div style="margin-top:12px"><a href="2026-12-31-对比截图/admin-空间预约审核直达-修改后.png" target="_blank"><img alt="修改后-空间预约审核直达" src="2026-12-31-对比截图/admin-空间预约审核直达-修改后.png"></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-03">
+    <h2>03 · 住培管理员 · 轮转管理保留数据汇总并对齐 PC 命名</h2>
+    <p>定位：住培管理员 → 全部功能 → 轮转管理。对齐 PC 端 <code>pages/轮转工作台/page.js</code>。</p>
+    <div class="pair">
+      <div>
+        <h3>修改前 · 存在问题</h3>
+        <ul>
+          <li>旧入口名为「提醒未出科学员」「提醒未达标科室」，与 PC 端轮转工作台文案不一致。</li>
+        </ul>
+        <a href="2026-12-31-对比截图/admin-全部功能-下半部-修改前.png" target="_blank"><img alt="修改前-轮转与结业" src="2026-12-31-对比截图/admin-全部功能-下半部-修改前.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 落地改造</h3>
+        <ul>
+          <li>保留<strong>数据汇总</strong>；</li>
+          <li>两张卡片与按钮文案统一对齐 PC 端：<strong>批量提醒未出科</strong>、<strong>批量提醒未达标科室</strong>（保留旧名路由兼容）。</li>
+        </ul>
+        <a href="2026-12-31-对比截图/admin-全部功能-中部-修改后.png" target="_blank"><img alt="修改后-轮转管理" src="2026-12-31-对比截图/admin-全部功能-中部-修改后.png"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-04">
+    <h2>04 · 全角色巡检 · 技能中心 / 基地教秘 / 科室 / 教师 / 学员同步对齐</h2>
+    <p>定位：排查其余全部移动端身份的同源问题并一并收口。</p>
+    <div class="pair">
+      <div>
+        <h3>修改前 · 同类差异</h3>
+        <ul>
+          <li>技能中心管理员（谭老师）：保留了「空间工作台」「物资工作台」，且「空间预约审批」与住培管理员命名不一致；</li>
+          <li>基地教秘、科室教秘/学科主任：仍用旧名「提醒未出科学员 / 提醒未达标科室」；</li>
+          <li>学科主任「里程碑审核」、教师「委员会工作」、学员「我的评估」与 PC 命名不一致。</li>
+        </ul>
+        <a href="2026-12-31-对比截图/skill-center-全部功能-修改前.png" target="_blank"><img alt="修改前-技能中心" src="2026-12-31-对比截图/skill-center-全部功能-修改前.png"></a>
+        <div style="margin-top:12px"><a href="2026-12-31-对比截图/base-manager-全部功能-修改前.png" target="_blank"><img alt="修改前-基地教秘" src="2026-12-31-对比截图/base-manager-全部功能-修改前.png"></a></div>
+      </div>
+      <div>
+        <h3>修改后 · 统一收口</h3>
+        <ul>
+          <li>技能中心管理员：去掉「空间工作台 / 物资工作台」，统一为「<strong>空间预约审核</strong>」+ 物资 5 项平铺；</li>
+          <li>基地教秘 / 科室角色：统一为「<strong>批量提醒未出科 / 批量提醒未达标科室</strong>」；</li>
+          <li>学科主任 / 教师分组对齐「<strong>里程碑判定</strong>」，学员分组对齐「<strong>评估任务</strong>」。</li>
+        </ul>
+        <a href="2026-12-31-对比截图/skill-center-全部功能-修改后.png" target="_blank"><img alt="修改后-技能中心" src="2026-12-31-对比截图/skill-center-全部功能-修改后.png"></a>
+        <div style="margin-top:12px"><a href="2026-12-31-对比截图/base-manager-全部功能-修改后.png" target="_blank"><img alt="修改后-基地教秘" src="2026-12-31-对比截图/base-manager-全部功能-修改后.png"></a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<a href="#change-index" class="back-to-index">↑ 回到清单</a>
+</body>
+</html>
