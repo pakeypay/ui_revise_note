@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>后端 API 与数据需求清单 · 2026-12-31（对齐设计仓 3ffdc757）</title>
+<style>
+  :root{--brand:#175898;--bg:#f5f7fa;--card:#fff;--text:#1d2129;--sub:#4e5969;--muted:#86909c;--border:#e5e9f0;--ok-bg:#e6f7f0;--ok-tx:#0a8f5f;--p1-bg:#fff7e6;--p1-tx:#d46b08;--p2-bg:#edf4fb;--p2-tx:#175898;--warn-bg:#fff1f0;--warn-tx:#cf1322}
+  *{box-sizing:border-box}
+  body{margin:0;padding:0 0 64px;font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text)}
+  header{background:linear-gradient(135deg,#0f4a7a 0%,#175898 65%,#2d76b0 100%);color:#fff;padding:26px 24px 30px}
+  .inner{max-width:1160px;margin:0 auto}
+  .nav-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+  .nav-pill{color:#fff;text-decoration:none;font-size:13px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:5px 12px;border-radius:999px}
+  header h1{margin:0 0 8px;font-size:23px}
+  header p{margin:4px 0;font-size:13.5px;opacity:.92}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .badge{padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28)}
+  main{max-width:1160px;margin:24px auto 0;padding:0 20px}
+  .callout{background:var(--card);border:1px solid var(--border);border-left:4px solid #0a8f5f;border-radius:12px;padding:16px 20px;margin-bottom:20px;font-size:13.5px;color:var(--sub)}
+  .callout strong{color:var(--text)}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin-bottom:20px}
+  .card h2{margin:0 0 12px;font-size:17px}
+  .card h3{margin:16px 0 8px;font-size:15px;color:var(--brand)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+  th{background:#f7f9fc;color:var(--sub);font-weight:600;white-space:nowrap}
+  code{background:#f0f3f7;padding:1px 6px;border-radius:4px;font-size:12px;color:#0f4a7a;word-break:break-all}
+  .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap}
+  .tag-ok{background:var(--ok-bg);color:var(--ok-tx)}
+  .tag-p1{background:var(--p1-bg);color:var(--p1-tx)}
+  .tag-p2{background:var(--p2-bg);color:var(--p2-tx)}
+  .tag-warn{background:var(--warn-bg);color:var(--warn-tx)}
+  ul{margin:6px 0 12px;padding-left:20px}
+  li{margin:4px 0;font-size:13.5px;color:var(--sub)}
+  pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow-x:auto;font-size:12px;line-height:1.55}
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <div class="nav-row">
+      <a class="nav-pill" href="index.html">← 返回留痕总览</a>
+      <a class="nav-pill" href="生产仓移动端改版-20261231.html">🚀 查看 2026-12-31 生产仓截图留痕</a>
+      <a class="nav-pill" href="后端开发待办-20261229.html">查看 12-29 版</a>
+    </div>
+    <h1>后端 API 与数据需求清单 · 2026-12-31</h1>
+    <p>对齐设计仓 <code>FudanErke_SkillCenter</code> HEAD <code>3ffdc757</code> 与生产仓 <code>evaluation-system-main</code> @ <code>5fb0cbc26</code>（文档源：<code>doc/06-deployment/后端API与数据需求-设计仓3ffdc757对齐-20261231.md</code>）。</p>
+    <div class="badges">
+      <span class="badge">全部 10 项：0 新表 / 0 新造数据</span>
+      <span class="badge">3 项移动端接口已存在（直接联调）</span>
+      <span class="badge">2 项被 HTTP 410 拦截</span>
+      <span class="badge">5 项 PC 已有权威控制器（薄透传）</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="callout">
+    <strong>核心结论（已核对生产后端 Java 源码）：</strong>全部 <strong>10 项需求无需新建数据表或造新数据</strong>。
+    <ul>
+      <li><strong>3 项移动端控制器已写好，可直接联调/已接通：</strong>结业办理（<code>MobileAdminGraduationController</code>，4 端点）、收集教师可授课时间（<code>MobileAdminAvailabilityController</code>，4 端点）、成果申报审核（<code>/api/mobile/admin/declarations</code>，前端已全屏接通 ✅）。</li>
+      <li><strong>2 项移动端控制器已写好，仅被 <code>MobileAuthInterceptor.java:163–176</code> 返回 HTTP 410：</strong>轮转工作台（<code>MobileAdminRotationController</code>，5 端点）、发证管理（<code>MobileAdminCertController</code>，3 端点）。</li>
+      <li><strong>5 项 PC 端已有完整权威控制器，仅需薄透传至 <code>/api/mobile/**</code>：</strong>资源库扩展、数据汇总聚合、课程实施、教学活动签到管理/开展排行、请假写入与题库只读。</li>
+    </ul>
+  </div>
+
+  <section class="card">
+    <h2>一、10 项总览表</h2>
+    <table>
+      <thead><tr><th>编号</th><th>模块</th><th>优先级</th><th>前端页面</th><th>PC 端现有权威控制器</th><th>移动端现状</th><th>新表需求</th></tr></thead>
+      <tbody>
+        <tr><td><strong>API-01</strong></td><td>轮转工作台（筛选+教师工作量+360°）</td><td><span class="tag tag-p1">P1</span></td><td><code>pages/admin/rotation-ops.vue</code></td><td><code>RotationWorkbenchController</code> / <code>WorkloadController</code> / <code>StudentWorkloadController</code></td><td><span class="tag tag-warn">已有5端点被410拦截</span></td><td><span class="tag tag-ok">无</span></td></tr>
+        <tr><td><strong>API-02</strong></td><td>教学资源库（<code>onlyMine</code> / 新建目录 / 导航管理）</td><td><span class="tag tag-p1">P1</span></td><td><code>pages/resource/index.vue</code></td><td><code>RcNavController</code>（<code>/api/sc/nav</code>、<code>/save</code>）</td><td>已有列表/<code>move</code>/<code>upload-file</code></td><td><span class="tag tag-ok">无</span></td></tr>
+        <tr><td><strong>API-03</strong></td><td>数据汇总聚合接口</td><td><span class="tag tag-p1">P1</span></td><td><code>pages/admin/data-summary.vue</code></td><td>各业务真实表 + PC <code>data-summary.html</code></td><td>缺 <code>/api/mobile/admin/data-summary</code></td><td><span class="tag tag-ok">无</span></td></tr>
+        <tr><td><strong>API-04</strong></td><td>结业办理真接口化</td><td><span class="tag tag-ok">前端可直连</span></td><td><code>pages/admin/graduation.vue</code></td><td><code>RotationGraduationController</code></td><td><span class="tag tag-ok">已有4端点</span></td><td><span class="tag tag-ok">无</span></td></tr>
+        <tr><td><strong>API-05</strong></td><td>收集教师可授课时间真接口化</td><td><span class="tag tag-ok">前端可直连</span></td><td><code>pages/admin/availability-collect.vue</code></td><td>与教师填报端同源表</td><td><span class="tag tag-ok">已有4端点</span></td><td><span class="tag tag-ok">无</span></td></tr>
+        <tr><td><strong>API-06</strong></td><td>请假登记移动端写入</td><td><span class="tag tag-p2">P2 待拍板</span></td><td><code>pages/admin/leave.vue</code></td><td><code>RotationLeaveService</code>（预检/草稿/发布）</td><td>仅只读 <code>GET /dept-admin/leave/list</code></td><td><span class="tag tag-ok">无</span></td></tr>
+        <tr><td><strong>API-07</strong></td><td>题库管理 / 题库与试卷只读</td><td><span class="tag tag-p2">P2 待拍板</span></td><td><code>pages/services/index.vue?service=qbank</code></td><td><code>RcQbankController</code> / <code>Audit</code> / <code>Setting</code></td><td>M17 下线提示转 PC</td><td><span class="tag tag-ok">无</span></td></tr>
+        <tr><td><strong>API-08</strong></td><td>技能中心课程「课程实施」</td><td><span class="tag tag-p1">P1</span></td><td><code>pages/admin/skill-courses.vue</code></td><td><code>CourseOpeningLogController</code> / <code>SkillCenterStatsController</code> / <code>WorkbenchStatsController</code></td><td>缺实施排期聚合端点</td><td><span class="tag tag-ok">无</span></td></tr>
+        <tr><td><strong>API-09</strong></td><td>教学活动「签到管理」与「开展排行」</td><td><span class="tag tag-p1">P1</span></td><td><code>pages/course/teaching-activities.vue</code></td><td><code>CtaSigninController</code> / <code>CtaStatsController</code></td><td>缺 <code>/api/mobile/cta/admin/*</code></td><td><span class="tag tag-ok">无</span></td></tr>
+        <tr><td><strong>API-10</strong></td><td>发证管理（解除 410）</td><td><span class="tag tag-p2">P2 待拍板</span></td><td><code>pages/admin/cert-manage.vue</code></td><td><code>CourseCertificateController</code></td><td><span class="tag tag-warn">已有3端点被410拦截</span></td><td><span class="tag tag-ok">无</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>二、重点端点与透传明细</h2>
+    <h3>API-01 · 轮转工作台（先解除 <code>MobileAuthInterceptor</code> 410）</h3>
+    <ul>
+      <li>已有 5 端点：<code>GET /api/mobile/admin/rotation/workbench-summary</code>、<code>GET /unexited</code>、<code>POST /unexited/remind</code>、<code>GET /undertarget</code>、<code>POST /undertarget/remind</code></li>
+      <li>增量建议：<code>workbench-summary</code> 增可选参数 <code>year/month/base/deptFilter/keyword</code>；新增 <code>GET /teachers/workload</code>、<code>GET /teachers/{teacherId}/detail</code>、<code>GET /dept/360-pending</code>。</li>
+    </ul>
+
+    <h3>API-02 · 教学资源库扩展</h3>
+    <ul>
+      <li><code>GET /api/mobile/admin/resources</code> 与 <code>GET /api/mobile/rc/files</code> 增可选参数 <code>onlyMine=true</code>（按 <code>uploader_id</code> 过滤）。</li>
+      <li>新增 <code>POST /api/mobile/admin/resources/folders</code>（新建文件夹）。</li>
+      <li>薄透传 <code>RcNavController</code>：<code>GET/PUT /api/mobile/admin/resources/nav-config</code>。</li>
+    </ul>
+
+    <h3>API-03 · 数据汇总聚合</h3>
+    <ul>
+      <li>新增 <code>GET /api/mobile/admin/data-summary?range=month|quarter|year&amp;base=</code>，返回 <code>kpis[]</code>（在培学员、教学活动、出科考核、空间使用、物资借用、师资与成果）与 <code>modules[]</code>。</li>
+    </ul>
+
+    <h3>API-04 &amp; API-05 · 现有已写好可直接联调</h3>
+    <ul>
+      <li><strong>结业办理：</strong><code>GET /api/mobile/admin/graduation/list</code>、<code>GET /{id}</code>、<code>POST /{id}/approve</code>、<code>POST /{id}/return</code></li>
+      <li><strong>可授课时间：</strong><code>GET /api/mobile/admin/availability/plans</code>、<code>POST /plans</code>、<code>GET /{planId}/submissions</code>、<code>POST /{planId}/remind</code></li>
+    </ul>
+
+    <h3>API-08 · 技能中心课程「课程实施」</h3>
+    <ul>
+      <li>新增只读 <code>GET /api/mobile/admin/courses/implementations?status=&amp;keyword=&amp;page=&amp;size=</code>（复用 <code>CourseOpeningLogController</code> / <code>CourseSkillCenterStatsController</code>）。</li>
+    </ul>
+
+    <h3>API-09 · 教学活动管理端「签到管理」与「开展排行」</h3>
+    <ul>
+      <li>透传 <code>CtaSigninController</code>：<code>/api/cta/activities/{id}/checkin/{start,end,board,proxy}</code>、<code>/attendance/{makeup-code,mark}</code></li>
+      <li>透传 <code>CtaStatsController</code>：<code>/api/cta/stats/{overview,matrix,detail}</code> → <code>GET /api/mobile/cta/admin/dept-ranking</code></li>
+    </ul>
+
+    <h3>API-10 · 发证管理（解除 410）</h3>
+    <ul>
+      <li><code>MobileAdminCertController</code> 已实现：<code>GET /api/mobile/admin/certs</code>、<code>GET /{id}/preview</code>、<code>POST /{id}/revoke</code></li>
+      <li>仅需产品拍板后从 <code>MobileAuthInterceptor.pcOnlyRetiredMessage</code> 移除拦截并更新 <code>batch76-l1-frontend-guard.test.mjs</code>。</li>
+    </ul>
+
+    <h3>API-06 &amp; API-07 · 需产品拍板的口径项</h3>
+    <ul>
+      <li><strong>请假登记写入（API-06）：</strong>须复用 PC <code>preflight → draft → confirm</code> 预检/草稿/发布/审计流程（不得直接改正式排班），当前 <code>mobile-3-5-20261221-guards.test.mjs</code> 锁禁写端点。</li>
+      <li><strong>题库管理只读（API-07）：</strong>当前受 M17 守卫锁定，拍板解除后仅透传只读列表与题目详情。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>三、验收与安全守卫清单</h2>
+    <ul>
+      <li>✅ <code>成果申报审核</code> 已全屏化并正名，直接走既有 <code>/api/mobile/admin/declarations</code>（提交 <code>5fb0cbc26</code> 已生效）。</li>
+      <li>⬜ 逐项确认 <code>MobileAuthInterceptor.java:163–176</code> 三条 410 路径（<code>teacher/course-dev</code>、<code>admin/rotation/*</code>、<code>admin/certs*</code>）。</li>
+      <li>⬜ 所有新端点挂 <code>/api/mobile/**</code>，未登录 <code>401</code>，越权/越界基地或科室 <code>403</code>。</li>
+      <li>⬜ 所有列表接口返回空数组（禁止 <code>null</code>）并附 <code>total</code>；写操作记录真实操作人 ID 与时间戳。</li>
+      <li>⬜ 补齐 <code>resident_admin</code> / <code>dept_admin</code> / <code>teacher</code> / <code>student</code> 定向越权单测全绿后移除前端待接入/410 提示。</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

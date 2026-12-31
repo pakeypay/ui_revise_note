@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生产仓移动端改版留痕 · 2026-12-31（对齐设计仓 3ffdc757）</title>
+<style>
+  :root{--brand:#175898;--bg:#f5f7fa;--card:#fff;--text:#1d2129;--sub:#4e5969;--muted:#86909c;--border:#e5e9f0}
+  *{box-sizing:border-box}
+  body{margin:0;padding:0 0 72px;font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text)}
+  header{background:linear-gradient(135deg,#0f4a7a 0%,#175898 65%,#2d76b0 100%);color:#fff;padding:28px 24px 32px}
+  .inner{max-width:1240px;margin:0 auto}
+  .nav-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+  .pill-link{color:#fff;text-decoration:none;font-size:13px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:5px 12px;border-radius:999px}
+  header h1{margin:0 0 8px;font-size:24px}
+  header p{margin:4px 0;font-size:13.5px;opacity:.92}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .badge{padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28)}
+  main{max-width:1240px;margin:24px auto 0;padding:0 20px}
+  .summary{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--brand);border-radius:12px;padding:18px 22px;margin-bottom:24px}
+  .summary h2{margin:0 0 10px;font-size:16px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+  th{background:#f7f9fc;color:var(--sub);font-weight:600}
+  code{background:#f0f3f7;padding:1px 6px;border-radius:4px;font-size:12px;color:#0f4a7a}
+  .sec{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:22px}
+  .sec h2{margin:0 0 6px;font-size:18px}
+  .sec-desc{margin:0 0 16px;color:var(--sub);font-size:13.5px}
+  .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+  figure{margin:0;background:#f7f9fc;border:1px solid var(--border);border-radius:12px;padding:10px;text-align:center}
+  figure img{width:100%;max-width:260px;border-radius:10px;border:1px solid #d9dfe7;background:#fff;display:block;margin:0 auto}
+  figcaption{margin-top:8px;font-size:12.5px;color:var(--sub);font-weight:600}
+  .note{font-size:12px;color:var(--muted);margin-top:2px;display:block;font-weight:400}
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <div class="nav-row">
+      <a class="pill-link" href="index.html">← 返回留痕总览</a>
+      <a class="pill-link" href="后端开发待办-20261231.html">🧰 查看后端 API 与数据需求（2026-12-31）</a>
+      <a class="pill-link" href="生产仓移动端改版-20261227.html">查看 12-27 Batch 1–18</a>
+    </div>
+    <h1>生产仓移动端改版留痕 · 2026-12-31</h1>
+    <p>同步设计仓 <code>FudanErke_SkillCenter</code> 最新提交 <code>3ffdc757</code>（含 <code>be135741</code> / <code>14554e12</code> / <code>6ea273b7</code> / <code>3ffdc757</code> / <code>bad47b1a</code> / <code>50b84885</code>）至生产仓 <code>evaluation-system-main</code>。</p>
+    <div class="badges">
+      <span class="badge">生产仓 HEAD：76d0813ad</span>
+      <span class="badge">功能代码提交：5fb0cbc26</span>
+      <span class="badge">构建产物：commit 5fb0cbc2 · dirty: false</span>
+      <span class="badge">守卫单测：39/39 通过</span>
+      <span class="badge">字号违规：51 → 47</span>
+      <span class="badge">实机截图：21 张（390×844 @2x）</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="summary">
+    <h2>今日生产仓提交时间线（均已推送至 Gitee <code>origin/main</code>）</h2>
+    <table>
+      <thead><tr><th>提交</th><th>内容摘要</th><th>API/数据影响</th></tr></thead>
+      <tbody>
+        <tr><td><code>85863c087</code></td><td>全部功能 8 项打磨：单行顶栏、宫格管理模式 + 恢复默认、列表去副标题、桌面限宽 430px、差异化添加按钮、移除异常上报/师生查询/评估异常、分组色系 + 6 色系 SVG</td><td>无（纯前端）</td></tr>
+        <tr><td><code>3114abbc0</code></td><td>修复全部功能宫格管理态标签避开全局 <code>[class*="chip"]</code> <code>min-height:44px</code> 裁切</td><td>无（纯前端）</td></tr>
+        <tr><td><code>27f480a1a</code></td><td>抽离统一左对齐 <code>SubappHeader</code>；同步资源库方案 A、教学日历去左返回、请假/结业/可授课时间/空间/物资/远程开门顶栏；新建数据汇总页与轮转工作台三 Tab；修复 5 页胶囊撑高</td><td>无（0 后端改动）</td></tr>
+        <tr><td><code>5fb0cbc26</code></td><td>1A–4A 全量收口：全部功能补回 6 入口（含诚实 410/PC 提示）；全页统一顶栏与去双标题；教学活动/技能中心课程补齐 4 项带图标悬浮底栏；成果申报审核正名并全屏化；资源库管理员云盘重构合并大卡；修复按钮尺寸与搜索占位居中</td><td>无（仅更新 2 个前端入口守卫）</td></tr>
+        <tr><td><code>76d0813ad</code></td><td>补充 <code>doc/06-deployment/后端API与数据需求-设计仓3ffdc757对齐-20261231.md</code>（共 10 项，核实全部无需新表/新数据）</td><td>文档</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="sec">
+    <h2>一、全部功能大厅（独立全屏页 · 分组统一色系 · 补齐 6 项入口）</h2>
+    <p class="sec-desc">单行顶栏 + 宫格/列表双视图 + 管理模式（<code>+</code>/<code>−</code> 角标与恢复默认）+ 桌面限宽 430px + 移除列表副标题 + 补齐「数据汇总 / 轮转工作台 / 批量提醒未出科 / 批量提醒未达标科室 / 发证管理 / 题库管理」，并正名「成果申报审核」。</p>
+    <div class="shots">
+      <figure><img src="生产仓移动端改版-20261231-对比截图/hall-grid-manage.png" alt="全部功能宫格管理态"><figcaption>宫格 · 管理模式<span class="note">顶部常用标签条 + ± 角标</span></figcaption></figure>
+      <figure><img src="生产仓移动端改版-20261231-对比截图/hall-list-top.png" alt="全部功能列表上半"><figcaption>列表态 · 菜单与轮转管理<span class="note">含数据汇总/轮转工作台/批量提醒</span></figcaption></figure>
+      <figure><img src="生产仓移动端改版-20261231-对比截图/hall-list-bottom.png" alt="全部功能列表下半"><figcaption>列表态 · 师生管理与题库<span class="note">含成果申报审核/发证管理/题库管理</span></figcaption></figure>
+      <figure><img src="生产仓移动端改版-20261231-对比截图/hall-desktop-430.png" alt="桌面限宽430px"><figcaption>桌面 1280px 居中限宽<span class="note">max-width: 430px</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>二、统一顶栏 &amp; 视觉重构（去双标题 · 紧凑按钮 · 4 项带图标底栏）</h2>
+    <p class="sec-desc">所有一级入口统一左对齐 <code>SubappHeader</code>（无左返回、右 <code>⋯ ×</code>）；门户下钻二级页才显示 <code>‹</code>；彻底消除教学活动双标题；重构成果申报审核全屏页与管理员教学资源库合并大卡；修复全部被全局 44px 规则撑歪的胶囊/按钮与搜索框。</p>
+    <div class="shots">
+      <figure><img src="生产仓移动端改版-20261231-对比截图/faculty-audit.png" alt="成果申报审核"><figcaption>成果申报审核（全屏）<span class="note">3格汇总卡 + 4态筛选 + 合并大卡</span></figcaption></figure>
+      <figure><img src="生产仓移动端改版-20261231-对比截图/resource-admin.png" alt="教学资源库管理员云盘"><figcaption>教学资源库（全院云盘）<span class="note">顶栏上传 + 格式下拉 + 仅我的上传</span></figcaption></figure>
+      <figure><img src="生产仓移动端改版-20261231-对比截图/teaching-activities.png" alt="教学活动"><figcaption>教学活动（去双标题）<span class="note">4项带图标悬浮底栏</span></figcaption></figure>
+      <figure><img src="生产仓移动端改版-20261231-对比截图/skill-courses.png" alt="技能中心课程"><figcaption>技能中心课程<span class="note">去大KPI卡 + 4项带图标悬浮底栏</span></figcaption></figure>
+      <figure><img src="生产仓移动端改版-20261231-对比截图/space-approval.png" alt="空间预约审核"><figcaption>空间预约审核<span class="note">直进无返回 + 紧凑查看胶囊</span></figcaption></figure>
+      <figure><img src="生产仓移动端改版-20261231-对比截图/material-teaching.png" alt="教学使用"><figcaption>教学使用<span class="note">直进无返回 + 紧凑去准备按钮</span></figcaption></figure>
+      <figure><img src="生产仓移动端改版-20261231-对比截图/eval-forms.png" alt="评估表单"><figcaption>评估表单<span class="note">统一顶栏 + 搜索占位居中 + 32px胶囊</span></figcaption></figure>
+      <figure><img src="生产仓移动端改版-20261231-对比截图/calendar.png" alt="教学日历"><figcaption>教学日历<span class="note">去掉左侧返回 + 右侧关闭 ×</span></figcaption></figure>
+      <figure><img src="生产仓移动端改版-20261231-对比截图/remote-door.png" alt="远程开门"><figcaption>远程开门<span class="note">统一 SubappHeader + 真实房间列表</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>三、待接 API / 410 拦截诚实提示页 &amp; 表单预览（零假数据）</h2>
+    <p class="sec-desc">所有后端暂未放开或返回 HTTP 410 的入口均保留清晰壳与诚实提示（详见 <a href="后端开发待办-20261231.html">后端开发待办-20261231.html</a>），全部 10 项均核实无需新表/新造业务数据。</p>
+    <div class="shots">
+      <figure><img src="生产仓移动端改版-20261231-对比截图/rotation-ops.png" alt="轮转工作台"><figcaption>轮转工作台（3 Tab）<span class="note">诚实显示后端 HTTP 410 拦截状态</span></figcaption></figure>
+      <figure><img src="生产仓移动端改版-20261231-对比截图/data-summary.png" alt="数据汇总"><figcaption>数据汇总<span class="note">2列KPI骨架 · 待接聚合接口</span></figcaption></figure>
+      <figure><img src="生产仓移动端改版-20261231-对比截图/cert-manage.png" alt="发证管理"><figcaption>发证管理<span class="note">后端已有3端点 · 410待放开</span></figcaption></figure>
+      <figure><img src="生产仓移动端改版-20261231-对比截图/qbank-retired.png" alt="题库管理"><figcaption>题库管理<span class="note">统一顶栏 + M17 转PC提示卡</span></figcaption></figure>
+      <figure><img src="生产仓移动端改版-20261231-对比截图/leave-list.png" alt="请假登记"><figcaption>请假登记<span class="note">32px筛选胶囊 + 顶栏＋新建按钮</span></figcaption></figure>
+      <figure><img src="生产仓移动端改版-20261231-对比截图/leave-create-drawer.png" alt="新建请假登记预览"><figcaption>新建请假登记（预览抽屉）<span class="note">写入待接 PC 预检/草稿/发布</span></figcaption></figure>
+      <figure><img src="生产仓移动端改版-20261231-对比截图/graduation.png" alt="结业办理"><figcaption>结业办理<span class="note">32px胶囊 · 后端已有4端点待联调</span></figcaption></figure>
+      <figure><img src="生产仓移动端改版-20261231-对比截图/availability-collect.png" alt="收集教师可授课时间"><figcaption>收集教师可授课时间<span class="note">32px胶囊 · 后端已有4端点待联调</span></figcaption></figure>
+    </div>
+  </section>
+</main>
+</body>
+</html>
