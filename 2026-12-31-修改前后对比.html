@@ -32,15 +32,15 @@
 <header>
   <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px;text-decoration:none">← 返回留痕总览（所有日期清单）</a></div>
   <h1>2026-12-31 · 修改前后对比</h1>
-  <div class="sub">共 6 项修改记录 · 提交 <code>7d6bca8f</code> ~ <code>be135741</code> · 移动端分组对齐、统一色系与轮转工作台三 Tab 同源重构</div>
+  <div class="sub">共 8 项修改记录 · 提交 <code>7d6bca8f</code> ~ <code>3ffdc757</code> · 移动端分组对齐、统一色系、轮转三 Tab、顶栏规范统一与教学资源库方案 A</div>
 </header>
 <main>
   <section id="change-index">
     <h2>修改记录总清单（索引）</h2>
     <div class="summary-row">
-      <div class="summary-badge"><strong>记录总数</strong>：6 项</div>
+      <div class="summary-badge"><strong>记录总数</strong>：8 项</div>
       <div class="summary-badge"><strong>业务端</strong>：移动端</div>
-      <div class="summary-badge"><strong>主仓库提交</strong>：<code>7d6bca8f</code> ~ <code>be135741</code></div>
+      <div class="summary-badge"><strong>主仓库提交</strong>：<code>7d6bca8f</code> ~ <code>3ffdc757</code></div>
     </div>
     <table class="audit-table">
       <thead>
@@ -94,6 +94,20 @@
           <td><span class="scope-tag">移动端</span></td>
           <td>住培管理员 / 基地角色 / 科室角色 → 轮转工作台</td>
           <td><code>移动端/admin-tdesign.html</code> 等 · 图文对比（6 张）</td>
+        </tr>
+        <tr>
+          <td>07</td>
+          <td><a href="#sec-07"><strong>住培管理员 · 全部 25 个一级入口顶栏统一为左对齐 subapp-header 规范</strong></a></td>
+          <td><span class="scope-tag">移动端</span></td>
+          <td>教学使用 / 远程开门 / 结业办理 / 教学日历 / 数据汇总 / 请假登记 / 可授课时间 / 题库管理</td>
+          <td><code>移动端/shared/tdesign-app.js</code> · 留痕截图（4 张）</td>
+        </tr>
+        <tr>
+          <td>08</td>
+          <td><a href="#sec-08"><strong>住培管理员 · 教学资源库采用方案 A 重构（顶栏上传与 ··· 菜单收纳）</strong></a></td>
+          <td><span class="scope-tag">移动端</span></td>
+          <td>住培管理员 → 全部功能 → 教学资源库</td>
+          <td><code>移动端/shared/tdesign-app.js</code> · 留痕截图（2 张）</td>
         </tr>
       </tbody>
     </table>
@@ -253,6 +267,40 @@
         <div style="margin-top:12px"><a href="2026-12-31-对比截图/admin-轮转工作台-提醒未达标抽屉-修改后.png" target="_blank"><img alt="修改后-批量提醒未达标抽屉" src="2026-12-31-对比截图/admin-轮转工作台-提醒未达标抽屉-修改后.png"></a></div>
         <div style="margin-top:12px"><a href="2026-12-31-对比截图/admin-轮转工作台-教师工作量-修改后.png" target="_blank"><img alt="修改后-教师工作量" src="2026-12-31-对比截图/admin-轮转工作台-教师工作量-修改后.png"></a></div>
       </div>
+    </div>
+  </section>
+
+  <section id="sec-07">
+    <h2>07 · 住培管理员 · 全部 25 个一级入口顶栏统一为左对齐 subapp-header 规范</h2>
+    <p>定位：<code>移动端/shared/tdesign-app.js</code>（提交 <code>14554e12</code> / <code>3ffdc757</code>）。一级独立入口统一「左对齐粗体标题 + 右侧 <code>···</code> / <code>×</code>」；二级详情/表单页保留「<code>‹</code> 返回」。</p>
+    <ul>
+      <li><strong>教学使用 / 物资 / 空间 8 项</strong>：误留的居中 <code>subapp-detail-title</code> 改为左对齐 <code>subapp-title</code>；</li>
+      <li><strong>远程开门 / 结业办理 / 成果管理 / 数据汇总 / 请假登记 / 收集教师可授课时间 / 题库管理</strong>：统一改用 <code>subapp-header</code>（<code>请假登记</code> 保留右侧 <code>+</code> 新增）；</li>
+      <li><strong>教学日历</strong>：保留 <code>月/周/议程</code>、<code>发通知</code>、<code>×</code> 紧凑顶栏，仅移除左侧 <code>←</code> 返回箭头。</li>
+    </ul>
+    <div class="pair">
+      <div>
+        <a href="2026-12-31-对比截图/admin-教学使用-左对齐顶栏-修改后.png" target="_blank"><img alt="教学使用-左对齐顶栏" src="2026-12-31-对比截图/admin-教学使用-左对齐顶栏-修改后.png"></a>
+        <div style="margin-top:12px"><a href="2026-12-31-对比截图/admin-教学日历-去返回-修改后.png" target="_blank"><img alt="教学日历-去返回" src="2026-12-31-对比截图/admin-教学日历-去返回-修改后.png"></a></div>
+      </div>
+      <div>
+        <a href="2026-12-31-对比截图/admin-远程开门-统一顶栏-修改后.png" target="_blank"><img alt="远程开门-统一顶栏" src="2026-12-31-对比截图/admin-远程开门-统一顶栏-修改后.png"></a>
+        <div style="margin-top:12px"><a href="2026-12-31-对比截图/admin-结业办理-统一顶栏-修改后.png" target="_blank"><img alt="结业办理-统一顶栏" src="2026-12-31-对比截图/admin-结业办理-统一顶栏-修改后.png"></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-08">
+    <h2>08 · 住培管理员 · 教学资源库采用方案 A 重构（顶栏上传与 ··· 菜单收纳）</h2>
+    <p>定位：住培管理员 → 全部功能 → 教学资源库（提交 <code>6ea273b7</code>）。</p>
+    <ul>
+      <li><strong>顶栏</strong>：左侧 <code>教学资源库</code>，右侧 <strong><code>↑ 上传文件</code></strong> 与 <strong><code>···</code></strong>、<strong><code>×</code></strong> 并列；</li>
+      <li><strong>右上角 <code>···</code> 浮窗</strong>：统一收纳 <code>新建文件夹</code>、<code>批量管理</code>、<code>导航管理</code>；</li>
+      <li><strong>筛选区纯净化</strong>：移除空洞包裹白卡与常驻批量条，<code>全部格式 ▾</code>、<code>上传时间 ↓</code>、<code>仅我的上传</code> 同行，首屏可见文件从 &lt;4 条提升至 <strong>6 条</strong>。</li>
+    </ul>
+    <div class="pair">
+      <div><a href="2026-12-31-对比截图/admin-教学资源库-修改后.png" target="_blank"><img alt="教学资源库-方案A重构后" src="2026-12-31-对比截图/admin-教学资源库-修改后.png"></a></div>
+      <div><a href="2026-12-31-对比截图/admin-教学资源库-更多菜单-修改后.png" target="_blank"><img alt="教学资源库-更多菜单浮窗" src="2026-12-31-对比截图/admin-教学资源库-更多菜单-修改后.png"></a></div>
     </div>
   </section>
 </main>
