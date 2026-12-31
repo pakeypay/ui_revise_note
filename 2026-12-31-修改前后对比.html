@@ -32,15 +32,15 @@
 <header>
   <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px;text-decoration:none">← 返回留痕总览（所有日期清单）</a></div>
   <h1>2026-12-31 · 修改前后对比</h1>
-  <div class="sub">共 4 项修改记录 · 提交 <code>7d6bca8f</code> · 移动端全部功能分组对齐 PC 端与空间/物资入口拍平</div>
+  <div class="sub">共 5 项修改记录 · 提交 <code>7d6bca8f</code> / <code>3e417471</code> / <code>573b44fe</code> / <code>bad47b1a</code> · 移动端分组对齐 108 阶段一、入口拍平与同组统一色系</div>
 </header>
 <main>
   <section id="change-index">
     <h2>修改记录总清单（索引）</h2>
     <div class="summary-row">
-      <div class="summary-badge"><strong>记录总数</strong>：4 项</div>
+      <div class="summary-badge"><strong>记录总数</strong>：5 项</div>
       <div class="summary-badge"><strong>业务端</strong>：移动端</div>
-      <div class="summary-badge"><strong>主仓库提交</strong>：<code>7d6bca8f</code></div>
+      <div class="summary-badge"><strong>主仓库提交</strong>：<code>7d6bca8f</code> ~ <code>bad47b1a</code></div>
     </div>
     <table class="audit-table">
       <thead>
@@ -79,6 +79,13 @@
           <td><a href="#sec-04"><strong>全角色巡检 · 技能中心/基地教秘/科室/教师/学员同步对齐</strong></a></td>
           <td><span class="scope-tag">移动端</span></td>
           <td>谭老师 / 基地教秘 / 学科主任 / 教师 / 学员</td>
+          <td><code>移动端/shared/tdesign-app.js</code> · 图文对比（4 张）</td>
+        </tr>
+        <tr>
+          <td>05</td>
+          <td><a href="#sec-05"><strong>全角色 · 分组顺序对齐 108 阶段一 &amp; 同组统一图标色系 &amp; 学员回正「我的评估」</strong></a></td>
+          <td><span class="scope-tag">移动端</span></td>
+          <td>住培管理员 / 学员 / 全角色全部功能</td>
           <td><code>移动端/shared/tdesign-app.js</code> · 图文对比（4 张）</td>
         </tr>
       </tbody>
@@ -181,6 +188,33 @@
         </ul>
         <a href="2026-12-31-对比截图/skill-center-全部功能-修改后.png" target="_blank"><img alt="修改后-技能中心" src="2026-12-31-对比截图/skill-center-全部功能-修改后.png"></a>
         <div style="margin-top:12px"><a href="2026-12-31-对比截图/base-manager-全部功能-修改后.png" target="_blank"><img alt="修改后-基地教秘" src="2026-12-31-对比截图/base-manager-全部功能-修改后.png"></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-05">
+    <h2>05 · 全角色 · 分组顺序对齐 108 阶段一 &amp; 同组统一图标色系 &amp; 学员回正「我的评估」</h2>
+    <p>定位：<code>移动端/shared/tdesign-app.js</code>（提交 <code>3e417471</code> / <code>573b44fe</code> / <code>bad47b1a</code>）。</p>
+    <div class="pair">
+      <div>
+        <h3>修改前 · 存在问题</h3>
+        <ul>
+          <li>住培管理员「菜单」「教学活动」等分组顺序与 108 阶段一不一致；</li>
+          <li>同一分组下图标混杂蓝/青/绿/橙/紫多色，视觉杂乱；</li>
+          <li>学员端误用了旧版 <code>评估任务</code>（PC 生效版为 <code>我的评估</code>）。</li>
+        </ul>
+        <a href="2026-12-31-对比截图/admin-全部功能-修改前.png" target="_blank"><img alt="修改前-混色与旧顺序" src="2026-12-31-对比截图/admin-全部功能-修改前.png"></a>
+        <div style="margin-top:12px"><a href="2026-12-31-对比截图/student-全部功能-修改前.png" target="_blank"><img alt="修改前-学员端" src="2026-12-31-对比截图/student-全部功能-修改前.png"></a></div>
+      </div>
+      <div>
+        <h3>修改后 · 统一收口</h3>
+        <ul>
+          <li>住培管理员按 108 阶段一 1→9 顺序排布：新增 <strong>菜单</strong>（数据汇总、教学日历），<strong>教学活动</strong>移回 <strong>轮转管理</strong>；</li>
+          <li>全部角色在 <code>serviceHallGroups</code> 按分组统一图标色系（菜单/题库/评估=<code>indigo</code>、轮转/资源库=<code>blue</code>、课程/评估管理=<code>teal</code>、空间=<code>orange</code>、物资=<code>green</code>、师生=<code>purple</code>）；</li>
+          <li>学员端回正为 PC 生效口径 <strong>我的评估</strong>。</li>
+        </ul>
+        <a href="2026-12-31-对比截图/admin-全部功能-修改后.png" target="_blank"><img alt="修改后-新顺序与统一色系" src="2026-12-31-对比截图/admin-全部功能-修改后.png"></a>
+        <div style="margin-top:12px"><a href="2026-12-31-对比截图/student-全部功能-下半部-修改后.png" target="_blank"><img alt="修改后-学员我的评估" src="2026-12-31-对比截图/student-全部功能-下半部-修改后.png"></a></div>
       </div>
     </div>
   </section>
