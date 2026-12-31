@@ -32,15 +32,15 @@
 <header>
   <div style="margin-bottom:8px"><a href="index.html" style="color:#d0e7ff;font-size:13px;text-decoration:none">← 返回留痕总览（所有日期清单）</a></div>
   <h1>2026-12-31 · 修改前后对比</h1>
-  <div class="sub">共 5 项修改记录 · 提交 <code>7d6bca8f</code> / <code>3e417471</code> / <code>573b44fe</code> / <code>bad47b1a</code> · 移动端分组对齐 108 阶段一、入口拍平与同组统一色系</div>
+  <div class="sub">共 6 项修改记录 · 提交 <code>7d6bca8f</code> ~ <code>be135741</code> · 移动端分组对齐、统一色系与轮转工作台三 Tab 同源重构</div>
 </header>
 <main>
   <section id="change-index">
     <h2>修改记录总清单（索引）</h2>
     <div class="summary-row">
-      <div class="summary-badge"><strong>记录总数</strong>：5 项</div>
+      <div class="summary-badge"><strong>记录总数</strong>：6 项</div>
       <div class="summary-badge"><strong>业务端</strong>：移动端</div>
-      <div class="summary-badge"><strong>主仓库提交</strong>：<code>7d6bca8f</code> ~ <code>bad47b1a</code></div>
+      <div class="summary-badge"><strong>主仓库提交</strong>：<code>7d6bca8f</code> ~ <code>be135741</code></div>
     </div>
     <table class="audit-table">
       <thead>
@@ -87,6 +87,13 @@
           <td><span class="scope-tag">移动端</span></td>
           <td>住培管理员 / 学员 / 全角色全部功能</td>
           <td><code>移动端/shared/tdesign-app.js</code> · 图文对比（4 张）</td>
+        </tr>
+        <tr>
+          <td>06</td>
+          <td><a href="#sec-06"><strong>全角色 · 轮转工作台接入 PC 同源引擎，重构底部三 Tab 与筛选/提醒/明细抽屉</strong></a></td>
+          <td><span class="scope-tag">移动端</span></td>
+          <td>住培管理员 / 基地角色 / 科室角色 → 轮转工作台</td>
+          <td><code>移动端/admin-tdesign.html</code> 等 · 图文对比（6 张）</td>
         </tr>
       </tbody>
     </table>
@@ -215,6 +222,36 @@
         </ul>
         <a href="2026-12-31-对比截图/admin-全部功能-修改后.png" target="_blank"><img alt="修改后-新顺序与统一色系" src="2026-12-31-对比截图/admin-全部功能-修改后.png"></a>
         <div style="margin-top:12px"><a href="2026-12-31-对比截图/student-全部功能-下半部-修改后.png" target="_blank"><img alt="修改后-学员我的评估" src="2026-12-31-对比截图/student-全部功能-下半部-修改后.png"></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-06">
+    <h2>06 · 全角色 · 轮转工作台接入 PC 同源引擎，重构底部三 Tab 与筛选/提醒/明细抽屉</h2>
+    <p>定位：住培管理员 / 基地三岗 / 科室角色 → 轮转工作台（提交 <code>be135741</code>）。直接复用 PC 端 <code>window.RotationWorkbenchEngine</code>（<code>pages/轮转工作台/export-tab.js</code>）。</p>
+    <div class="pair">
+      <div>
+        <h3>修改前 · 存在问题</h3>
+        <ul>
+          <li>底部 3-Tab 为「轮转工作台 / 提醒未出科 / 提醒未达标」，与 PC 三大主题不一致；</li>
+          <li>数据未复用 PC 引擎，缺少儿科/儿外科双基地切换与教学月报 360° 评估口径；</li>
+          <li>「提醒未达标科室」误显示为待出科人数。</li>
+        </ul>
+        <a href="2026-12-31-对比截图/admin-轮转工作台-修改前.png" target="_blank"><img alt="修改前-轮转工作台" src="2026-12-31-对比截图/admin-轮转工作台-修改前.png"></a>
+      </div>
+      <div>
+        <h3>修改后 · 同源重构</h3>
+        <ul>
+          <li>底部 3-Tab 对齐 PC：<strong>轮转与出科 / 科室教学月报 / 教师工作量</strong>；</li>
+          <li>顶部一行极简「搜索 + 筛选按钮」，双基地及各 Tab 筛选项统一收进底部抽屉；</li>
+          <li>Tab 1 仅展示各科轮转进度（数字与 PC 一致：<code>批量提醒未出科 (68)</code>）；</li>
+          <li>Tab 2 含活动缺口与 360° 评估缺评口径及确认抽屉；Tab 3 含 4 项独立比例条形图；点击支持轻量明细抽屉；控制台 <strong>0 报错</strong>。</li>
+        </ul>
+        <a href="2026-12-31-对比截图/admin-轮转工作台-轮转与出科-修改后.png" target="_blank"><img alt="修改后-轮转与出科" src="2026-12-31-对比截图/admin-轮转工作台-轮转与出科-修改后.png"></a>
+        <div style="margin-top:12px"><a href="2026-12-31-对比截图/admin-轮转工作台-筛选抽屉-修改后.png" target="_blank"><img alt="修改后-筛选抽屉" src="2026-12-31-对比截图/admin-轮转工作台-筛选抽屉-修改后.png"></a></div>
+        <div style="margin-top:12px"><a href="2026-12-31-对比截图/admin-轮转工作台-科室教学月报-修改后.png" target="_blank"><img alt="修改后-科室教学月报" src="2026-12-31-对比截图/admin-轮转工作台-科室教学月报-修改后.png"></a></div>
+        <div style="margin-top:12px"><a href="2026-12-31-对比截图/admin-轮转工作台-提醒未达标抽屉-修改后.png" target="_blank"><img alt="修改后-批量提醒未达标抽屉" src="2026-12-31-对比截图/admin-轮转工作台-提醒未达标抽屉-修改后.png"></a></div>
+        <div style="margin-top:12px"><a href="2026-12-31-对比截图/admin-轮转工作台-教师工作量-修改后.png" target="_blank"><img alt="修改后-教师工作量" src="2026-12-31-对比截图/admin-轮转工作台-教师工作量-修改后.png"></a></div>
       </div>
     </div>
   </section>
