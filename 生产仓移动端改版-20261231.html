@@ -44,12 +44,12 @@
     <h1>生产仓移动端改版留痕 · 2026-12-31</h1>
     <p>同步设计仓 <code>FudanErke_SkillCenter</code> 最新提交 <code>3ffdc757</code>（含 <code>be135741</code> / <code>14554e12</code> / <code>6ea273b7</code> / <code>3ffdc757</code> / <code>bad47b1a</code> / <code>50b84885</code>）至生产仓 <code>evaluation-system-main</code>。</p>
     <div class="badges">
-      <span class="badge">生产仓 HEAD：76d0813ad</span>
-      <span class="badge">功能代码提交：5fb0cbc26</span>
-      <span class="badge">构建产物：commit 5fb0cbc2 · dirty: false</span>
+      <span class="badge">生产仓 HEAD：77599a3b3</span>
+      <span class="badge">功能代码提交：77599a3b3</span>
+      <span class="badge">构建产物：commit 77599a3b · dirty: false</span>
       <span class="badge">守卫单测：39/39 通过</span>
-      <span class="badge">字号违规：51 → 47</span>
-      <span class="badge">实机截图：21 张（390×844 @2x）</span>
+      <span class="badge">字号违规：51 → 45</span>
+      <span class="badge">实机截图：26 张（390×844 @2x）</span>
     </div>
   </div>
 </header>
@@ -65,6 +65,8 @@
         <tr><td><code>27f480a1a</code></td><td>抽离统一左对齐 <code>SubappHeader</code>；同步资源库方案 A、教学日历去左返回、请假/结业/可授课时间/空间/物资/远程开门顶栏；新建数据汇总页与轮转工作台三 Tab；修复 5 页胶囊撑高</td><td>无（0 后端改动）</td></tr>
         <tr><td><code>5fb0cbc26</code></td><td>1A–4A 全量收口：全部功能补回 6 入口（含诚实 410/PC 提示）；全页统一顶栏与去双标题；教学活动/技能中心课程补齐 4 项带图标悬浮底栏；成果申报审核正名并全屏化；资源库管理员云盘重构合并大卡；修复按钮尺寸与搜索占位居中</td><td>无（仅更新 2 个前端入口守卫）</td></tr>
         <tr><td><code>76d0813ad</code></td><td>补充 <code>doc/06-deployment/后端API与数据需求-设计仓3ffdc757对齐-20261231.md</code>（共 10 项，核实全部无需新表/新数据）</td><td>文档</td></tr>
+        <tr><td><code>503557e78</code></td><td>管理端首页 Hero 第 3 个快捷按钮新增「教学日历」并暂时从全部功能菜单移除</td><td>无（纯前端）</td></tr>
+        <tr><td><code>77599a3b3</code></td><td>对齐设计仓 <code>57444f08</code>：Hero 支持长按进入全屏配置页（1–4 项、支持调序、恢复默认、本地持久化），并将「教学日历」保留回全部功能 → 菜单</td><td>无（纯前端）</td></tr>
       </tbody>
     </table>
   </section>
@@ -108,6 +110,18 @@
       <figure><img src="生产仓移动端改版-20261231-对比截图/leave-create-drawer.png" alt="新建请假登记预览"><figcaption>新建请假登记（预览抽屉）<span class="note">写入待接 PC 预检/草稿/发布</span></figcaption></figure>
       <figure><img src="生产仓移动端改版-20261231-对比截图/graduation.png" alt="结业办理"><figcaption>结业办理<span class="note">32px胶囊 · 后端已有4端点待联调</span></figcaption></figure>
       <figure><img src="生产仓移动端改版-20261231-对比截图/availability-collect.png" alt="收集教师可授课时间"><figcaption>收集教师可授课时间<span class="note">32px胶囊 · 后端已有4端点待联调</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>四、管理端首页 Hero 长按自定义（1–4 项、支持调序）与全部功能保留教学日历（<code>77599a3b3</code>）</h2>
+    <p class="sec-desc">同步设计仓 <code>57444f08</code>：顶部快捷入口改为弹性等分（自适应 1–4 项），使用 uni-app 原生 <code>@longpress</code> 唤起全屏配置页，支持 <code>↑/↓</code> 调序、<code>−</code> 移除、分组添加（满 4 项提示 <code>已满</code>）、<code>恢复默认</code> 及按角色本地持久化；「全部功能 → 菜单」完整保留「教学日历」。</p>
+    <div class="shots">
+      <figure><img src="生产仓移动端改版-20261231-对比截图/hero-default-3.png" alt="Hero默认3项"><figcaption>首页 Hero · 默认 3 项<span class="note">课程审核 / 教学资源库 / 教学日历</span></figcaption></figure>
+      <figure><img src="生产仓移动端改版-20261231-对比截图/hero-config-open.png" alt="顶部快捷入口配置页"><figcaption>长按唤起全屏配置页<span class="note">恢复默认 + ↑↓− + 分组添加</span></figcaption></figure>
+      <figure><img src="生产仓移动端改版-20261231-对比截图/hero-config-4-reordered.png" alt="添加第4项并调序"><figcaption>加至 4 项并上移教学日历<span class="note">其余入口自动切换「已满」</span></figcaption></figure>
+      <figure><img src="生产仓移动端改版-20261231-对比截图/hero-saved-4.png" alt="Hero保存4项"><figcaption>保存后 Hero 4 项等分<span class="note">刷新仍持久化 · 无横向溢出</span></figcaption></figure>
+      <figure><img src="生产仓移动端改版-20261231-对比截图/hall-has-calendar.png" alt="全部功能保留教学日历"><figcaption>全部功能 → 菜单<span class="note">完整保留「教学日历」与「数据汇总」</span></figcaption></figure>
     </div>
   </section>
 </main>
